@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="en" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>My Korean Name & Hangul Studio</title>
+<style>
+:root{
+  --paper:#f3ecdf;
+  --paper-2:#ece3d3;
+  --ink:#171208;
+  --ink-2:#4a3f31;
+  --ink-3:#8b7d69;
+  --line:rgba(23,18,8,.16);
+  --line-2:rgba(23,18,8,.08);
+  --accent:#b8315e;
+  --accent-2:#1f6b58;
+  --neon:#ff2d95;
+  --glow:rgba(184,49,94,.18);
+  --card:#fffdf7;
+  --shadow:0 18px 40px -28px rgba(23,18,8,.55);
+  --r:18px;
+  --head:"Hahmlet","Pretendard",Georgia,serif;
+  --display:"Bodoni Moda","Hahmlet",Georgia,serif;
+  --body:"Pretendard",-apple-system,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  --meta:"Barlow Condensed","Pretendard",system-ui,sans-serif;
+  --mono:"JetBrains Mono","Pretendard",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#0b0910;
+    --paper-2:#12101a;
+    --ink:#f6f0e7;
+    --ink-2:#c3b8ab;
+    --ink-3:#8c8175;
+    --line:rgba(246,240,231,.16);
+    --line-2:rgba(246,240,231,.07);
+    --accent:#ff5fa2;
+    --accent-2:#7ee0c2;
+    --glow:rgba(255,45,149,.28);
+    --card:#15121c;
+    --shadow:0 24px 50px -30px rgba(0,0,0,.9);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  padding-bottom:calc(48px + env(safe-area-inset-bottom));
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:radial-gradient(circle at 18% 8%, var(--glow), transparent 46%),
+                   radial-gradient(circle at 92% 32%, rgba(31,107,88,.12), transparent 42%);
+}
+.shell{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 20px}
+@media (min-width:900px){
+  .shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);column-gap:60px;align-items:start;padding:0 32px 60px}
+  .shell > *{grid-column:1}
+  .stage{grid-column:2;grid-row:1 / span 20;position:sticky;top:26px;padding-top:44px;align-self:start}
+  .top{padding-top:44px}
+}
+/* ---------- masthead ---------- */
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:26px 0 14px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.mark{
+  width:34px;height:34px;flex:0 0 34px;border:1px solid var(--line);border-radius:50%;
+  display:grid;place-items:center;font-family:var(--head);font-weight:900;font-size:16px;
+  color:var(--ink);background:linear-gradient(160deg,transparent 40%,var(--glow));
+}
+.brand-t{min-width:0}
+.brand-en{font-family:var(--meta);font-weight:600;font-size:14px;letter-spacing:.28em;text-transform:uppercase;line-height:1.1;white-space:nowrap}
+.brand-kr{font-family:var(--head);font-size:11px;letter-spacing:.2em;color:var(--ink-3);margin-top:3px}
+.top-meta{font-family:calc(0,var(--mono));font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--ink-3);text-transform:uppercase;text-align:right;line-height:1.6;flex:0 0 auto}
+.rule{height:1px;background:var(--line);position:relative}
+.rule::after{content:"";position:absolute;left:0;top:0;height:1px;width:96px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+/* ---------- hero ---------- */
+.hero{padding:28px 0 8px}
+.eyebrow{font-family:var(--meta);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-3);display:flex;align-items:center;gap:10px}
+.eyebrow::after{content:"";height:1px;flex:1;background:var(--line-2)}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(30px,7.4vw,44px);line-height:1.16;letter-spacing:-.015em;margin:12px 0 0}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{color:var(--ink-2);font-size:14.5px;margin:12px 0 0;max-width:36em;line-height:1.65}
+.lede b{font-weight:600;color:var(--ink)}
+/* ---------- steps ---------- */
+.step{padding:26px 0 4px;border-top:1px solid var(--line-2);margin-top:26px}
+.step-head{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+.num{font-family:var(--mono);font-size:10px;color:var(--accent);letter-spacing:.1em;border:1px solid var(--line);border-radius:999px;padding:3px 7px;line-height:1}
+.step-title{font-family:var(--meta);font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-2)}
+.step-hint{font-family:var(--head);font-size:11.5px;color:var(--ink-3);margin-left:auto;text-align:right}
+/* name field */
+.field{position:relative;display:flex;align-items:flex-end;gap:12px;border-bottom:1px solid var(--ink);padding-bottom:8px;margin-top:6px}
+.field input{
+  flex:1;min-width:0;border:0;background:transparent;color:var(--ink);
+  font-family:var(--head);font-weight:700;font-size:clamp(26px,7vw,36px);letter-spacing:.01em;
+  padding:2px 0;outline:none;
+}
+.field input::placeholder{color:var(--ink-3);opacity:.5;font-weight:500}
+.field .pen{font-family:var(--mono);font-size:10px;color:var(--ink-3);letter-spacing:.1em;padding-bottom:10px;white-space:nowrap}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:14px}
+.chip{
+  appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink-2);
+  font-family:var(--body);font-size:13px;padding:9px 4px;border-radius:12px;cursor:pointer;
+  transition:.18s ease;line-height:1.15;text-align:center;
+}
+.chip span{display:block;color:var(--ink-3);font-size:9.5px;margin-top:3px;font-family:var(--meta);letter-spacing:.06em}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip[aria-pressed="true"] span{color:var(--paper);opacity:.65}
+/* result */
+.result{margin-top:4px}
+.nameplate{padding:18px 0 14px;position:relative}
+.nameplate .big{
+  font-family:var(--head);font-weight:900;font-size:clamp(52px,15vw,84px);line-height:1;letter-spacing:-.02em;
+  word-break:keep-all;
+}
+.nameplate .roman{font-family:var(--meta);font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-3);margin-top:10px}
+.nameplate .split{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.nameplate .split span{display:inline-flex;flex-direction:column;align-items:center;gap:1px;border:1px solid var(--line-2);border-radius:8px;padding:5px 9px 4px;background:var(--card)}
+.nameplate .split b{font-family:var(--head);font-weight:700;font-size:16px;line-height:1.1}
+.nameplate .split i{font-family:var(--mono);font-size:9px;font-style:normal;color:var(--ink-3);letter-spacing:.04em;text-transform:uppercase}
+.mean-label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:6px 0 10px}
+.mean-label .l{font-family:var(--meta);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-3)}
+.mean-label button{appearance:none;border:0;background:transparent;color:var(--ink-3);font-family:var(--body);font-size:12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:0}
+.sounds{display:grid;gap:8px}
+.sound{
+  text-align:left;appearance:none;cursor:pointer;border:1px solid var(--line);background:var(--card);
+  border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;
+  transition:.18s ease;color:var(--ink);box-shadow:none;
+}
+.sound[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset,0 12px 24px -22px var(--accent)}
+.sound .w{font-family:var(--head);font-weight:900;font-size:22px;line-height:1;letter-spacing-.01em}
+.sound .m{min-width:0}
+.sound .m i{display:block;font-style:normal;font-family:var(--meta);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
+.sound .m b{display:block;font-weight:400;font-size:13px;color:var(--ink-2);line-height:1.35}
+.sound .tick{width:18px;height:18px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:10px;color:transparent}
+.sound[aria-pressed="true"] .tick{background:var(--accent);border-color:var(--accent);color:#fff}
+/* style tiles */
+.styles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{
+  appearance:none;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);
+  cursor:pointer;position:relative;transition:.2s ease;
+}
+.tile canvas{display:block;width:100%;height:auto;aspect-ratio:4/5}
+.tile .cap{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px;border-top:1px solid var(--line-2)}
+.tile .cap b{font-weight:600;font-size:11.5px;letter-spacing:.01em}
+.tile .cap i{font-family:var(--mono);font-style:normal;font-size:9px;color:var(--ink-3)}
+.tile[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
+.tile[aria-pressed="true"]::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 3px var(--paper);border-radius:14px;pointer-events:none}
+/* phrase */
+.phrase{border:1px solid var(--line);border-radius:var(--r);padding:16px;background:var(--card);position:relative;overflow:hidden}
+.phrase::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--accent),var(--accent-2))}
+.phrase .ph-k{font-family:var(--head);font-weight:700;font-size:22px;line-height:1.3;letter-spacing:-.01em}
+.phrase .ph-r{font-family:var(--meta);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);margin-top:6px}
+.phrase .ph-e{font-size:13.5px;color:var(--ink-2);margin-top:8px}
+.phrase-row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.ghost{appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink-2);font-family:var(--body);font-size:12.5px;padding:8px 12px;border-radius:999px;cursor:pointer}
+.ghost[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+/* shop */
+.shop{display:grid;gap:8px}
+.shop a,.shop .soon{
+  display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);
+  border:1px solid var(--line);border-radius:14px;padding:13px 14px;background:var(--card);
+}
+.shop .soon{opacity:.55}
+.shop .s-t{flex:1;min-width:0}
+.shop .s-t b{display:block;font-weight:600;font-size:13.5px}
+.shop .s-t i{display:block;font-style:normal;font-size:11.5px;color:var(--ink-3);margin-top:2px}
+.shop .s-a{font-family:var(--meta);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
+/* stage / card */
+.stage-card{position:relative}
+.card-frame{
+  position:relative;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);
+  border:1px solid var(--line);background:#0b0910;
+}
+.card-frame canvas{display:block;width:100%;height:auto;aspect-ratio:4/5}
+.stage-actions{display:flex;gap:10px;align-items:center;margin-top:14px}
+.btn{
+  appearance:none;border:0;border-radius:999px;padding:15px 20px;flex:1;
+  background:var(--ink);color:var(--paper);font-family:var(--body);font-weight:600;font-size:15px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s ease;
+}
+.btn:active{transform:scale(.985)}
+.btn[disabled]{opacity:.4}
+.btn.icon{flex:0 0 auto;width:52px;padding:0;height:52px;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.stage-note{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--ink-3);text-align:center;margin-top:10px;text-transform:uppercase}
+.stage-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.stage-title b{font-family:var(--meta);font-size:12px;letter-spacing:.26em;text-transform:uppercase;font-weight:600}
+.stage-title i{font-family:var(--mono);font-style:normal;font-size:10px;color:var(--ink-3)}
+.foot{margin-top:38px;padding-top:16px;border-top:1px solid var(--line-2);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.foot p{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--ink-3);margin:0;text-transform:uppercase}
+.toast{
+  position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,20px);
+  background:var(--ink);color:var(--paper);font-size:13px;padding:11px 18px;border-radius:999px;
+  opacity:0;pointer-events:none;transition:.25s ease;z-index:50;max-width:88vw;text-align:center;line-height:1.35;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header class="top">
+    <div class="brand">
+      <div class="mark">한</div>
+      <div class="brand-t">
+        <div class="brand-en">Hangul Studio</div>
+        <div class="brand-kr">한글 이름 스튜디오</div>
+      </div>
+    </div>
+    <div class="top-meta">Seoul<br>Est. 1443</div>
+  </header>
+  <div class="rule"></div>
+
+  <section class="hero">
+    <div class="eyebrow">No. 01 — Your name, in Korean</div>
+    <h1>Type your name.<br>Leave with a <em>Korean</em> one.</h1>
+    <p class="lede">A Hangul spelling of your name, the way it sounds out loud, and a native Korean word that suits you — set onto a poster you can keep. <b>Free, no sign-up.</b></p>
+  </section>
+
+  <section class="step" id="step-name">
+    <div class="step-head">
+      <span class="num">01</span>
+      <span class="step-title">Your name</span>
+      <span class="step-hint">영문 이름을 적어 주세요</span>
+    </div>
+    <div class="field">
+      <input id="nameInput" type="text" inputmode="text" autocomplete="off" autocapitalize="words"
+             spellcheck="false" maxlength="24" placeholder="Emily" aria-label="Your name in English">
+      <span class="pen">A–Z</span>
+    </div>
+    <div class="chips" id="moods" role="group" aria-label="Pick a mood">
+      <button class="chip" data-mood="bright" aria-pressed="false">Bright<span>밝은</span></button>
+      <button class="chip" data-mood="calm" aria-pressed="false">Calm<span>차분한</span></button>
+      <button class="chip" data-mood="bold" aria-pressed="false">Bold<span>힘있는</span></button>
+      <button class="chip" data-mood="dreamy" aria-pressed="true">Dreamy<span>몽환적</span></button>
+    </div>
+  </section>
+
+  <section class="step" id="step-result">
+    <div class="step-head">
+      <span class="num">02</span>
+      <span class="step-title">Your Korean name</span>
+      <span class="step-hint" id="resultHint">음차 표기</span>
+    </div>
+    <div class="result">
+      <div class="nameplate">
+        <div class="big" id="nameHangul">에밀리</div>
+        <div class="roman" id="nameRoman">e · mil · li</div>
+        <div class="split" id="nameSplit"></div>
+      </div>
+      <div class="mean-label">
+        <span class="l">A word that suits you</span>
+        <button id="shuffleBtn" type="button">Try another</button>
+      </div>
+      <div class="sounds" id="soundList" role="group" aria-label="Pick a Korean word"></div>
+    </div>
+  </section>
+
+  <section class="step" id="step-style">
+    <div class="step-head">
+      <span class="num">03</span>
+      <span class="step-title">Your poster</span>
+      <span class="step-hint">스타일 4종</span>
+    </div>
+    <div class="styles" id="styleGrid" role="group" aria-label="Pick a card style"></div>
+  </section>
+
+  <aside class="stage" id="stage">
+    <div class="stage-title">
+      <b>Your poster</b>
+      <i id="stageMeta">1080 × 1350</i>
+    </div>
+    <div class="card-frame">
+      <canvas id="cardCanvas" width="1080" height="1350" aria-label="Your Korean name poster"></canvas>
+    </div>
+    <div class="stage-actions">
+      <button class="btn" id="downloadBtn" type="button">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5v8m0 0 3-3m-3 3-3-3M2.5 11.5v1a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2v-1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Save PNG
+      </button>
+      <button class="btn icon" id="shuffleStyleBtn" type="button" aria-label="Another style">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2 5h3l8 8h3m0 0-2.2-2.2M16 13l-2.2 2.2M2 13h3l2-2m4-4 2-2h3m0 0-2.2-2.2M16 5l-2.2 2.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <div class="stage-note">PNG · 1080 × 1350 · 4:5 for Instagram</div>
+  </aside>
+
+  <section class="step" id="step-phrase">
+    <div class="step-head">
+      <span class="num">04</span>
+      <span class="step-title">Phrase of the day</span>
+      <span class="step-hint">오늘의 한국어 한마디</span>
+    </div>
+    <div class="phrase">
+      <div class="ph-k" id="phraseHangul">오늘도 좋은 하루 보내세요</div>
+      <div class="ph-r" id="phraseRoman">oneul-do joeun haru bonaeseyo</div>
+      <div class="ph-e" id="phraseEn">Have a good day today, too.</div>
+      <div class="phrase-row">
+        <button class="ghost" id="phraseOnCard" type="button" aria-pressed="false">Put it on my poster</button>
+        <button class="ghost" id="phraseNext" type="button">Another phrase</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" id="step-shop">
+    <div class="step-head">
+      <span class="num">05</span>
+      <span class="step-title">Studio shop</span>
+      <span class="step-hint">더 깊이 배우기</span>
+    </div>
+    <div class="shop" id="shopList"></div>
+  </section>
+
+  <footer class="foot">
+    <p>한글 이름 스튜디오 · Made in Seoul</p>
+    <p id="footDate">2026</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ---- transliteration engine ---- */
+/* ============================================================
+   Hangul Studio — English name -> Hangul transliteration engine
+   Stage 1: spelling normalisation (soft c/g, ch+r/l)
+   Stage 2: grapheme -> phoneme tokens (greedy longest match)
+   Stage 3: syllable building with ㅡ-insertion, ㄹ gemination, liaison
+   Stage 4: Hangul composition + Revised Romanisation reading
+   ============================================================ */
+
+var BRK = '\u0002';   // forced syllable break
+var DIP = '\u0003';   // diphthong tail marker (prefix on vowel)
+
+var VOWEL_PH = { a: 1, ae: 1, e: 1, i: 1, o: 1, u: 1, uh: 1, er: 1, eu: 1 };
+
+function isV(p) { return !!VOWEL_PH[p]; }
+function bare(p) { return (p || '').replace(DIP, '').replace(BRK, ''); }
+
+/* ---------- stage 1 ---------- */
+function normalise(w) {
+  var out = '';
+  for (var i = 0; i < w.length; i++) {
+    var c = w.charAt(i), nx = w.charAt(i + 1), nn = w.charAt(i + 2);
+    if (c === 'c') {
+      if (nx === 'h' && (nn === 'r' || nn === 'l')) { out += 'k'; i++; }  // Chris, Chloe
+      else if (nx === 'h') out += 'c';
+      else if (nx === 'k') out += 'k';
+      else if ('eiy'.indexOf(nx) >= 0) out += 's';
+      else out += 'k';
+    } else if (c === 'g') {
+      if (nx === 'h' || nx === 'g') out += 'g';
+      else if (nx === 'e' || nx === 'i' || nx === 'y') out += 'J';    // soft g
+      else out += 'g';
+    } else out += c;
+  }
+  return out;
+}
+
+/* ---------- stage 2 ---------- */
+var RULES = [
+  ['ough', ['o']], ['augh', ['o']], ['eigh', ['e', DIP + 'i']], ['igh', ['a', DIP + 'i']],
+  ['tion', ['sh', 'er', 'n']], ['sion', ['sh', 'er', 'n']], ['ture', ['ch', 'er']],
+  ['tch', ['ch']], ['dge', ['j']], ['sch', ['s', 'k']],
+  ['air', ['e', 'r']], ['ear', ['i', 'r']], ['eer', ['i', 'r']],
+  ['err', ['e', 'r']], ['arr', ['a', 'r']],
+  ['ir', ['er', 'r']], ['ur', ['er', 'r']], ['yr', ['er', 'r']],
+  ['ar', ['a', 'r']], ['or', ['o', 'r']], ['er', ['er']],
+  ['ee', ['i']], ['ea', ['i']], ['ie', ['i']], ['ei', ['e', DIP + 'i']],
+  ['ey', ['e', DIP + 'i']], ['ay', ['e', DIP + 'i']], ['ai', ['a', DIP + 'i']],
+  ['oi', ['o', DIP + 'i']], ['oy', ['o', DIP + 'i']], ['oo', ['u']],
+  ['ou', ['a', DIP + 'u']], ['ow', ['o', DIP + 'u']], ['au', ['o']], ['aw', ['o']],
+  ['oah', ['o', 'a', 'h']], ['oa', ['o']], ['ue', ['u']], ['ew', ['u']], ['ui', ['u']], ['eu', ['y', 'u']],
+  ['ph', ['f']], ['sh', ['sh']], ['ch', ['ch']], ['th', ['th']], ['wh', ['w']],
+  ['qu', ['k', 'w']], ['ng', ['ng']], ['wr', ['r']], ['gh', []], ['ck', ['k']],
+  ['kk', ['k']], ['x', ['k', 's']],
+  
+  
+  ['y', ['y']], ['J', ['j']],
+  ['a', ['a']], ['b', ['b']], ['d', ['d']], ['e', ['e']], ['f', ['f']], ['g', ['g']],
+  ['h', ['h']], ['i', ['i']], ['j', ['j']], ['k', ['k']], ['l', ['l']], ['m', ['m']],
+  ['n', ['n']], ['o', ['o']], ['p', ['p']], ['q', ['k']], ['r', ['r']], ['s', ['s']],
+  ['t', ['t']], ['u', ['u']], ['v', ['v']], ['w', ['w']], ['z', ['z']]
+];
+
+function tokenise(word) {
+  var w = normalise(word.replace(/[^a-zA-Z]/g, '').toLowerCase());
+  if (!w) return [];
+  var ph = [], i = 0;
+  while (i < w.length) {
+    var hit = null;
+    for (var r = 0; r < RULES.length; r++) {
+      var p = RULES[r][0];
+      if (w.substr(i, p.length) === p) { hit = RULES[r]; break; }
+    }
+    if (!hit) { i++; continue; }
+    var seq = hit[1];
+    if (hit[0] === 'ai' && i + 2 < w.length) seq = ['e', DIP + 'i'];
+    for (var k = 0; k < seq.length; k++) ph.push(seq[k]);
+    i += hit[0].length;
+  }
+  /* 'y' is a glide only before a vowel */
+  for (var j = 0; j < ph.length; j++) {
+    if (ph[j] === 'y') {
+      var nx = ph[j + 1];
+      if (!nx || !isV(bare(nx))) ph[j] = 'i';
+    }
+  }
+  return ph;
+}
+
+/* ---------- context fixes ---------- */
+function phonemes(word) {
+  var raw = word.replace(/[^a-zA-Z]/g, '').toLowerCase();
+  if (/^(kn|gn|pn)/.test(raw)) raw = raw.slice(1);
+  var ph = tokenise(raw);
+  if (!ph.length) return [];
+
+  /* silent final e (+ magic e lengthening of the vowel before the last consonant) */
+  if (/e$/.test(raw) && ph.length > 2 && bare(ph[ph.length - 1]) === 'e') {
+    ph.pop();
+    var vi = -1;
+    for (var j = ph.length - 1; j >= 0; j--) { if (isV(ph[j])) { vi = j; break; } }
+    if (vi >= 0 && vi === ph.length - 2) {
+      var v = bare(ph[vi]);
+      var map = { a: ['e', DIP + 'i'], i: ['a', DIP + 'i'], o: ['o'], u: ['u'], e: ['i'], er: ['er'] };
+      if (map[v]) ph.splice.apply(ph, [vi, 1].concat(map[v]));
+    }
+  }
+
+  /* doubled consonants: keep both only between vowels (Anna -> 안나) */
+  var dbl = [];
+  for (var d0 = 0; d0 < ph.length; d0++) {
+    if (ph[d0] === ph[d0 + 1] && !isV(ph[d0])) {
+      var after = ph[d0 + 2];
+      var keepTwo = after && isV(bare(after)) && ph[d0] === 'l';
+      if (keepTwo) { dbl.push(ph[d0]); dbl.push(ph[d0]); }
+      else { dbl.push(ph[d0]); }
+      d0++;
+      continue;
+    }
+    dbl.push(ph[d0]);
+  }
+  ph = dbl;
+
+  /* drop / keep letters */
+  var out = [];
+  for (var a = 0; a < ph.length; a++) {
+    var p = ph[a], nx = ph[a + 1], pv = ph[a - 1];
+    if (p === 'r' && isV(pv) && nx && nx !== BRK && !isV(nx)) {
+      out.push(BRK); continue;                    /* Mark -> 마크: r dropped, break */
+    }
+    if (p === 'h' && isV(pv) && (!nx || (!isV(nx) && nx !== BRK))) continue;  /* John -> 존 */
+    out.push(p);
+  }
+  ph = out;
+  /* short a in a closed syllable -> ㅐ (Jack -> 잭, Max -> 맥스, Harry -> 해리) */
+  for (var a0 = 0; a0 < ph.length; a0++) {
+    if (ph[a0] !== 'a') continue;
+    var j0 = a0 + 1;
+    var coda = [];
+    while (j0 < ph.length && ph[j0] !== BRK && !isV(bare(ph[j0]))) { coda.push(ph[j0]); j0++; }
+    if (!coda.length) continue;                        /* open syllable: 하 */
+    if (coda.indexOf('l') >= 0 && coda.length === 1 && j0 >= ph.length) continue;  /* Carl */
+    if (coda.indexOf('r') >= 0 && !/arr/.test(raw)) continue;      /* Mark, Sarah (but Harry -> 해리) */
+    if (coda.length >= 2 && coda[0] === coda[1]) continue;
+    ph[a0] = 'ae';
+  }
+
+
+  /* word-final consonant releases (Korean -eu syllables) */
+  var last = ph[ph.length - 1];
+  var rawWord = raw;
+  if (/or$/.test(rawWord) || /ur$/.test(rawWord)) {          /* Taylor -> 테일러 */
+    for (var a2 = ph.length - 1; a2 >= 0; a2--) {
+      if (ph[a2] === 'r' && isV(ph[a2 - 1])) { ph[a2 - 1] = 'er'; ph.splice(a2, 1); break; }
+    }
+    last = ph[ph.length - 1];
+  } else if (/ar$/.test(rawWord)) {                           /* Oscar -> 오스카 */
+    for (var a3 = ph.length - 1; a3 >= 0; a3--) {
+      if (ph[a3] === 'r' && isV(ph[a3 - 1])) { ph.splice(a3, 1); break; }
+    }
+    last = ph[ph.length - 1];
+  }
+  if (/[aeiou]se$/.test(rawWord)) {                /* Rose -> 로즈 */
+    for (var b = ph.length - 1; b >= 0; b--) { if (ph[b] === 's') { ph[b] = 'z'; break; } }
+    ph.push('eu');
+  } else if (last === 'th') {                      /* Smith -> 스미스 */
+    ph[ph.length - 1] = 's'; ph.push('eu');
+  } else if (last === 'd' || last === 'g') {       /* Richard -> 리처드, Greg -> 그레그 */
+    ph.push('eu');
+  } else if (last === 's' || last === 'z') {       /* Chris -> 크리스, Liz -> 리즈 */
+    ph.push('eu');
+  } else if (last === 'v' || last === 'f') {       /* Steve -> 스티브 */
+    ph.push('eu');
+  }
+  return ph;
+}
+
+/* ---------- stage 3 : syllables ---------- */
+var CHO_T = { g: 0, kk: 1, n: 2, d: 3, tt: 4, r: 5, m: 6, b: 7, pp: 8, s: 9, ss: 10, '': 11, j: 12, jj: 13, ch: 14, k: 15, t: 16, p: 17, h: 18 };
+var JUNG_T = { a: 0, ae: 1, ya: 2, yae: 3, eo: 4, e: 5, yeo: 6, ye: 7, o: 8, wa: 9, wae: 10, oe: 11, yo: 12, u: 13, wo: 14, we: 15, wi: 16, yu: 17, eu: 18, ui: 19, i: 20 };
+var JONG_T = { '': 0, k: 1, kk: 2, ks: 3, n: 4, nj: 5, nh: 6, t: 7, l: 8, lk: 9, lm: 10, lb: 11, ls: 12, lt: 13, lp: 14, lh: 15, m: 16, p: 17, ps: 18, s: 19, ss: 20, ng: 21, j: 22, ch: 23, kh: 24, th: 25, ph: 26, h: 27 };
+
+var CHO_OF = { p: 'p', b: 'b', t: 't', d: 'd', k: 'k', g: 'g', f: 'p', v: 'b', th: 's', dh: 'd', s: 's', z: 'j', sh: 's', zh: 'j', ch: 'ch', j: 'j', m: 'm', n: 'n', ng: '', l: 'r', r: 'r', h: 'h', y: '', w: '' };
+var CODA_OF = { p: 'p', b: 'p', t: 't', d: 't', k: 'k', g: 'k', f: 'p', v: 'p', th: 't', dh: 't', s: 's', z: 'j', sh: 't', zh: 't', ch: 't', j: 't', m: 'm', n: 'n', ng: 'ng', l: 'l', r: 'l', h: '', w: '', y: '' };
+var VOWEL_OF = { a: 'a', ae: 'ae', e: 'e', i: 'i', o: 'o', u: 'u', uh: 'eo', er: 'eo', eu: 'eu' };
+
+/* glide + vowel -> compound vowel jamo */
+var COMPOUND = {
+  'y+a': 'ya', 'y+ae': 'yae', 'y+e': 'ye', 'y+o': 'yo', 'y+u': 'yu', 'y+i': 'i', 'y+er': 'yeo',
+  'w+a': 'wa', 'w+ae': 'wae', 'w+e': 'we', 'w+i': 'wi', 'w+o': 'wo', 'w+u': 'u', 'w+er': 'wo'
+};
+
+function compose(cho, jung, jong) {
+  var ci = CHO_T[cho] === undefined ? 11 : CHO_T[cho];
+  var ji = JUNG_T[jung] === undefined ? 4 : JUNG_T[jung];
+  var ti = jong ? (JONG_T[jong] === undefined ? 0 : JONG_T[jong]) : 0;
+  return String.fromCharCode(0xAC00 + ci * 588 + ji * 28 + ti);
+}
+
+function euSyl(cons) {
+  var cho = CHO_OF[cons];
+  if (!cho) return null;
+  return { cho: cho, jung: 'eu', jong: '' };
+}
+
+function buildSyllables(ph) {
+  var syls = [], i = 0, n = ph.length;
+  while (i < n) {
+    var onset = [];
+    /* gather consonants, skipping breaks (a break only ends the previous syllable) */
+    while (i < n) {
+      if (ph[i] === BRK) { i++; continue; }
+      if (isV(bare(ph[i]))) break;
+      onset.push(ph[i]); i++;
+    }
+    if (i >= n) {
+      if (onset.length) {
+        var last = syls[syls.length - 1];
+        if (onset.length === 1 && onset[0] === 'l' && last && !last.coda.length) { last.coda = ['l']; }
+        else {
+          for (var t0 = 0; t0 < onset.length; t0++) {
+            if (CHO_OF[onset[t0]] === undefined) continue;
+            syls.push({ onset: [onset[t0]], v: 'eu', coda: [], dip: false });
+          }
+        }
+      }
+      break;
+    }
+    var vRaw = ph[i];
+    var dipTail = vRaw.charAt(0) === DIP;
+    var v = bare(vRaw);
+    i++;
+    /* fold a glide into the vowel */
+    if (onset.length) {
+      var g = onset[onset.length - 1];
+      if ((g === 'y' || g === 'w') && COMPOUND[g + '+' + v]) {
+        v = COMPOUND[g + '+' + v];
+        onset.pop();
+      }
+    }
+    var coda = [];
+    while (i < n && ph[i] !== BRK && !isV(bare(ph[i]))) { coda.push(ph[i]); i++; }
+    syls.push({ onset: onset, v: v, coda: coda, dip: dipTail });
+  }
+
+  /* liaison / ㄹ gemination */
+  for (var s1 = 1; s1 < syls.length; s1++) {
+    var prev = syls[s1 - 1];
+    var emptyOnset = !syls[s1].onset || syls[s1].onset.length === 0;
+    if (!emptyOnset || !prev.coda || !prev.coda.length) continue;
+    var c = prev.coda[prev.coda.length - 1];
+    if (c === 'l') {
+      syls[s1].onset = ['l'];                  /* Emily -> 에밀리, Bella -> 벨라 */
+      if (prev.coda.length > 1) prev.coda.pop();
+    } else {
+      syls[s1].onset = [prev.coda.pop()];
+    }
+  }
+  return syls;
+}
+
+function emitEu(cons, extra) { return null; }
+
+function render(syls) {
+  var out = [];
+  for (var s = 0; s < syls.length; s++) {
+    var sy = syls[s];
+    var onset = (sy.onset || []).slice();
+    /* onset cluster: everything but the last becomes a ㅡ syllable (스타, 브라) */
+    var main = onset.length ? onset[onset.length - 1] : null;
+    var extra = onset.slice(0, Math.max(0, onset.length - 1));
+    /* C + l cluster melts into one syllable: Clara -> 클, blue -> 블 */
+    if (main === 'l' && extra.length && CHO_OF[extra[extra.length - 1]] !== undefined) {
+      out.push(compose(CHO_OF[extra[extra.length - 1]], 'eu', 'l'));
+      extra = extra.slice(0, extra.length - 1);
+    }
+    for (var e = 0; e < extra.length; e++) {
+      var es = euSyl(extra[e]);
+      if (es) out.push(compose(es.cho, es.jung, ''));
+    }
+    var jung = (JUNG_T[sy.v] !== undefined) ? sy.v : (VOWEL_OF[sy.v] || 'eo');
+    var cho = main ? (CHO_OF[main] === undefined ? '' : CHO_OF[main]) : '';
+    var coda = (sy.coda || []).slice();
+
+    /* a stop after a diphthong opens its own syllable: 케이트, not 케잇 */
+    if (sy.dip && coda.length && ['t', 'k', 'p', 'ch', 'd', 'g', 'b'].indexOf(coda[0]) >= 0) {
+      out.push(compose(cho || '', jung, ''));
+      var rest2 = coda.slice(1);
+      var cs = euSyl(coda[0]);
+      var jong2 = '';
+      if (rest2.length && rest2[0] === 'l') { jong2 = 'l'; rest2 = rest2.slice(1); }
+      else if (rest2.length === 1 && CODA_OF[rest2[0]]) { jong2 = CODA_OF[rest2[0]]; rest2 = []; }
+      out.push(compose(cs ? cs.cho : '', 'eu', jong2));
+      for (var r3 = 0; r3 < rest2.length; r3++) {
+        var rs3 = euSyl(rest2[r3]);
+        if (rs3) out.push(compose(rs3.cho, 'eu', ''));
+      }
+      continue;
+    }
+
+    var jong = '';
+    var rest = coda;
+    if (coda.length) {
+      var cj = CODA_OF[coda[0]];
+      if (cj) { jong = cj; rest = coda.slice(1); }
+      else { rest = coda.slice(1); }
+    }
+    out.push(compose(cho || '', jung, jong));
+    for (var r = 0; r < rest.length; r++) {
+      var rs2 = euSyl(rest[r]);
+      if (rs2) out.push(compose(rs2.cho, 'eu', ''));
+    }
+  }
+  return out.join('');
+}
+
+function transliterateWord(word) {
+  var ph = phonemes(word);
+  if (!ph.length) return '';
+  return render(buildSyllables(ph));
+}
+
+/* ---------- stage 4 : romanised reading ---------- */
+var RR_CHO = ['g', 'kk', 'n', 'd', 'tt', 'r', 'm', 'b', 'pp', 's', 'ss', '', 'j', 'jj', 'ch', 'k', 't', 'p', 'h'];
+var RR_JUNG = ['a', 'ae', 'ya', 'yae', 'eo', 'e', 'yeo', 'ye', 'o', 'wa', 'wae', 'oe', 'yo', 'u', 'wo', 'we', 'wi', 'yu', 'eu', 'ui', 'i'];
+var RR_JONG = ['', 'k', 'k', 'k', 'n', 'n', 'n', 't', 'l', 'k', 'm', 'p', 'l', 'l', 'p', 'l', 'm', 'p', 'p', 't', 't', 'ng', 't', 't', 'k', 't', 'p', 't'];
+
+function romanizeSyllables(hangul) {
+  var parts = [];
+  for (var i = 0; i < hangul.length; i++) {
+    var c = hangul.charCodeAt(i) - 0xAC00;
+    if (c < 0 || c > 11171) { parts.push({ cho: hangul.charAt(i), jung: '', jong: '', raw: true }); continue; }
+    parts.push({
+      cho: RR_CHO[Math.floor(c / 588)],
+      jung: RR_JUNG[Math.floor((c % 588) / 28)],
+      jong: RR_JONG[c % 28]
+    });
+  }
+  /* light assimilation so the reading looks like Korean romanisation */
+  for (var j = 0; j < parts.length - 1; j++) {
+    var a = parts[j], b = parts[j + 1];
+    if (a.raw || b.raw) continue;
+    if (a.jong === 'l' && b.cho === 'r') b.cho = 'l';        /* 에밀리 -> emilli */
+    if (a.jong === 'l' && b.cho === 'n') b.cho = 'l';        /* 설날 -> seollal */
+    if (a.jong === 'n' && b.cho === 'r') { a.jong = 'l'; b.cho = 'l'; }  /* 신라 -> silla */
+    if (a.jong === 't' && b.cho === 'j') b.cho = 'j';
+    if (a.jong === 'k' && b.cho === 'n') a.jong = 'ng';      /* 국내 -> gungnae */
+  }
+  var out = [];
+  for (var k = 0; k < parts.length; k++) out.push(parts[k].cho + parts[k].jung + parts[k].jong);
+  return out;
+}
+
+function romanize(hangul) {
+  var syl = romanizeSyllables(hangul);
+  var out = '';
+  for (var i = 0; i < syl.length; i++) {
+    var cur = syl[i], nxt = syl[i + 1];
+    var s = cur;
+    if (nxt && /l$/.test(cur) && /^r/.test(nxt)) { s = cur.slice(0, -1) + 'll'; nxt = nxt.slice(1); syl[i + 1] = nxt; }
+    out += s;
+  }
+  return out;
+}
+
+if (typeof module !== 'undefined') module.exports = { transliterateWord: transliterateWord, romanize: romanize, romanizeSyllables: romanizeSyllables, phonemes: phonemes };
+
+/* ---- data ---- */
+/* ============================================================
+   DATA — name dictionary, pure-Korean word list, phrases, shop
+   ============================================================ */
+
+/* English name -> Hangul (curated; the rule engine handles anything else) */
+var NAME_DICT = {
+  /* --- girls --- */
+  emma:"에마", olivia:"올리비아", ava:"에이바", sophia:"소피아", isabella:"이사벨라", mia:"미아",
+  amelia:"아멜리아", charlotte:"샤를로트", harper:"하퍼", evelyn:"에벌린", abigail:"애비게일",
+  emily:"에밀리", elizabeth:"엘리자베스", sofia:"소피아", avery:"에이버리", ella:"엘라",
+  scarlett:"스칼렛", grace:"그레이스", chloe:"클로이", victoria:"빅토리아", riley:"라일리",
+  aria:"아리아", lily:"릴리", aurora:"오로라", hazel:"헤이즐", penelope:"페넬로피", layla:"레일라",
+  nora:"노라", camila:"카밀라", mila:"밀라", luna:"루나", zoe:"조이", zoey:"조이", stella:"스텔라",
+  natalie:"내털리", leah:"리아", aubrey:"오브리", willow:"윌로우", addison:"애디슨", lucy:"루시",
+  audrey:"오드리", bella:"벨라", nova:"노바", brooklyn:"브루클린", savannah:"서배너", claire:"클레어",
+  skylar:"스카일러", isla:"아일라", naomi:"나오미", elena:"엘레나", caroline:"캐럴라인", anna:"안나",
+  maya:"마야", ruby:"루비", kennedy:"케네디", ivy:"아이비", sarah:"사라", sara:"사라", sadie:"세이디",
+  jade:"제이드", jessica:"제시카", jennifer:"제니퍼", ashley:"애슐리", michelle:"미셸", nicole:"니콜",
+  rachel:"레이철", julia:"줄리아", katie:"케이티", kate:"케이트", laura:"로라", lauren:"로런",
+  megan:"메건", sophie:"소피", alice:"앨리스", rose:"로즈", rosa:"로사", nina:"니나", maria:"마리아",
+  ana:"아나", lucia:"루시아", clara:"클라라", diana:"다이애나", iris:"아이리스", jane:"제인",
+  joy:"조이", amy:"에이미", ann:"앤", beth:"베스", cara:"카라", dana:"데이나", fiona:"피오나",
+  helen:"헬렌", jenna:"제나", kelly:"켈리", linda:"린다", molly:"몰리", nancy:"낸시", paula:"폴라",
+  quinn:"퀸", susan:"수전", tina:"티나", vera:"베라", wendy:"웬디", yuna:"유나", yuri:"유리",
+  hana:"하나", sora:"소라", mina:"미나", mia:"미아", jenny:"제니", penny:"페니", donna:"도나",
+  holly:"홀리", daisy:"데이지", violet:"바이올렛", lillian:"릴리언", emilia:"에밀리아",
+  everly:"에벌리", genesis:"제네시스", eliana:"엘리아나", valeria:"발레리아", delilah:"델라일라",
+  athena:"아테나", katherine:"캐서린", madison:"매디슨", eva:"에바", julie:"줄리", amanda:"아만다",
+  amber:"앰버", andrea:"안드레아", angela:"앤절라", bianca:"비앙카", carmen:"카르멘",
+  cecilia:"세실리아", christine:"크리스틴", cindy:"신디", daphne:"다프네", denise:"드니즈",
+  esther:"에스더", faith:"페이스", gloria:"글로리아", hailey:"헤일리", irene:"아이린",
+  isabel:"이사벨", jamie:"제이미", jasmine:"재스민", jean:"진", judy:"주디", karen:"카렌",
+  katrina:"카트리나", kim:"킴", kristen:"크리스틴", lila:"라일라", lisa:"리사", mabel:"메이블",
+  maggie:"매기", marina:"마리나", martha:"마사", miranda:"미란다", monica:"모니카", morgan:"모건",
+  nadia:"나디아", nicki:"니키", olive:"올리브", ophelia:"오필리아", paige:"페이지", paris:"패리스",
+  patricia:"퍼트리샤", phoebe:"피비", rebecca:"리베카", samantha:"서맨사", sandra:"샌드라",
+  shelley:"셸리", skye:"스카이", summer:"서머", tara:"타라", teresa:"테레사", vanessa:"바네사",
+  vivian:"비비안", wanda:"완다", whitney:"휘트니", yara:"야라", yvonne:"이본", rain:"레인",
+  soleil:"솔레이", halle:"핼리", sienna:"시에나", ayla:"아일라", lena:"레나", maren:"마렌",
+  essa:"에사", noa:"노아", romy:"로미", talia:"탈리아", zara:"자라", ari:"아리", suri:"수리",
+  nayla:"나일라", sana:"사나", yui:"유이", sakura:"사쿠라", haruka:"하루카", mei:"메이", ling:"링",
+  priya:"프리야", aisha:"아이샤", fatima:"파티마", nadine:"나딘", alejandra:"알레한드라",
+  /* --- boys --- */
+  james:"제임스", michael:"마이클", robert:"로버트", john:"존", david:"데이비드", william:"윌리엄",
+  richard:"리처드", joseph:"조지프", thomas:"토머스", charles:"찰스", christopher:"크리스토퍼",
+  daniel:"대니얼", matthew:"매슈", anthony:"앤서니", mark:"마크", donald:"도널드", steven:"스티븐",
+  stephen:"스티븐", andrew:"앤드루", paul:"폴", joshua:"조슈아", kenneth:"케네스", kevin:"케빈",
+  brian:"브라이언", george:"조지", timothy:"티머시", ronald:"로널드", edward:"에드워드",
+  jason:"제이슨", jeffrey:"제프리", ryan:"라이언", jacob:"제이컵", gary:"개리", nicholas:"니컬러스",
+  eric:"에릭", jonathan:"조너선", larry:"래리", justin:"저스틴", scott:"스콧", brandon:"브랜던",
+  benjamin:"벤저민", samuel:"새뮤얼", gregory:"그레고리", alexander:"알렉산더", patrick:"패트릭",
+  frank:"프랭크", raymond:"레이먼드", jack:"잭", dennis:"데니스", jerry:"제리", tyler:"타일러",
+  aaron:"에런", jose:"호세", adam:"애덤", henry:"헨리", nathan:"네이선", douglas:"더글러스",
+  zachary:"재커리", peter:"피터", kyle:"카일", ethan:"이선", walter:"월터", noah:"노아",
+  jeremy:"제러미", christian:"크리스천", keith:"키스", roger:"로저", terry:"테리", gerald:"제럴드",
+  harold:"해럴드", sean:"숀", austin:"오스틴", carl:"칼", arthur:"아서", lawrence:"로런스",
+  dylan:"딜런", jesse:"제시", jordan:"조던", bryan:"브라이언", billy:"빌리", joe:"조", bruce:"브루스",
+  gabriel:"게이브리얼", logan:"로건", albert:"앨버트", willie:"윌리", alan:"앨런", eugene:"유진",
+  russell:"러셀", vincent:"빈센트", philip:"필립", bobby:"보비", johnny:"조니", bradley:"브래들리",
+  martin:"마틴", tom:"톰", sam:"샘", ray:"레이", leo:"레오", max:"맥스", oliver:"올리버",
+  lucas:"루카스", liam:"리엄", mateo:"마테오", elias:"엘리야스", mason:"메이슨", aiden:"에이든",
+  owen:"오언", kai:"카이", finn:"핀", milo:"마일로", theo:"테오", jay:"제이", jun:"준", ben:"벤",
+  alex:"알렉스", andy:"앤디", chris:"크리스", steve:"스티브", mike:"마이크", dave:"데이브",
+  dan:"댄", matt:"맷", nick:"닉", tony:"토니", tommy:"토미", jimmy:"지미", charlie:"찰리",
+  harry:"해리", hugo:"휴고", ian:"이언", ivan:"이반", marcus:"마커스", marco:"마르코",
+  mario:"마리오", matteo:"마테오", miguel:"미겔", neil:"닐", oscar:"오스카", pablo:"파블로",
+  pedro:"페드로", rafael:"라파엘", ralph:"랠프", randy:"랜디", rick:"릭", rob:"롭", romeo:"로미오",
+  roy:"로이", ruben:"루벤", sergio:"세르히오", shane:"셰인", simon:"사이먼", stanley:"스탠리",
+  ted:"테드", travis:"트래비스", trevor:"트레버", troy:"트로이", victor:"빅터", warren:"워런",
+  wayne:"웨인", wesley:"웨슬리", xavier:"자비에르", yusuf:"유수프", zane:"제인", felix:"펠릭스",
+  otto:"오토", levi:"리바이", ezra:"에즈라", caleb:"케일럽", isaac:"아이작", nolan:"놀런",
+  hunter:"헌터", connor:"코너", carter:"카터", jasper:"재스퍼", arlo:"알로", bodhi:"보디",
+  kenji:"겐지", hiro:"히로", ren:"렌", haruto:"하루토", yuki:"유키", rahul:"라훌", sanjay:"산제이",
+  amit:"아미트", ahmed:"아메드", omar:"오마르", dmitri:"드미트리", sasha:"사샤", luca:"루카",
+  emanuel:"에마누엘", andre:"앙드레", antonio:"안토니오", francisco:"프란시스코", jorge:"호르헤",
+  luis:"루이스", carlos:"카를로스", diego:"디에고", thiago:"티아고", mateus:"마테우스",
+  /* --- unisex --- */
+  taylor:"테일러", casey:"케이시", riley:"라일리", jordan:"조던", morgan:"모건", quinn:"퀸",
+  skyler:"스카일러", rowan:"로언", ariel:"아리엘", ash:"애시", jules:"줄스", remy:"레미",
+  sage:"세이지", blair:"블레어", dakota:"다코타", eden:"이든", finley:"핀리", harley:"할리",
+  jamie:"제이미", kai:"카이", london:"런던", marley:"말리", nico:"니코", noel:"노엘"
+};
+
+/* pure-Korean words to wear as a name */
+var SOUNDS = [
+  { w:"별하",   rr:"byeolha",   en:"to be like a star, high and bright",        tags:["bright","dreamy"] },
+  { w:"다온",   rr:"daon",      en:"all good things have arrived",                  tags:["bright","warm"] },
+  { w:"윤슬",   rr:"yunseul",   en:"sunlight glittering on water",               tags:["dreamy","calm"] },
+  { w:"가온",   rr:"gaon",      en:"the centre of everything",       tags:["calm","bold"] },
+  { w:"아라",   rr:"ara",       en:"the sea (an old word for it)",               tags:["calm","dreamy"] },
+  { w:"나린",   rr:"narin",     en:"becoming, coming into being",             tags:["calm","dreamy"] },
+  { w:"하람",   rr:"haram",     en:"a person sent from the sky",                 tags:["warm","dreamy"] },
+  { w:"라온",   rr:"raon",      en:"joyful",                                    tags:["bright","warm"] },
+  { w:"나래",   rr:"narae",     en:"wings",                                     tags:["bright","bold"] },
+  { w:"보람",   rr:"boram",     en:"the worth of work you put in",               tags:["bold","calm"] },
+  { w:"슬기",   rr:"seulgi",    en:"wisdom",                                     tags:["calm"] },
+  { w:"새봄",   rr:"saebom",    en:"a new spring",                               tags:["warm","bright"] },
+  { w:"가람",   rr:"garam",     en:"a river",                                    tags:["calm","bold"] },
+  { w:"한별",   rr:"hanbyeol",  en:"one star",                                   tags:["dreamy","bright"] },
+  { w:"미르",   rr:"mireu",     en:"a dragon",                                   tags:["bold"] },
+  { w:"누리",   rr:"nuri",      en:"the world",                                  tags:["bold","warm"] },
+  { w:"아름",   rr:"areum",     en:"beauty",                                     tags:["dreamy","warm"] },
+  { w:"도담",   rr:"dodam",     en:"healthy and strong",                         tags:["warm","bold"] },
+  { w:"새벽",   rr:"saebyeok",  en:"dawn, before the sun",                        tags:["calm","dreamy"] },
+  { w:"햇살",   rr:"haetsal",   en:"sunlight",                                   tags:["warm","bright"] },
+  { w:"바람",   rr:"baram",     en:"wind, and a wish",                          tags:["dreamy","calm"] },
+  { w:"하늬",   rr:"hanui",     en:"the west wind",                              tags:["calm","dreamy"] },
+  { w:"산들",   rr:"sandeul",   en:"a gentle breeze",                            tags:["calm","warm"] },
+  { w:"고운",   rr:"goun",      en:"soft, lovely",                               tags:["warm","calm"] },
+  { w:"나비",   rr:"nabi",      en:"butterfly",                                  tags:["bright","dreamy"] },
+  { w:"소담",   rr:"sodam",     en:"full and blooming",                          tags:["warm","calm"] },
+  { w:"여울",   rr:"yeoul",     en:"where a river runs shallow and quick",        tags:["calm","dreamy"] },
+  { w:"물결",   rr:"mulgyeol",  en:"a ripple",                                   tags:["calm","dreamy"] },
+  { w:"이슬",   rr:"iseul",     en:"morning dew",                                tags:["calm","dreamy"] },
+  { w:"단비",   rr:"danbi",     en:"rain that comes just when it's needed",      tags:["warm","bright"] },
+  { w:"한빛",   rr:"hanbit",    en:"one light",                                  tags:["dreamy","bright"] },
+  { w:"노을",   rr:"noeul",     en:"the glow of a sunset",                       tags:["warm","dreamy"] },
+  { w:"푸름",   rr:"pureum",    en:"deep blue-green",                            tags:["calm"] },
+  { w:"초롱",   rr:"chorong",   en:"a lantern",                                  tags:["dreamy","warm"] },
+  { w:"새솔",   rr:"saesol",    en:"a young pine",                               tags:["calm","bold"] },
+  { w:"해솔",   rr:"haesol",    en:"sun and pine",                               tags:["bright","bold"] },
+  { w:"마루",   rr:"maru",      en:"a ridge, a peak",                            tags:["bold","calm"] },
+  { w:"하루",   rr:"haru",      en:"a day",                                       tags:["warm","calm"] },
+  { w:"별빛",   rr:"byeolbit",  en:"starlight",                                  tags:["dreamy","bright"] },
+  { w:"소라",   rr:"sora",      en:"a conch shell",                              tags:["bright","calm"] },
+  { w:"온새미", rr:"onsaemi",   en:"as it is, without change",                    tags:["calm"] },
+  { w:"아침",   rr:"achim",     en:"morning",                                    tags:["bright","warm"] },
+  { w:"그루",   rr:"geuru",     en:"a tree trunk",                               tags:["bold","calm"] },
+  { w:"두레",   rr:"dure",      en:"neighbours working a field together",         tags:["warm","bold"] },
+  { w:"너울",   rr:"neoul",     en:"the long swell of the sea",                  tags:["bold","dreamy"] }
+];
+
+/* phrase of the day */
+var PHRASES = [
+  { k:"오늘도 좋은 하루 보내세요", r:"oneul-do joeun haru bonaeseyo", e:"Have a good day today, too." },
+  { k:"이름이 뭐예요?", r:"ireumi mwoyeyo?", e:"What's your name?" },
+  { k:"만나서 반가워요", r:"mannaseo bangawoyo", e:"Nice to meet you." },
+  { k:"괜찮아요", r:"gwaenchanayo", e:"It's okay." },
+  { k:"정말 맛있어요", r:"jeongmal masisseoyo", e:"This is really delicious." },
+  { k:"사랑해요", r:"saranghaeyo", e:"I love you." },
+  { k:"고마워요", r:"gomawoyo", e:"Thank you." },
+  { k:"잘 부탁해요", r:"jal butakhaeyo", e:"Please take care of me. (said when you meet)" },
+  { k:"행운을 빌어요", r:"haenguneul bireoyo", e:"I wish you good luck." },
+  { k:"천천히 하세요", r:"cheoncheonhi haseyo", e:"Take your time." },
+  { k:"정말 멋있어요", r:"jeongmal meosisseoyo", e:"That's really cool." },
+  { k:"진짜요?", r:"jinjjayo?", e:"Really?" },
+  { k:"다음에 또 봐요", r:"daeume tto bwayo", e:"See you next time." },
+  { k:"오늘도 화이팅!", r:"oneul-do hwaiting!", e:"You've got this today, too!" },
+  { k:"배고파요", r:"baegopayo", e:"I'm hungry." },
+  { k:"여기가 어디예요?", r:"yeogiga eodiyeyo?", e:"Where is this?" },
+  { k:"얼마예요?", r:"eolmayeyo?", e:"How much is it?" },
+  { k:"잘 자요", r:"jal jayo", e:"Good night." },
+  { k:"저는 한국어를 배워요", r:"jeoneun hangugeoreul baewoyo", e:"I'm learning Korean." },
+  { k:"대박", r:"daebak", e:"Wow. That's amazing." },
+  { k:"눈이 와요", r:"nuni wayo", e:"It's snowing." },
+  { k:"오늘 날씨 좋네요", r:"oneul nalssi jonneyo", e:"The weather is nice today." },
+  { k:"이름이 예뻐요", r:"ireumi yeppeoyo", e:"Your name is pretty." },
+  { k:"천천히 말해 주세요", r:"cheoncheonhi malhae juseyo", e:"Please speak slowly." },
+  { k:"다시 한번 말해 주세요", r:"dasi hanbeon malhae juseyo", e:"Please say it again." },
+  { k:"한국이 좋아요", r:"hangugi joayo", e:"I like Korea." },
+  { k:"너무 예뻐요", r:"neomu yeppeoyo", e:"It's so pretty." },
+  { k:"같이 가요", r:"gachi gayo", e:"Let's go together." },
+  { k:"맛집 알려 주세요", r:"matjip allyeo juseyo", e:"Tell me a good place to eat, please." },
+  { k:"또 만나요", r:"tto mannayo", e:"Let's meet again." }
+];
+
+/* four poster styles */
+var STYLES = [
+  { id:"neon",     name:"Seoul Neon",      kr:"서울 네온 밤",   tag:"NIGHT" },
+  { id:"hanji",    name:"Hanji & Ink",     kr:"조선 한지·먹",   tag:"INK" },
+  { id:"y2k",      name:"Y2K Pink",        kr:"핑크·라일락",     tag:"Y2K" },
+  { id:"celadon",  name:"Celadon",         kr:"단청·청자",       tag:"JADE" }
+];
+
+/* Gumroad slots — paste a product URL here to switch the button on */
+var SHOP = {
+  workbook: { url:"", title:"The Korean Name Workbook", note:"PDF · 48 pages · naming, sounds, proverbs", cta:"Soon" },
+  print:    { url:"", title:"Your name, as a print",   note:"A2 / A3 • hand-set Hangul lettering",      cta:"Soon" }
+};
+
+/* ---- app ---- */
+/* ============================================================
+   APP — state, UI wiring, poster renderers
+   ============================================================ */
+(function () {
+  "use strict";
+
+  var LS = {
+    name: "hs.name", mood: "hs.mood", sound: "hs.sound", offset: "hs.offset",
+    style: "hs.style", phrase: "hs.phrase", phraseOn: "hs.phraseOn"
+  };
+  var SAMPLE = "Emily";
+  var state = { name: "", mood: "dreamy", sound: "", offset: 0, style: "neon", phrase: -1, phraseOn: false };
+
+  function get(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
+  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  function loadState() {
+    state.name = get(LS.name, "");
+    state.mood = get(LS.mood, "dreamy");
+    var st = get(LS.style, "neon");
+    for (var i = 0; i < STYLES.length; i++) if (STYLES[i].id === st) state.style = st;
+    state.sound = get(LS.sound, "");
+    state.offset = parseInt(get(LS.offset, "0"), 10) || 0;
+    var ph = parseInt(get(LS.phrase, "-1"), 10);
+    state.phrase = (ph >= 0 && ph < PHRASES.length) ? ph : -1;
+    state.phraseOn = get(LS.phraseOn, "0") === "1";
+  }
+
+  /* ---------- name ---------- */
+  function hashStr(s) {
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = (h * 16777619) >>> 0; }
+    return h >>> 0;
+  }
+
+  function koreanName(raw) {
+    var typed = String(raw || "").trim();
+    /* someone typed Hangul already: keep it */
+    if (/[\uAC00-\uD7A3]/.test(typed)) {
+      var kept = typed.replace(/[^\uAC00-\uD7A3\s]/g, " ").replace(/\s+/g, " ").trim();
+      if (kept) return { hangul: kept, dict: true };
+    }
+    var words = typed.split(/[\s\-–—,]+/).filter(Boolean);
+    if (!words.length) return { hangul: "", syllables: [], dict: false };
+    var out = [], anyDict = false, allDict = true;
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i].replace(/[^A-Za-z']/g, "");
+      if (!w) continue;
+      var key = w.toLowerCase();
+      if (NAME_DICT[key]) { out.push(NAME_DICT[key]); anyDict = true; }
+      else { out.push(transliterateWord(w) || w); allDict = false; }
+    }
+    var hangul = out.join(" ");
+    return { hangul: hangul, dict: anyDict && allDict };
+  }
+
+  function romanSyllables(hangul) {
+    var out = [];
+    var words = hangul.split(" ");
+    for (var w = 0; w < words.length; w++) {
+      var arr = romanizeSyllables(words[w]);
+      for (var i = 0; i < arr.length; i++) out.push(arr[i]);
+    }
+    return out;
+  }
+
+  /* ---------- sounds ---------- */
+  function pickSounds(name, mood, offset) {
+    var pool = [];
+    for (var i = 0; i < SOUNDS.length; i++) {
+      if (SOUNDS[i].tags.indexOf(mood) >= 0) pool.push(SOUNDS[i]);
+    }
+    if (pool.length < 3) pool = SOUNDS.slice();
+    var start = (hashStr(name.toLowerCase() + "|" + mood) + offset * 7) % pool.length;
+    var out = [], seen = {};
+    for (var k = 0; k < pool.length && out.length < 3; k++) {
+      var item = pool[(start + k * 5) % pool.length];
+      if (!seen[item.w]) { seen[item.w] = 1; out.push(item); }
+    }
+    return out;
+  }
+
+  var currentSounds = [];
+
+  /* ============================================================
+     CANVAS HELPERS
+     ============================================================ */
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function rad(ctx, x, y, r, inner, outer) {
+    var g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, inner); g.addColorStop(1, outer);
+    return g;
+  }
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function fitSize(ctx, text, family, weight, maxW, start, min) {
+    var s = start;
+    while (s > min) {
+      ctx.font = weight + " " + s + "px " + family;
+      if (ctx.measureText(text).width <= maxW) break;
+      s -= 2;
+    }
+    return s;
+  }
+  function trackWidth(ctx, text, spacing) {
+    var w = 0;
+    for (var i = 0; i < text.length; i++) w += ctx.measureText(text.charAt(i)).width + spacing;
+    return w - spacing;
+  }
+  function tracked(ctx, text, x, y, spacing, align) {
+    var w = trackWidth(ctx, text, spacing);
+    var cx = x;
+    if (align === "center") cx = x - w / 2;
+    else if (align === "right") cx = x - w;
+    for (var i = 0; i < text.length; i++) {
+      ctx.fillText(text.charAt(i), cx, y);
+      cx += ctx.measureText(text.charAt(i)).width + spacing;
+    }
+    return w;
+  }
+  function grain(ctx, W, H, amount, alpha, seed) {
+    var rnd = mulberry32(seed || 7);
+    ctx.save();
+    for (var i = 0; i < amount; i++) {
+      var x = rnd() * W, y = rnd() * H, s = rnd() < 0.85 ? 1 : 1.8;
+      ctx.fillStyle = rnd() < 0.5 ? "rgba(255,255,255," + (alpha * rnd()) + ")" : "rgba(0,0,0," + (alpha * rnd()) + ")";
+      ctx.fillRect(x, y, s, s);
+    }
+    ctx.restore();
+  }
+  function vignette(ctx, W, H, rgb, strength) {
+    var g = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.22, W / 2, H / 2, Math.max(W, H) * 0.8);
+    g.addColorStop(0, "rgba(" + rgb + ",0)");
+    g.addColorStop(1, "rgba(" + rgb + "," + strength + ")");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+  function starShape(ctx, x, y, r, points, inner) {
+    ctx.beginPath();
+    for (var i = 0; i < points * 2; i++) {
+      var a = (Math.PI / points) * i - Math.PI / 2;
+      var rr = i % 2 === 0 ? r : r * inner;
+      var px = x + Math.cos(a) * rr, py = y + Math.sin(a) * rr;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+  }
+  function sparkle(ctx, x, y, r, color, alpha) {
+    ctx.save();
+    ctx.globalAlpha = alpha === undefined ? 1 : alpha;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(x, y - r);
+    ctx.quadraticCurveTo(x + r * 0.12, y - r * 0.12, x + r, y);
+    ctx.quadraticCurveTo(x + r * 0.12, y + r * 0.12, x, y + r);
+    ctx.quadraticCurveTo(x - r * 0.12, y + r * 0.12, x - r, y);
+    ctx.quadraticCurveTo(x - r * 0.12, y - r * 0.12, x, y - r);
+    ctx.fill();
+    ctx.restore();
+  }
+  function heart(ctx, x, y, s, color, alpha) {
+    ctx.save(); ctx.globalAlpha = alpha === undefined ? 1 : alpha; ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(x, y + s * 0.72);
+    ctx.bezierCurveTo(x - s * 1.35, y - s * 0.18, x - s * 0.5, y - s * 1.05, x, y - s * 0.34);
+    ctx.bezierCurveTo(x + s * 0.5, y - s * 1.05, x + s * 1.35, y - s * 0.18, x, y + s * 0.72);
+    ctx.fill(); ctx.restore();
+  }
+
+  /* ============================================================
+     POSTER 1 — SEOUL NEON NIGHT
+     ============================================================ */
+  function drawNeon(ctx, W, H, d) {
+    var u = W / 1080;
+    var rnd = mulberry32(20517);
+
+    var sky = ctx.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, "#070310");
+    sky.addColorStop(0.32, "#130A22");
+    sky.addColorStop(0.58, "#26103D");
+    sky.addColorStop(0.78, "#341349");
+    sky.addColorStop(1, "#0A0412");
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+
+    /* hazy moon */
+    var mx = W * 0.805, my = H * 0.150, mr = 54 * u;
+    ctx.fillStyle = rad(ctx, mx, my, mr * 9, "rgba(255,140,205,0.15)", "rgba(255,140,205,0)");
+    ctx.fillRect(0, 0, W, H);
+    ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2);
+    var mg = ctx.createRadialGradient(mx - mr * 0.3, my - mr * 0.3, mr * 0.1, mx, my, mr);
+    mg.addColorStop(0, "#FFF8FD"); mg.addColorStop(1, "#EFC7E0");
+    ctx.fillStyle = mg; ctx.fill();
+
+    /* stars */
+    for (var s = 0; s < 280; s++) {
+      var sx = rnd() * W, sy = rnd() * H * 0.58, sr = rnd() * 1.5 * u + 0.3;
+      ctx.globalAlpha = 0.10 + rnd() * 0.6;
+      ctx.fillStyle = rnd() < 0.12 ? "#FFCFEF" : "#FFFFFF";
+      ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    /* ---- the name, as neon tubing ---- */
+    var cy = H * 0.345;
+    var ns = fitSize(ctx, d.name, '"Black Han Sans"', "900", W * 0.80, 286 * u, 110 * u);
+    ctx.save();
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = "900 " + ns + "px \"Black Han Sans\"";
+    /* outer bloom, mid bloom, tube body, white core */
+    ctx.shadowColor = "rgba(255,20,130,0.95)"; ctx.shadowBlur = 80 * u;
+    ctx.fillStyle = "rgba(255,44,140,0.85)";
+    ctx.fillText(d.name, W / 2, cy);
+    ctx.shadowColor = "rgba(255,110,190,0.95)"; ctx.shadowBlur = 34 * u;
+    ctx.fillStyle = "rgba(255,150,205,0.85)";
+    ctx.fillText(d.name, W / 2, cy);
+    ctx.shadowBlur = 0;
+    var core = ctx.createLinearGradient(0, cy - ns * 0.5, 0, cy + ns * 0.5);
+    core.addColorStop(0, "#FFF6FC");
+    core.addColorStop(0.26, "#FFDCF0");
+    core.addColorStop(0.52, "#FFB6DC");
+    core.addColorStop(0.76, "#FF83C6");
+    core.addColorStop(1, "#FF63B4");
+    ctx.fillStyle = core;
+    ctx.fillText(d.name, W / 2, cy);
+    /* soft inner highlight, no outline: a lit tube, not a wire */
+    ctx.globalAlpha = 0.30;
+    ctx.shadowColor = "rgba(255,255,255,0.9)";
+    ctx.shadowBlur = 26 * u;
+    ctx.fillStyle = "rgba(255,255,255,0.45)";
+    ctx.fillText(d.name, W / 2, cy - ns * 0.02);
+    ctx.globalAlpha = 1;
+    ctx.restore();
+
+    /* thin neon rule under the name */
+    var ry = cy + ns * 0.64;
+    var lg = ctx.createLinearGradient(W * 0.20, 0, W * 0.80, 0);
+    lg.addColorStop(0, "rgba(255,45,149,0)");
+    lg.addColorStop(0.42, "rgba(255,110,195,0.85)");
+    lg.addColorStop(0.62, "rgba(110,235,255,0.85)");
+    lg.addColorStop(1, "rgba(110,235,255,0)");
+    ctx.save();
+    ctx.shadowColor = "rgba(255,45,149,0.65)"; ctx.shadowBlur = 16 * u;
+    ctx.fillStyle = lg; ctx.fillRect(W * 0.20, ry, W * 0.60, 2.2 * u);
+    ctx.restore();
+
+    /* romanisation */
+    ctx.save();
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    ctx.font = "500 " + (27 * u) + "px \"Barlow Condensed\"";
+    ctx.fillStyle = "#A6ECFF";
+    var rw = trackWidth(ctx, d.roman.toUpperCase(), 10 * u);
+    tracked(ctx, d.roman.toUpperCase(), (W - rw) / 2, ry + 62 * u, 10 * u, "left");
+    ctx.restore();
+
+    /* word + meaning */
+    ctx.save();
+    ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    ctx.font = "900 " + (56 * u) + "px \"Black Han Sans\"";
+    ctx.fillStyle = "rgba(255,244,251,0.95)";
+    ctx.shadowColor = "rgba(255,45,149,0.55)"; ctx.shadowBlur = 26 * u;
+    ctx.fillText(d.word, W / 2, ry + 152 * u);
+    ctx.shadowBlur = 0;
+    ctx.font = "400 " + (27 * u) + "px Pretendard";
+    ctx.fillStyle = "rgba(228,202,246,0.74)";
+    ctx.fillText(d.en, W / 2, ry + 196 * u);
+    ctx.restore();
+
+    /* ---- skyline ---- */
+    function ridge(baseY, amp, color, seed, step) {
+      var r2 = mulberry32(seed);
+      ctx.beginPath();
+      ctx.moveTo(-20, baseY);
+      var x = -20, y = baseY;
+      while (x < W + 20) {
+        var nx = x + step * u * (0.6 + r2() * 0.8);
+        y = baseY - Math.abs(Math.sin(x * 0.0032 + seed)) * amp - r2() * amp * 0.5;
+        ctx.quadraticCurveTo((x + nx) / 2, y - amp * 0.2, nx, y);
+        x = nx;
+      }
+      ctx.lineTo(W + 20, H); ctx.lineTo(-20, H); ctx.closePath();
+      ctx.fillStyle = color; ctx.fill();
+    }
+    /* city haze */
+    ctx.save();
+    var hz = ctx.createLinearGradient(0, H * 0.66, 0, H * 0.80);
+    hz.addColorStop(0, "rgba(255,120,200,0)");
+    hz.addColorStop(0.55, "rgba(255,120,200,0.10)");
+    hz.addColorStop(1, "rgba(255,120,200,0)");
+    ctx.fillStyle = hz; ctx.fillRect(0, H * 0.66, W, H * 0.16);
+    ctx.restore();
+
+    ridge(H * 0.740, 92 * u, "#2B1149", 3, 170);
+    ridge(H * 0.772, 62 * u, "#38165D", 11, 140);
+
+    /* apartments with lit windows */
+    var brnd = mulberry32(88);
+    for (var b = 0; b < 12; b++) {
+      var bw = (44 + brnd() * 72) * u;
+      var bh = (64 + brnd() * 140) * u;
+      var bx = brnd() * (W - bw);
+      var by = H * 0.800 - bh;
+      ctx.fillStyle = "#200C3A";
+      ctx.fillRect(bx, by, bw, bh);
+      for (var wy = by + 12 * u; wy < by + bh - 10 * u; wy += 16 * u) {
+        for (var wx = bx + 8 * u; wx < bx + bw - 8 * u; wx += 14 * u) {
+          if (brnd() < 0.40) {
+            ctx.fillStyle = brnd() < 0.5 ? "rgba(255,214,140,0.5)" : "rgba(140,235,255,0.42)";
+            ctx.fillRect(wx, wy, 4.5 * u, 5.5 * u);
+          }
+        }
+      }
+    }
+
+    /* N Seoul Tower */
+    var tx = W * 0.742, tb = H * 0.812;
+    ctx.fillStyle = "#1B0A31";
+    ctx.beginPath();
+    ctx.moveTo(tx - 10 * u, tb); ctx.lineTo(tx - 2.5 * u, tb - 232 * u);
+    ctx.lineTo(tx + 2.5 * u, tb - 232 * u); ctx.lineTo(tx + 10 * u, tb); ctx.closePath(); ctx.fill();
+    roundRect(ctx, tx - 26 * u, tb - 268 * u, 52 * u, 26 * u, 8 * u); ctx.fill();
+    ctx.fillRect(tx - 3 * u, tb - 292 * u, 6 * u, 26 * u);
+    ctx.fillStyle = "rgba(255,70,120,0.9)";
+    ctx.beginPath(); ctx.arc(tx, tb - 296 * u, 4.5 * u, 0, Math.PI * 2); ctx.fill();
+
+    /* hanok roof + wall */
+    var hx = W * 0.225, hy = tb - 4 * u;
+    ctx.fillStyle = "#1B0A31";
+    ctx.beginPath();
+    ctx.moveTo(hx - 146 * u, hy);
+    ctx.quadraticCurveTo(hx - 118 * u, hy - 40 * u, hx - 60 * u, hy - 48 * u);
+    ctx.quadraticCurveTo(hx - 10 * u, hy - 56 * u, hx, hy - 62 * u);
+    ctx.quadraticCurveTo(hx + 10 * u, hy - 56 * u, hx + 60 * u, hy - 48 * u);
+    ctx.quadraticCurveTo(hx + 118 * u, hy - 40 * u, hx + 146 * u, hy);
+    ctx.quadraticCurveTo(hx + 100 * u, hy - 18 * u, hx, hy - 22 * u);
+    ctx.quadraticCurveTo(hx - 100 * u, hy - 18 * u, hx - 146 * u, hy);
+    ctx.closePath(); ctx.fill();
+    ctx.fillRect(hx - 86 * u, hy - 8 * u, 172 * u, 92 * u);
+    for (var w2 = 0; w2 < 4; w2++) {
+      ctx.fillStyle = "rgba(255,196,120,0.32)";
+      ctx.fillRect(hx - 64 * u + w2 * 36 * u, hy + 8 * u, 18 * u, 26 * u);
+    }
+
+    ridge(H * 0.845, 34 * u, "#150723", 23, 96);
+
+    /* wet street */
+    ctx.save();
+    for (var st = 0; st < 34; st++) {
+      var sy2 = H * (0.870 + rnd() * 0.11);
+      var sxl = rnd() * W * 0.92;
+      var slen = (26 + rnd() * 190) * u;
+      var col = rnd() < 0.5 ? "rgba(255,90,170," : "rgba(90,225,255,";
+      ctx.fillStyle = col + (0.04 + rnd() * 0.12) + ")";
+      ctx.fillRect(sxl, sy2, slen, (1 + rnd() * 2.2) * u);
+    }
+    ctx.restore();
+
+    /* top meta */
+    ctx.save();
+    ctx.font = "600 " + (21 * u) + "px \"Barlow Condensed\"";
+    ctx.fillStyle = "rgba(216,182,246,0.85)";
+    ctx.textBaseline = "alphabetic";
+    tracked(ctx, "MY KOREAN NAME", 92 * u, 118 * u, 7 * u, "left");
+    ctx.textAlign = "right";
+    ctx.fillStyle = "rgba(216,182,246,0.55)";
+    ctx.fillText("SEOUL  ·  24:00", W - 92 * u, 118 * u);
+    ctx.textAlign = "left";
+    ctx.font = "500 " + (19 * u) + "px \"Barlow Condensed\"";
+    ctx.fillStyle = "rgba(216,182,246,0.42)";
+    tracked(ctx, "한글 이름 스튜디오", 92 * u, 150 * u, 3 * u, "left");
+    ctx.restore();
+
+    /* vertical side label */
+    ctx.save();
+    ctx.translate(58 * u, H * 0.42);
+    ctx.rotate(-Math.PI / 2);
+    ctx.font = "500 " + (17 * u) + "px \"Barlow Condensed\"";
+    ctx.fillStyle = "rgba(216,182,246,0.34)";
+    tracked(ctx, "HANGUL STUDIO — SEOUL", 0, 0, 5 * u, "center");
+    ctx.restore();
+
+    /* phrase */
+    if (d.phrase) {
+      ctx.save();
+      var sc = ctx.createLinearGradient(0, H - 210 * u, 0, H);
+      sc.addColorStop(0, "rgba(8,3,16,0)");
+      sc.addColorStop(0.55, "rgba(8,3,16,0.55)");
+      sc.addColorStop(1, "rgba(8,3,16,0.8)");
+      ctx.fillStyle = sc; ctx.fillRect(0, H - 210 * u, W, 210 * u);
+      ctx.textAlign = "center";
+      ctx.font = "400 " + (30 * u) + "px Pretendard";
+      ctx.fillStyle = "rgba(255,245,252,0.9)";
+      ctx.fillText(d.phrase.k, W / 2, H - 138 * u);
+      ctx.font = "500 " + (17 * u) + "px \"Barlow Condensed\"";
+      ctx.fillStyle = "rgba(200,170,240,0.7)";
+      var pw = trackWidth(ctx, d.phrase.r.toUpperCase(), 4 * u);
+      tracked(ctx, d.phrase.r.toUpperCase(), (W - pw) / 2, H - 112 * u, 4 * u, "left");
+      ctx.restore();
+    }
+
+    /* footer */
+    ctx.save();
+    ctx.font = "500 " + (18 * u) + "px \"Barlow Condensed\"";
+    ctx.fillStyle = "rgba(200,170,240,0.48)";
+    ctx.textBaseline = "alphabetic";
+    tracked(ctx, "HANGUL STUDIO  ·  SEOUL", 92 * u, H - 62 * u, 5 * u, "left");
+    ctx.textAlign = "right";
+    ctx.fillText(d.date, W - 92 * u, H - 62 * u);
+    ctx.restore();
+
+    vignette(ctx, W, H, "6,2,14", 0.58);
+    grain(ctx, W, H, Math.round(15000 * u * u), 0.19, 91);
+  }
+
+  /* ============================================================
+     POSTER 2 — HANJI & INK (Joseon)
+     ============================================================ */
+  function drawHanji(ctx, W, H, d) {
+    var u = W / 1080;
+    var rnd = mulberry32(771);
+
+    var bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, "#F3EBDA");
+    bg.addColorStop(0.5, "#EDE3CE");
+    bg.addColorStop(1, "#E6D9C0");
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+    /* paper fibre */
+    ctx.save();
+    for (var i = 0; i < 3000; i++) {
+      var x = rnd() * W, y = rnd() * H, len = 5 * u + rnd() * 30 * u, a = (rnd() - 0.5) * 0.8;
+      ctx.strokeStyle = "rgba(120,98,64," + (0.025 + rnd() * 0.075) + ")";
+      ctx.lineWidth = 0.7 + rnd() * 1.0;
+      ctx.beginPath(); ctx.moveTo(x, y);
+      ctx.lineTo(x + Math.cos(a) * len, y + Math.sin(a) * len); ctx.stroke();
+    }
+    for (var b = 0; b < 30; b++) {
+      var bx = rnd() * W, by = rnd() * H, br = 40 * u + rnd() * 200 * u;
+      ctx.fillStyle = rad(ctx, bx, by, br, "rgba(146,116,74,0.05)", "rgba(146,116,74,0)");
+      ctx.fillRect(bx - br, by - br, br * 2, br * 2);
+    }
+    ctx.restore();
+
+    /* ink wash */
+    ctx.fillStyle = rad(ctx, W * 0.44, H * 0.42, W * 0.42, "rgba(28,22,14,0.12)", "rgba(28,22,14,0)");
+    ctx.fillRect(0, 0, W, H);
+
+    /* brush name */
+    var shortName = d.name.replace(/\s+/g, "").length <= 2;
+    var nameSize = fitSize(ctx, d.name, '"Nanum Brush Script"', "400", W * 0.60, shortName ? 540 * u : 410 * u, 120 * u);
+    ctx.save();
+    ctx.translate(W * 0.425, H * 0.430);
+    ctx.rotate(-0.020);
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = "400 " + nameSize + "px \"Nanum Brush Script\"";
+    ctx.fillStyle = "rgba(22,16,10,0.055)";
+    ctx.fillText(d.name, 5 * u, 6 * u);
+    ctx.fillStyle = "#16110B";
+    ctx.fillText(d.name, 0, 0);
+    var w0 = ctx.measureText(d.name).width;
+    for (var k = 0; k < 210; k++) {
+      var px = (rnd() - 0.5) * w0 * 1.06;
+      var py = (rnd() - 0.5) * nameSize * 0.98;
+      ctx.fillStyle = "rgba(22,17,11," + (0.04 + rnd() * 0.14) + ")";
+      ctx.fillRect(px, py, (1 + rnd() * 5) * u, (1 + rnd() * 2) * u);
+    }
+    ctx.restore();
+
+    /* ink spatter around the stroke */
+    for (var sp = 0; sp < 26; sp++) {
+      var sx3 = W * 0.10 + rnd() * W * 0.68;
+      var sy3 = H * 0.28 + rnd() * H * 0.30;
+      ctx.fillStyle = "rgba(22,17,11," + (0.06 + rnd() * 0.3) + ")";
+      ctx.beginPath(); ctx.arc(sx3, sy3, (0.8 + rnd() * 3.2) * u, 0, Math.PI * 2); ctx.fill();
+    }
+
+    /* vertical column on the right */
+    var chars = d.name.replace(/\s+/g, "").split("");
+    var vGap = chars.length > 3 ? 66 * u : 78 * u;
+    var vSize = chars.length > 3 ? 50 * u : 60 * u;
+    var vx = W - 136 * u, vy = 214 * u, gap = vGap;
+    ctx.save();
+    ctx.textAlign = "center"; ctx.textBaseline = "top";
+    ctx.font = "400 " + vSize + "px \"Hahmlet\"";
+    ctx.fillStyle = "#2F2619";
+    for (var c = 0; c < chars.length; c++) ctx.fillText(chars[c], vx, vy + c * gap);
+    ctx.fillStyle = "rgba(47,38,25,0.28)";
+    ctx.fillRect(vx - 78 * u, vy + 4 * u, 1.2 * u, chars.length * gap - 22 * u);
+    ctx.restore();
+
+    /* worn red seal under the column */
+    var sealY = vy + chars.length * gap + 30 * u;
+    var ss = 96 * u;
+    ctx.save();
+    ctx.translate(vx, sealY + ss / 2); ctx.rotate(0.035);
+    ctx.fillStyle = "#A5332A";
+    roundRect(ctx, -ss / 2, -ss / 2, ss, ss, 7 * u); ctx.fill();
+    /* worn edges */
+    for (var w3 = 0; w3 < 26; w3++) {
+      ctx.fillStyle = "rgba(237,227,206," + (0.35 + rnd() * 0.5) + ")";
+      var ex = (rnd() - 0.5) * ss, ey = (rnd() < 0.5 ? -1 : 1) * (ss / 2 - rnd() * 5 * u);
+      ctx.fillRect(ex, ey, (2 + rnd() * 9) * u, (1 + rnd() * 3) * u);
+    }
+    ctx.strokeStyle = "rgba(255,240,230,0.6)"; ctx.lineWidth = 2 * u;
+    roundRect(ctx, -ss / 2 + 9 * u, -ss / 2 + 9 * u, ss - 18 * u, ss - 18 * u, 4 * u); ctx.stroke();
+    ctx.fillStyle = "#FBEFE3";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = "400 " + (52 * u) + "px \"Hahmlet\"";
+    ctx.fillText(chars[0], 0, 3 * u);
+    ctx.restore();
+
+    /* taegeuk bars */
+    ctx.fillStyle = "#B03A2E"; ctx.fillRect(W * 0.128, H * 0.638, 56 * u, 5 * u);
+    ctx.fillStyle = "#22478C"; ctx.fillRect(W * 0.128, H * 0.638 + 13 * u, 34 * u, 5 * u);
+
+    /* text block */
+    ctx.save();
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    ctx.font = "500 " + (23 * u) + "px \"Barlow Condensed\"";
+    ctx.fillStyle = "rgba(47,38,25,0.68)";
+    tracked(ctx, d.roman.toUpperCase(), W * 0.128, H * 0.712, 7 * u, "left");
+    ctx.font = "400 " + (46 * u) + "px \"Hahmlet\"";
+    ctx.fillStyle = "rgba(32,25,16,0.92)";
+    ctx.fillText(d.word, W * 0.128, H * 0.775);
+    ctx.font = "400 " + (23 * u) + "px Pretendard";
+    ctx.fillStyle = "rgba(47,38,25,0.66)";
+    ctx.fillText(d.en, W * 0.128, H * 0.818);
+    ctx.restore();
+
+    /* phrase */
+    if (d.phrase) {
+      ctx.save();
+      ctx.textAlign = "left";
+      ctx.font = "400 " + (30 * u) + "px \"Hahmlet\"";
+      ctx.fillStyle = "rgba(32,25,16,0.86)";
+      ctx.fillText(d.phrase.k, W * 0.128, H - 150 * u);
+      ctx.font = "500 " + (18 * u) + "px \"Barlow Condensed\"";
+      ctx.fillStyle = "rgba(47,38,25,0.55)";
+      tracked(ctx, d.phrase.r.toUpperCase(), W * 0.128, H - 118 * u, 4 * u, "left");
+      ctx.restore();
+    }
+
+    /* header + footer */
+    ctx.save();
+    ctx.font = "600 " + (21 * u) + "px \"Barlow Condensed\"";
+    ctx.fillStyle = "rgba(47,38,25,0.60)";
+    ctx.textBaseline = "alphabetic";
+    tracked(ctx, "MY KOREAN NAME", 136 * u, 118 * u, 7 * u, "left");
+    tracked(ctx, "한지 · 먹 · 1443", 136 * u, 150 * u, 4 * u, "left");
+    ctx.textAlign = "right";
+    ctx.fillStyle = "rgba(47,38,25,0.42)";
+    ctx.font = "500 " + (19 * u) + "px \"Barlow Condensed\"";
+    ctx.fillText(d.date, W - 136 * u, 118 * u);
+    ctx.textAlign = "left";
+    ctx.fillStyle = "rgba(47,38,25,0.48)";
+    tracked(ctx, "HANGUL STUDIO  ·  SEOUL", 136 * u, H - 62 * u, 5 * u, "left");
+    ctx.restore();
+
+    /* studio chop */
+    ctx.save();
+    ctx.translate(W - 176 * u, H - 130 * u); ctx.rotate(-0.03);
+    ctx.strokeStyle = "rgba(165,51,42,0.55)"; ctx.lineWidth = 2 * u;
+    roundRect(ctx, -26 * u, -26 * u, 52 * u, 52 * u, 4 * u); ctx.stroke();
+    ctx.fillStyle = "rgba(165,51,42,0.62)";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = "400 " + (28 * u) + "px \"Hahmlet\"";
+    ctx.fillText("한", 0, 2 * u);
+    ctx.restore();
+
+    vignette(ctx, W, H, "120,96,58", 0.26);
+    grain(ctx, W, H, Math.round(9000 * u * u), 0.12, 33);
+  }
+
+  /* ============================================================
+     POSTER 3 — Y2K PINK & LILAC
+     ============================================================ */
+  function drawY2K(ctx, W, H, d) {
+    var u = W / 1080;
+    var rnd = mulberry32(2000);
+
+    var bg = ctx.createLinearGradient(0, 0, W * 0.55, H);
+    bg.addColorStop(0, "#FFE0F4");
+    bg.addColorStop(0.38, "#F0D6FF");
+    bg.addColorStop(0.68, "#D6E3FF");
+    bg.addColorStop(1, "#F7DCFF");
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+    ctx.fillStyle = rad(ctx, W * 0.16, H * 0.12, W * 0.62, "rgba(255,110,200,0.45)", "rgba(255,110,200,0)");
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = rad(ctx, W * 0.90, H * 0.26, W * 0.52, "rgba(120,215,255,0.38)", "rgba(120,215,255,0)");
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = rad(ctx, W * 0.52, H * 0.86, W * 0.70, "rgba(175,145,255,0.40)", "rgba(175,145,255,0)");
+    ctx.fillRect(0, 0, W, H);
+
+    /* holographic arcs */
+    ctx.save();
+    ctx.translate(W * 0.5, H * 0.42);
+    for (var a = 0; a < 5; a++) {
+      ctx.beginPath();
+      ctx.arc(0, 0, W * (0.30 + a * 0.09), Math.PI * 1.08, Math.PI * 1.92);
+      ctx.strokeStyle = "rgba(255,255,255," + (0.5 - a * 0.08) + ")";
+      ctx.lineWidth = 2.4 * u; ctx.stroke();
+    }
+    ctx.restore();
+
+    /* sparkles */
+    for (var s = 0; s < 16; s++) {
+      var sx = rnd() * W, sy = rnd() * H, sr = (9 + rnd() * 24) * u;
+      sparkle(ctx, sx, sy, sr, "#FFFFFF", 0.28 + rnd() * 0.45);
+    }
+    sparkle(ctx, W * 0.862, H * 0.468, 40 * u, "#FFFFFF", 0.85);
+    sparkle(ctx, W * 0.140, H * 0.508, 26 * u, "#FFFFFF", 0.7);
+
+    /* ---- chrome bubble name ---- */
+    var cy = H * 0.385;
+    var ns = fitSize(ctx, d.name, '"Jua"', "400", W * 0.685, 288 * u, 104 * u);
+    ctx.save();
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = "400 " + ns + "px Jua";
+    ctx.save();
+    ctx.translate(0, 18 * u);
+    ctx.fillStyle = "rgba(112,58,158,0.26)";
+    ctx.fillText(d.name, W / 2, cy);
+    ctx.restore();
+    ctx.lineJoin = "round"; ctx.miterLimit = 2;
+    ctx.strokeStyle = "rgba(255,255,255,0.96)"; ctx.lineWidth = 24 * u;
+    ctx.strokeText(d.name, W / 2, cy);
+    ctx.strokeStyle = "rgba(255,255,255,0.55)"; ctx.lineWidth = 11 * u;
+    ctx.strokeText(d.name, W / 2, cy);
+    var gg = ctx.createLinearGradient(0, cy - ns * 0.62, 0, cy + ns * 0.62);
+    gg.addColorStop(0, "#FFFFFF");
+    gg.addColorStop(0.18, "#FFFFFF");
+    gg.addColorStop(0.25, "#FFDCF2");
+    gg.addColorStop(0.31, "#FFA0DA");
+    gg.addColorStop(0.41, "#C48CF0");
+    gg.addColorStop(0.50, "#8F64E2");
+    gg.addColorStop(0.565, "#EFD2FF");
+    gg.addColorStop(0.63, "#FFFFFF");
+    gg.addColorStop(0.70, "#FFD6EE");
+    gg.addColorStop(0.86, "#B98BF0");
+    gg.addColorStop(1, "#F2DEFF");
+    ctx.fillStyle = gg;
+    ctx.fillText(d.name, W / 2, cy);
+    ctx.restore();
+
+    /* tape label with the reading */
+    ctx.save();
+    ctx.translate(W / 2, H * 0.560);
+    ctx.rotate(-0.035);
+    var rt = d.roman.toUpperCase();
+    ctx.font = "500 " + (26 * u) + "px \"JetBrains Mono\"";
+    var tw = ctx.measureText(rt).width;
+    var tapeW = tw + 116 * u, tapeH = 80 * u;
+    ctx.fillStyle = "rgba(255,255,255,0.62)";
+    ctx.fillRect(-tapeW / 2, -tapeH / 2, tapeW, tapeH);
+    ctx.strokeStyle = "rgba(255,140,210,0.5)"; ctx.lineWidth = 2 * u;
+    ctx.strokeRect(-tapeW / 2, -tapeH / 2, tapeW, tapeH);
+    ctx.setLineDash([9 * u, 9 * u]);
+    ctx.strokeStyle = "rgba(255,255,255,0.9)";
+    ctx.beginPath(); ctx.moveTo(-tapeW / 2 + 10 * u, -tapeH / 2); ctx.lineTo(tapeW / 2 - 10 * u, -tapeH / 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-tapeW / 2 + 10 * u, tapeH / 2); ctx.lineTo(tapeW / 2 - 10 * u, tapeH / 2); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#6B3F86"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(rt, 0, 2 * u);
+    ctx.restore();
+
+    /* meaning */
+    ctx.save();
+    ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    ctx.font = "400 " + (66 * u) + "px Jua";
+    ctx.fillStyle = "#7C2E74";
+    ctx.shadowColor = "rgba(255,255,255,0.92)"; ctx.shadowBlur = 14 * u;
+    ctx.fillText(d.word, W / 2, H * 0.690);
+    ctx.shadowBlur = 0;
+    ctx.font = "400 " + (27 * u) + "px Pretendard";
+    ctx.fillStyle = "rgba(96,48,104,0.74)";
+    ctx.fillText(d.en, W / 2, H * 0.735);
+    ctx.restore();
+
+    /* stickers */
+    heart(ctx, W * 0.150, H * 0.792, 25 * u, "#FF6FB5", 0.92);
+    starShape(ctx, W * 0.848, H * 0.796, 21 * u, 5, 0.45); ctx.fillStyle = "#FFD75E"; ctx.fill();
+    ctx.save();
+    ctx.translate(W * 0.848, H * 0.205); ctx.rotate(0.19);
+    ctx.strokeStyle = "rgba(255,255,255,0.92)"; ctx.lineWidth = 3 * u;
+    ctx.beginPath(); ctx.arc(0, 0, 60 * u, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = "rgba(255,255,255,0.40)"; ctx.fill();
+    ctx.fillStyle = "#8A3B86"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = "400 " + (19 * u) + "px \"JetBrains Mono\"";
+    ctx.fillText("100%", 0, -8 * u);
+    ctx.font = "400 " + (13 * u) + "px \"JetBrains Mono\"";
+    ctx.fillText("KOREAN", 0, 15 * u);
+    ctx.restore();
+
+    /* top meta */
+    ctx.save();
+    ctx.font = "400 " + (19 * u) + "px \"JetBrains Mono\"";
+    ctx.fillStyle = "rgba(120,60,130,0.62)";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillText("MYKN_0001.EXE", 92 * u, 116 * u);
+    ctx.textAlign = "right";
+    ctx.fillText("EST. 2000", W - 92 * u, 116 * u);
+    ctx.textAlign = "left";
+    ctx.font = "400 " + (17 * u) + "px \"JetBrains Mono\"";
+    ctx.fillStyle = "rgba(120,60,130,0.45)";
+    ctx.fillText("// loading: hangul.studio", 92 * u, 146 * u);
+    ctx.restore();
+
+    /* phrase */
+    if (d.phrase) {
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.font = "400 " + (32 * u) + "px Jua";
+      ctx.fillStyle = "rgba(96,42,92,0.9)";
+      ctx.fillText(d.phrase.k, W / 2, H - 250 * u);
+      ctx.font = "400 " + (17 * u) + "px \"JetBrains Mono\"";
+      ctx.fillStyle = "rgba(120,60,130,0.55)";
+      ctx.fillText(d.phrase.r.toUpperCase(), W / 2, H - 220 * u);
+      ctx.restore();
+    }
+
+    /* frosted footer band */
+    ctx.save();
+    var bandY = H * 0.848, bandH = H * 0.098;
+    ctx.fillStyle = "rgba(255,255,255,0.34)";
+    roundRect(ctx, 96 * u, bandY, W - 192 * u, bandH, 26 * u); ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.8)"; ctx.lineWidth = 2 * u; ctx.stroke();
+    var bw = 0, bx2 = W * 0.52;
+    for (var kk = 0; kk < 30; kk++) {
+      var wbar = (1 + Math.floor(rnd() * 3)) * 2.2 * u;
+      ctx.fillStyle = "rgba(90,45,90,0.45)";
+      ctx.fillRect(bx2 + bw, bandY + 24 * u, wbar, 44 * u);
+      bw += wbar + 5 * u;
+    }
+    ctx.font = "400 " + (16 * u) + "px \"JetBrains Mono\"";
+    ctx.fillStyle = "rgba(90,45,90,0.55)";
+    ctx.textAlign = "left";
+    ctx.fillText("HANGUL STUDIO // SEOUL", 132 * u, bandY + bandH - 26 * u);
+    ctx.textAlign = "right";
+    ctx.fillText(d.date, W - 132 * u, bandY + bandH - 26 * u);
+    ctx.restore();
+
+    grain(ctx, W, H, Math.round(12000 * u * u), 0.09, 5);
+  }
+
+  /* ============================================================
+     POSTER 4 — CELADON & DANCHEONG
+     ============================================================ */
+  function drawCeladon(ctx, W, H, d) {
+    var u = W / 1080;
+    var rnd = mulberry32(1150);
+
+    var bg = ctx.createLinearGradient(0, 0, W * 0.75, H);
+    bg.addColorStop(0, "#B6CFC0");
+    bg.addColorStop(0.45, "#A3C1B2");
+    bg.addColorStop(1, "#8FAE9F");
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+    ctx.fillStyle = rad(ctx, W * 0.30, H * 0.16, W * 0.8, "rgba(255,255,255,0.26)", "rgba(255,255,255,0)");
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = rad(ctx, W * 0.85, H * 0.92, W * 0.55, "rgba(40,74,62,0.20)", "rgba(40,74,62,0)");
+    ctx.fillRect(0, 0, W, H);
+
+    /* crackle glaze */
+    ctx.save();
+    for (var i = 0; i < 56; i++) {
+      var x = rnd() * W, y = rnd() * H;
+      var len = 70 * u + rnd() * 260 * u;
+      var ang = rnd() * Math.PI * 2;
+      ctx.strokeStyle = "rgba(255,255,255," + (0.035 + rnd() * 0.08) + ")";
+      ctx.lineWidth = 1 * u;
+      ctx.beginPath(); ctx.moveTo(x, y);
+      var px = x, py = y, a2 = ang;
+      for (var seg = 0; seg < 3; seg++) {
+        a2 += (rnd() - 0.5) * 1.1;
+        var nx2 = px + Math.cos(a2) * len / 3, ny2 = py + Math.sin(a2) * len / 3;
+        ctx.quadraticCurveTo(px + Math.cos(a2 - 0.4) * len / 6, py + Math.sin(a2 - 0.4) * len / 6, nx2, ny2);
+        px = nx2; py = ny2;
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    /* moon jar, high behind the name */
+    var jx = W * 0.50, jy = H * 0.298, jr = W * 0.185;
+    ctx.save();
+    ctx.beginPath(); ctx.ellipse(jx, jy, jr, jr * 1.02, 0, 0, Math.PI * 2);
+    var jg = ctx.createLinearGradient(jx - jr, jy - jr, jx + jr, jy + jr);
+    jg.addColorStop(0, "rgba(255,255,255,0.24)");
+    jg.addColorStop(0.55, "rgba(255,255,255,0.09)");
+    jg.addColorStop(1, "rgba(255,255,255,0.03)");
+    ctx.fillStyle = jg; ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.26)"; ctx.lineWidth = 1.3 * u; ctx.stroke();
+    ctx.restore();
+
+    /* hairline frame + corner clouds */
+    ctx.save();
+    var pad = 78 * u;
+    ctx.strokeStyle = "rgba(255,255,255,0.50)";
+    ctx.lineWidth = 1.5 * u;
+    ctx.strokeRect(pad, pad, W - pad * 2, H - pad * 2);
+    ctx.strokeStyle = "rgba(255,255,255,0.20)";
+    ctx.lineWidth = 1 * u;
+    ctx.strokeRect(pad + 11 * u, pad + 11 * u, W - (pad + 11 * u) * 2, H - (pad + 11 * u) * 2);
+    function cloud(cx, cy, sc, flipX, flipY) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(flipX ? -sc : sc, flipY ? -sc : sc);
+      ctx.strokeStyle = "rgba(255,255,255,0.5)";
+      ctx.lineWidth = 1.3 * u;
+      ctx.beginPath();
+      ctx.arc(0, 0, 11, Math.PI, Math.PI * 1.5);
+      ctx.arc(11, -11, 11, Math.PI * 0.5, Math.PI * 1.5);
+      ctx.stroke();
+      ctx.beginPath(); ctx.arc(24, -16, 4, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    }
+    cloud(pad + 30 * u, H - pad - 34 * u, 1.25 * u, false, true);
+    cloud(W - pad - 30 * u, H - pad - 34 * u, 1.25 * u, true, true);
+    cloud(pad + 30 * u, pad + 34 * u, 1.25 * u, false, false);
+    cloud(W - pad - 30 * u, pad + 34 * u, 1.25 * u, true, false);
+    ctx.restore();
+
+    /* name — myeongjo, wide tracking */
+    ctx.save();
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    var ns = fitSize(ctx, d.name, '"Hahmlet"', "400", W * 0.56, 196 * u, 70 * u);
+    ctx.font = "400 " + ns + "px \"Hahmlet\"";
+    ctx.fillStyle = "#16302A";
+    tracked(ctx, d.name, W / 2, H * 0.372, ns * 0.14, "center");
+    ctx.restore();
+
+    /* terracotta rule */
+    ctx.fillStyle = "#A4553F";
+    ctx.fillRect(W / 2 - 42 * u, H * 0.455, 84 * u, 2.4 * u);
+
+    /* reading + meaning */
+    ctx.save();
+    ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    ctx.font = "500 " + (24 * u) + "px \"Barlow Condensed\"";
+    ctx.fillStyle = "rgba(20,44,38,0.70)";
+    var rwid = trackWidth(ctx, d.roman.toUpperCase(), 10 * u);
+    tracked(ctx, d.roman.toUpperCase(), (W - rwid) / 2, H * 0.508, 10 * u, "left");
+    ctx.font = "400 " + (52 * u) + "px \"Hahmlet\"";
+    ctx.fillStyle = "rgba(20,44,38,0.92)";
+    ctx.fillText(d.word, W / 2, H * 0.588);
+    ctx.font = "400 " + (23 * u) + "px Pretendard";
+    ctx.fillStyle = "rgba(20,44,38,0.62)";
+    ctx.fillText(d.en, W / 2, H * 0.628);
+    ctx.restore();
+
+    /* inlaid divider with three lotus dots */
+    ctx.save();
+    var bandY = H * 0.735;
+    ctx.fillStyle = "rgba(255,255,255,0.34)";
+    ctx.fillRect(W * 0.34, bandY, W * 0.14, 1 * u);
+    ctx.fillRect(W * 0.52, bandY, W * 0.14, 1 * u);
+    for (var dd = 0; dd < 3; dd++) {
+      ctx.beginPath();
+      ctx.arc(W * 0.50 + (dd - 1) * 34 * u, bandY, 3.4 * u, 0, Math.PI * 2);
+      ctx.fillStyle = dd === 1 ? "rgba(164,85,63,0.75)" : "rgba(255,255,255,0.6)";
+      ctx.fill();
+    }
+    ctx.font = "400 " + (22 * u) + "px \"Hahmlet\"";
+    ctx.fillStyle = "rgba(20,44,38,0.42)";
+    ctx.textAlign = "center";
+    ctx.fillText("한 글자 한 글자, 마음을 담아", W / 2, bandY + 62 * u);
+    ctx.font = "500 " + (15 * u) + "px \"Barlow Condensed\"";
+    ctx.fillStyle = "rgba(20,44,38,0.32)";
+    var cl = trackWidth(ctx, "LETTER BY LETTER, MADE WITH CARE", 4 * u);
+    tracked(ctx, "LETTER BY LETTER, MADE WITH CARE", (W - cl) / 2, bandY + 92 * u, 4 * u, "left");
+    ctx.restore();
+
+    /* meta */
+    ctx.save();
+    ctx.font = "600 " + (20 * u) + "px \"Barlow Condensed\"";
+    ctx.fillStyle = "rgba(20,44,38,0.58)";
+    ctx.textBaseline = "alphabetic";
+    tracked(ctx, "MY KOREAN NAME", 138 * u, 146 * u, 7 * u, "left");
+    ctx.textAlign = "right";
+    ctx.fillStyle = "rgba(20,44,38,0.42)";
+    ctx.font = "500 " + (19 * u) + "px \"Barlow Condensed\"";
+    ctx.fillText(d.date, W - 138 * u, 146 * u);
+    ctx.textAlign = "left";
+    ctx.fillStyle = "rgba(20,44,38,0.5)";
+    tracked(ctx, "HANGUL STUDIO  ·  SEOUL", 138 * u, H - 110 * u, 5 * u, "left");
+    ctx.textAlign = "right";
+    ctx.fillStyle = "rgba(20,44,38,0.36)";
+    ctx.fillText("NO. 04", W - 138 * u, H - 110 * u);
+    ctx.restore();
+
+    /* phrase */
+    if (d.phrase) {
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.font = "400 " + (28 * u) + "px \"Hahmlet\"";
+      ctx.fillStyle = "rgba(20,44,38,0.86)";
+      ctx.fillText(d.phrase.k, W / 2, H - 186 * u);
+      ctx.font = "500 " + (16 * u) + "px \"Barlow Condensed\"";
+      ctx.fillStyle = "rgba(20,44,38,0.5)";
+      var pwid = trackWidth(ctx, d.phrase.r.toUpperCase(), 4 * u);
+      tracked(ctx, d.phrase.r.toUpperCase(), (W - pwid) / 2, H - 160 * u, 4 * u, "left");
+      ctx.restore();
+    }
+
+    vignette(ctx, W, H, "54,88,74", 0.34);
+    grain(ctx, W, H, Math.round(11000 * u * u), 0.11, 17);
+  }
+
+  var DRAW = { neon: drawNeon, hanji: drawHanji, y2k: drawY2K, celadon: drawCeladon };
+
+  /* ---------- render ---------- */
+  function cardData() {
+    var raw = state.name || SAMPLE;
+    var nm = koreanName(raw);
+    var chosen = null;
+    for (var i = 0; i < currentSounds.length; i++) if (currentSounds[i].w === state.sound) chosen = currentSounds[i];
+    if (!chosen) chosen = currentSounds[0] || SOUNDS[0];
+    var ph = state.phrase >= 0 ? PHRASES[state.phrase] : null;
+    var hangul = nm.hangul || "에밀리";
+    var roman = romanSyllables(hangul.replace(/ /g, "")).join("");
+    return {
+      name: hangul,
+      roman: roman,
+      word: chosen.w,
+      en: chosen.en,
+      phrase: (state.phraseOn && ph) ? ph : null,
+      date: "2026.12",
+      style: state.style
+    };
+  }
+
+  function drawPoster(canvas, styleId, data) {
+    var ctx = canvas.getContext("2d");
+    var W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    ctx.save();
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    try { DRAW[styleId](ctx, W, H, data); }
+    catch (e) { ctx.fillStyle = "#111"; ctx.fillRect(0, 0, W, H); }
+    ctx.restore();
+  }
+
+  /* ---------- UI ---------- */
+  var el = {};
+  function $(id) { return document.getElementById(id); }
+
+  function toast(msg) {
+    el.toast.textContent = msg;
+    el.toast.className = "toast on";
+    clearTimeout(el.toastT);
+    el.toastT = setTimeout(function () { el.toast.className = "toast"; }, 2600);
+  }
+
+  var nameRenderT = null;
+
+  function updateAll() {
+    var raw = state.name;
+    var nm = koreanName(raw);
+
+    if (nm.hangul) {
+      el.nameHangul.textContent = nm.hangul;
+      var rs = romanSyllables(nm.hangul.replace(/ /g, ""));
+      el.nameRoman.textContent = rs.join(" · ");
+      var syls = nm.hangul.replace(/ /g, "").split("");
+      var split = "";
+      for (var i = 0; i < syls.length; i++) {
+        split += "<span><b>" + syls[i] + "</b><i>" + (rs[i] || "") + "</i></span>";
+      }
+      el.nameSplit.innerHTML = split;
+      el.resultHint.textContent = nm.dict ? "사전 표기" : "음차 표기";
+    } else {
+      el.nameHangul.textContent = "—";
+      el.nameRoman.textContent = "your name, in Hangul";
+      el.nameSplit.innerHTML = "";
+      el.resultHint.textContent = "음차 표기";
+    }
+
+    currentSounds = pickSounds(raw || SAMPLE, state.mood, state.offset);
+    var found = false;
+    for (var s = 0; s < currentSounds.length; s++) if (currentSounds[s].w === state.sound) found = true;
+    if (!found) state.sound = currentSounds[0].w;
+
+    var html = "";
+    for (var k = 0; k < currentSounds.length; k++) {
+      var so = currentSounds[k];
+      var on = so.w === state.sound;
+      html += '<button class="sound" type="button" data-word="' + so.w + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+        '<span class="w">' + so.w + '</span>' +
+        '<span class="m"><i>' + so.rr + '</i><b>' + so.en + '</b></span>' +
+        '<span class="tick">✓</span></button>';
+    }
+    el.soundList.innerHTML = html;
+
+    var pi = phraseIndex();
+    var ph = PHRASES[pi];
+    el.phraseHangul.textContent = ph.k;
+    el.phraseRoman.textContent = ph.r;
+    el.phraseEn.textContent = ph.e;
+    el.phraseOnCard.setAttribute("aria-pressed", state.phraseOn ? "true" : "false");
+    el.phraseOnCard.textContent = state.phraseOn ? "On the poster ✓" : "Put it on my poster";
+    if (state.phraseOn) state.phrase = pi;
+
+    drawCard();
+    drawThumbsOnly(state.style);
+  }
+
+  function phraseIndex() {
+    if (state.phrase >= 0) return state.phrase;
+    var d = new Date();
+    var start = new Date(d.getFullYear(), 0, 0);
+    var day = Math.floor((d - start) / 86400000);
+    return day % PHRASES.length;
+  }
+
+  function drawCard() {
+    if (!el.canvas) return;
+    el.canvas.width = 1080; el.canvas.height = 1350;
+    drawPoster(el.canvas, state.style, cardData());
+    el.stageMeta.textContent = (state.name ? "" : "SAMPLE · ") + "1080 × 1350";
+  }
+
+  var thumbsBuilt = false;
+  function buildThumbs() {
+    var html = "";
+    for (var i = 0; i < STYLES.length; i++) {
+      var st = STYLES[i];
+      html += '<button class="tile" type="button" data-style="' + st.id + '" aria-pressed="false">' +
+        '<canvas width="432" height="540" data-thumb="' + st.id + '"></canvas>' +
+        '<span class="cap"><b>' + st.name + '</b><i>' + st.tag + '</i></span></button>';
+    }
+    el.styleGrid.innerHTML = html;
+    thumbsBuilt = true;
+  }
+
+  function drawThumbsOnly(active) {
+    if (!thumbsBuilt) return;
+    var data = cardData();
+    var nodes = el.styleGrid.querySelectorAll("canvas");
+    for (var i = 0; i < nodes.length; i++) {
+      drawPoster(nodes[i], nodes[i].getAttribute("data-thumb"), data);
+    }
+    var tiles = el.styleGrid.querySelectorAll(".tile");
+    for (var t = 0; t < tiles.length; t++) {
+      tiles[t].setAttribute("aria-pressed", tiles[t].getAttribute("data-style") === active ? "true" : "false");
+    }
+  }
+
+  function updateMoodChips() {
+    var chips = el.moods.querySelectorAll(".chip");
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].setAttribute("aria-pressed", chips[i].getAttribute("data-mood") === state.mood ? "true" : "false");
+    }
+  }
+
+  function buildShop() {
+    var html = "";
+    var keys = ["workbook", "print"];
+    for (var i = 0; i < keys.length; i++) {
+      var it = SHOP[keys[i]];
+      if (it.url) {
+        html += '<a href="' + it.url + '" target="_blank" rel="noopener">' +
+          '<span class="s-t"><b>' + it.title + '</b><i>' + it.note + '</i></span>' +
+          '<span class="s-a">Gumroad ↗</span></a>';
+      } else {
+        html += '<div class="soon"><span class="s-t"><b>' + it.title + '</b><i>' + it.note + '</i></span>' +
+          '<span class="s-a">' + it.cta + '</span></div>';
+      }
+    }
+    el.shopList.innerHTML = html;
+  }
+
+  function download() {
+    var canvas = el.canvas;
+    var nm = koreanName(state.name || SAMPLE);
+    var fname = "korean-name-" + (nm.hangul || "hangul").replace(/ /g, "-") + "-" + state.style + ".png";
+    function done(url, revoke) {
+      var a = document.createElement("a");
+      a.href = url; a.download = fname;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        document.body.removeChild(a);
+        if (revoke) URL.revokeObjectURL(url);
+      }, 1500);
+      toast("Saved — look in your photos or the share sheet.");
+    }
+    if (canvas.toBlob) {
+      canvas.toBlob(function (blob) {
+        if (!blob) { done(canvas.toDataURL("image/png"), false); return; }
+        done(URL.createObjectURL(blob), true);
+      }, "image/png");
+    } else {
+      done(canvas.toDataURL("image/png"), false);
+    }
+  }
+
+  /* ---------- events ---------- */
+  function wire() {
+    el.nameInput.addEventListener("input", function () {
+      state.name = this.value;
+      set(LS.name, state.name);
+      clearTimeout(nameRenderT);
+      nameRenderT = setTimeout(function () { updateAll(); }, 90);
+    });
+
+    el.moods.addEventListener("click", function (e) {
+      var t = e.target.closest(".chip");
+      if (!t) return;
+      state.mood = t.getAttribute("data-mood");
+      state.offset = 0;
+      set(LS.mood, state.mood); set(LS.offset, "0");
+      updateMoodChips();
+      updateAll();
+    });
+
+    el.soundList.addEventListener("click", function (e) {
+      var t = e.target.closest(".sound");
+      if (!t) return;
+      state.sound = t.getAttribute("data-word");
+      set(LS.sound, state.sound);
+      updateAll();
+    });
+
+    el.shuffleBtn.addEventListener("click", function () {
+      state.offset += 1;
+      set(LS.offset, String(state.offset));
+      updateAll();
+    });
+
+    el.styleGrid.addEventListener("click", function (e) {
+      var t = e.target.closest(".tile");
+      if (!t) return;
+      state.style = t.getAttribute("data-style");
+      set(LS.style, state.style);
+      drawCard();
+      drawThumbsOnly(state.style);
+      var top = el.stage.getBoundingClientRect().top + window.pageYOffset - 12;
+      if (window.pageYOffset + window.innerHeight * 0.45 < top) {
+        window.scrollTo({ top: top, behavior: "smooth" });
+      }
+    });
+
+    el.shuffleStyleBtn.addEventListener("click", function () {
+      var ids = [];
+      for (var i = 0; i < STYLES.length; i++) ids.push(STYLES[i].id);
+      var idx = ids.indexOf(state.style);
+      state.style = ids[(idx + 1) % ids.length];
+      set(LS.style, state.style);
+      drawCard();
+      drawThumbsOnly(state.style);
+    });
+
+    el.downloadBtn.addEventListener("click", download);
+
+    el.phraseNext.addEventListener("click", function () {
+      var pi = phraseIndex();
+      state.phrase = (pi + 1) % PHRASES.length;
+      set(LS.phrase, String(state.phrase));
+      updateAll();
+    });
+
+    el.phraseOnCard.addEventListener("click", function () {
+      state.phraseOn = !state.phraseOn;
+      set(LS.phraseOn, state.phraseOn ? "1" : "0");
+      if (state.phraseOn) {
+        state.phrase = phraseIndex();
+        set(LS.phrase, String(state.phrase));
+      }
+      updateAll();
+    });
+  }
+
+  /* ---------- fonts ---------- */
+  function fontsReady() {
+    var fams = ["Black Han Sans", "Nanum Brush Script", "Hahmlet", "Jua", "Barlow Condensed",
+                "JetBrains Mono", "Pretendard"];
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    var loads = [];
+    for (var i = 0; i < fams.length; i++) {
+      try {
+        loads.push(document.fonts.load('900 80px "' + fams[i] + '"', "한글이름 별하 윤슬"));
+        loads.push(document.fonts.load('400 80px "' + fams[i] + '"', "한글이름 별하 윤슬"));
+      } catch (e) {}
+    }
+    return Promise.all(loads).then(function () {
+      return document.fonts.ready;
+    }).catch(function () {});
+  }
+
+  /* ---------- boot ---------- */
+  function boot() {
+    el.nameInput = $("nameInput");
+    el.nameHangul = $("nameHangul");
+    el.nameRoman = $("nameRoman");
+    el.nameSplit = $("nameSplit");
+    el.resultHint = $("resultHint");
+    el.moods = $("moods");
+    el.soundList = $("soundList");
+    el.shuffleBtn = $("shuffleBtn");
+    el.styleGrid = $("styleGrid");
+    el.canvas = $("cardCanvas");
+    el.stage = $("stage");
+    el.stageMeta = $("stageMeta");
+    el.downloadBtn = $("downloadBtn");
+    el.shuffleStyleBtn = $("shuffleStyleBtn");
+    el.phraseHangul = $("phraseHangul");
+    el.phraseRoman = $("phraseRoman");
+    el.phraseEn = $("phraseEn");
+    el.phraseNext = $("phraseNext");
+    el.phraseOnCard = $("phraseOnCard");
+    el.shopList = $("shopList");
+    el.toast = $("toast");
+    el.footDate = $("footDate");
+
+    loadState();
+    el.nameInput.value = state.name;
+    updateMoodChips();
+    buildThumbs();
+    buildShop();
+    if (el.footDate) el.footDate.textContent = "2026 · SEOUL";
+    updateAll();
+
+    fontsReady().then(function () {
+      drawCard();
+      drawThumbsOnly(state.style);
+    });
+
+    wire();
+    window.__hs = { state: state, cardData: cardData, drawPoster: drawPoster, koreanName: koreanName };
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+
+</script>
+</body>
+</html>
