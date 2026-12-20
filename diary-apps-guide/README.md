@@ -48,6 +48,16 @@ diary-apps-guide/
 └── evidence/QA-2rounds-all-locales.md  3개 언어 통합 검증 요약
 ```
 
+## 모바일 원핸드 UI · 공유/저장 기능 (v5 추가)
+
+- **하단 고정 원핸드 바**: 모바일에서는 화면 하단 전체 폭(최대 460px)의 `공유하기`(↗) · `맨 위로`(↑) 버튼(높이 48px, 안전영역 패딩), 데스크톱에서는 오른쪽 아래 플로팅 바로 표시됩니다.
+- **터치 타겟 44~48px**: 필터 칩 44px, 진단 선택지 52px, 버튼·저장/공유 버튼 44~46px, FAQ 헤더 44px, 스위처 링크 패딩 확대.
+- **공유하기(Quick Share)**: `navigator.share`를 지원하는 안드로이드 등에서는 시스템 공유 시트(퀵쉐어·카카오톡·메시지·메일)로 현재 페이지 링크를 바로 전송합니다. 미지원 브라우저에서는 링크를 클립보드에 복사하고 토스트로 알립니다.
+- **요약 카드 저장·공유**: `summary-card-{ko,en,ja}.png`를 다운로드하거나, `navigator.canShare({files})` 지원 시 이미지 파일 자체를 공유 시트로 보냅니다(미지원 시 다운로드 폴백).
+- **비교 요약 파일(.md)**: 현재 적용한 필터와 표에 보이는 앱들의 비교표를 마크다운 파일(`diary-guide-comparison-{lang}.md`)로 저장·파일 공유합니다.
+- **진단 결과 파일(.md)**: 고른 조건·1순위 추천 앱·2순위 추천을 정리한 `diary-guide-result-{lang}.md`를 저장하거나 파일로 공유합니다.
+- 관련 코드: `build/make_data.py`의 `SHARE_I18N`, `build/templates/app.js`의 `공유 · 저장` 섹션, `build/make_pages.py`의 export-bar/bottom-bar 마크업과 v5 CSS.
+
 ## 디자인 기준 — 에디토리얼 페이퍼
 
 `plans/design-benchmark-guide.md`의 확정 토큰을 세 에디션 모두에 그대로 사용했습니다.
@@ -87,8 +97,10 @@ python3 build/check_blog.py 1 && python3 build/check_blog.py 2
 python3 build/check_blog_locale.py 1 && python3 build/check_blog_locale.py 2
 # 웹 검증 (헤드리스 Chromium은 로컬 라이브러리 경로가 필요)
 export LD_LIBRARY_PATH="/workspace/.libs/root/usr/lib/x86_64-linux-gnu:/workspace/.libs/root/lib/x86_64-linux-gnu:/workspace/.libs/root/lib64:/workspace/.libs/root/usr/lib64:$LD_LIBRARY_PATH"
-python3 build/verify_locales.py 1   # 1회차: 모바일 390 + 기능·필터·진단·스위처·콘솔·글리프
+python3 build/verify_locales.py 1   # 1회차: 모바일 390 + 기능·필터·진단·스위처·공유/저장·콘솔·글리프
 python3 build/verify_locales.py 2   # 2회차: 데스크톱 1280 + 320/430 회귀 + 랜딩 리다이렉트
+python3 build/verify_live.py 1      # 라이브 1회차 (GitHub Pages 실서버)
+python3 build/verify_live.py 2      # 라이브 2회차 (실서버 HTTP 200 전수 + 320/430)
 ```
 
 ## 저작권·무수익 원칙

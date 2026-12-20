@@ -9,6 +9,7 @@
 
   var LOCALE = document.documentElement.getAttribute("data-locale") || DATA.meta.defaultLocale;
   var L = DATA.i18n[LOCALE] || DATA.i18n[DATA.meta.defaultLocale];
+  var SH = L.share || {};
   var APPS = DATA.apps.slice().sort(function (a, b) { return a.order - b.order; });
 
   function t(app, key) { return app.i18n[LOCALE][key]; }
@@ -460,6 +461,7 @@
     var top = ranked[0];
     var runner = ranked[1];
     var topKo = top.app.i18n[LOCALE];
+    quizState.lastResult = ranked;
     quizPanel.className = "quiz-panel is-result";
     clear(quizPanel);
 
@@ -479,6 +481,15 @@
         document.createTextNode(QUIZ.runnerUp + ": "),
         el("strong", { text: appName(runner.app) }),
         document.createTextNode(" — " + t(runner.app, "tagline"))
+      ]),
+      el("div", { className: "quiz-share" }, [
+        el("p", { className: "quiz-share-label", text: SH.resultLabel || "" }),
+        el("div", { className: "quiz-share-actions" }, [
+          el("button", { type: "button", className: "btn btn-primary", "data-action": "share-result", text: (SH.shareResult || "") + " ↗" }),
+          el("button", { type: "button", className: "btn", "data-action": "download-result", text: SH.downloadResult || "" }),
+          el("button", { type: "button", className: "btn", "data-action": "share-card", text: (SH.shareCard || "") + " ↗" }),
+          el("button", { type: "button", className: "btn", "data-action": "download-card", text: SH.downloadCard || "" })
+        ])
       ]),
       el("p", { className: "quiz-note", text: QUIZ.note })
     ]));
@@ -514,6 +525,7 @@
     var action = target.getAttribute("data-action");
     if (action === "restart") { restartQuiz(); return; }
     if (action === "view-card") { viewCard(target.getAttribute("data-id")); return; }
+    if (action === "share-result" || action === "download-result" || action === "share-card" || action === "download-card") { return; }
     var qid = target.getAttribute("data-q");
     var oid = target.getAttribute("data-o");
     if (qid && oid) {
@@ -525,6 +537,199 @@
         renderQuizResult();
       }
     }
+  });
+
+  /* ---------------- 공유 · 저장 (Quick Share / Web Share API) ---------------- */
+  var toastEl = null;
+  var CARD_FILE = "summary-card-" + LOCALE + ".png";
+
+  function toast(msg) {
+    if (!msg) { return; }
+    if (!toastEl) {
+      toastEl = el("div", { className: "toast", id: "toast", role: "status", "aria-live": "polite" });
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = msg;
+    toastEl.classList.add("is-on");
+    window.clearTimeout(toast._t);
+    toast._t = window.setTimeout(function () { toastEl.classList.remove("is-on"); }, 2600);
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  function sharePage() {
+    var data = { title: document.title, text: SH.pageText || document.title, url: window.location.href };
+    if (navigator.share) {
+      navigator.share(data).then(function () { toast(SH.shared || ""); }).catch(function (err) {
+        if (err && err.name === "AbortError") { return; }
+        copyText(data.url).then(function (ok) { toast(ok ? SH.copied : (SH.shareFailed || "")); });
+      });
+      return;
+    }
+    copyText(data.url).then(function (ok) { toast(ok ? SH.copied : (SH.shareFailed || "")); });
+  }
+
+  function resultLines() {
+    var ranked = quizState.lastResult;
+    if (!ranked) { return null; }
+    var top = ranked[0];
+    var runner = ranked[1];
+    var conditions = QUIZ_IDS.map(function (qid) { return optionLabel(qid, quizState.answers[qid]); }).join(" · ");
+    var lines = [];
+    lines.push("# " + (SH.resultTitle || document.title));
+    lines.push("");
+    lines.push("- " + (SH.conditionsLabel || "") + ": " + conditions);
+    lines.push("- " + (SH.topPick || "") + ": **" + appName(top.app) + "** — " + t(top.app, "tagline"));
+    lines.push("  " + t(top.app, "quizPitch"));
+    lines.push("- " + (SH.runnerUpLabel || "") + ": " + appName(runner.app) + " — " + t(runner.app, "tagline"));
+    lines.push("");
+    lines.push((SH.generatedAt || "") + " · " + window.location.href);
+    return lines.join("\n");
+  }
+
+  function activeFilterLabels() {
+    var active = [];
+    ["device", "style"].forEach(function (group) {
+      if (state[group] !== "all") {
+        var f = DATA.filters[group].filter(function (x) { return x.id === state[group]; })[0];
+        if (f) { active.push(filterLabel(f)); }
+      }
+    });
+    state.feature.forEach(function (fid) {
+      var f = DATA.filters.feature.filter(function (x) { return x.id === fid; })[0];
+      if (f) { active.push(filterLabel(f)); }
+    });
+    return active;
+  }
+
+  function compareLines() {
+    var shown = APPS.filter(passes);
+    var active = activeFilterLabels();
+    var lines = [];
+    lines.push("# " + (SH.compareTitle || document.title));
+    lines.push("");
+    lines.push("- " + (SH.filtersLabel || "") + ": " + (active.length ? active.join(" · ") : (SH.noFilter || "")));
+    lines.push("- " + (SH.appCount || "{n}").replace("{n}", String(shown.length)));
+    lines.push("");
+    lines.push("| " + [L.matrix.app, L.matrix.platform, L.matrix.ads, L.matrix.sync, L.matrix.export, L.matrix.free, L.matrix.paid].join(" | ") + " |");
+    lines.push("|---|---|---|---|---|---|---|");
+    shown.forEach(function (app) {
+      var a = app.i18n[LOCALE];
+      var cells = [appName(app), a.matrix.platformShort, a.quick.adsShort, a.quick.syncShort, a.quick.export, a.matrix.freeShort, a.matrix.paidShort];
+      lines.push("| " + cells.join(" | ") + " |");
+    });
+    lines.push("");
+    lines.push((SH.generatedAt || "") + " · " + window.location.href);
+    return lines.join("\n");
+  }
+
+  function downloadBlob(name, blob) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    window.setTimeout(function () {
+      if (a.parentNode) { a.parentNode.removeChild(a); }
+      URL.revokeObjectURL(url);
+    }, 800);
+  }
+
+  function downloadText(name, text, mime) {
+    downloadBlob(name, new Blob([text], { type: (mime || "text/plain") + ";charset=utf-8" }));
+    toast(SH.saved || "");
+  }
+
+  function shareTextFile(name, text, title, savedMsg) {
+    var mime = "text/markdown";
+    var file = null;
+    try { file = new File([text], name, { type: mime }); } catch (e) { file = null; }
+    if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: title, text: text }).then(function () {
+        toast(SH.shared || "");
+      }).catch(function (err) {
+        if (err && err.name === "AbortError") { return; }
+        downloadText(name, text, mime);
+      });
+      return;
+    }
+    downloadText(name, text, mime);
+    if (savedMsg) { toast(savedMsg); }
+  }
+
+  function downloadCard() {
+    var a = document.createElement("a");
+    a.href = CARD_FILE;
+    a.download = CARD_FILE;
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    window.setTimeout(function () { if (a.parentNode) { a.parentNode.removeChild(a); } }, 400);
+    toast(SH.savedCard || SH.saved || "");
+  }
+
+  function shareCard() {
+    var title = SH.cardTitle || document.title;
+    var text = SH.pageText || document.title;
+    if (navigator.share && navigator.canShare && window.fetch) {
+      window.fetch(CARD_FILE).then(function (r) {
+        if (!r.ok) { throw new Error("http " + r.status); }
+        return r.blob();
+      }).then(function (blob) {
+        var file = null;
+        try { file = new File([blob], "diary-guide-summary-" + LOCALE + ".png", { type: "image/png" }); } catch (e) { file = null; }
+        if (file && navigator.canShare({ files: [file] })) {
+          return navigator.share({ files: [file], title: title, text: text }).then(function () {
+            toast(SH.shared || "");
+          }).catch(function (err) {
+            if (err && err.name === "AbortError") { return; }
+            downloadBlob("diary-guide-summary-" + LOCALE + ".png", blob);
+            toast(SH.savedCard || SH.saved || "");
+          });
+        }
+        downloadBlob("diary-guide-summary-" + LOCALE + ".png", blob);
+        toast(SH.savedCard || SH.saved || "");
+      }).catch(function () {
+        downloadCard();
+      });
+      return;
+    }
+    downloadCard();
+  }
+
+  document.addEventListener("click", function (ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest("[data-action]") : null;
+    if (!btn) { return; }
+    var action = btn.getAttribute("data-action");
+    if (action === "share-page") { sharePage(); }
+    else if (action === "scroll-top") { window.scrollTo({ top: 0, behavior: "smooth" }); }
+    else if (action === "download-result") { var rt = resultLines(); if (rt) { downloadText("diary-guide-result-" + LOCALE + ".md", rt, "text/markdown"); } }
+    else if (action === "share-result") { var rt2 = resultLines(); if (rt2) { shareTextFile("diary-guide-result-" + LOCALE + ".md", rt2, SH.resultTitle || document.title); } }
+    else if (action === "download-compare") { downloadText("diary-guide-comparison-" + LOCALE + ".md", compareLines(), "text/markdown"); }
+    else if (action === "share-compare") { shareTextFile("diary-guide-comparison-" + LOCALE + ".md", compareLines(), SH.compareTitle || document.title); }
+    else if (action === "download-card") { downloadCard(); }
+    else if (action === "share-card") { shareCard(); }
   });
 
   /* ---------------- 시작 ---------------- */
@@ -545,6 +750,8 @@
       quizState.answers = prev;
       return ranked;
     },
+    resultText: function () { return resultLines(); },
+    compareText: function () { return compareLines(); },
     total: APPS.length
   };
 })();

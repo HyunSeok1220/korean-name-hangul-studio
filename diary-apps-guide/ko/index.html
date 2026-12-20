@@ -26,7 +26,7 @@
       </nav>
       <div class="mast-tools">
         <span class="mast-right" id="mast-right">2026.12.20 기준</span>
-        <nav class="lang-switch" aria-label="언어 선택"><a href="index.html" hreflang="ko" lang="ko" aria-current="true">한국어</a><span class="sep" aria-hidden="true">·</span><a href="../en/" hreflang="en" lang="en">EN</a><span class="sep" aria-hidden="true">·</span><a href="../ja/" hreflang="ja" lang="ja">日本語</a></nav>
+        <nav class="lang-switch" aria-label="언어 선택"><a href="./" hreflang="ko" lang="ko" aria-current="true">한국어</a><span class="sep" aria-hidden="true">·</span><a href="../en/" hreflang="en" lang="en">EN</a><span class="sep" aria-hidden="true">·</span><a href="../ja/" hreflang="ja" lang="ja">日本語</a></nav>
       </div>
     </div>
   </header>
@@ -143,6 +143,16 @@
           </table>
         </div>
         <span class="matrix-hint" aria-hidden="true">← 좌우로 넘겨 보세요 →</span>
+
+        <div class="export-bar" id="export-bar" role="group" aria-label="요약 카드 · 비교표 저장과 공유">
+          <span class="export-label" id="export-label">요약 카드 · 비교표 저장과 공유</span>
+          <div class="export-actions">
+            <button type="button" class="btn btn-primary" id="btn-share-card" data-action="share-card">요약 카드 공유 ↗</button>
+            <button type="button" class="btn" id="btn-download-card" data-action="download-card">요약 카드 저장</button>
+            <button type="button" class="btn" id="btn-share-compare" data-action="share-compare">비교 요약 공유 ↗</button>
+            <button type="button" class="btn" id="btn-download-compare" data-action="download-compare">비교 요약 저장 (.md)</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -198,6 +208,11 @@
       <p id="footer-note">2026.12.20 확인 · 앱 가격과 정책은 이후 달라질 수 있습니다.</p>
     </div>
   </footer>
+
+  <div class="bottom-bar" id="bottom-bar" role="group" aria-label="빠른 공유">
+    <button type="button" class="bottom-btn bottom-btn-primary" id="btn-share-page" data-action="share-page"><span aria-hidden="true">↗</span><span>공유하기</span></button>
+    <button type="button" class="bottom-btn" id="btn-scroll-top" data-action="scroll-top"><span aria-hidden="true">↑</span><span>맨 위로</span></button>
+  </div>
 
   <script src="apps-data.js"></script>
   <script src="app.js"></script>

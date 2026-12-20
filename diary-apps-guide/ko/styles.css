@@ -24,6 +24,9 @@
 
 
 
+
+
+
   --serif: "Noto Serif KR", "Nanum Myeongjo", serif;
   --sans: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   --wrap: 1120px;
@@ -1127,6 +1130,131 @@ section[id], [id^="card-"] { scroll-margin-top: 68px; }
   .lang-switch { gap: 5px; }
   .lang-switch a { font-size: 11px; }
   .mast-left { letter-spacing: 0.14em; }
+}
+
+/* ==========================================================================
+   v5 — 스마트폰 원핸드 하단 바 · 공유/저장 버튼 · 터치 타깃 44~48px
+   ========================================================================== */
+body { padding-bottom: 96px; }
+.bottom-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  z-index: 40;
+  display: flex;
+  gap: 10px;
+  width: min(100% - 24px, 460px);
+  padding: 8px;
+  padding-bottom: calc(8px + env(safe-area-inset-bottom));
+  background: rgba(250, 247, 240, 0.95);
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 26px rgba(27, 58, 49, 0.16);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.bottom-btn {
+  appearance: none;
+  flex: 1 1 0;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--forest);
+  border-radius: 0;
+  background: var(--card);
+  color: var(--forest);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+.bottom-btn:hover, .bottom-btn:active { background: var(--forest); color: var(--paper); }
+.bottom-btn-primary { background: var(--forest); color: var(--paper); }
+.bottom-btn-primary:hover, .bottom-btn-primary:active { background: var(--terra); border-color: var(--terra); color: var(--paper); }
+@media (min-width: 760px) {
+  .bottom-bar {
+    left: auto;
+    right: 24px;
+    bottom: 24px;
+    transform: none;
+    width: auto;
+  }
+  .bottom-btn { flex: none; padding: 0 22px; }
+}
+
+/* 요약 카드·비교표 저장/공유 바 */
+.export-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 22px 0 0;
+  padding: 16px 0 18px;
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+}
+.export-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.export-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.export-actions .btn { min-height: 44px; }
+
+/* 진단 결과 저장/공유 */
+.quiz-share { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.quiz-share-label {
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.quiz-share-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.quiz-share-actions .btn { min-height: 44px; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 96px;
+  transform: translate(-50%, 10px);
+  z-index: 60;
+  max-width: min(92vw, 440px);
+  padding: 10px 18px;
+  background: var(--forest);
+  color: var(--paper);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+.toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+.chip { min-height: 44px; }
+.quiz-restart { min-height: 44px; padding: 10px 2px; }
+
+@media (max-width: 759px) {
+  /* 터치 타깃 44~48px — 한 손 탭 최적화 */
+  .chip { min-height: 44px; padding: 10px 16px; font-size: 13.5px; }
+  .quiz-option { min-height: 52px; padding: 14px 16px; font-size: 15px; }
+  .btn { min-height: 44px; }
+  .card-links .btn { min-height: 44px; padding: 10px 12px; }
+  .faq-item summary { min-height: 44px; padding: 18px 0; }
+  .lang-switch a { padding: 10px 2px; }
+  .export-actions, .quiz-share-actions { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .export-actions .btn, .quiz-share-actions .btn { width: 100%; padding: 10px 8px; font-size: 12.5px; min-height: 46px; }
+  .filter-bar { gap: 16px; }
+  .quiz-top .quiz-restart { min-height: 44px; padding: 10px 4px; }
 }
 
 /* 언어 스위처: 日本語 링크는 세리프 서브셋(Noto Serif KR)에 가나가 들어 있음 */

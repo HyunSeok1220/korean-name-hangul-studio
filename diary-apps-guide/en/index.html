@@ -26,7 +26,7 @@
       </nav>
       <div class="mast-tools">
         <span class="mast-right" id="mast-right">Checked Dec 20, 2026</span>
-        <nav class="lang-switch" aria-label="Choose language"><a href="../ko/" hreflang="ko" lang="ko">한국어</a><span class="sep" aria-hidden="true">·</span><a href="index.html" hreflang="en" lang="en" aria-current="true">EN</a><span class="sep" aria-hidden="true">·</span><a href="../ja/" hreflang="ja" lang="ja">日本語</a></nav>
+        <nav class="lang-switch" aria-label="Choose language"><a href="../ko/" hreflang="ko" lang="ko">한국어</a><span class="sep" aria-hidden="true">·</span><a href="./" hreflang="en" lang="en" aria-current="true">EN</a><span class="sep" aria-hidden="true">·</span><a href="../ja/" hreflang="ja" lang="ja">日本語</a></nav>
       </div>
     </div>
   </header>
@@ -143,6 +143,16 @@
           </table>
         </div>
         <span class="matrix-hint" aria-hidden="true">← Swipe to see more →</span>
+
+        <div class="export-bar" id="export-bar" role="group" aria-label="Save &amp; share the summary card and comparison">
+          <span class="export-label" id="export-label">Save &amp; share the summary card and comparison</span>
+          <div class="export-actions">
+            <button type="button" class="btn btn-primary" id="btn-share-card" data-action="share-card">Share summary card ↗</button>
+            <button type="button" class="btn" id="btn-download-card" data-action="download-card">Save summary card</button>
+            <button type="button" class="btn" id="btn-share-compare" data-action="share-compare">Share comparison ↗</button>
+            <button type="button" class="btn" id="btn-download-compare" data-action="download-compare">Save comparison (.md)</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -198,6 +208,11 @@
       <p id="footer-note">Checked Dec 20, 2026 · App prices and policies may change.</p>
     </div>
   </footer>
+
+  <div class="bottom-bar" id="bottom-bar" role="group" aria-label="Quick share">
+    <button type="button" class="bottom-btn bottom-btn-primary" id="btn-share-page" data-action="share-page"><span aria-hidden="true">↗</span><span>Share</span></button>
+    <button type="button" class="bottom-btn" id="btn-scroll-top" data-action="scroll-top"><span aria-hidden="true">↑</span><span>Back to top</span></button>
+  </div>
 
   <script src="apps-data.js"></script>
   <script src="app.js"></script>

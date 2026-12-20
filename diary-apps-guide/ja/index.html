@@ -26,7 +26,7 @@
       </nav>
       <div class="mast-tools">
         <span class="mast-right" id="mast-right">2026.12.20 時点</span>
-        <nav class="lang-switch" aria-label="言語を選ぶ"><a href="../ko/" hreflang="ko" lang="ko">한국어</a><span class="sep" aria-hidden="true">·</span><a href="../en/" hreflang="en" lang="en">EN</a><span class="sep" aria-hidden="true">·</span><a href="index.html" hreflang="ja" lang="ja" aria-current="true">日本語</a></nav>
+        <nav class="lang-switch" aria-label="言語を選ぶ"><a href="../ko/" hreflang="ko" lang="ko">한국어</a><span class="sep" aria-hidden="true">·</span><a href="../en/" hreflang="en" lang="en">EN</a><span class="sep" aria-hidden="true">·</span><a href="./" hreflang="ja" lang="ja" aria-current="true">日本語</a></nav>
       </div>
     </div>
   </header>
@@ -143,6 +143,16 @@
           </table>
         </div>
         <span class="matrix-hint" aria-hidden="true">← 左右にスクロール →</span>
+
+        <div class="export-bar" id="export-bar" role="group" aria-label="まとめカード・比較表の保存と共有">
+          <span class="export-label" id="export-label">まとめカード・比較表の保存と共有</span>
+          <div class="export-actions">
+            <button type="button" class="btn btn-primary" id="btn-share-card" data-action="share-card">まとめカードを共有 ↗</button>
+            <button type="button" class="btn" id="btn-download-card" data-action="download-card">まとめカードを保存</button>
+            <button type="button" class="btn" id="btn-share-compare" data-action="share-compare">比較まとめを共有 ↗</button>
+            <button type="button" class="btn" id="btn-download-compare" data-action="download-compare">比較まとめを保存（.md）</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -198,6 +208,11 @@
       <p id="footer-note">2026.12.20 確認 · 価格とポリシーは今後変わる可能性があります。</p>
     </div>
   </footer>
+
+  <div class="bottom-bar" id="bottom-bar" role="group" aria-label="クイック共有">
+    <button type="button" class="bottom-btn bottom-btn-primary" id="btn-share-page" data-action="share-page"><span aria-hidden="true">↗</span><span>共有する</span></button>
+    <button type="button" class="bottom-btn" id="btn-scroll-top" data-action="scroll-top"><span aria-hidden="true">↑</span><span>トップへ</span></button>
+  </div>
 
   <script src="apps-data.js"></script>
   <script src="app.js"></script>
