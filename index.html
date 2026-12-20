@@ -53,7 +53,7 @@ body{
   line-height:1.5;
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
-  padding-bottom:calc(48px + env(safe-area-inset-bottom));
+  padding-bottom:calc(112px + env(safe-area-inset-bottom));
 }
 body::before{
   content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
@@ -201,6 +201,75 @@ h1 em{font-style:normal;color:var(--accent)}
   opacity:0;pointer-events:none;transition:.25s ease;z-index:50;max-width:88vw;text-align:center;line-height:1.35;
 }
 .toast.on{opacity:1;transform:translate(-50%,0)}
+/* ---------- one-hand bottom bar + quick share ---------- */
+.btn.accent{background:var(--accent);color:#fff}
+.handbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:45;
+  padding:8px 12px calc(8px + env(safe-area-inset-bottom));
+  background:var(--paper);border-top:1px solid var(--line);
+  box-shadow:0 -10px 30px rgba(23,18,8,.10);
+}
+.handbar-in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.hb-btn{
+  position:relative;min-height:60px;min-width:44px;border:0;border-radius:16px;background:transparent;
+  color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-family:var(--body);font-size:12.5px;font-weight:600;cursor:pointer;transition:transform .12s ease,background .15s ease;
+}
+.hb-btn svg{width:21px;height:21px}
+.hb-btn .hb-en{font-family:var(--meta);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);line-height:1}
+.hb-btn:active{transform:scale(.94);background:var(--line-2)}
+.hb-btn.primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px -12px var(--accent)}
+.hb-btn.primary .hb-en{color:rgba(255,255,255,.78)}
+.hb-btn.primary:active{background:var(--accent)}
+.share-root{position:fixed;inset:0;z-index:60;visibility:hidden;pointer-events:none}
+.share-root.on{visibility:visible;pointer-events:auto}
+.share-scrim{position:absolute;inset:0;background:rgba(20,16,8,.5);opacity:0;transition:opacity .2s ease}
+.share-root.on .share-scrim{opacity:1}
+.share-panel{
+  position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:600px;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;
+  background:var(--card);color:var(--ink);border-radius:26px 26px 0 0;box-shadow:0 -16px 50px rgba(20,16,8,.28);
+  padding:8px 20px calc(22px + env(safe-area-inset-bottom));
+  transform:translateY(28px);opacity:.4;transition:transform .24s cubic-bezier(.2,.8,.2,1),opacity .2s ease;
+}
+.share-root.on .share-panel{transform:none;opacity:1}
+.share-grip{width:38px;height:4px;border-radius:999px;background:var(--line);margin:8px auto 10px}
+.share-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.share-head>div{min-width:0}
+.share-kicker{margin:0 0 4px;font-family:var(--meta);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.share-head h2{margin:0;font-family:var(--head);font-weight:900;font-size:24px;letter-spacing:-.02em;line-height:1.2}
+.share-sub{margin:6px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.55}
+.share-close{flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.share-preview{margin:14px 0 0;padding:12px 14px;border-radius:16px;background:var(--paper-2);border:1px solid var(--line-2);display:flex;gap:12px;align-items:center}
+.share-preview canvas{width:52px;height:65px;border-radius:8px;border:1px solid var(--line);flex:none;background:#0b0910}
+.share-preview b{display:block;font-family:var(--head);font-weight:900;font-size:22px;line-height:1.1}
+.share-preview small{display:block;margin-top:3px;font-size:11.5px;color:var(--ink-2);line-height:1.45}
+.share-group{margin-top:16px}
+.share-group h3{margin:0 0 8px;font-family:var(--meta);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
+.share-btn{width:100%;min-height:58px;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 14px;border:1px solid var(--line-2);border-radius:16px;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:14px;font-weight:600;cursor:pointer;transition:transform .12s ease,background .15s ease}
+.share-btn+.share-btn{margin-top:8px}
+.share-btn:active{transform:scale(.985);background:var(--paper-2)}
+.share-btn .sb-ic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line-2)}
+.share-btn .sb-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.share-btn .sb-tx small{font-weight:400;font-size:11.5px;color:var(--ink-3)}
+.share-btn .sb-arrow{color:var(--ink-3)}
+.share-btn.primary-btn{background:var(--accent);border-color:var(--accent);color:#fff}
+.share-btn.primary-btn .sb-ic{background:rgba(255,255,255,.16);border-color:transparent;color:#fff}
+.share-btn.primary-btn small{color:rgba(255,255,255,.82)}
+.share-btn.primary-btn .sb-arrow{color:#fff}
+.share-save-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.share-save-row button{min-height:48px;min-width:44px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:13px;font-weight:600;cursor:pointer}
+.share-save-row button:active{background:var(--paper-2)}
+.copy-area{width:100%;min-height:220px;margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--text,var(--ink));font-family:var(--body);font-size:13px;line-height:1.6;resize:vertical;user-select:text;-webkit-user-select:text}
+.copy-actions{display:flex;gap:8px;margin-top:12px}
+.copy-actions button{flex:1;min-height:48px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:14px;font-weight:600;cursor:pointer}
+.copy-actions button.primary-btn{background:var(--accent);border-color:var(--accent);color:#fff}
+body.share-open{overflow:hidden}
+body.share-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
+@media (max-width:359px){
+  .hb-btn{font-size:11.5px}
+  .hb-btn .hb-en{display:none}
+  .stage-actions .btn{font-size:13.5px;padding:14px 10px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -286,6 +355,10 @@ h1 em{font-style:normal;color:var(--accent)}
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5v8m0 0 3-3m-3 3-3-3M2.5 11.5v1a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2v-1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         Save PNG
       </button>
+      <button class="btn accent" id="shareBtn" type="button">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 10.5V1.8m0 0L5 4.8m3-3 3 3M2.5 8.5v3.7a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2V8.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Share
+      </button>
       <button class="btn icon" id="shuffleStyleBtn" type="button" aria-label="Another style">
         <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2 5h3l8 8h3m0 0-2.2-2.2M16 13l-2.2 2.2M2 13h3l2-2m4-4 2-2h3m0 0-2.2-2.2M16 5l-2.2 2.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
@@ -324,6 +397,29 @@ h1 em{font-style:normal;color:var(--accent)}
     <p id="footDate">2026</p>
   </footer>
 </div>
+
+<div class="share-root" id="shareRoot" aria-hidden="true"></div>
+
+<nav class="handbar" id="handbar" aria-label="한 손 조작 바 · One-hand bar">
+  <div class="handbar-in">
+    <button type="button" class="hb-btn" data-hb="name" aria-label="이름 입력으로 이동">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>
+      <span>이름</span><span class="hb-en">Name</span>
+    </button>
+    <button type="button" class="hb-btn" data-hb="poster" aria-label="포스터로 이동">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M20 15.5l-4.5-4L6 19"/></svg>
+      <span>포스터</span><span class="hb-en">Poster</span>
+    </button>
+    <button type="button" class="hb-btn" data-hb="save" aria-label="포스터 PNG 저장">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19.5h14"/></svg>
+      <span>저장</span><span class="hb-en">Save</span>
+    </button>
+    <button type="button" class="hb-btn primary" data-hb="share" aria-label="공유하기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg>
+      <span>공유하기</span><span class="hb-en">Share</span>
+    </button>
+  </div>
+</nav>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1987,6 +2083,247 @@ var SHOP = {
     }
   }
 
+  /* ---------- Quick Share · files ---------- */
+  function currentStyleObj() {
+    for (var i = 0; i < STYLES.length; i++) if (STYLES[i].id === state.style) return STYLES[i];
+    return null;
+  }
+
+  function summaryText() {
+    var d = cardData();
+    var rs = romanSyllables(d.name.replace(/ /g, ""));
+    var syl = d.name.replace(/ /g, "").split("").map(function (ch, i) { return ch + " (" + (rs[i] || "") + ")"; }).join(" · ");
+    var st = currentStyleObj();
+    var lines = [];
+    lines.push("한글 이름 스튜디오 · My Korean Name");
+    lines.push("");
+    lines.push("Korean name: " + d.name);
+    lines.push("Romanization: " + d.roman);
+    lines.push("Syllables: " + syl);
+    lines.push("A word that suits you: " + d.word + (d.en ? " — " + d.en : ""));
+    if (d.phrase) lines.push("Phrase of the day: " + d.phrase.k + " (" + d.phrase.r + ") — " + d.phrase.e);
+    lines.push("Poster style: " + (st ? st.name + " · " + st.tag : d.style) + " · " + d.date);
+    lines.push("");
+    lines.push("Make yours: " + location.href.split("#")[0]);
+    return lines.join("\n");
+  }
+
+  function posterFileName() {
+    var nm = koreanName(state.name || SAMPLE);
+    return "korean-name-" + (nm.hangul || "hangul").replace(/ /g, "-") + "-" + state.style + ".png";
+  }
+
+  function textFileName() {
+    var nm = koreanName(state.name || SAMPLE);
+    return "korean-name-" + (nm.hangul || "hangul").replace(/ /g, "-") + ".txt";
+  }
+
+  function posterBlob() {
+    return new Promise(function (resolve) {
+      var canvas = el.canvas;
+      try {
+        if (canvas && canvas.toBlob) { canvas.toBlob(function (b) { resolve(b || null); }, "image/png"); return; }
+      } catch (e) {}
+      resolve(null);
+    });
+  }
+
+  function buildPosterFile() {
+    return posterBlob().then(function (blob) {
+      if (!blob) return null;
+      return { name: posterFileName(), blob: blob, type: "image/png" };
+    });
+  }
+
+  function buildTextFile() {
+    return { name: textFileName(), blob: new Blob([summaryText()], { type: "text/plain;charset=utf-8" }), type: "text/plain" };
+  }
+
+  function downloadBlob(blob, name) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      if (a.parentNode) a.parentNode.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 1500);
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand("copy");
+      ta.remove();
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { resolve(true); }).catch(function () { resolve(legacyCopy(text)); });
+          return;
+        }
+      } catch (e) {}
+      resolve(legacyCopy(text));
+    });
+  }
+
+  async function shareTextOnly() {
+    var text = summaryText();
+    var title = "My Korean name — " + cardData().name;
+    if (navigator.share) {
+      try { await navigator.share({ title: title, text: text }); toast("공유 시트로 보냈어요."); return "shared"; }
+      catch (e) { if (e && e.name === "AbortError") { toast("공유를 취소했어요."); return "aborted"; } }
+    }
+    var ok = await copyText(text);
+    if (ok) { toast("공유 시트를 쓸 수 없어 이름 설명을 복사했어요."); return "copied"; }
+    openCopyFallback(text);
+    return "failed";
+  }
+
+  function openCopyFallback(text) {
+    var root = el.shareRoot;
+    if (!root) return;
+    root.innerHTML =
+      '<div class="share-scrim" data-share-close></div>' +
+      '<article class="share-panel" role="dialog" aria-modal="true" aria-label="텍스트 복사">' +
+        '<div class="share-grip" aria-hidden="true"></div>' +
+        '<div class="share-head"><div>' +
+          '<p class="share-kicker">Copy text</p>' +
+          '<h2>복사할 텍스트</h2>' +
+          '<p class="share-sub">이 화면에서는 자동 복사가 막혀 있어요. 아래 글을 길게 눌러 전체 선택 → 복사한 뒤 카톡·메모에 붙여넣어 주세요.</p>' +
+        '</div><button type="button" class="share-close" data-share-close aria-label="닫기">' + shareIcon('close') + '</button></div>' +
+        '<textarea class="copy-area" id="copyArea" readonly rows="10" aria-label="복사할 요약 텍스트">' + escHtml(text) + '</textarea>' +
+        '<div class="copy-actions">' +
+          '<button type="button" data-share-back>뒤로</button>' +
+          '<button type="button" class="primary-btn" data-share-close>닫기</button>' +
+        '</div>' +
+      '</article>';
+    root.classList.add('on');
+    root.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('share-open');
+    var ta = root.querySelector('#copyArea');
+    if (ta) setTimeout(function () { try { ta.focus({ preventScroll: true }); ta.select(); } catch (e) {} }, 60);
+  }
+
+  function escHtml(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; });
+  }
+
+  async function shareFile(file, title, text) {
+    if (!file) return "failed";
+    if (navigator.share && navigator.canShare) {
+      try {
+        var f = new File([file.blob], file.name, { type: file.type || file.blob.type });
+        if (navigator.canShare({ files: [f] })) {
+          await navigator.share({ title: title, text: text, files: [f] });
+          toast(file.name + " 파일을 공유 시트로 보냈어요.");
+          return "shared";
+        }
+      } catch (e) {
+        if (e && e.name === "AbortError") { toast("공유를 취소했어요."); return "aborted"; }
+      }
+    }
+    downloadBlob(file.blob, file.name);
+    if (file.type === "image/png") {
+      var ok = await copyText(text);
+      toast(ok ? "공유 시트를 쓸 수 없어 포스터를 저장하고 이름 설명을 복사했어요." : "공유 시트를 쓸 수 없어 포스터를 저장했어요.");
+    } else {
+      toast("공유 시트를 쓸 수 없어 " + file.name + " 파일로 저장했어요.");
+    }
+    return "downloaded";
+  }
+
+  async function handleShare(kind) {
+    var d = cardData();
+    var title = "My Korean name — " + d.name;
+    var text = summaryText();
+    if (kind === "text") return shareTextOnly();
+    if (kind === "copy") { var ok = await copyText(text); if (ok) { toast("이름 설명을 복사했어요."); return "copied"; } openCopyFallback(text); return "failed"; }
+    if (kind === "copy-link") { var ok2 = await copyText(location.href.split("#")[0]); if (ok2) { toast("링크를 복사했어요."); return "copied"; } openCopyFallback(location.href.split("#")[0]); return "failed"; }
+    if (kind === "save-txt") { downloadBlob(buildTextFile().blob, textFileName()); toast(textFileName() + " 파일로 저장했어요."); return "downloaded"; }
+    var pf = await buildPosterFile();
+    if (!pf) { toast("포스터 이미지를 만들지 못했습니다."); return "failed"; }
+    if (kind === "save-png") { downloadBlob(pf.blob, pf.name); toast("포스터를 저장했어요 — " + pf.name); return "downloaded"; }
+    if (kind === "poster") return shareFile(pf, title, text);
+    if (kind === "txt") return shareFile(buildTextFile(), title, text);
+    return "noop";
+  }
+
+  function shareIcon(name) {
+    var paths = {
+      share: '<path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/>',
+      msg: '<path d="M4 5h16v11H9l-5 4V5z"/>',
+      file: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>',
+      image: '<rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M20 15.5l-4.5-4L6 19"/>',
+      copy: '<rect x="8" y="8" width="11" height="12" rx="2"/><path d="M5 16V6a2 2 0 0 1 2-2h9"/>',
+      link: '<path d="M10.5 13.5a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M13.5 10.5a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+      close: '<path d="M6 6l12 12M18 6L6 18"/>'
+    };
+    return '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths[name] + '</svg>';
+  }
+
+  function shareBtn(kind, ic, label, sub, primary) {
+    return '<button type="button" class="share-btn' + (primary ? ' primary-btn' : '') + '" data-share-do="' + kind + '">' +
+      '<span class="sb-ic">' + shareIcon(ic) + '</span>' +
+      '<span class="sb-tx">' + label + '<small>' + sub + '</small></span>' +
+      '<span class="sb-arrow" aria-hidden="true">›</span></button>';
+  }
+
+  function openShareSheet() {
+    var root = el.shareRoot;
+    if (!root) return;
+    var d = cardData();
+    var st = currentStyleObj();
+    root.innerHTML =
+      '<div class="share-scrim" data-share-close></div>' +
+      '<article class="share-panel" role="dialog" aria-modal="true" aria-label="공유하기">' +
+        '<div class="share-grip" aria-hidden="true"></div>' +
+        '<div class="share-head"><div>' +
+          '<p class="share-kicker">Quick Share</p>' +
+          '<h2>공유하기 · Share</h2>' +
+          '<p class="share-sub">포스터와 이름 설명을 퀵쉐어·카톡·노트북으로 보내거나 파일로 저장합니다.</p>' +
+        '</div><button type="button" class="share-close" data-share-close aria-label="닫기">' + shareIcon('close') + '</button></div>' +
+        '<div class="share-preview">' +
+          '<canvas id="sharePreview" width="432" height="540" aria-hidden="true"></canvas>' +
+          '<div><b>' + d.name + '</b><small>' + d.roman + ' · ' + d.word + (d.en ? ' — ' + d.en : '') + '<br>' + (st ? st.name : d.style) + ' · 1080 × 1350</small></div>' +
+        '</div>' +
+        '<div class="share-group"><h3>퀵쉐어 · Share sheet</h3>' +
+          shareBtn('poster', 'image', '포스터 PNG 보내기', '이미지 + 이름 설명 · 퀵쉐어 · 카톡 · 노트북', true) +
+          shareBtn('text', 'msg', '이름 설명 텍스트 보내기', '텍스트만 바로 공유') +
+          shareBtn('txt', 'file', '텍스트 파일(.txt) 보내기', '이름·발음·뜻 요약 파일') +
+        '</div>' +
+        '<div class="share-group"><h3>저장 · 복사</h3>' +
+          '<div class="share-save-row">' +
+            '<button type="button" data-share-do="save-png">PNG 저장</button>' +
+            '<button type="button" data-share-do="save-txt">TXT 저장</button>' +
+            '<button type="button" data-share-do="copy">요약 복사</button>' +
+          '</div>' +
+          '<button type="button" class="share-btn" style="margin-top:8px" data-share-do="copy-link"><span class="sb-ic">' + shareIcon('link') + '</span><span class="sb-tx">링크 복사<small>친구에게 이 스튜디오 주소 보내기</small></span><span class="sb-arrow" aria-hidden="true">›</span></button>' +
+        '</div>' +
+      '</article>';
+    var pv = root.querySelector('#sharePreview');
+    if (pv) { try { drawPoster(pv, state.style, cardData()); } catch (e) {} }
+    root.classList.add('on');
+    root.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('share-open');
+  }
+
+  function closeShareSheet() {
+    var root = el.shareRoot;
+    if (!root) return;
+    root.classList.remove('on');
+    root.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('share-open');
+  }
+
   /* ---------- events ---------- */
   function wire() {
     el.nameInput.addEventListener("input", function () {
@@ -2045,6 +2382,33 @@ var SHOP = {
 
     el.downloadBtn.addEventListener("click", download);
 
+    if (el.shareBtn) el.shareBtn.addEventListener("click", openShareSheet);
+    if (el.shareRoot) el.shareRoot.addEventListener("click", function (e) {
+      if (e.target.closest("[data-share-close]")) { closeShareSheet(); return; }
+      if (e.target.closest("[data-share-back]")) { openShareSheet(); return; }
+      var b = e.target.closest("[data-share-do]");
+      if (b) handleShare(b.getAttribute("data-share-do"));
+    });
+    if (el.handbar) el.handbar.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-hb]");
+      if (!b) return;
+      var hb = b.getAttribute("data-hb");
+      if (hb === "name") {
+        var sec = $("step-name");
+        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        try { el.nameInput.focus({ preventScroll: true }); } catch (err) { el.nameInput.focus(); }
+      } else if (hb === "poster") {
+        if (el.stage) el.stage.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else if (hb === "save") {
+        download();
+      } else if (hb === "share") {
+        openShareSheet();
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && el.shareRoot && el.shareRoot.classList.contains("on")) closeShareSheet();
+    });
+
     el.phraseNext.addEventListener("click", function () {
       var pi = phraseIndex();
       state.phrase = (pi + 1) % PHRASES.length;
@@ -2095,6 +2459,9 @@ var SHOP = {
     el.stage = $("stage");
     el.stageMeta = $("stageMeta");
     el.downloadBtn = $("downloadBtn");
+    el.shareBtn = $("shareBtn");
+    el.shareRoot = $("shareRoot");
+    el.handbar = $("handbar");
     el.shuffleStyleBtn = $("shuffleStyleBtn");
     el.phraseHangul = $("phraseHangul");
     el.phraseRoman = $("phraseRoman");
@@ -2119,7 +2486,9 @@ var SHOP = {
     });
 
     wire();
-    window.__hs = { state: state, cardData: cardData, drawPoster: drawPoster, koreanName: koreanName };
+    window.__hs = { state: state, cardData: cardData, drawPoster: drawPoster, koreanName: koreanName,
+      summaryText: summaryText, openShareSheet: openShareSheet, closeShareSheet: closeShareSheet,
+      handleShare: handleShare, buildPosterFile: buildPosterFile, buildTextFile: buildTextFile };
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
