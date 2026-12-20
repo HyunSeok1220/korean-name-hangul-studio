@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diary Apps Guide · 다이어리 앱 8선 · 日記アプリ8選</title>
+  <meta name="description" content="An editorial comparison of 8 diary apps — choose your language: 한국어 · English · 日本語.">
+  <meta name="color-scheme" content="light">
+  <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+  <a class="skip" href="#langs">Skip to languages</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <span class="mast-left">DIARY GUIDE</span>
+      <span class="mast-right">2026.12.20</span>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">EDITORIAL COMPARISON · DEC 2026</p>
+          <h1>
+            <span class="line">Eight diary apps,</span>
+            <span class="line"><span class="accent">compared</span> side by side.</span>
+          </h1>
+          <div class="rule-terra" aria-hidden="true"></div>
+          <p class="lead">Daylio, My Diary, DailyBean, Diaro, Day One, Diarly, MOODA and Across — official stores and websites checked on December 20, 2026. Free tiers, paid prices, PC &amp; web, ads, backup and export, in one place. No affiliate links, no ads.</p>
+          <p class="hero-foot" id="detect-note">Choose your language below.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sheet sheet-back"></div>
+          <div class="sheet sheet-front">
+            <div class="sheet-top"><span>2026. 12. 20.</span><span>SUN</span></div>
+            <div class="sheet-mood">
+              <span class="mood-dot"></span><span class="mood-dot"></span><span class="mood-dot is-on"></span><span class="mood-dot"></span><span class="mood-dot"></span>
+              <em>TODAY'S MOOD</em>
+            </div>
+            <p class="sheet-quote">Not every day<br>needs a paragraph.</p>
+            <div class="sheet-lines"><span></span><span></span><span></span></div>
+            <div class="sheet-foot"><span>FIG. 1</span><span>8 APPS · 2026</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="langs" aria-labelledby="langs-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">CHOOSE A LANGUAGE</p>
+          <h2 id="langs-title">언어를 선택하세요 · Choose your language · 言語を選んでください</h2>
+          <p>Each edition carries the same verified data, design and editorial notes in its own language.</p>
+        </div>
+        <div class="lang-grid">
+          <a class="lang-card" href="ko/" data-lang="ko" hreflang="ko" lang="ko">
+            <span class="lang-code">KO</span>
+            <span class="lang-name">한국어</span>
+            <span class="lang-desc">다이어리 앱 8선, 한글로 꼼꼼히 비교 — 무료 범위·유료 가격·PC·웹·광고·백업·내보내기.</span>
+            <span class="lang-go">가이드 열기 →</span>
+          </a>
+          <a class="lang-card" href="en/" data-lang="en" hreflang="en" lang="en">
+            <span class="lang-code">EN</span>
+            <span class="lang-name">English</span>
+            <span class="lang-desc">8 diary apps compared — free tiers, paid plans, PC &amp; web, ads, backup, sync and export.</span>
+            <span class="lang-go">Open the guide →</span>
+          </a>
+          <a class="lang-card" href="ja/" data-lang="ja" hreflang="ja" lang="ja">
+            <span class="lang-code">JA</span>
+            <span class="lang-name">日本語</span>
+            <span class="lang-desc">日記アプリ8選をひと目で比較 — 無料範囲・有料価格・PC/Web・広告・バックアップ・エクスポート。</span>
+            <span class="lang-go">ガイドを開く →</span>
+          </a>
+        </div>
+        <p class="landing-note" id="redirect-note" hidden></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span class="footer-mark">Diary Apps Guide · 2026.12.20</span>
+      <p>Checked December 20, 2026 · No affiliate links or ads · Prices and policies may change.</p>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    var SUPPORTED = ["ko", "en", "ja"];
+    var URLS = { ko: "ko/", en: "en/", ja: "ja/" };
+    var params = new URLSearchParams(window.location.search);
+    var pref = (params.get("lang") || "").toLowerCase();
+    var nav = (pref || navigator.language || navigator.userLanguage || "en").toLowerCase();
+    var lang = SUPPORTED.indexOf(nav.split("-")[0]) !== -1 ? nav.split("-")[0] : "en";
+    var cards = document.querySelectorAll(".lang-card");
+    for (var i = 0; i < cards.length; i++) {
+      if (cards[i].getAttribute("data-lang") === lang) { cards[i].classList.add("is-detected"); }
+    }
+    var note = document.getElementById("detect-note");
+    var rnote = document.getElementById("redirect-note");
+    note.textContent = "Detected language: " + lang.toUpperCase() + ". Opening the " + lang.toUpperCase() + " edition…";
+    rnote.hidden = false;
+    rnote.innerHTML = "Taking you to the <strong>" + lang.toUpperCase() + "</strong> guide in a moment. <a href='?stay=1'>Stay on this page</a>";
+    if (params.get("stay") === "1") {
+      note.textContent = "Detected language: " + lang.toUpperCase() + " — choose any edition below.";
+      rnote.hidden = true;
+      return;
+    }
+    var href = URLS[lang];
+    var timer = window.setTimeout(function () { window.location.replace(href); }, 1200);
+    var stay = rnote.querySelector("a");
+    if (stay) {
+      stay.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        window.clearTimeout(timer);
+        window.history.replaceState(null, "", "?stay=1");
+        rnote.hidden = true;
+        note.textContent = "Detected language: " + lang.toUpperCase() + " — choose any edition below.";
+      });
+    }
+  })();
+  </script>
+</body>
+</html>

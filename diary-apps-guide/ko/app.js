@@ -1,0 +1,550 @@
+/* 다이어리 앱 8선 비교 가이드 — 인터랙션 (v3, ko/en/ja 공용)
+   데이터: apps-data.js (data/apps-data.json에서 생성) · 외부 라이브러리 없음
+   로케일: <html data-locale="ko|en|ja"> */
+(function () {
+  "use strict";
+
+  var DATA = window.DIARY_APPS_DATA;
+  if (!DATA) { return; }
+
+  var LOCALE = document.documentElement.getAttribute("data-locale") || DATA.meta.defaultLocale;
+  var L = DATA.i18n[LOCALE] || DATA.i18n[DATA.meta.defaultLocale];
+  var APPS = DATA.apps.slice().sort(function (a, b) { return a.order - b.order; });
+
+  function t(app, key) { return app.i18n[LOCALE][key]; }
+  function appName(app) { return app.i18n[LOCALE].name || app.name; }
+  function filterLabel(f) { return (f.labels && (f.labels[LOCALE] || f.labels.ko)) || f.label; }
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        if (k === "className") { node.className = attrs[k]; }
+        else if (k === "text") { node.textContent = attrs[k]; }
+        else if (attrs[k] !== null && attrs[k] !== undefined) { node.setAttribute(k, attrs[k]); }
+      });
+    }
+    (children || []).forEach(function (c) {
+      if (c === null || c === undefined) { return; }
+      node.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+    });
+    return node;
+  }
+  function clear(node) { while (node.firstChild) { node.removeChild(node.firstChild); } }
+  function setText(id, text) { var n = document.getElementById(id); if (n) { n.textContent = text; } }
+
+  /* ---------------- 정적 텍스트 현지화 ---------------- */
+  document.documentElement.lang = LOCALE;
+  document.title = L.siteTitle + " · 2026.12";
+  setText("mast-left", L.mastheadLeft);
+  setText("mast-right", L.mastheadRight);
+  setText("hero-eyebrow", L.heroEyebrow);
+
+  var heroTitle = document.getElementById("hero-title");
+  clear(heroTitle);
+  heroTitle.appendChild(el("span", { className: "line", text: L.heroTitleLine1 }));
+  heroTitle.appendChild(el("span", { className: "line" }, [
+    el("span", { className: "accent", text: L.heroTitleAccent }),
+    document.createTextNode(L.heroTitleRest || "")
+  ]));
+  setText("hero-sub", L.heroSub);
+  setText("hero-art-mood", L.sections.heroArtMood);
+  setText("hero-art-foot-l", L.sections.heroArtFootLeft);
+  setText("hero-art-foot-r", L.sections.heroArtFootRight);
+
+  var quoteNode = document.getElementById("hero-art-quote");
+  if (quoteNode) {
+    clear(quoteNode);
+    L.sections.heroArtQuote.split("\n").forEach(function (line, i, arr) {
+      quoteNode.appendChild(document.createTextNode(line));
+      if (i < arr.length - 1) { quoteNode.appendChild(el("br")); }
+    });
+  }
+
+  var stats = document.getElementById("hero-stats");
+  clear(stats);
+  L.stats.forEach(function (s) {
+    stats.appendChild(el("div", null, [
+      el("dt", { text: s.num }),
+      el("dd", { text: s.label })
+    ]));
+  });
+
+  setText("question-index-title", L.sections.heroIndexTitle);
+  var qList = document.getElementById("question-list");
+  if (qList) {
+    clear(qList);
+    L.questionIndex.forEach(function (item) {
+      qList.appendChild(el("li", null, [
+        el("span", { className: "q-num", text: item.num, "aria-hidden": "true" }),
+        el("a", { href: "#faq", text: item.text })
+      ]));
+    });
+  }
+
+  setText("quiz-eyebrow", L.sections.quizEyebrow);
+  setText("quiz-title", L.sections.quizTitle);
+  setText("quiz-desc", L.sections.quizDesc);
+  setText("matrix-eyebrow", L.sections.matrixEyebrow);
+  setText("matrix-title", L.sections.matrixTitle);
+  setText("matrix-desc", L.sections.matrixDesc);
+  setText("cards-eyebrow", L.sections.cardsEyebrow);
+  setText("cards-title", L.sections.cardsTitle);
+  setText("cards-desc", L.sections.cardsDesc);
+  setText("faq-eyebrow", L.sections.faqEyebrow);
+  setText("faq-title", L.sections.faqTitle);
+  setText("faq-desc", L.sections.faqDesc);
+  setText("notes-eyebrow", L.sections.notesEyebrow);
+  setText("notes-title", L.sections.notesTitle);
+  setText("notes-body", L.sections.notesBody);
+  setText("sources-title", L.sections.sourcesTitle);
+  setText("footer-note", L.sections.footerNote);
+
+  /* ---------------- 필터 ---------------- */
+  var state = { device: "all", style: "all", feature: [] };
+  var filterBar = document.getElementById("filter-bar");
+  var countEl = document.getElementById("filter-count");
+  var resetEl = document.getElementById("filter-reset");
+
+  var chipRefs = { device: {}, style: {}, feature: {} };
+
+  function hasPcWeb(app) {
+    return app.platforms.indexOf("mac") !== -1 ||
+      app.platforms.indexOf("windows") !== -1 ||
+      app.platforms.indexOf("web") !== -1;
+  }
+
+  function passes(app) {
+    var deviceOk = state.device === "all" ||
+      (state.device === "pcweb" ? hasPcWeb(app) : app.platforms.indexOf(state.device) !== -1);
+    var styleOk = state.style === "all" || app.styles.indexOf(state.style) !== -1;
+    var featureOk = state.feature.every(function (fid) {
+      return !!(app.flags && app.flags[fid]);
+    });
+    return deviceOk && styleOk && featureOk;
+  }
+
+  function buildFilters() {
+    ["device", "style", "feature"].forEach(function (group) {
+      var row = filterBar.querySelector('.filter-row[data-group="' + group + '"]');
+      var label = row.querySelector(".filter-label");
+      label.textContent = L.filterLabels[group];
+      row.setAttribute("aria-label", L.filterLabels[group]);
+      DATA.filters[group].forEach(function (f) {
+        var pressed = group === "feature" ? state.feature.indexOf(f.id) !== -1 : state[group] === f.id;
+        var btn = el("button", {
+          type: "button",
+          className: "chip",
+          "data-group": group,
+          "data-id": f.id,
+          "aria-pressed": String(pressed),
+          text: filterLabel(f)
+        });
+        btn.addEventListener("click", function () {
+          if (group === "feature") {
+            var i = state.feature.indexOf(f.id);
+            if (i === -1) { state.feature.push(f.id); } else { state.feature.splice(i, 1); }
+          } else {
+            state[group] = f.id;
+          }
+          applyFilters();
+        });
+        chipRefs[group][f.id] = btn;
+        row.appendChild(btn);
+      });
+    });
+    resetEl.addEventListener("click", function () {
+      state.device = "all";
+      state.style = "all";
+      state.feature = [];
+      applyFilters();
+    });
+  }
+
+  function isFilterDefault() {
+    return state.device === "all" && state.style === "all" && state.feature.length === 0;
+  }
+
+  function applyFilters() {
+    Object.keys(chipRefs).forEach(function (group) {
+      Object.keys(chipRefs[group]).forEach(function (id) {
+        var pressed = group === "feature" ? state.feature.indexOf(id) !== -1 : state[group] === id;
+        chipRefs[group][id].setAttribute("aria-pressed", String(pressed));
+      });
+    });
+
+    var shown = 0;
+    APPS.forEach(function (app) {
+      var ok = passes(app);
+      if (ok) { shown += 1; }
+      var card = document.querySelector('.app-card[data-id="' + app.id + '"]');
+      if (card) { card.hidden = !ok; }
+      var row = document.querySelector('#matrix-body tr[data-id="' + app.id + '"]');
+      if (row) { row.hidden = !ok; }
+    });
+
+    var emptyRow = document.querySelector("#matrix-body .matrix-empty-row");
+    if (emptyRow) { emptyRow.hidden = shown !== 0; }
+    var gridEmpty = document.getElementById("cards-empty");
+    if (gridEmpty) { gridEmpty.hidden = shown !== 0; }
+
+    countEl.textContent = L.filterLabels.resultCount
+      .replace("{shown}", String(shown))
+      .replace("{total}", String(APPS.length));
+    resetEl.hidden = isFilterDefault();
+  }
+
+  /* ---------------- 비교표 ---------------- */
+  function styleLabels(app) {
+    return app.styles.map(function (sid) {
+      var f = DATA.filters.style.filter(function (x) { return x.id === sid; })[0];
+      return f ? filterLabel(f) : sid;
+    }).join(" · ");
+  }
+
+  function buildMatrix() {
+    var body = document.getElementById("matrix-body");
+    clear(body);
+    APPS.forEach(function (app) {
+      var ko = app.i18n[LOCALE];
+      var q = ko.quick;
+      var nameCell = el("th", { scope: "row" }, [
+        el("a", { className: "m-name", href: "#card-" + app.id, text: appName(app) }),
+        el("span", { className: "m-maker", text: app.maker })
+      ]);
+      if (app.status === "changed") {
+        nameCell.appendChild(el("span", { className: "m-status", text: L.badges.changed }));
+      }
+      var adsCell = el("td", { className: q.adsShort === L.tokens.none ? "v-yes" : "v-muted", text: q.adsShort });
+      var tr = el("tr", { "data-id": app.id }, [
+        nameCell,
+        el("td", { text: ko.matrix.platformShort }),
+        adsCell,
+        el("td", { text: q.syncShort }),
+        el("td", { className: q.export === L.tokens.unknown ? "v-muted" : "", text: q.export }),
+        el("td", { text: ko.matrix.freeShort }),
+        el("td", { text: ko.matrix.paidShort }),
+        el("td", { className: "m-kor", text: ko.matrix.koreanShort })
+      ]);
+      tr.setAttribute("data-style", styleLabels(app));
+      body.appendChild(tr);
+    });
+    var emptyRow = el("tr", { className: "matrix-empty-row", hidden: "" }, [
+      el("td", { colspan: "8", className: "matrix-empty", text: L.filterLabels.empty })
+    ]);
+    body.appendChild(emptyRow);
+  }
+
+  /* ---------------- 상세 카드 ---------------- */
+  function linkLabel(kind) { return L.card[kind] || kind; }
+  function linkOrder(links) {
+    return ["official", "ios", "android", "web"].filter(function (k) { return !!links[k]; });
+  }
+
+  function quickFact(label, value, tone) {
+    return el("div", null, [
+      el("dt", { text: label }),
+      el("dd", { className: tone || "", text: value })
+    ]);
+  }
+
+  function buildCards() {
+    var grid = document.getElementById("app-grid");
+    clear(grid);
+
+    APPS.forEach(function (app) {
+      var ko = app.i18n[LOCALE];
+      var q = ko.quick;
+      var card = el("article", {
+        className: "app-card",
+        id: "card-" + app.id,
+        "data-id": app.id,
+        "aria-labelledby": "card-title-" + app.id
+      });
+
+      var statusText = app.status === "changed" ? L.card.statusChanged : L.card.statusOk;
+      card.appendChild(el("div", { className: "card-top" }, [
+        el("span", { className: "card-num", text: ("0" + app.order).slice(-2), "aria-hidden": "true" }),
+        el("span", {
+          className: "card-status" + (app.status === "changed" ? " is-changed" : ""),
+          text: statusText
+        })
+      ]));
+
+      card.appendChild(el("p", { className: "card-maker", text: app.maker }));
+      card.appendChild(el("h3", { id: "card-title-" + app.id, text: appName(app) }));
+      card.appendChild(el("p", { className: "card-tagline", text: ko.tagline }));
+      card.appendChild(el("p", { className: "card-summary", text: ko.summary }));
+
+      var quick = el("dl", { className: "quick-facts", "aria-label": L.card.quick });
+      quick.appendChild(quickFact(L.card.quickAds, q.ads, q.adsShort === L.tokens.none ? "is-good" : ""));
+      quick.appendChild(quickFact(L.card.quickPc, q.pcwebShort, q.pcwebShort === L.tokens.none ? "is-warn" : ""));
+      quick.appendChild(quickFact(L.card.quickSync, q.sync, ""));
+      quick.appendChild(quickFact(L.card.quickExport, q.export, q.export === L.tokens.unknown ? "is-warn" : ""));
+      card.appendChild(quick);
+
+      var meta = el("dl", { className: "card-meta" });
+      [
+        [L.card.platform, ko.platform],
+        [L.card.korean, ko.korean],
+        [L.card.free, ko.free],
+        [L.card.paid, ko.paid]
+      ].forEach(function (row) {
+        meta.appendChild(el("div", null, [
+          el("dt", { text: row[0] }),
+          el("dd", { text: row[1] })
+        ]));
+      });
+      card.appendChild(meta);
+
+      var lists = el("div", { className: "card-lists" });
+      var proWrap = el("div", null, [el("p", { className: "card-list-label is-pro", text: L.card.pros })]);
+      var proList = el("ul", { className: "card-list is-pro" });
+      ko.pros.forEach(function (item) { proList.appendChild(el("li", { text: item })); });
+      proWrap.appendChild(proList);
+
+      var conWrap = el("div", null, [el("p", { className: "card-list-label is-con", text: L.card.cons })]);
+      var conList = el("ul", { className: "card-list is-con" });
+      ko.cons.forEach(function (item) { conList.appendChild(el("li", { text: item })); });
+      conWrap.appendChild(conList);
+
+      lists.appendChild(proWrap);
+      lists.appendChild(conWrap);
+      card.appendChild(lists);
+
+      card.appendChild(el("div", { className: "card-changes" }, [
+        el("span", { className: "label", text: L.card.changes }),
+        el("p", { text: ko.changes })
+      ]));
+
+      card.appendChild(el("p", { className: "card-bestfor" }, [
+        el("strong", { text: L.card.bestFor + " · " }),
+        document.createTextNode(ko.bestFor)
+      ]));
+
+      var links = el("div", { className: "card-links" });
+      linkOrder(app.links).forEach(function (kind, idx) {
+        var a = el("a", {
+          className: "btn" + (idx === 0 ? " btn-primary" : ""),
+          href: app.links[kind],
+          target: "_blank",
+          rel: "noopener noreferrer",
+          "data-kind": kind,
+          text: linkLabel(kind) + " ↗"
+        });
+        a.setAttribute("aria-label", appName(app) + " — " + linkLabel(kind) + " (" + L.card.newWindow + ")");
+        links.appendChild(a);
+      });
+      if (app.id === "across") {
+        var alt = el("a", {
+          className: "btn btn-terra",
+          href: "https://apps.apple.com/us/app/daymore-modern-diary/id1457149632",
+          target: "_blank",
+          rel: "noopener noreferrer",
+          text: L.card.daymoreAlt
+        });
+        alt.setAttribute("aria-label", L.card.daymoreAlt.replace(" ↗", "") + " — " + linkLabel("ios") + " (" + L.card.newWindow + ")");
+        links.appendChild(alt);
+      }
+      card.appendChild(links);
+
+      grid.appendChild(card);
+    });
+
+    grid.appendChild(el("p", { className: "noscript", id: "cards-empty", hidden: "", text: L.filterLabels.empty }));
+  }
+
+  /* ---------------- FAQ ---------------- */
+  function buildFaq() {
+    var list = document.getElementById("faq-list");
+    if (!list) { return; }
+    clear(list);
+    L.faq.forEach(function (item, i) {
+      var d = el("details", { className: "faq-item" }, [
+        el("summary", null, [
+          el("span", { className: "faq-num", text: ("0" + (i + 1)).slice(-2), "aria-hidden": "true" }),
+          el("span", { text: item.q }),
+          el("span", { className: "faq-mark", text: "+", "aria-hidden": "true" })
+        ]),
+        el("p", { className: "faq-a", text: item.a })
+      ]);
+      if (i === 0) { d.setAttribute("open", ""); }
+      list.appendChild(d);
+    });
+  }
+
+  /* ---------------- 출처 목록 ---------------- */
+  function buildSources() {
+    var list = document.getElementById("sources-list");
+    clear(list);
+    APPS.forEach(function (app) {
+      var flat = [];
+      linkOrder(app.links).forEach(function (kind, i) {
+        if (i > 0) { flat.push(document.createTextNode(" · ")); }
+        flat.push(el("a", { href: app.links[kind], target: "_blank", rel: "noopener noreferrer", text: linkLabel(kind) }));
+      });
+      list.appendChild(el("li", null, [
+        el("span", { className: "src-name", text: appName(app) }),
+        el("span", null, flat)
+      ]));
+    });
+  }
+
+  /* ---------------- 1분 취향 진단 ---------------- */
+  var QUIZ = L.quiz;
+  var quizPanel = document.getElementById("quiz-panel");
+  var quizState = { step: 0, answers: {} };
+  var QUIZ_IDS = ["style", "device", "budget"];
+  var SCORE_KEYS = { style: "q1", device: "q2", budget: "q3" };
+
+  function quizCandidates() {
+    return APPS.filter(function (app) { return app.id !== "across" && t(app, "quizPitch"); });
+  }
+
+  function optionLabel(qid, oid) {
+    var q = QUIZ.questions.filter(function (x) { return x.id === qid; })[0];
+    var o = q ? q.options.filter(function (x) { return x.id === oid; })[0] : null;
+    return o ? o.label : oid;
+  }
+
+  function pickRecommendations() {
+    var scored = quizCandidates().map(function (app) {
+      var score = 0;
+      QUIZ_IDS.forEach(function (qid) {
+        var table = QUIZ.scores[SCORE_KEYS[qid]] || {};
+        var byOption = table[quizState.answers[qid]] || {};
+        score += (byOption[app.id] || 0);
+      });
+      return { app: app, score: score };
+    });
+    scored.sort(function (a, b) {
+      if (b.score !== a.score) { return b.score - a.score; }
+      return QUIZ.tieBreak.indexOf(a.app.id) - QUIZ.tieBreak.indexOf(b.app.id);
+    });
+    return scored;
+  }
+
+  function renderQuizQuestion() {
+    quizPanel.className = "quiz-panel";
+    clear(quizPanel);
+    var q = QUIZ.questions[quizState.step];
+
+    quizPanel.appendChild(el("div", { className: "quiz-top" }, [
+      el("span", {
+        className: "quiz-progress-label",
+        text: QUIZ.progress.replace("{current}", String(quizState.step + 1)).replace("{total}", String(QUIZ.questions.length))
+      }),
+      el("button", { type: "button", className: "quiz-restart", text: QUIZ.restart, "data-action": "restart" })
+    ]));
+    var track = el("div", { className: "quiz-track", "aria-hidden": "true" }, [el("span")]);
+    track.firstChild.style.width = Math.round((quizState.step / QUIZ.questions.length) * 100) + "%";
+    quizPanel.appendChild(track);
+
+    var title = el("h3", { className: "quiz-question serif", id: "quiz-question-title", tabindex: "-1", text: q.title });
+    quizPanel.appendChild(title);
+
+    var opts = el("div", { className: "quiz-options", role: "group", "aria-labelledby": "quiz-question-title" });
+    q.options.forEach(function (opt, i) {
+      opts.appendChild(el("button", { type: "button", className: "quiz-option", "data-q": q.id, "data-o": opt.id }, [
+        el("span", { className: "key", text: String.fromCharCode(65 + i), "aria-hidden": "true" }),
+        el("span", { text: opt.label })
+      ]));
+    });
+    quizPanel.appendChild(opts);
+    quizPanel.appendChild(el("p", { className: "quiz-note", text: QUIZ.note }));
+
+    title.focus({ preventScroll: true });
+  }
+
+  function renderQuizResult() {
+    var ranked = pickRecommendations();
+    var top = ranked[0];
+    var runner = ranked[1];
+    var topKo = top.app.i18n[LOCALE];
+    quizPanel.className = "quiz-panel is-result";
+    clear(quizPanel);
+
+    var conditions = QUIZ_IDS.map(function (qid) { return optionLabel(qid, quizState.answers[qid]); }).join(" · ");
+
+    quizPanel.appendChild(el("div", { className: "quiz-result" }, [
+      el("p", { className: "eyebrow", text: QUIZ.resultEyebrow }),
+      el("h3", { className: "quiz-result-name serif", id: "quiz-result-name", tabindex: "-1", text: appName(top.app) }),
+      el("p", { className: "quiz-result-tag", text: topKo.tagline }),
+      el("p", { className: "quiz-result-pitch", text: topKo.quizPitch }),
+      el("p", { className: "quiz-result-conditions", text: QUIZ.resultReason.replace("{conditions}", conditions) }),
+      el("div", { className: "quiz-result-actions" }, [
+        el("button", { type: "button", className: "btn btn-primary", "data-action": "view-card", "data-id": top.app.id, text: QUIZ.viewCard + " ↓" }),
+        el("button", { type: "button", className: "btn", "data-action": "restart", text: QUIZ.again })
+      ]),
+      el("p", { className: "quiz-runner" }, [
+        document.createTextNode(QUIZ.runnerUp + ": "),
+        el("strong", { text: appName(runner.app) }),
+        document.createTextNode(" — " + t(runner.app, "tagline"))
+      ]),
+      el("p", { className: "quiz-note", text: QUIZ.note })
+    ]));
+
+    document.getElementById("quiz-result-name").focus({ preventScroll: true });
+  }
+
+  function restartQuiz() {
+    quizState = { step: 0, answers: {} };
+    renderQuizQuestion();
+  }
+
+  function viewCard(id) {
+    state.device = "all";
+    state.style = "all";
+    state.feature = [];
+    applyFilters();
+    var card = document.getElementById("card-" + id);
+    if (!card) { return; }
+    document.querySelectorAll(".app-card.is-highlight").forEach(function (c) { c.classList.remove("is-highlight"); });
+    card.classList.add("is-highlight");
+    card.scrollIntoView({ behavior: "smooth", block: "start" });
+    var name = card.querySelector("h3");
+    if (name) {
+      name.setAttribute("tabindex", "-1");
+      window.setTimeout(function () { name.focus({ preventScroll: true }); }, 350);
+    }
+  }
+
+  quizPanel.addEventListener("click", function (ev) {
+    var target = ev.target.closest("button");
+    if (!target) { return; }
+    var action = target.getAttribute("data-action");
+    if (action === "restart") { restartQuiz(); return; }
+    if (action === "view-card") { viewCard(target.getAttribute("data-id")); return; }
+    var qid = target.getAttribute("data-q");
+    var oid = target.getAttribute("data-o");
+    if (qid && oid) {
+      quizState.answers[qid] = oid;
+      if (quizState.step < QUIZ.questions.length - 1) {
+        quizState.step += 1;
+        renderQuizQuestion();
+      } else {
+        renderQuizResult();
+      }
+    }
+  });
+
+  /* ---------------- 시작 ---------------- */
+  buildFilters();
+  buildMatrix();
+  buildCards();
+  buildFaq();
+  buildSources();
+  applyFilters();
+  renderQuizQuestion();
+
+  window.__DIARY_GUIDE__ = {
+    getState: function () { return { filter: state, quiz: quizState }; },
+    recommendFor: function (answers) {
+      var prev = quizState.answers;
+      quizState.answers = answers;
+      var ranked = pickRecommendations().slice(0, 2).map(function (r) { return { id: r.app.id, score: r.score }; });
+      quizState.answers = prev;
+      return ranked;
+    },
+    total: APPS.length
+  };
+})();

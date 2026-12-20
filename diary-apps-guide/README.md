@@ -1,0 +1,100 @@
+# 다이어리 앱 8선 비교 가이드 — 한국어 · English · 日本語 (2026.12)
+
+2026년 12월 20일 기준으로 Daylio · My Diary · DailyBean · Diaro · Day One · Diarly · MOODA · Across 8개 앱을
+공식 홈페이지·도움말·App Store·Google Play에서 직접 확인해 정리한 **무료 비교·추천 가이드**입니다.
+제휴 링크·광고·유료 판매가 없습니다.
+
+## 언어별 구성
+
+| 언어 | 주소 | 웹 | 요약 카드 (1200×1600) | 블로그 원고 |
+|---|---|---|---|---|
+| 한국어 | `ko/` | `ko/index.html` | `ko/summary-card-ko.png` | `ko/blog-post-ko.md` |
+| English | `en/` | `en/index.html` | `en/summary-card-en.png` | `en/blog-post-en.md` |
+| 日本語 | `ja/` | `ja/index.html` | `ja/summary-card-ja.png` | `ja/blog-post-ja.md` |
+
+- **루트** `index.html`: 방문자 브라우저 언어(`navigator.language`)를 감지해 해당 에디션(`ko/`·`en/`·`ja/`)으로
+  안내·자동 이동하는 에디토리얼 랜딩. 지원하지 않는 언어(예: `fr-FR`)는 English로 이동합니다.
+  `?stay=1`을 붙이면 자동 이동 없이 언어 선택 카드가 그대로 보입니다.
+- **언어 스위처**: 세 에디션 상단 바 오른쪽에 `한국어 · EN · 日本語` 링크가 서로를 연결합니다.
+- 세 에디션은 같은 `data/apps-data.json`(검증 팩트)을 공유하며, UI 문구·앱 소개·FAQ·퀴즈·혜택 정보는 각 언어권에 맞게 현지화했습니다.
+
+## 폴더 구조
+
+```
+diary-apps-guide/
+├── index.html, landing.css        루트 랜딩(브라우저 언어 감지 → ko/en/ja)
+├── README.md, LICENSE             (저장소 배포용, MIT)
+├── data/apps-data.json            원본 데이터(ko 기본 + en/ja i18n + 가격 환산 메모)
+├── build/                         재생성·검증 스크립트 (배포 저장소에는 미포함)
+│   ├── translations_en.json, translations_ja.json
+│   ├── make_data.py               데이터 병합 → data/ + ko|en|ja/apps-data.{json,js}
+│   ├── make_pages.py              로케일 index.html · styles.css · app.js · 루트 랜딩 생성
+│   ├── templates/app.js           공용 인터랙션(로케일 인식 v3)
+│   ├── make_fonts.py              로케일별 woff2 서브셋 (font-src 원본 → 각 에디션 assets/fonts)
+│   ├── make_card.py               ko 요약 카드 생성
+│   ├── make_card_locale.py        en/ja 요약 카드 생성
+│   ├── verify_locales.py          ko/en/ja 웹 + 랜딩 2회 검증 (Playwright)
+│   ├── check_card.py              ko 카드 2회 검증
+│   ├── check_card_locale.py       en/ja 카드 2회 검증
+│   ├── check_blog.py              ko 원고 2회 검증
+│   └── check_blog_locale.py       en/ja 원고 2회 검증
+├── font-src/                      폰트 원본(OFL) — 배포 제외
+├── ko/  en/  ja/                  각 에디션
+│   ├── index.html, styles.css, app.js, apps-data.js, apps-data.json
+│   ├── summary-card-{ko,en,ja}.png
+│   ├── blog-post-{ko,en,ja}.md
+│   ├── assets/fonts/              서브셋 woff2 + OFL 라이선스
+│   └── evidence/                  1·2회차 검증 리포트(JSON)와 스크린샷 (배포 저장소에는 미포함)
+└── evidence/QA-2rounds-all-locales.md  3개 언어 통합 검증 요약
+```
+
+## 디자인 기준 — 에디토리얼 페이퍼
+
+`plans/design-benchmark-guide.md`의 확정 토큰을 세 에디션 모두에 그대로 사용했습니다.
+
+| 토큰 | 값 |
+|---|---|
+| 종이 바탕 | `#FAF7F0` (+ 코드 생성 SVG 그레인) |
+| 패널/카드 | `#F3EDE1` · `#FFFDF8` |
+| 잉크/본문 | 딥 포레스트 `#1B3A31` · 차콜 `#2A2925` · 보조 `#736B5E` |
+| 포인트 | 테라코타 `#B4552E` (한 화면 1색) |
+| 헤어라인 | `#DCD3C1` · `#ECE5D7` (표는 가로 괘선만) |
+| 제목 폰트 | ko `Noto Serif KR` · en `Noto Serif`(Latin) · ja `Noto Serif JP` (OFL) |
+| 본문 폰트 | ko/en `Pretendard` · ja `Noto Sans JP` (OFL) |
+
+- 외부 이미지·앱 로고·스크린샷 0개. 카드 질감·목업·도트는 모두 코드 생성(SVG/CSS/PIL)입니다.
+- 폰트는 각 에디션에 실제로 쓰이는 글자만 서브셋한 woff2로 동봉해(ko 383KB · en 134KB · ja 734KB) 네트워크 없이 로컬에서 동작합니다.
+- 언어에 맞춘 타이포 보정: 영문 `text-wrap: balance` 히어로 제목, 일문 줄바꿈(`・` 뒤·`（` 앞 우선, `word-break: normal`), 언어 스위처 전용 글리프 처리.
+
+## 가격 표기 원칙
+
+- 한국 스토어 표시 원화(₩)는 **2026년 12월 20일 환율**(1 US$ = ₩1,342.8 / 1 US$ = ¥161.7 / ₩1,000 ≈ ¥120.1)로 환산한
+  **대략값**을 `≈US$`·`（約¥）`로 병기했습니다. 확인되지 않은 추측 가격은 넣지 않았습니다.
+- 공식 USD 표시가 있는 앱(Day One Silver/Gold, Diarly, Diaro)은 USD를 원문대로 두고, 일어 에디션에는 같은 환율의 대략 엔화를 병기했습니다.
+- 결제 전에는 각국 스토어와 앱 내 최종 금액 확인을 안내합니다.
+
+## 재생성·검증 명령
+
+```bash
+cd /workspace/diary-apps-guide
+python3 build/make_data.py          # 번역 병합 → data/ + 각 에디션 apps-data
+python3 build/make_pages.py         # index.html · styles.css · app.js · 루트 랜딩
+python3 build/make_fonts.py         # woff2 서브셋 (HTML/데이터 문구 바꾼 뒤 실행)
+python3 build/make_card_locale.py   # en/ja 카드 생성 (ko는 build/make_card.py)
+python3 build/check_card.py 1 && python3 build/check_card.py 2
+python3 build/check_card_locale.py 1 && python3 build/check_card_locale.py 2
+python3 build/check_blog.py 1 && python3 build/check_blog.py 2
+python3 build/check_blog_locale.py 1 && python3 build/check_blog_locale.py 2
+# 웹 검증 (헤드리스 Chromium은 로컬 라이브러리 경로가 필요)
+export LD_LIBRARY_PATH="/workspace/.libs/root/usr/lib/x86_64-linux-gnu:/workspace/.libs/root/lib/x86_64-linux-gnu:/workspace/.libs/root/lib64:/workspace/.libs/root/usr/lib64:$LD_LIBRARY_PATH"
+python3 build/verify_locales.py 1   # 1회차: 모바일 390 + 기능·필터·진단·스위처·콘솔·글리프
+python3 build/verify_locales.py 2   # 2회차: 데스크톱 1280 + 320/430 회귀 + 랜딩 리다이렉트
+```
+
+## 저작권·무수익 원칙
+
+- 원문 블로그(2025.06)의 문장·이미지·스크린샷을 복제하지 않았습니다. ko/en/ja 원고는 모두 새로 집필했고, 원문 고유 문장 20개 미포함을 자동 검사합니다.
+- 앱 아이콘·로고·UI 스크린샷 등 타사 이미지를 사용하지 않았습니다(웹 `img` 0개, 카드 이미지는 타이포그래피와 코드 생성 종이 질감만 사용).
+- 제휴 링크·광고·유료 판매 유도 문구 없음. 외부 링크는 각 앱의 공식 홈페이지·공식 스토어만 연결합니다.
+- 가격·기능은 2026년 12월 20일 확인 기준이며, 결제 전에는 앱 내 최종 금액 확인을 안내합니다.
+- 폰트는 OFL 라이선스(Noto Serif KR/JP, Noto Sans JP, Pretendard)이며 각 에디션 `assets/fonts/`에 라이선스 전문을 동봉합니다.
