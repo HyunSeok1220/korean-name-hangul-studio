@@ -60,7 +60,7 @@ svg { display: inline-block; vertical-align: middle; }
 .tool-shell { max-width: 760px; margin: 0 auto; padding: 0 20px; }
 
 /* ───────────── 마스트헤드 (홈) ───────────── */
-.masthead { padding: 30px 0 8px; }
+.masthead { padding: calc(30px + env(safe-area-inset-top, 0px)) 0 8px; }
 .mast-rule { height: 1px; background: var(--line); margin-bottom: 16px; }
 .mast-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .eyebrow {
@@ -153,7 +153,7 @@ svg { display: inline-block; vertical-align: middle; }
 .mini-card .mc-no { font-family: var(--serif); font-size: 12px; color: var(--accent); font-weight: 700; }
 
 /* ───────────── 도구 화면 ───────────── */
-.tool-view { padding-top: 18px; }
+.tool-view { padding-top: calc(18px + env(safe-area-inset-top, 0px)); }
 .back-btn {
   display: inline-flex; align-items: center; gap: 4px; min-height: 46px; padding: 0 12px 0 4px; border: 0; background: transparent;
   color: var(--muted); font-size: 13.5px; font-weight: 500; border-radius: 10px;

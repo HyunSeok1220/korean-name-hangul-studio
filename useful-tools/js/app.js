@@ -30,6 +30,9 @@
   function countIn(catId) { return TOOLS.filter(function (t) { return t.cat === catId; }).length; }
 
   /* ───────────── 토스트 ───────────── */
+  function track(name, params) {
+    try { if (window.UT_TOSS && typeof window.UT_TOSS.log === "function") window.UT_TOSS.log(name, params || {}); } catch (e) {}
+  }
   function toast(msg) {
     const el = $("#toast");
     el.textContent = msg;
@@ -309,6 +312,7 @@
     renderResult();
     window.scrollTo(0, 0);
     updateHandActive();
+    track("ut_tool_open", { tool: id });
   }
 
   function renderResult() {
@@ -509,6 +513,16 @@
     return lines.join("\n") + "\n";
   }
 
+  function blobToDataURL(blob) {
+    return new Promise(function (resolve) {
+      try {
+        const fr = new FileReader();
+        fr.onload = function () { resolve(String(fr.result || "")); };
+        fr.onerror = function () { resolve(""); };
+        fr.readAsDataURL(blob);
+      } catch (e) { resolve(""); }
+    });
+  }
   async function actPng() {
     const r = active.result, def = active.def;
     if (!r) { toast(NO_RESULT); return; }
@@ -517,13 +531,16 @@
     if (!blob) { toast("이미지를 만들지 못했어요."); return; }
     const filename = "usefultools-" + def.id + "-card.png";
     if (window.UT_TOSS && typeof window.UT_TOSS.showImage === "function") {
-      const url = URL.createObjectURL(blob);
+      let url = await blobToDataURL(blob);
+      if (!url) url = URL.createObjectURL(blob);
       openImageSheet(url, filename);
       toast("이미지를 길게 눌러 사진에 저장할 수 있어요.");
+      track("ut_result_png_card", { tool: def.id, via: "toss_image" });
       return;
     }
     downloadBlob(blob, filename);
     toast("결과 카드 PNG를 저장했어요.");
+    track("ut_result_png_card", { tool: def.id, via: "download" });
   }
   function actFile() {
     const r = active.result, def = active.def;
@@ -538,18 +555,19 @@
       downloadBlob(new Blob([buildMd(r, def)], { type: "text/markdown;charset=utf-8" }), "usefultools-" + def.id + ".md");
       toast("MD 파일을 저장했어요.");
     }
+    track("ut_file_save", { tool: def.id });
   }
   async function actCopy() {
     if (!active.result) { toast(NO_RESULT); return; }
     const ok = await copyText(shareTextOf(active.result));
-    if (ok) toast("결과를 복사했어요.");
+    if (ok) { toast("결과를 복사했어요."); track("ut_result_copy", { tool: active.def.id, via: "copy" }); }
   }
   async function quickShare(title, text) {
     if (window.UT_TOSS && typeof window.UT_TOSS.share === "function") {
       try { const handled = await window.UT_TOSS.share(title, text); if (handled) return; } catch (e) {}
     }
     if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
-      try { await navigator.share({ title: title, text: text }); toast("공유했어요."); return; }
+      try { await navigator.share({ title: title, text: text }); toast("공유했어요."); track("ut_share_sent", { via: "web" }); return; }
       catch (e) { if (e && e.name === "AbortError") return; }
     }
     openTextSheet("공유하기", text, "이 브라우저에서는 공유 API를 쓸 수 없어요. 아래 글을 복사해서 노트북·친구에게 보내 보세요.");
@@ -676,6 +694,7 @@
     if (el) { el.focus(); try { el.setSelectionRange(el.value.length, el.value.length); } catch (e) {} el.scrollIntoView({ block: "center", behavior: "smooth" }); }
   }
   function onHand(k) {
+    track("ut_hand_action", { action: k });
     if (k === "search") {
       if (view.name !== "home") { filter = { cat: "all", q: "" }; goHome(); setTimeout(focusSearch, 60); }
       else { window.scrollTo({ top: 0, behavior: "smooth" }); focusSearch(); }
