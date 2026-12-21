@@ -1,0 +1,251 @@
+{
+  "name": "03 · 일일 뉴스/공고 키워드 모니터링 → 이메일/텔레그램 브리프",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 03 키워드 모니터링 → 데일리 브리프\n\n1. **02 검색 설정** 노드의 `query` 를 내 업종 키워드로 바꾸세요. 예: `나라장터 입찰 OR 정부 지원금 OR AI 규제` (OR 로 여러 개 연결)\n2. **07 텔레그램으로 받기** 노드에 내 채팅 ID와 봇 토큰을 넣으세요. 이메일로 받으려면 **08 이메일로 받기 (선택)** 노드를 켜고 Gmail 을 연결하세요.\n3. 나라장터 입찰공고만 따로 받고 싶으면 **03 구글 뉴스 RSS** 노드를 복제해 공공데이터포털 나라장터 API(무료 키) HTTP Request 노드로 바꿔 끼우면 됩니다.\n4. Execute workflow 로 오늘 결과를 확인한 뒤 Active 를 켜세요.\n\n※ 공개 RSS만 사용하며, 유료 API가 필요 없습니다. 원문 링크가 항상 포함됩니다.",
+        "height": 380,
+        "width": 460
+      },
+      "id": "d26652e0-3ca8-4c69-b1a9-12097cd439f0",
+      "name": "00 안내",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -560,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 7,
+              "triggerAtMinute": 30
+            }
+          ]
+        }
+      },
+      "id": "792cc7fa-4165-4bb6-b734-a738432dc51e",
+      "name": "01 매일 오전 7시 30분",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5512949d-0bdd-4891-b782-08e8d8168b16",
+              "name": "query",
+              "value": "나라장터 입찰 OR 정부 지원금 OR AI 규제",
+              "type": "string"
+            },
+            {
+              "id": "6406828b-6151-4193-90f0-152dae0157a3",
+              "name": "maxItems",
+              "value": 5,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "464dddef-4cfa-4a99-8d30-4c455d057be5",
+      "name": "02 검색 설정",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "=https://news.google.com/rss/search?q={{ encodeURIComponent($json.query) }}&hl=ko&gl=KR&ceid=KR:ko",
+        "options": {}
+      },
+      "id": "287d7811-3cc6-4e68-8bda-9c52e1347b4e",
+      "name": "03 구글 뉴스 RSS",
+      "type": "n8n-nodes-base.rssRead",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// 최근 24시간 안에 올라온 항목만 남깁니다. (날짜 형식이 없으면 일단 남겨 둡니다)\nconst cutoff = Date.now() - 24 * 60 * 60 * 1000;\nconst out = [];\nfor (const item of $input.all()) {\n  const j = item.json;\n  const raw = j.isoDate || j.pubDate || j.published || j.updated || \"\";\n  const t = raw ? new Date(raw).getTime() : NaN;\n  if (isNaN(t) || t >= cutoff) out.push(item);\n}\nreturn out;\n",
+        "mode": "runOnceForAllItems"
+      },
+      "id": "c311fcc8-7dbc-430d-86b4-6c3c984a0396",
+      "name": "04 최근 24시간만",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// 최근 24시간 뉴스·공고를 키워드 브리프 한 통으로 묶습니다.\nconst maxItems = Number($('02 검색 설정').first().json.maxItems) || 5;\nfunction clean(s) {\n  return String(s || \"\").replace(/<[^>]+>/g, \" \").replace(/&[a-z#0-9]+;/gi, \" \").replace(/\\s+/g, \" \").trim();\n}\nconst seen = new Set();\nconst rows = [];\nfor (const item of $input.all()) {\n  const j = item.json;\n  const title = clean(j.title);\n  if (!title || seen.has(title)) continue;\n  seen.add(title);\n  const link = j.link || \"\";\n  const src = j.source && j.source.title ? clean(j.source.title) : clean(j.creator || \"\");\n  const raw = j.isoDate || j.pubDate || \"\";\n  const when = raw ? new Date(raw).toLocaleString(\"ko-KR\", { month: \"2-digit\", day: \"2-digit\", hour: \"2-digit\", minute: \"2-digit\" }) : \"\";\n  rows.push(\"• \" + title + (src ? \" — \" + src : \"\") + \"\\n\" + when + (link ? \"\\n\" + link : \"\"));\n  if (rows.length >= maxItems) break;\n}\nconst query = $('02 검색 설정').first().json.query;\nconst digest = \"[오늘의 키워드 브리프] \" + new Date().toLocaleDateString(\"ko-KR\") + \"\\n키워드: \" + query + \"\\n\\n\" + (rows.join(\"\\n\\n\") || \"새 항목이 없습니다.\");\nreturn [{ json: { count: rows.length, digest: digest } }];\n",
+        "mode": "runOnceForAllItems"
+      },
+      "id": "e2ecfd71-f621-41c2-b6c4-02c349589d13",
+      "name": "05 브리프 작성",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "9f4d1c32-8239-446a-b59e-a6e07bdbdd52",
+              "leftValue": "={{ $json.count }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a0187fd5-22f6-4c23-b678-d7ed6a4e6367",
+      "name": "06 새 항목이 있나",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "여기에_내_텔레그램_채팅ID",
+        "text": "={{ $json.digest }}",
+        "additionalFields": {}
+      },
+      "id": "224b8200-19ae-4524-94f0-c33ba4bd97a2",
+      "name": "07 텔레그램으로 받기",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1320,
+        -90
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "me@example.com",
+        "subject": "=오늘의 키워드 브리프",
+        "message": "={{ $json.digest }}",
+        "options": {}
+      },
+      "id": "ccd4b8fd-275d-4530-a862-ca23686bf6ef",
+      "name": "08 이메일로 받기 (선택)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1320,
+        90
+      ],
+      "disabled": true
+    }
+  ],
+  "connections": {
+    "01 매일 오전 7시 30분": {
+      "main": [
+        [
+          {
+            "node": "02 검색 설정",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "02 검색 설정": {
+      "main": [
+        [
+          {
+            "node": "03 구글 뉴스 RSS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 구글 뉴스 RSS": {
+      "main": [
+        [
+          {
+            "node": "04 최근 24시간만",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "04 최근 24시간만": {
+      "main": [
+        [
+          {
+            "node": "05 브리프 작성",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "05 브리프 작성": {
+      "main": [
+        [
+          {
+            "node": "06 새 항목이 있나",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "06 새 항목이 있나": {
+      "main": [
+        [
+          {
+            "node": "07 텔레그램으로 받기",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

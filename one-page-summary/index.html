@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF7F0">
+<meta name="color-scheme" content="light">
+<meta name="description" content="한 장 정리 — 영수증·거래명세서·표 데이터·긴 텍스트를 브라우저 안에서만 정리해 엑셀(CSV)과 한 장 요약 카드(PNG/MD)로 뽑아주는 무료 마이크로 툴 v0.1. 샘플 3종 원클릭 체험, 파일 불러오기, 로컬 파싱, BYOK AI 선택. 서버 0원, 데이터 외부 전송 없음, 광고·결제·로그인 없음. 홈 화면에 추가해 오프라인에서도 사용하세요.">
+<title>한 장 정리 — 무료 문서 요약 툴 (영수증·표·메모 → CSV + 한 장 카드)</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="한 장 정리">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app">
+  <section class="shell">
+
+    <!-- 마스트헤드 -->
+    <header class="masthead">
+      <div class="mast-rule"></div>
+      <div class="mast-top">
+        <div class="eyebrow">ONE PAGE SUMMARY · 무료 마이크로 툴 v0.1</div>
+        <div class="mast-right">
+          <button type="button" id="installBtn" class="install-btn" hidden>＋ 홈 화면에 추가</button>
+          <span id="offlineBadge" class="offline-badge" hidden>오프라인 준비됨</span>
+        </div>
+      </div>
+      <h1 class="mast-title">흩어진 숫자를,<br><em>한 장으로.</em></h1>
+      <p class="mast-lede">영수증·거래명세서·표 데이터·긴 메모를 <b>브라우저 안에서만</b> 정리해 <b>엑셀(CSV)</b>과 <b>한 장 요약 카드(PNG/MD)</b>로 뽑아드려요. 서버 0원, 데이터 외부 전송 없음.</p>
+      <div class="mast-stats">
+        <div class="mast-stat"><strong>3종</strong><span>샘플 원클릭 체험</span></div>
+        <div class="mast-stat"><strong>₩0</strong><span>무료 · 결제 없음</span></div>
+        <div class="mast-stat"><strong>100%</strong><span>로컬 처리 · 서버 없음</span></div>
+        <div class="mast-stat"><strong>PWA</strong><span>홈 화면 추가 · 오프라인</span></div>
+      </div>
+      <div class="notice">
+        <p><b>면책 전 무료 공개 버전 v0.1</b> — 이 페이지에는 결제 버튼·가격표·광고·제휴 링크·로그인이 없습니다. 입력한 내용은 이 기기의 브라우저 안에서만 처리되고, 어디에도 저장·전송되지 않아요.</p>
+        <small>AI로 이미지·텍스트를 정리하는 기능은 <b>본인 API 키(BYOK)</b>를 직접 넣었을 때만, 그 서비스로만 전송됩니다. (기본은 100% 로컬 파싱)</small>
+      </div>
+    </header>
+
+    <!-- 01 입력 -->
+    <section class="section" id="inputSection" aria-labelledby="inputTitle">
+      <div class="sec-head">
+        <h2 id="inputTitle">01 · 데이터 넣기</h2>
+        <div class="sec-meta"><b>STEP 1</b> · INPUT</div>
+      </div>
+
+      <div class="sample-block">
+        <div class="f-label">샘플로 바로 체험하기 (원클릭)</div>
+        <div class="sample-chips" id="sampleChips">
+          <button type="button" class="sample-btn" data-sample="receipt"><span class="sb-no">01</span><span><b>거래명세서</b><small>품목 4건 · 합계</small></span></button>
+          <button type="button" class="sample-btn" data-sample="table"><span class="sb-no">02</span><span><b>표 데이터</b><small>12월 지출 내역 8건</small></span></button>
+          <button type="button" class="sample-btn" data-sample="text"><span class="sb-no">03</span><span><b>긴 텍스트</b><small>운영회의 메모</small></span></button>
+        </div>
+      </div>
+
+      <div class="mode-row">
+        <div class="f-label">어떤 데이터인가요? (자동 감지가 기본)</div>
+        <div class="seg" id="modeSeg" role="group" aria-label="데이터 종류 선택">
+          <button type="button" class="seg-btn on" data-mode="auto" aria-pressed="true">자동 감지</button>
+          <button type="button" class="seg-btn" data-mode="receipt" aria-pressed="false">영수증</button>
+          <button type="button" class="seg-btn" data-mode="table" aria-pressed="false">표·내역</button>
+          <button type="button" class="seg-btn" data-mode="text" aria-pressed="false">긴 텍스트</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="f-label" for="rawInput">내용 붙여넣기</label>
+        <textarea id="rawInput" class="inp area" rows="9" spellcheck="false" placeholder="예) 거래명세서·영수증의 글자, 엑셀에서 복사한 표(탭 또는 쉼표 구분), 회의록·업무 메모를 그대로 붙여넣어 주세요."></textarea>
+        <span class="f-hint">첫 줄은 제목·머리글로 인식해요. 표는 <b>첫 줄을 컬럼 이름</b>으로 보고, 탭·쉼표·파이프( | )·두 칸 이상 공백을 구분자로 자동 감지합니다.</span>
+      </div>
+
+      <div class="file-row">
+        <input type="file" id="fileInput" accept=".txt,.csv,.tsv,.md,.json,text/plain,text/csv,image/*" hidden>
+        <button type="button" id="fileBtn" class="btn small">📎 파일 불러오기</button>
+        <span id="fileInfo" class="file-info">.txt · .csv · .tsv · .md · .json · 이미지(BYOK)</span>
+      </div>
+
+      <div class="btn-row run-row">
+        <button type="button" id="runBtn" class="btn primary big">한 장으로 정리하기 →</button>
+        <button type="button" id="aiBtn" class="btn accent big" hidden>AI로 정리하기 (BYOK)</button>
+      </div>
+      <p class="mini-note" id="engineNote">지금 엔진: <b>로컬 파싱</b> — 입력한 내용은 이 기기 밖으로 나가지 않아요.</p>
+    </section>
+
+    <!-- 02 결과 -->
+    <section class="section" id="resultSection" aria-labelledby="resultTitle" hidden>
+      <div class="sec-head">
+        <h2 id="resultTitle">02 · 한 장 요약</h2>
+        <div class="sec-meta" id="resultKind"><b>RESULT</b></div>
+      </div>
+      <div class="result-card" id="resultCard"></div>
+      <div class="action-bar" role="group" aria-label="결과 내보내기">
+        <button type="button" class="action-btn" id="act-csv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7.5 11 12 15.5 16.5 11"/><path d="M5 19.5h14"/></svg><span>CSV 저장</span></button>
+        <button type="button" class="action-btn" id="act-png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4.5 17l4.5-4 3.5 3 2.5-2 4.5 4"/></svg><span>PNG 카드</span></button>
+        <button type="button" class="action-btn" id="act-md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h7l4 4v12H7z"/><path d="M14 4v4h4"/><path d="M9.5 12h5M9.5 15.5h5"/></svg><span>MD 저장</span></button>
+        <button type="button" class="action-btn" id="act-share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.2"/><circle cx="17.5" cy="5.5" r="2.2"/><circle cx="17.5" cy="18.5" r="2.2"/><path d="M8 11l7.5-4.5M8 13l7.5 4.5"/></svg><span>공유</span></button>
+      </div>
+      <p class="mini-note" id="resultNote"></p>
+    </section>
+
+    <!-- 이렇게 동작해요 -->
+    <section class="section" id="howSection">
+      <div class="sec-head">
+        <h2>이렇게 동작해요</h2>
+        <div class="sec-meta"><b>HOW</b> · PRIVACY</div>
+      </div>
+      <div class="list">
+        <div class="list-row"><span class="list-no">01</span><p><b>로컬 파싱이 기본.</b> 표·영수증·긴 글을 브라우저 안의 규칙 엔진으로 읽어 합계·분류·요약·할 일을 뽑습니다. 서버로 보내는 데이터가 0바이트예요.</p></div>
+        <div class="list-row"><span class="list-no">02</span><p><b>AI는 선택(BYOK).</b> 하단 바의 ‘AI 설정’에서 내 Gemini·OpenAI 키를 넣으면 이미지·어려운 문서도 정리할 수 있어요. 키와 데이터는 이 브라우저에만 있고, AI 정리를 누를 때만 해당 서비스로 전송됩니다.</p></div>
+        <div class="list-row"><span class="list-no">03</span><p><b>내보내기는 자유롭게.</b> CSV(엑셀용, UTF-8 BOM) · MD · PNG 요약 카드로 저장하거나 퀵쉐어로 보내세요. 파일은 내 기기에만 저장됩니다.</p></div>
+        <div class="list-row"><span class="list-no">04</span><p><b>광고·결제·로그인 없음.</b> 면책 확정 전 무료 공개 버전이며, 어떤 계정 정보도 수집하지 않습니다. 홈 화면에 추가하면 오프라인에서도 열려요.</p></div>
+      </div>
+    </section>
+
+    <footer class="site-foot">
+      <p><b>한 장 정리</b> · One Page Summary v0.1 · 2026 · 무료 공개 · MIT 라이선스 — 결제·광고·제휴·로그인 없음.</p>
+      <p>모든 처리는 이 기기의 브라우저(또는 사용자가 직접 연결한 BYOK AI)에서만 이뤄집니다.</p>
+      <div class="foot-links">
+        <a href="https://hyunseok1220.github.io/korean-name-hangul-studio/workflow-mart/">오이 워크플로 마트</a>
+        <a href="https://github.com/HyunSeok1220/korean-name-hangul-studio/tree/main/one-page-summary" target="_blank" rel="noopener">GitHub 저장소</a>
+        <a href="https://github.com/HyunSeok1220/korean-name-hangul-studio/issues" target="_blank" rel="noopener">피드백 · 건의 (이슈)</a>
+      </div>
+    </footer>
+  </section>
+</main>
+
+<nav id="handbar" aria-label="한 손 도구 바">
+  <div class="hand-row" id="handRow"></div>
+</nav>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="overlayRoot"></div>
+
+<noscript>
+  <p style="max-width:640px;margin:40px auto;padding:0 20px;font-family:sans-serif;color:#2A2925">
+    한 장 정리를 쓰려면 브라우저에서 JavaScript를 켜 주세요. 모든 처리는 이 기기 안에서만 이뤄지고 광고·로그인은 없어요.
+  </p>
+</noscript>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+{
+  "updated": "2026-12-22",
+  "version": "v0.1 무료 스타터",
+  "templates": [
+    {
+      "id": "content-digest",
+      "no": 1,
+      "file": "01-content-digest.json",
+      "name": "유튜브·블로그 콘텐츠 수집 → 3줄 요약 알림",
+      "short": "내 채널·관심 블로그의 새 글을 모아 3줄 요약과 원문 링크를 텔레그램으로 받습니다.",
+      "category": "콘텐츠 수집·요약",
+      "level": "초급",
+      "minutes": 5,
+      "free_tools": [
+        "n8n",
+        "RSS(무료)",
+        "텔레그램 봇(무료)"
+      ],
+      "needs": [
+        "유튜브 채널 ID 또는 블로그 RSS 주소",
+        "텔레그램 봇 토큰 + 내 채팅 ID"
+      ],
+      "edit_points": [
+        {
+          "node": "02 RSS 읽기",
+          "field": "url",
+          "hint": "유튜브면 채널 RSS(https://www.youtube.com/feeds/videos.xml?channel_id=...), 블로그면 /rss 또는 /feed 주소로 바꾸세요."
+        },
+        {
+          "node": "06 텔레그램으로 받기",
+          "field": "chatId",
+          "hint": "내 텔레그램 채팅 ID로 바꾸고, 텔레그램 봇 토큰을 자격증명으로 연결하세요."
+        },
+        {
+          "node": "07 이메일로 받기 (선택)",
+          "field": "sendTo",
+          "hint": "이메일로도 받고 싶을 때만 노드를 켜고 Gmail 계정을 연결하세요."
+        }
+      ],
+      "flow": [
+        {
+          "name": "매일 오전 8시",
+          "type": "Schedule Trigger",
+          "desc": "하루 한 번 자동 실행"
+        },
+        {
+          "name": "RSS 읽기",
+          "type": "RSS Read",
+          "desc": "유튜브·블로그 새 글 목록 읽기"
+        },
+        {
+          "name": "최근 24시간만",
+          "type": "Code",
+          "desc": "어제 이후 올라온 글만 남김"
+        },
+        {
+          "name": "3줄 요약 만들기",
+          "type": "Code",
+          "desc": "AI 키 없이 첫 3문장으로 로컬 요약"
+        },
+        {
+          "name": "새 글이 있나",
+          "type": "IF",
+          "desc": "새 글이 있을 때만 발송"
+        },
+        {
+          "name": "텔레그램으로 받기",
+          "type": "Telegram",
+          "desc": "요약 카드 + 원문 링크 수신"
+        }
+      ],
+      "outputs": [
+        "텔레그램 메시지",
+        "이메일(선택)"
+      ],
+      "note": "AI 요약이 필요하면 04 Code 노드 앞뒤에 본인 API 키(BYOK)의 HTTP Request 노드를 끼워 넣으면 됩니다."
+    },
+    {
+      "id": "form-to-sheet-reply",
+      "no": 2,
+      "file": "02-form-to-sheet-reply.json",
+      "name": "고객 문의·폼 접수 → 구글 시트 정리 + 회신 초안",
+      "short": "폼으로 들어온 문의를 구글 시트 한 줄로 쌓고, 사장님께 답장 초안을 메일로 보냅니다.",
+      "category": "고객 문의·정리",
+      "level": "초급",
+      "minutes": 5,
+      "free_tools": [
+        "n8n",
+        "n8n 내장 폼",
+        "Google Sheets(무료)",
+        "Gmail(무료)"
+      ],
+      "needs": [
+        "내 구글 스프레드시트 ID + 시트",
+        "Gmail 계정"
+      ],
+      "edit_points": [
+        {
+          "node": "03 구글 시트에 추가",
+          "field": "documentId · sheetName",
+          "hint": "내 스프레드시트 ID와 시트 이름(예: 문의)으로 바꾸고 Google 계정을 연결하세요."
+        },
+        {
+          "node": "04 회신 초안 메일 받기",
+          "field": "sendTo",
+          "hint": "초안을 받을 내 이메일 주소로 바꾸세요."
+        },
+        {
+          "node": "01 고객 문의 폼",
+          "field": "formFields",
+          "hint": "업종에 맞게 질문 항목을 바꿀 수 있어요. 폼 링크는 노드의 Production URL을 복사하세요."
+        }
+      ],
+      "flow": [
+        {
+          "name": "고객 문의 폼",
+          "type": "Form Trigger",
+          "desc": "n8n 내장 폼으로 문의 접수"
+        },
+        {
+          "name": "접수 정리와 회신 초안",
+          "type": "Code",
+          "desc": "날짜·상태 정리 + 유형별 답장 초안 작성"
+        },
+        {
+          "name": "구글 시트에 추가",
+          "type": "Google Sheets",
+          "desc": "문의를 시트 한 줄로 저장"
+        },
+        {
+          "name": "회신 초안 메일 받기",
+          "type": "Gmail",
+          "desc": "고객이 아닌 사장님께 초안만 발송"
+        }
+      ],
+      "outputs": [
+        "구글 시트 1행",
+        "사장님 회신 초안 메일"
+      ],
+      "note": "고객에게 자동 발송하지 않습니다. 사장님이 확인한 뒤 보내는 '80% 자동 + 20% 사람 확인' 구조입니다."
+    },
+    {
+      "id": "keyword-brief",
+      "no": 3,
+      "file": "03-keyword-brief.json",
+      "name": "일일 뉴스·공고 키워드 모니터링 → 이메일·텔레그램 브리프",
+      "short": "업종 키워드로 구글 뉴스·공고를 매일 모아 한 통의 브리프로 받습니다.",
+      "category": "뉴스·공고 모니터링",
+      "level": "초급",
+      "minutes": 5,
+      "free_tools": [
+        "n8n",
+        "Google 뉴스 RSS(무료)",
+        "텔레그램 봇(무료)"
+      ],
+      "needs": [
+        "내 업종 키워드",
+        "텔레그램 봇 토큰 + 내 채팅 ID"
+      ],
+      "edit_points": [
+        {
+          "node": "02 검색 설정",
+          "field": "query",
+          "hint": "예: 나라장터 입찰 OR 정부 지원금 OR AI 규제 — OR로 키워드를 연결하세요."
+        },
+        {
+          "node": "07 텔레그램으로 받기",
+          "field": "chatId",
+          "hint": "내 채팅 ID로 바꾸고 봇 토큰을 연결하세요."
+        },
+        {
+          "node": "03 구글 뉴스 RSS",
+          "field": "url",
+          "hint": "나라장터만 따로 받으려면 이 노드를 공공데이터포털 나라장터 API(무료 키) HTTP Request 노드로 바꿔 끼우세요."
+        }
+      ],
+      "flow": [
+        {
+          "name": "매일 오전 7시 30분",
+          "type": "Schedule Trigger",
+          "desc": "하루 한 번 자동 실행"
+        },
+        {
+          "name": "검색 설정",
+          "type": "Edit Fields",
+          "desc": "키워드와 최대 건수 설정"
+        },
+        {
+          "name": "구글 뉴스 RSS",
+          "type": "RSS Read",
+          "desc": "키워드로 뉴스 검색"
+        },
+        {
+          "name": "최근 24시간만",
+          "type": "Code",
+          "desc": "오늘 올라온 항목만 남김"
+        },
+        {
+          "name": "브리프 작성",
+          "type": "Code",
+          "desc": "중복 제거 후 한 통 브리프로 묶기"
+        },
+        {
+          "name": "새 항목이 있나",
+          "type": "IF",
+          "desc": "새 항목이 있을 때만 발송"
+        },
+        {
+          "name": "텔레그램으로 받기",
+          "type": "Telegram",
+          "desc": "브리프 수신"
+        }
+      ],
+      "outputs": [
+        "텔레그램 메시지",
+        "이메일(선택)"
+      ],
+      "note": "공개 RSS만 사용해 무료입니다. 원문 링크가 항상 함께 발송됩니다."
+    }
+  ],
+  "guide_steps": [
+    {
+      "no": 1,
+      "title": "n8n 준비 (무료)",
+      "body": "이미 쓰는 n8n이 있으면 2단계로 넘어가세요. 없다면 n8n 클라우드 무료 체험으로 시작하거나, 내 컴퓨터·서버에 아래 한 줄로 설치합니다. (n8n Community는 셀프호스팅 무료)",
+      "code": "docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n"
+    },
+    {
+      "no": 2,
+      "title": "템플릿 JSON 받기",
+      "body": "아래에서 마음에 드는 템플릿의 ‘JSON 다운로드’를 누르거나 ‘JSON 복사’로 클립보드에 복사합니다. 파일은 내 기기에만 저장됩니다."
+    },
+    {
+      "no": 3,
+      "title": "n8n에 Import",
+      "body": "n8n 편집 화면 오른쪽 위 ‘…’ 메뉴 → ‘Import from File…’(또는 ‘Import from Clipboard’)를 누르고 방금 받은 JSON을 불러옵니다. 옵션: 새 워크플로를 하나 만들고 Ctrl/Cmd+V 로 붙여넣어도 됩니다."
+    },
+    {
+      "no": 4,
+      "title": "자격증명 연결 (무료)",
+      "body": "노드 옆에 뜨는 ⚠ 자격증명을 눌러 연결합니다. 텔레그램은 BotFather에서 받은 봇 토큰(무료), 구글 시트·Gmail은 내 Google 계정으로 로그인합니다."
+    },
+    {
+      "no": 5,
+      "title": "값 3곳 바꾸고 실행",
+      "body": "각 템플릿의 ‘바꿀 값’ 표를 보고 주소·채팅 ID·이메일만 내 것으로 바꿉니다. 오른쪽 위 ‘Execute workflow’로 한 번 실행해 성공을 확인한 뒤 ‘Active’를 켜면 끝! (5분)"
+    }
+  ]
+}

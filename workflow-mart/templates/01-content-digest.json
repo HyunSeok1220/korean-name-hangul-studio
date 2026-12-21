@@ -1,0 +1,211 @@
+{
+  "name": "01 · 유튜브/블로그 콘텐츠 수집 → 3줄 요약 알림",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 01 콘텐츠 수집 → 3줄 요약 알림\n\n1. **02 RSS 읽기** 노드에 유튜브 채널 RSS 주소를 넣으세요.\n   - 유튜브: `https://www.youtube.com/feeds/videos.xml?channel_id=채널ID`\n   - 블로그: `https://블로그주소/rss` 또는 `/feed`\n2. **06 텔레그램으로 받기** 노드에 내 채팅 ID를 넣고, 텔레그램 봇 토큰을 자격증명으로 연결하세요. (BotFather에서 무료 발급)\n3. 이메일로 받고 싶으면 **07 이메일로 받기 (선택)** 노드를 켜고 Gmail 계정을 연결하세요.\n4. 오른쪽 위 **Execute workflow** 로 한 번 실행해 결과를 확인한 뒤 **Active** 를 켜세요.\n\n※ 결제·유료 API 없이 동작합니다. 원문 링크는 항상 함께 보내집니다.",
+        "height": 360,
+        "width": 440
+      },
+      "id": "5fbb0cc9-98e9-4fdb-b72c-884dcd96e386",
+      "name": "00 안내",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -560,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 8,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "0a5c5365-fe41-4222-9c1e-43ed6009966f",
+      "name": "01 매일 오전 8시",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCxxxxxxxxxxxxxxxxxxxxxx",
+        "options": {}
+      },
+      "id": "cac6eb6c-d4a3-467f-9a0e-8698fdd92eb8",
+      "name": "02 RSS 읽기",
+      "type": "n8n-nodes-base.rssRead",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// 최근 24시간 안에 올라온 항목만 남깁니다. (날짜 형식이 없으면 일단 남겨 둡니다)\nconst cutoff = Date.now() - 24 * 60 * 60 * 1000;\nconst out = [];\nfor (const item of $input.all()) {\n  const j = item.json;\n  const raw = j.isoDate || j.pubDate || j.published || j.updated || \"\";\n  const t = raw ? new Date(raw).getTime() : NaN;\n  if (isNaN(t) || t >= cutoff) out.push(item);\n}\nreturn out;\n",
+        "mode": "runOnceForAllItems"
+      },
+      "id": "bd4d43f3-598c-4012-995e-4a7794b7e2d8",
+      "name": "03 최근 24시간만",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// AI 키 없이도 돌아가는 로컬 3줄 요약입니다. (본문 첫 3문장을 정리)\nfunction clean(s) {\n  return String(s || \"\").replace(/<[^>]+>/g, \" \").replace(/&[a-z#0-9]+;/gi, \" \").replace(/\\s+/g, \" \").trim();\n}\nfunction summarize(text, n) {\n  const parts = text.split(/(?<=[.!?])\\s+/).filter(Boolean);\n  return parts.slice(0, n).join(\" \").slice(0, 240);\n}\nconst rows = [];\nfor (const item of $input.all()) {\n  const j = item.json;\n  const title = clean(j.title) || \"(제목 없음)\";\n  const link = j.link || \"\";\n  const body = clean(j.contentSnippet || j.content || j.summary || \"\");\n  const sum = summarize(body, 3) || \"본문 요약 없음 — 원문 링크에서 확인해 주세요.\";\n  rows.push(\"• \" + title + \"\\n\" + sum + \"\\n\" + link);\n}\nconst digest = \"[오늘의 콘텐츠 브리프] \" + new Date().toLocaleDateString(\"ko-KR\") + \"\\n새 글 \" + rows.length + \"건\\n\\n\" + rows.slice(0, 5).join(\"\\n\\n\");\nreturn [{ json: { count: rows.length, digest: digest } }];\n",
+        "mode": "runOnceForAllItems"
+      },
+      "id": "5bff7dcb-4911-408a-8496-e5f776e3d071",
+      "name": "04 3줄 요약 만들기",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "9f4d1c32-8239-446a-b59e-a6e07bdbdd52",
+              "leftValue": "={{ $json.count }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "5cb65c86-15b3-4243-9639-53f703b311d5",
+      "name": "05 새 글이 있나",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "여기에_내_텔레그램_채팅ID",
+        "text": "={{ $json.digest }}",
+        "additionalFields": {}
+      },
+      "id": "084fe3f9-df97-4ae3-ac3e-485c24057fb4",
+      "name": "06 텔레그램으로 받기",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1100,
+        -90
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "me@example.com",
+        "subject": "=오늘의 콘텐츠 브리프",
+        "message": "={{ $json.digest }}",
+        "options": {}
+      },
+      "id": "cf6367c9-145e-4bae-98a7-78479460ac0d",
+      "name": "07 이메일로 받기 (선택)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1100,
+        90
+      ],
+      "disabled": true
+    }
+  ],
+  "connections": {
+    "01 매일 오전 8시": {
+      "main": [
+        [
+          {
+            "node": "02 RSS 읽기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "02 RSS 읽기": {
+      "main": [
+        [
+          {
+            "node": "03 최근 24시간만",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 최근 24시간만": {
+      "main": [
+        [
+          {
+            "node": "04 3줄 요약 만들기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "04 3줄 요약 만들기": {
+      "main": [
+        [
+          {
+            "node": "05 새 글이 있나",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "05 새 글이 있나": {
+      "main": [
+        [
+          {
+            "node": "06 텔레그램으로 받기",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
