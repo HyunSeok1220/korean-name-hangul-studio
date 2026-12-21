@@ -499,12 +499,12 @@
     },
   });
 
-  /* ───────────────────────── 11. 오늘 뭐 먹지 메뉴 추천기 ───────────────────────── */
+  /* ───────────────────────── 11. 오늘 뭐 먹지 메뉴 추천기 (지도 비교 · 더치페이) ───────────────────────── */
   T.register({
     id: "menu", cat: "fun", icon: "menu",
     name: "오늘 뭐 먹지 메뉴 추천기",
-    sub: "한식·중식·일식·양식·분식·혼밥 필터 + 제외 조건 + 룰렛 추천",
-    kw: ["메뉴", "점심", "저녁", "뭐먹지", "음식", "추천", "룰렛", "한식", "중식", "일식", "분식", "혼밥"],
+    sub: "룰렛 메뉴 추천 + 내 위치 카카오맵·네이버지도 검색 + 평점 높은 가게 비교 + 더치페이 정산",
+    kw: ["메뉴", "점심", "저녁", "뭐먹지", "음식", "추천", "룰렛", "한식", "중식", "일식", "분식", "혼밥", "카카오맵", "네이버지도", "지도", "평점", "가게", "맛집", "더치페이", "정산", "계좌", "위치"],
     mount: function (root, api) {
       const MENUS = [
         { n: "김치찌개", c: "한식", t: ["spicy", "soup"] }, { n: "된장찌개", c: "한식", t: ["soup"] },
@@ -542,6 +542,111 @@
         { n: "크리미 파스타", c: "혼밥", t: ["noodle", "flour"] }, { n: "혼밥 볶음밥", c: "혼밥", t: [] },
       ];
       const TAGNAME = { spicy: "매운맛", soup: "국물", noodle: "면", meat: "고기", flour: "밀가루" };
+      const LOC_KEY = "usefultools.v1.menu.loc";
+      const ACC_KEY = "usefultools.v1.menu.account";
+      const IS_TOSS = !!window.UT_TOSS;
+      const MAX_STORES = 5;
+      const BANKS = ["국민", "신한", "우리", "하나", "농협", "카카오뱅크", "토스뱅크", "케이뱅크"];
+      const DEMO_STORES = [
+        { name: "창동 할매순대국", kakao: "4.5", naver: "4.7", menu: "제육볶음 10,000원, 김치찌개 9,000원", way: "창동역 1번 출구 도보 4분" },
+        { name: "도봉 골목식당", kakao: "4.3", naver: "4.4", menu: "제육볶음 11,000원, 된장찌개 9,000원", way: "창동역 2번 출구 도보 7분" },
+      ];
+
+      /* ── 공용 헬퍼 (복사 · 공유 · PNG 파일) ── */
+      let picked = null, spinning = false, timer = null, geo = null, pngModal = null;
+      let stores = [{ name: "", kakao: "", naver: "", menu: "", way: "" }];
+      let people = 4;
+      const unitState = { v: 1 };
+
+      function blankStore() { return { name: "", kakao: "", naver: "", menu: "", way: "" }; }
+      function safeTrack(name, params) {
+        try { if (window.UT_TOSS && typeof window.UT_TOSS.log === "function") window.UT_TOSS.log(name, params || {}); } catch (e) {}
+      }
+      function legacyCopy(text) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0;";
+          document.body.appendChild(ta);
+          ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          return !!ok;
+        } catch (e) { return false; }
+      }
+      function selectFallback(el, text) {
+        if (!el) return;
+        if (el.hasAttribute && el.hasAttribute("hidden")) el.hidden = false;
+        el.value = text;
+        try { el.focus(); el.select(); el.setSelectionRange(0, text.length); } catch (e) {}
+      }
+      async function copyOut(text, okMsg, fallbackEl) {
+        if (window.UT_TOSS && typeof window.UT_TOSS.copy === "function") {
+          try { const ok = await window.UT_TOSS.copy(text); if (ok) { api.toast(okMsg); return true; } } catch (e) {}
+        }
+        if (U.safeCopy) {
+          try { const ok = await U.safeCopy(text); if (ok) { api.toast(okMsg); return true; } } catch (e) {}
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); api.toast(okMsg); return true; }
+        } catch (e) {}
+        if (legacyCopy(text)) { api.toast(okMsg); return true; }
+        selectFallback(fallbackEl, text);
+        api.toast("브라우저가 클립보드를 막고 있어요 — 아래 칸의 문구를 길게 눌러 복사해 주세요.");
+        return false;
+      }
+      async function shareOut(title, text, okMsg, fallbackEl) {
+        if (window.UT_TOSS && typeof window.UT_TOSS.share === "function") {
+          try { const handled = await window.UT_TOSS.share(title, text); if (handled) { api.toast(okMsg); return true; } } catch (e) {}
+        }
+        if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+          try { await navigator.share({ title: title, text: text }); api.toast(okMsg); return true; }
+          catch (e) { if (e && e.name === "AbortError") return true; }
+        }
+        selectFallback(fallbackEl, text);
+        api.toast("공유 창을 열지 못해 문구를 전체 선택했어요 — 복사해서 보내 주세요.");
+        return false;
+      }
+      function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = filename; a.rel = "noopener";
+        a.style.display = "none";
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1500);
+      }
+      function blobToDataURL(blob) {
+        return new Promise(function (resolve) {
+          try {
+            const fr = new FileReader();
+            fr.onload = function () { resolve(String(fr.result || "")); };
+            fr.onerror = function () { resolve(""); };
+            fr.readAsDataURL(blob);
+          } catch (e) { resolve(""); }
+        });
+      }
+      function closeLocalImageModal() {
+        if (pngModal && pngModal.parentNode) pngModal.parentNode.removeChild(pngModal);
+        pngModal = null;
+      }
+      function openLocalImageModal(dataUrl) {
+        closeLocalImageModal();
+        const closeBtn = h("button", { type: "button", class: "btn small", id: "menuPngClose", text: "닫기" });
+        pngModal = h("div", { class: "menu-modal", id: "menuPngModal", role: "dialog", "aria-modal": "true", "aria-label": "비교표 이미지" },
+          h("div", { class: "menu-modal-card" },
+            h("div", { class: "mm-head" }, h("h3", { text: "비교표 이미지" }), closeBtn),
+            h("p", { class: "mini-note", text: "이미지를 길게 눌러 '사진에 저장'을 골라 주세요." }),
+            h("img", { class: "share-poster", src: dataUrl, alt: "가게 비교표 이미지 — 길게 눌러 저장" })
+          )
+        );
+        closeBtn.addEventListener("click", closeLocalImageModal);
+        pngModal.addEventListener("click", function (e) { if (e.target === pngModal) closeLocalImageModal(); });
+        document.body.appendChild(pngModal);
+      }
+
+      /* ── ① 메뉴 룰렛 ── */
       const cat = U.chips([
         { v: "전체", t: "전체" }, { v: "한식", t: "한식" }, { v: "중식", t: "중식" }, { v: "일식", t: "일식" },
         { v: "양식", t: "양식" }, { v: "분식", t: "분식" }, { v: "혼밥", t: "혼밥" },
@@ -553,14 +658,449 @@
       const display = h("div", { class: "roulette", id: "menu-display", "aria-live": "polite" }, h("span", { class: "rq", text: "?" }));
       const spinBtn = h("button", { type: "button", class: "btn primary big", id: "menu-spin", html: U.icon("refresh", 20) + " <span>오늘의 메뉴 돌리기</span>" });
       const countEl = h("p", { class: "mini-note", id: "menu-count" });
-      root.appendChild(h("div", { class: "block" }, h("span", { class: "f-label", text: "음식 종류" }), cat.el));
-      root.appendChild(h("div", { class: "block" }, h("span", { class: "f-label", text: "제외 조건 (여러 개 선택)" }), excl.el));
-      root.appendChild(display);
-      root.appendChild(h("div", { class: "block" }, spinBtn));
-      root.appendChild(countEl);
 
-      let spinning = false, timer = null;
+      /* ── ② 내 주변 · 지도에서 찾기 ── */
+      const savedLoc = U.storage.get(LOC_KEY, "");
+      const locInput = h("input", { type: "text", class: "inp", id: "menu-loc", placeholder: "동네·역명 (예: 창동, 도봉구, 강남역)", autocomplete: "off", "aria-label": "현재 위치 동네·역명", value: typeof savedLoc === "string" ? savedLoc : "" });
+      const geoBtn = h("button", { type: "button", class: "btn small", id: "menu-geo", text: "내 위치 자동 감지" });
+      const locStatus = h("p", { class: "mini-note", id: "menu-loc-status", text: "동네·역명을 입력하거나 '내 위치 자동 감지'를 누르면 그 기준으로 지도에서 검색해요." });
+      const mapBox = h("div", { class: "menu-map", id: "menu-map" });
+      const menuFallback = h("textarea", { class: "inp area menu-fallback", id: "menu-fallback", readonly: true, rows: "4", "aria-label": "복사·공유할 문구", hidden: true });
 
+      function normLoc() { return String(locInput.value || "").trim().replace(/\s+/g, " "); }
+      function mercX(lng) { return lng * 20037508.34 / 180; }
+      function mercY(lat) { return Math.log(Math.tan((90 + lat) * Math.PI / 360)) * 20037508.34 / Math.PI; }
+      function searchKeyword() {
+        const d = picked ? picked.n : "";
+        return [normLoc(), d].filter(Boolean).join(" ");
+      }
+      function routeKeyword() {
+        const top = storeRanked()[0];
+        if (top) return [normLoc(), top.name].filter(Boolean).join(" ");
+        return searchKeyword();
+      }
+      function kakaoSearchUrl(kw) { return "https://map.kakao.com/link/search/" + encodeURIComponent(kw); }
+      function naverSearchUrl(kw) {
+        let u = "https://map.naver.com/p/search/" + encodeURIComponent(kw);
+        if (geo && !normLoc()) u += "?c=" + mercX(geo.lng).toFixed(3) + "," + mercY(geo.lat).toFixed(3) + ",15,0,0,0,dh";
+        return u;
+      }
+      function extLink(id, label, url, cls) {
+        const attrs = { class: cls || "btn", href: url, rel: "noopener noreferrer", "data-url": url };
+        if (id) attrs.id = id;
+        const a = h("a", attrs, label);
+        a.target = "_blank";
+        return a;
+      }
+      function renderMap() {
+        mapBox.innerHTML = "";
+        if (!picked) {
+          mapBox.appendChild(h("p", { class: "mini-note", id: "menu-map-hint", text: "메뉴를 뽑으면 카카오맵·네이버지도에서 바로 검색할 수 있어요." }));
+          return;
+        }
+        const kw = searchKeyword();
+        const basis = normLoc() ? normLoc() + " 기준" : (geo ? "내 위치 기준 (" + geo.lat + ", " + geo.lng + ")" : "위치 미입력");
+        mapBox.appendChild(h("div", { class: "menu-map-kw", id: "menu-map-kw" },
+          h("span", { class: "f-label", text: "지도 검색 기준" }),
+          h("strong", { id: "menu-kw-text", text: kw }),
+          h("span", { class: "mm-basis", id: "menu-kw-basis", text: " · " + basis })
+        ));
+        const btns = h("div", { class: "menu-map-btns", id: "menu-map-btns" });
+        if (IS_TOSS) {
+          const ck = h("button", { type: "button", class: "btn", id: "menu-kakao", "data-query": kw, text: "카카오맵 검색어 복사" });
+          const cn = h("button", { type: "button", class: "btn", id: "menu-naver", "data-query": kw, text: "네이버지도 검색어 복사" });
+          const cr = h("button", { type: "button", class: "btn accent", id: "menu-route", "data-query": routeKeyword(), text: "길찾기 검색어 복사" });
+          ck.addEventListener("click", function () { copyOut(kw, "카카오맵 검색어 \"" + kw + "\"를 복사했어요 — 지도 앱에 붙여넣어 주세요.", menuFallback); });
+          cn.addEventListener("click", function () { copyOut(kw, "네이버지도 검색어 \"" + kw + "\"를 복사했어요 — 지도 앱에 붙여넣어 주세요.", menuFallback); });
+          cr.addEventListener("click", function () { const q = routeKeyword(); copyOut(q, "길찾기 검색어 \"" + q + "\"를 복사했어요 — 지도 앱에 붙여넣어 주세요.", menuFallback); });
+          btns.appendChild(ck); btns.appendChild(cn); btns.appendChild(cr);
+          mapBox.appendChild(btns);
+          mapBox.appendChild(h("p", { class: "mini-note", id: "menu-map-note", text: "토스 앱에서는 외부 지도 링크를 바로 열 수 없어요. 검색어를 복사한 뒤 카카오맵·네이버지도 앱 검색창에 붙여넣어 검색해 주세요." }));
+        } else {
+          btns.appendChild(extLink("menu-kakao", "카카오맵에서 검색", kakaoSearchUrl(kw)));
+          btns.appendChild(extLink("menu-naver", "네이버지도에서 검색", naverSearchUrl(kw)));
+          btns.appendChild(extLink("menu-route", "찾아가는 방법(길찾기)", kakaoSearchUrl(routeKeyword()), "btn accent"));
+          mapBox.appendChild(btns);
+          mapBox.appendChild(h("p", { class: "mini-note", id: "menu-map-note", text: "버튼을 누르면 새 탭에서 지도가 열려요. 평점·메뉴판·찾아가는 방법을 확인한 뒤 아래 비교표에 적어 주세요." }));
+        }
+        const top = storeRanked()[0];
+        const from = normLoc() || (geo ? "내 위치 (" + geo.lat + ", " + geo.lng + ")" : "현재 위치 (또는 동네·역명 입력)");
+        const to = top ? top.name : "지도에서 고른 가게";
+        const wayText = top ? (top.way.trim() || "가게 비교표에 '찾아가는 방법'을 적으면 여기에 표시돼요.") : "가게 비교표에 '찾아가는 방법'(예: 창동역 1번 출구 도보 4분)을 적어 두면 여기에 표시돼요.";
+        mapBox.appendChild(h("div", { class: "route-panel", id: "menu-route-panel" },
+          h("span", { class: "f-label", text: "찾아가는 방법" }),
+          h("div", { class: "route-row" }, h("span", { class: "route-k", text: "출발" }), h("span", { class: "route-v", id: "menu-route-from", text: from })),
+          h("div", { class: "route-row" }, h("span", { class: "route-k", text: "도착" }), h("span", { class: "route-v", id: "menu-route-to", text: to })),
+          h("div", { class: "route-row" }, h("span", { class: "route-k", text: "경로" }), h("span", { class: "route-v", id: "menu-route-way", text: wayText }))
+        ));
+      }
+      locInput.addEventListener("input", function () {
+        U.storage.set(LOC_KEY, normLoc());
+        renderMap();
+        syncResult();
+      });
+      geoBtn.addEventListener("click", function () {
+        if (!navigator.geolocation) {
+          locStatus.textContent = "이 브라우저에서는 위치 자동 감지를 지원하지 않아요. 동네·역명을 직접 입력해 주세요.";
+          api.toast("위치 자동 감지를 지원하지 않아요");
+          return;
+        }
+        geoBtn.disabled = true;
+        locStatus.textContent = "현재 위치를 확인하는 중…";
+        navigator.geolocation.getCurrentPosition(function (pos) {
+          geoBtn.disabled = false;
+          geo = { lat: Number(Number(pos.coords.latitude).toFixed(4)), lng: Number(Number(pos.coords.longitude).toFixed(4)) };
+          locStatus.textContent = "✓ 현재 위치 확인됨 (" + geo.lat + ", " + geo.lng + ") — 동네·역명을 입력하면 검색 범위를 좁혀요. 비워 두면 이 위치 기준으로 검색해요.";
+          api.toast("현재 위치를 확인했어요 (" + geo.lat + ", " + geo.lng + ")");
+          renderMap(); syncResult();
+        }, function () {
+          geoBtn.disabled = false;
+          locStatus.textContent = "위치를 가져오지 못했어요. 동네·역명(예: 창동)을 직접 입력해 주세요.";
+          api.toast("위치를 가져오지 못했어요 — 동네·역명을 직접 입력해 주세요");
+        }, { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 });
+      });
+
+      /* ── ③ 후보 가게 비교 (평점 우선 · 최대 5곳) ── */
+      const editorBox = h("div", { class: "store-editor", id: "store-editor" });
+      const addStoreBtn = h("button", { type: "button", class: "btn small", id: "store-add", text: "가게 추가 (1/5)" });
+      const demoStoreBtn = h("button", { type: "button", class: "btn ghost small", id: "store-demo", text: "예시 채우기" });
+      const compareBox = h("div", { class: "store-compare", id: "store-compare", "aria-live": "polite" });
+      const cmpCopyBtn = h("button", { type: "button", class: "btn small", id: "cmp-copy", text: "비교표 복사" });
+      const cmpPngBtn = h("button", { type: "button", class: "btn small", id: "cmp-png", text: "비교표 PNG" });
+      const cmpShareBtn = h("button", { type: "button", class: "btn small", id: "cmp-share", text: "비교표 공유" });
+
+      function ratingVal(v) {
+        if (v === null || v === undefined) return null;
+        const raw = String(v).trim().replace(",", ".");
+        if (raw === "") return null;
+        const n = Number(raw);
+        if (!isFinite(n) || n < 0 || n > 5) return null;
+        return n;
+      }
+      function storeRanked() {
+        const list = [];
+        stores.forEach(function (st, idx) {
+          const name = String(st.name || "").trim();
+          if (!name) return;
+          const k = ratingVal(st.kakao), n = ratingVal(st.naver);
+          const vals = [k, n].filter(function (x) { return x !== null; });
+          const avg = vals.length ? vals.reduce(function (a, b) { return a + b; }, 0) / vals.length : null;
+          list.push({ idx: idx, name: name, kakao: k, naver: n, avg: avg, menu: String(st.menu || ""), way: String(st.way || "") });
+        });
+        list.sort(function (a, b) {
+          if (a.avg === null && b.avg !== null) return 1;
+          if (a.avg !== null && b.avg === null) return -1;
+          if (a.avg !== null && b.avg !== null && b.avg !== a.avg) return b.avg - a.avg;
+          const ca = (a.kakao !== null ? 1 : 0) + (a.naver !== null ? 1 : 0);
+          const cb = (b.kakao !== null ? 1 : 0) + (b.naver !== null ? 1 : 0);
+          if (cb !== ca) return cb - ca;
+          return a.name.localeCompare(b.name, "ko");
+        });
+        return list;
+      }
+      function updateAddLabel() {
+        addStoreBtn.textContent = "가게 추가 (" + stores.length + "/" + MAX_STORES + ")";
+        addStoreBtn.disabled = stores.length >= MAX_STORES;
+      }
+      function updateAvg(i) {
+        const el = document.getElementById("store-avg-" + i);
+        if (!el) return;
+        const k = ratingVal(stores[i].kakao), n = ratingVal(stores[i].naver);
+        const vals = [k, n].filter(function (x) { return x !== null; });
+        el.textContent = vals.length ? "평균 ★ " + (vals.reduce(function (a, b) { return a + b; }, 0) / vals.length).toFixed(1) : "";
+      }
+      function renderEditor(focusIdx) {
+        editorBox.innerHTML = "";
+        stores.forEach(function (st, i) {
+          const nameI = h("input", { type: "text", class: "inp", id: "store-name-" + i, value: st.name, placeholder: "예: 창동 할매순대국", autocomplete: "off", "aria-label": "후보 " + (i + 1) + " 가게명" });
+          const kakaoI = h("input", { type: "number", class: "inp", id: "store-kakao-" + i, value: st.kakao, min: "0", max: "5", step: "0.1", inputmode: "decimal", placeholder: "예: 4.5", "aria-label": "후보 " + (i + 1) + " 카카오맵 평점" });
+          const naverI = h("input", { type: "number", class: "inp", id: "store-naver-" + i, value: st.naver, min: "0", max: "5", step: "0.1", inputmode: "decimal", placeholder: "예: 4.6", "aria-label": "후보 " + (i + 1) + " 네이버지도 평점" });
+          const menuI = h("input", { type: "text", class: "inp", id: "store-menu-" + i, value: st.menu, placeholder: "예: 제육볶음 10,000원, 김치찌개 9,000원", "aria-label": "후보 " + (i + 1) + " 대표 메뉴와 가격" });
+          const wayI = h("input", { type: "text", class: "inp", id: "store-way-" + i, value: st.way, placeholder: "예: 창동역 1번 출구 도보 4분", "aria-label": "후보 " + (i + 1) + " 찾아가는 방법" });
+          const delBtn = h("button", { type: "button", class: "se-del", id: "store-del-" + i, "aria-label": "후보 " + (i + 1) + " 삭제", text: "삭제" });
+          const avgEl = h("span", { class: "se-avg", id: "store-avg-" + i });
+          function bind(inputEl, field) {
+            inputEl.addEventListener("input", function () {
+              stores[i][field] = inputEl.value;
+              updateAvg(i);
+              renderCompare(); syncResult();
+            });
+            inputEl.addEventListener("change", function () {
+              if (field !== "kakao" && field !== "naver") return;
+              const raw = inputEl.value.trim();
+              if (raw === "") return;
+              const n = Number(raw);
+              if (!isFinite(n) || n < 0 || n > 5) {
+                const c = isFinite(n) ? U.clamp(n, 0, 5) : "";
+                inputEl.value = c === "" ? "" : String(Math.round(c * 10) / 10);
+                stores[i][field] = inputEl.value;
+                api.toast("평점은 0 ~ 5 사이로 입력해 주세요.");
+                updateAvg(i); renderCompare(); syncResult();
+              }
+            });
+          }
+          bind(nameI, "name"); bind(kakaoI, "kakao"); bind(naverI, "naver"); bind(menuI, "menu"); bind(wayI, "way");
+          delBtn.addEventListener("click", function () {
+            if (stores.length === 1) stores[0] = blankStore(); else stores.splice(i, 1);
+            renderEditor(); renderCompare(); syncResult(); updateAddLabel();
+            api.toast("후보 " + (i + 1) + " 자리를 비웠어요.");
+          });
+          editorBox.appendChild(h("div", { class: "store-edit", "data-idx": i },
+            h("div", { class: "se-head" }, h("span", { class: "se-no", text: "후보 " + (i + 1) }), avgEl, delBtn),
+            h("label", { class: "se-field" }, h("span", { class: "f-label", text: "가게명" }), nameI),
+            h("div", { class: "store-rate" },
+              h("label", { class: "se-field" }, h("span", { class: "f-label", text: "카카오맵 평점 ★" }), kakaoI),
+              h("label", { class: "se-field" }, h("span", { class: "f-label", text: "네이버지도 평점 ★" }), naverI)
+            ),
+            h("label", { class: "se-field" }, h("span", { class: "f-label", text: "대표 메뉴 & 가격" }), menuI),
+            h("label", { class: "se-field" }, h("span", { class: "f-label", text: "찾아가는 방법" }), wayI)
+          ));
+          updateAvg(i);
+        });
+        updateAddLabel();
+        if (typeof focusIdx === "number") { const el = document.getElementById("store-name-" + focusIdx); if (el) el.focus(); }
+      }
+      function renderCompare() {
+        compareBox.innerHTML = "";
+        const ranked = storeRanked();
+        if (!ranked.length) {
+          compareBox.appendChild(h("p", { class: "empty-note", id: "store-empty", text: "후보 가게를 1곳 이상 입력하면 평균 평점이 높은 순서로 비교표가 자동 정리돼요." }));
+          return;
+        }
+        ranked.forEach(function (s, idx) {
+          const sub = "카카오맵 " + (s.kakao !== null ? "★ " + s.kakao.toFixed(1) : "—") + " · 네이버지도 " + (s.naver !== null ? "★ " + s.naver.toFixed(1) : "—");
+          const card = h("div", { class: "rank-card" + (idx === 0 ? " top" : ""), "data-name": s.name, "data-rank": idx + 1 },
+            h("div", { class: "rc-top" },
+              h("span", { class: "rc-rank", text: (idx + 1) + "위" }),
+              h("span", { class: "rc-name", text: s.name }),
+              h("span", { class: "rc-avg", text: s.avg !== null ? "★ " + s.avg.toFixed(1) : "평점 없음" })
+            ),
+            h("div", { class: "rc-ratings", text: sub }),
+            h("div", { class: "rc-row" }, h("span", { class: "rc-k", text: "메뉴판" }), h("span", { class: "rc-v", text: s.menu.trim() || "메뉴·가격 미입력" })),
+            h("div", { class: "rc-row" }, h("span", { class: "rc-k", text: "찾아가는 방법" }), h("span", { class: "rc-v", text: s.way.trim() || "경로 미입력" }))
+          );
+          const links = h("div", { class: "rc-links" });
+          const sKw = [normLoc(), s.name].filter(Boolean).join(" ");
+          if (IS_TOSS) {
+            const cp = h("button", { type: "button", class: "btn small rc-copy", "data-query": sKw, text: "가게 검색어 복사" });
+            cp.addEventListener("click", function () { copyOut(sKw, "‘" + s.name + "’ 검색어를 복사했어요 — 지도 앱에 붙여넣어 주세요.", menuFallback); });
+            links.appendChild(cp);
+          } else {
+            links.appendChild(extLink(null, "카카오맵에서 보기", kakaoSearchUrl(sKw), "link-btn rc-map"));
+            links.appendChild(extLink(null, "네이버지도에서 보기", naverSearchUrl(sKw), "link-btn rc-map"));
+          }
+          card.appendChild(links);
+          compareBox.appendChild(card);
+        });
+      }
+      function compareText() {
+        const ranked = storeRanked();
+        const lines = ["[가게 비교표 · 평점 높은 순]" + (picked ? " — " + picked.n : "")];
+        if (normLoc()) lines.push("위치: " + normLoc());
+        ranked.forEach(function (s, i) {
+          lines.push((i + 1) + "위. " + s.name + " — " + (s.avg !== null ? "평균 ★ " + s.avg.toFixed(1) : "평점 없음") +
+            " (카카오맵 " + (s.kakao !== null ? "★ " + s.kakao.toFixed(1) : "—") + " · 네이버지도 " + (s.naver !== null ? "★ " + s.naver.toFixed(1) : "—") + ")");
+          lines.push("   메뉴판: " + (s.menu.trim() || "미입력"));
+          lines.push("   찾아가는 방법: " + (s.way.trim() || "미입력"));
+        });
+        return lines.join("\n");
+      }
+      function truncText(g, text, maxW) {
+        text = String(text);
+        if (g.measureText(text).width <= maxW) return text;
+        let t = text;
+        while (t.length > 1 && g.measureText(t + "…").width > maxW) t = t.slice(0, -1);
+        return t + "…";
+      }
+      async function drawCompareCard(ranked) {
+        try {
+          if (document.fonts && document.fonts.load) {
+            await Promise.race([
+              Promise.all([
+                document.fonts.load('900 56px "Noto Serif KR"'),
+                document.fonts.load('700 34px "Noto Serif KR"'),
+                document.fonts.load('600 26px "Pretendard"'),
+                document.fonts.load('500 22px "Pretendard"'),
+              ]),
+              new Promise(function (resolve) { setTimeout(resolve, 1500); }),
+            ]);
+          }
+        } catch (e) {}
+        const W = 1080, H = 1350;
+        const c = document.createElement("canvas"); c.width = W; c.height = H;
+        const g = c.getContext("2d");
+        g.fillStyle = "#FAF7F0"; g.fillRect(0, 0, W, H);
+        g.fillStyle = "rgba(27,58,49,0.035)";
+        for (let yy = 20; yy < H; yy += 28) for (let xx = 20; xx < W; xx += 28) g.fillRect(xx, yy, 2, 2);
+        g.fillStyle = "#DCD3C1"; g.fillRect(84, 96, W - 168, 2);
+        g.fillStyle = "#B4552E"; g.font = "600 26px Pretendard, sans-serif"; g.textAlign = "left"; g.textBaseline = "alphabetic";
+        g.fillText("USEFUL TOOLS · MENU COMPARE", 84, 154);
+        g.textAlign = "right"; g.fillStyle = "#736B5E"; g.font = "500 24px Pretendard, sans-serif";
+        g.fillText(normLoc() || (geo ? "내 위치 기준" : "내 주변"), W - 84, 154);
+        g.textAlign = "left"; g.fillStyle = "#1B3A31"; g.font = '900 56px "Noto Serif KR", serif';
+        g.fillText(truncText(g, picked ? picked.n + " 가게 비교" : "평점 높은 가게 비교", W - 168), 84, 242);
+        g.fillStyle = "#B4552E"; g.fillRect(84, 268, 96, 8);
+        const maxN = Math.max(1, Math.min(ranked.length, 5));
+        const topY = 316, rowH = Math.min(196, Math.floor((1150 - topY) / maxN));
+        ranked.slice(0, 5).forEach(function (s, i) {
+          const y = topY + i * rowH;
+          g.fillStyle = i === 0 ? "#B4552E" : "#DCD3C1"; g.fillRect(84, y, W - 168, 2);
+          g.textAlign = "left"; g.fillStyle = i === 0 ? "#B4552E" : "#736B5E"; g.font = '700 28px "Noto Serif KR", serif';
+          g.fillText((i + 1) + "위", 84, y + 46);
+          g.fillStyle = "#1B3A31"; g.font = '900 36px "Noto Serif KR", serif';
+          g.fillText(truncText(g, s.name, 610), 176, y + 48);
+          g.textAlign = "right"; g.fillStyle = i === 0 ? "#B4552E" : "#1B3A31"; g.font = "700 30px Pretendard, sans-serif";
+          g.fillText(s.avg !== null ? "★ " + s.avg.toFixed(1) : "평점 없음", W - 84, y + 48);
+          g.textAlign = "left"; g.fillStyle = "#736B5E"; g.font = "500 22px Pretendard, sans-serif";
+          g.fillText("카카오맵 " + (s.kakao !== null ? "★ " + s.kakao.toFixed(1) : "—") + " · 네이버지도 " + (s.naver !== null ? "★ " + s.naver.toFixed(1) : "—"), 176, y + 84);
+          g.fillStyle = "#2A2925"; g.font = "500 23px Pretendard, sans-serif";
+          g.fillText(truncText(g, "메뉴판 · " + (s.menu.trim() || "미입력"), W - 176 - 8), 176, y + (rowH > 140 ? 118 : 110));
+          g.fillStyle = "#736B5E";
+          g.fillText(truncText(g, "찾아가는 방법 · " + (s.way.trim() || "미입력"), W - 176 - 8), 176, y + (rowH > 140 ? 148 : 136));
+        });
+        g.fillStyle = "#DCD3C1"; g.fillRect(84, 1246, W - 168, 2);
+        g.textAlign = "left"; g.fillStyle = "#736B5E"; g.font = "500 22px Pretendard, sans-serif";
+        g.fillText("무료 · 광고 없음 · 기기 안에서만 계산", 84, 1290);
+        g.textAlign = "right"; g.fillText("USEFUL TOOLS", W - 84, 1290);
+        return await new Promise(function (resolve) { c.toBlob(function (b) { resolve(b); }, "image/png"); });
+      }
+      addStoreBtn.addEventListener("click", function () {
+        if (stores.length >= MAX_STORES) { api.toast("후보 가게는 최대 " + MAX_STORES + "곳까지 비교할 수 있어요."); return; }
+        stores.push(blankStore());
+        renderEditor(stores.length - 1);
+        renderCompare(); syncResult();
+      });
+      demoStoreBtn.addEventListener("click", function () {
+        if (stores.some(function (s) { return String(s.name || "").trim() !== ""; })) {
+          api.toast("이미 입력한 가게가 있어요 — 빈 후보 칸에 직접 적어 주세요.");
+          return;
+        }
+        stores = DEMO_STORES.map(function (s) { return { name: s.name, kakao: s.kakao, naver: s.naver, menu: s.menu, way: s.way }; });
+        renderEditor(); renderCompare(); syncResult();
+        api.toast("예시 가게 2곳을 채웠어요 — 값을 바꿔 비교해 보세요.");
+      });
+      cmpCopyBtn.addEventListener("click", function () {
+        if (!storeRanked().length) { api.toast("비교할 가게를 먼저 입력해 주세요."); return; }
+        copyOut(compareText(), "가게 비교표를 복사했어요.", menuFallback);
+      });
+      cmpPngBtn.addEventListener("click", async function () {
+        const ranked = storeRanked();
+        if (!ranked.length) { api.toast("비교할 가게를 먼저 입력해 주세요."); return; }
+        let blob = null;
+        try { blob = await drawCompareCard(ranked); } catch (e) { blob = null; }
+        if (!blob) { api.toast("비교표 이미지를 만들지 못했어요."); return; }
+        if (window.UT_TOSS && typeof window.UT_TOSS.showImage === "function") {
+          let url = await blobToDataURL(blob);
+          if (!url) url = URL.createObjectURL(blob);
+          openLocalImageModal(url);
+          api.toast("이미지를 길게 눌러 사진에 저장할 수 있어요.");
+          safeTrack("ut_result_png_card", { tool: "menu", via: "toss_image" });
+        } else {
+          downloadBlob(blob, "usefultools-menu-compare.png");
+          api.toast("비교표 PNG 카드를 저장했어요.");
+          safeTrack("ut_result_png_card", { tool: "menu", via: "download" });
+        }
+      });
+      cmpShareBtn.addEventListener("click", function () {
+        if (!storeRanked().length) { api.toast("비교할 가게를 먼저 입력해 주세요."); return; }
+        shareOut("가게 비교표 · 오늘 뭐 먹지", compareText(), "가게 비교표를 공유했어요.", menuFallback);
+      });
+
+      /* ── ④ 더치페이 계산기 + 입금계좌 정산 ── */
+      const totalInput = h("input", { type: "text", inputmode: "numeric", class: "inp", id: "dp-total", placeholder: "예: 46,000", "aria-label": "총 식사 금액(원)" });
+      const importBtn = h("button", { type: "button", class: "btn small", id: "dp-import", text: "메뉴 가격 불러오기" });
+      const minusBtn = h("button", { type: "button", class: "step-btn", id: "dp-minus", "aria-label": "인원 한 명 줄이기", text: "−" });
+      const peopleEl = h("span", { class: "step-val", id: "dp-people", text: String(people) });
+      const plusBtn = h("button", { type: "button", class: "step-btn", id: "dp-plus", "aria-label": "인원 한 명 늘리기", text: "+" });
+      const unitChips = U.chips([{ v: 1, t: "1원" }, { v: 10, t: "10원" }, { v: 100, t: "100원" }], 1, function (v) { unitState.v = Number(v); calcDutch(); });
+      unitChips.el.id = "dp-unit";
+      const perEl = h("div", { class: "dp-per", id: "dp-per", text: "0원" });
+      const formulaEl = h("p", { class: "mini-note", id: "dp-formula", text: "총 식사 금액을 입력하면 1인당 입금액이 바로 계산돼요." });
+      const bankInput = h("input", { type: "text", class: "inp", id: "dp-bank", placeholder: "은행 (예: 국민)", autocomplete: "off", "aria-label": "입금 은행" });
+      const accountInput = h("input", { type: "text", class: "inp", id: "dp-account", placeholder: "계좌번호 (예: 123456-78-901234)", inputmode: "numeric", autocomplete: "off", "aria-label": "입금 계좌번호" });
+      const ownerInput = h("input", { type: "text", class: "inp", id: "dp-owner", placeholder: "예금주 (예: 이현석)", autocomplete: "off", "aria-label": "예금주" });
+      const saveCheck = h("input", { type: "checkbox", class: "dp-save-input", id: "dp-save" });
+      const saveRow = h("label", { class: "dp-save", for: "dp-save" }, saveCheck, h("span", { text: "기기에 계좌 저장" }));
+      const dpMsg = h("textarea", { class: "inp area dp-msg", id: "dp-msg", rows: "3", readonly: true, "aria-label": "정산 안내 문구" });
+      const dpCopyBtn = h("button", { type: "button", class: "btn primary", id: "dp-copy", text: "정산 문구 복사" });
+      const dpShareBtn = h("button", { type: "button", class: "btn", id: "dp-share", text: "퀵쉐어 보내기" });
+      const bankChips = U.chips(BANKS.map(function (b) { return { v: b, t: b }; }), "", function (v) {
+        bankInput.value = v; paintBankChips(); saveAccountIfChecked(); calcDutch();
+      });
+      bankChips.el.id = "dp-bank-chips";
+      function paintBankChips() {
+        const cur = bankInput.value.trim();
+        Array.prototype.forEach.call(bankChips.el.querySelectorAll(".chip"), function (b) {
+          const on = b.getAttribute("data-v") === cur;
+          b.classList.toggle("on", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      }
+      function totalVal() {
+        const n = U.parseNum(totalInput.value);
+        return isFinite(n) && n > 0 ? Math.round(n) : 0;
+      }
+      function dutchPer() {
+        const total = totalVal();
+        if (!total) return 0;
+        return Math.floor(total / people / unitState.v) * unitState.v;
+      }
+      function settleMessage() {
+        const total = totalVal(), per = dutchPer();
+        const top = storeRanked()[0];
+        const subject = top ? (picked ? top.name + " · " + picked.n : top.name) : (picked ? picked.n : "오늘의 메뉴");
+        const bank = bankInput.value.trim(), acc = accountInput.value.trim(), own = ownerInput.value.trim();
+        const pay = (bank || acc || own) ? ((bank || "은행") + " " + (acc || "계좌번호") + (own ? " (" + own + ")" : "")) : "계좌 미입력";
+        return "[정산 안내] " + subject + " · 총 " + U.num(total) + "원 ÷ " + people + "명 = 1인 " + U.num(per) + "원 / 입금: " + pay;
+      }
+      function saveAccount() {
+        U.storage.set(ACC_KEY, { bank: bankInput.value.trim(), account: accountInput.value.trim(), owner: ownerInput.value.trim() });
+      }
+      function saveAccountIfChecked() { if (saveCheck.checked) saveAccount(); }
+      function extractWon(text) {
+        const out = []; const re = /(\d[\d,]*)\s*원/g; let m;
+        while ((m = re.exec(String(text || ""))) !== null) {
+          const n = Number(m[1].replace(/,/g, ""));
+          if (isFinite(n) && n > 0) out.push(n);
+        }
+        return out;
+      }
+      function calcDutch() {
+        const total = totalVal(), per = dutchPer();
+        const remainder = total - per * people;
+        peopleEl.textContent = String(people);
+        minusBtn.disabled = people <= 2;
+        plusBtn.disabled = people >= 20;
+        perEl.textContent = U.num(per) + "원";
+        if (!total) formulaEl.textContent = "총 식사 금액을 입력하거나 '메뉴 가격 불러오기'를 눌러 주세요.";
+        else formulaEl.textContent = "총 " + U.num(total) + "원 ÷ " + people + "명 · " + unitState.v + "원 단위 절삭" + (remainder > 0 ? " · 남는 금액 " + U.num(remainder) + "원" : " · 남는 금액 없음");
+        dpMsg.value = settleMessage();
+        syncResult();
+      }
+      totalInput.addEventListener("input", calcDutch);
+      importBtn.addEventListener("click", function () {
+        const top = storeRanked()[0];
+        if (!top) { api.toast("먼저 가게 비교표에 메뉴·가격을 입력해 주세요."); return; }
+        const prices = extractWon(top.menu);
+        if (!prices.length) { api.toast("1위 가게 메뉴판에서 '10,000원' 같은 가격을 찾지 못했어요. 직접 입력해 주세요."); return; }
+        const sum = prices.reduce(function (a, b) { return a + b; }, 0);
+        totalInput.value = String(sum);
+        calcDutch();
+        api.toast("1위 " + top.name + " 메뉴판 가격 " + prices.length + "개 합계 " + U.num(sum) + "원을 불러왔어요.");
+      });
+      minusBtn.addEventListener("click", function () { people = U.clamp(people - 1, 2, 20); calcDutch(); });
+      plusBtn.addEventListener("click", function () { people = U.clamp(people + 1, 2, 20); calcDutch(); });
+      [bankInput, accountInput, ownerInput].forEach(function (el) {
+        el.addEventListener("input", function () { paintBankChips(); saveAccountIfChecked(); calcDutch(); });
+      });
+      saveCheck.addEventListener("change", function () {
+        if (saveCheck.checked) { saveAccount(); api.toast("입금계좌를 이 기기에 저장했어요."); }
+        else { U.storage.remove(ACC_KEY); api.toast("저장된 입금계좌를 지웠어요."); }
+      });
+      dpCopyBtn.addEventListener("click", function () { copyOut(settleMessage(), "정산 문구를 복사했어요.", dpMsg); });
+      dpShareBtn.addEventListener("click", function () { shareOut("정산 안내", settleMessage(), "정산 문구를 공유했어요.", dpMsg); });
+
+      /* ── 결과 카드 연동 ── */
       function candidates() {
         const c = cat.get(), ex = excl.get();
         return MENUS.filter(function (m) {
@@ -569,6 +1109,7 @@
           return true;
         });
       }
+      function tagsText(m) { return m.t.length ? m.t.map(function (t) { return "#" + TAGNAME[t].replace(" ", ""); }).join(" ") : "#순한맛 #아무거나"; }
       function renderCount() {
         const list = candidates();
         countEl.textContent = "조건에 맞는 메뉴 " + list.length + "가지" + (excl.get().length ? " · 제외: " + excl.get().map(function (t) { return TAGNAME[t]; }).join(", ") : "");
@@ -577,25 +1118,48 @@
           display.appendChild(h("span", { class: "rq", text: list.length ? "?" : "—" }));
         }
       }
-      function tagsText(m) { return m.t.length ? m.t.map(function (t) { return "#" + TAGNAME[t].replace(" ", ""); }).join(" ") : "#순한맛 #아무거나"; }
+      function syncResult() {
+        if (!picked) { api.setResult(null); return; }
+        const list = candidates();
+        const ranked = storeRanked();
+        const total = totalVal(), per = dutchPer();
+        const locLabel = normLoc() || (geo ? "내 위치 (" + geo.lat + ", " + geo.lng + ")" : "미설정");
+        const rows = [
+          { label: "분류", value: picked.c },
+          { label: "특징", value: tagsText(picked) },
+          { label: "후보 메뉴 수", value: list.length + "가지" },
+          { label: "제외 조건", value: excl.get().length ? excl.get().map(function (t) { return TAGNAME[t]; }).join(", ") : "없음" },
+          { label: "위치", value: locLabel },
+          { label: "지도 검색어", value: searchKeyword() },
+        ];
+        if (ranked.length) rows.push({ label: "가게 1위", value: ranked[0].name + (ranked[0].avg !== null ? " · 평균 ★ " + ranked[0].avg.toFixed(1) : " · 평점 없음") });
+        if (total > 0) rows.push({ label: "1인당 정산 (" + people + "명)", value: U.num(per) + "원" });
+        const lines = [
+          "[오늘 뭐 먹지?]",
+          "오늘의 추천: " + picked.n + " (" + picked.c + ")",
+          tagsText(picked),
+          "후보 " + list.length + "가지 중에서 골랐어요.",
+          "위치: " + locLabel,
+          "지도 검색어: " + searchKeyword(),
+        ];
+        if (ranked.length) lines.push("", compareText());
+        if (total > 0) lines.push("", settleMessage());
+        api.setResult({
+          bigLabel: "오늘의 메뉴 추천 (" + picked.c + ")",
+          big: picked.n,
+          rows: rows,
+          text: lines.join("\n"),
+          note: IS_TOSS ? "평점은 지도에서 확인한 값을 직접 입력해 평균을 내요. 토스 앱에서는 검색어를 복사해 카카오맵·네이버지도 앱에 붙여넣어 검색해 주세요." : "평점은 지도에서 확인한 값을 직접 입력해 평균을 내요. '카카오맵·네이버지도에서 검색'을 누르면 새 탭에서 그 위치의 메뉴를 찾아 줘요.",
+        });
+      }
       function pick(m) {
+        picked = m;
         display.innerHTML = "";
         display.appendChild(h("span", { class: "rp-name", text: m.n }));
         display.appendChild(h("span", { class: "rp-cat", text: m.c + " · " + tagsText(m) }));
         display.setAttribute("data-picked", m.n);
-        const list = candidates();
-        const text = ["[오늘 뭐 먹지?]", "오늘의 추천: " + m.n + " (" + m.c + ")", tagsText(m), "후보 " + list.length + "가지 중에서 골랐어요."].join("\n");
-        api.setResult({
-          bigLabel: "오늘의 메뉴 추천 (" + m.c + ")", big: m.n,
-          rows: [
-            { label: "분류", value: m.c },
-            { label: "특징", value: tagsText(m) },
-            { label: "후보 메뉴 수", value: list.length + "가지" },
-            { label: "제외 조건", value: excl.get().length ? excl.get().map(function (t) { return TAGNAME[t]; }).join(", ") : "없음" },
-          ],
-          text: text,
-          note: "마음에 안 들면 다시 돌려 보세요. 제외 조건을 풀면 후보가 더 많아져요.",
-        });
+        renderMap();
+        calcDutch();
       }
       function spin() {
         if (spinning) return;
@@ -620,7 +1184,85 @@
         tick();
       }
       spinBtn.addEventListener("click", spin);
+
+      /* ── 화면 구성 ── */
+      root.appendChild(h("div", { class: "block" }, h("span", { class: "f-label", text: "음식 종류" }), cat.el));
+      root.appendChild(h("div", { class: "block" }, h("span", { class: "f-label", text: "제외 조건 (여러 개 선택)" }), excl.el));
+      root.appendChild(display);
+      root.appendChild(h("div", { class: "block" }, spinBtn));
+      root.appendChild(countEl);
+
+      root.appendChild(h("hr", { class: "rule" }));
+      root.appendChild(h("section", { class: "menu-sec", id: "menu-nearby" },
+        h("h2", { class: "sub-h", text: "① 내 주변 · 카카오맵·네이버지도에서 찾기" }),
+        h("label", { class: "field" },
+          h("span", { class: "f-label", text: "현재 위치 (동네·역명)" }),
+          h("div", { class: "f-box" }, locInput)
+        ),
+        h("div", { class: "btn-row" }, geoBtn),
+        locStatus,
+        mapBox
+      ));
+
+      root.appendChild(h("hr", { class: "rule" }));
+      root.appendChild(h("section", { class: "menu-sec", id: "menu-stores" },
+        h("h2", { class: "sub-h", text: "② 후보 가게 비교 — 평점 높은 순" }),
+        h("p", { class: "mini-note", text: "지도에서 본 가게를 최대 5곳까지 적어 주세요. 카카오맵·네이버지도 평점의 평균이 높은 순서로 자동 정렬되고, 1위 가게는 테라코타로 강조돼요." }),
+        editorBox,
+        h("div", { class: "btn-row store-add-row" }, addStoreBtn, demoStoreBtn),
+        compareBox,
+        h("div", { class: "cmp-actions" }, cmpCopyBtn, cmpPngBtn, cmpShareBtn),
+        menuFallback
+      ));
+
+      root.appendChild(h("hr", { class: "rule" }));
+      root.appendChild(h("section", { class: "menu-sec", id: "menu-dutch" },
+        h("h2", { class: "sub-h", text: "③ 더치페이 계산기 · 입금계좌 정산" }),
+        h("label", { class: "field" },
+          h("span", { class: "f-label", text: "총 식사 금액" }),
+          h("div", { class: "dp-total-row" },
+            h("div", { class: "f-box dp-total-box" }, totalInput, h("span", { class: "f-unit", text: "원" })),
+            importBtn
+          )
+        ),
+        h("div", { class: "dp-people-row" },
+          h("span", { class: "f-label", text: "인원수 (2~20명)" }),
+          h("div", { class: "dp-stepper" }, minusBtn, peopleEl, plusBtn)
+        ),
+        h("div", { class: "block" }, h("span", { class: "f-label", text: "절삭 단위 (1인당 금액을 아래로 맞춤)" }), unitChips.el),
+        h("div", { class: "dp-result", id: "dp-result" },
+          h("div", { class: "f-label", text: "1인당 입금액" }),
+          perEl,
+          formulaEl
+        ),
+        h("div", { class: "block" }, h("span", { class: "f-label", text: "입금계좌 — 자주 쓰는 은행" }), bankChips.el),
+        h("label", { class: "field" }, h("span", { class: "f-label", text: "은행명 (직접 입력 가능)" }), h("div", { class: "f-box" }, bankInput)),
+        h("label", { class: "field" }, h("span", { class: "f-label", text: "계좌번호" }), h("div", { class: "f-box" }, accountInput)),
+        h("label", { class: "field" }, h("span", { class: "f-label", text: "예금주" }), h("div", { class: "f-box" }, ownerInput)),
+        saveRow,
+        h("p", { class: "mini-note", text: "체크하면 이 기기(브라우저)에만 계좌를 저장해요. 서버로 보내지 않아요." }),
+        h("label", { class: "field dp-msg-field" }, h("span", { class: "f-label", text: "정산 문구 (자동 생성)" }), dpMsg),
+        h("div", { class: "dp-actions" }, dpCopyBtn, dpShareBtn)
+      ));
+
+      const savedAcc = U.storage.get(ACC_KEY, null);
+      if (savedAcc && typeof savedAcc === "object" && (savedAcc.bank || savedAcc.account || savedAcc.owner)) {
+        bankInput.value = savedAcc.bank || "";
+        accountInput.value = savedAcc.account || "";
+        ownerInput.value = savedAcc.owner || "";
+        saveCheck.checked = true;
+        paintBankChips();
+      }
+
       renderCount();
+      renderEditor();
+      renderCompare();
+      renderMap();
+      calcDutch();
+
+      return {
+        destroy: function () { clearTimeout(timer); closeLocalImageModal(); },
+      };
     },
   });
 
