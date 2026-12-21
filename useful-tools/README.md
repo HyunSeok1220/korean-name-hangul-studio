@@ -2,9 +2,56 @@
 
 **매일 쓰는 무료 도구 21선.** 대출·급여·날짜 계산부터 QR, 색상 대비, 수학·과학, 레트로 미니게임까지 — 스마트폰 한 손으로 바로 쓰는 정적 웹 앱입니다.
 
-- 라이브: https://hyunseok1220.github.io/korean-name-hangul-studio/useful-tools/
+- 통합 허브: https://hyunseok1220.github.io/korean-name-hangul-studio/useful-tools/
+- 용도별 묶음 5개: `…/useful-tools/packs/{pack-slug}/`
+- 도구별 단독 페이지 21개: `…/useful-tools/tools/{slug}/`
 - 순수 정적(HTML/CSS/JS) — 빌드 없음, 외부 라이브러리 없음, 서버 없음, 광고·제휴·결제·로그인 없음
 - 모든 계산과 데이터는 이 기기(브라우저) 안에서만 처리되고, 설정·기록은 `localStorage`에만 저장됩니다.
+
+## 보기 방식 3가지
+
+| 방식 | 주소 | 설명 |
+| --- | --- | --- |
+| 통합 허브 | `/useful-tools/` | 21종 전체 + 검색·카테고리·즐겨찾기·최근 사용 + 용도별 묶음 바로가기 + **표시 관리(도구 숨기기/켜기)** |
+| 용도별 묶음 5개 | `/useful-tools/packs/{pack-slug}/` | 해당 분야 도구만 모은 전용 인트로 + 빠른 전환 탭 + 도구 작업 영역 + 원핸드 바 |
+| 도구별 단독 페이지 21개 | `/useful-tools/tools/{slug}/` | 해당 도구 1개만 바로 사용. 검색·카테고리 없이 즉시 입력·계산, 단독 URL 공유 |
+
+### 용도별 5개 묶음
+| PACK | slug | 이름 | 도구 (4~5종) |
+| --- | --- | --- | --- |
+| 01 | `packs/money-life/` | 금융·생활 계산기 | 01 대출 이자 · 02 급여·시급 · 03 퍼센트·할인율 · 04 날짜·만 나이 |
+| 02 | `packs/docs-convert/` | 문서·QR·색상 변환 | 05 글자수·바이트 · 06 단위·온도 · 07 QR·바코드 · 08 색상·대비 |
+| 03 | `packs/daily-fun/` | 생활 편의·추천 | 09 안전 암호·UUID · 10 BMI·BMR · 11 오늘 뭐 먹지 · 12 로또 조합기 |
+| 04 | `packs/math-science/` | 학생·공부용 수학·과학 | 13 방정식 · 14 분수·GCD · 15 도형 넓이·부피 · 16 화학·물리 · 17 통계·확률 |
+| 05 | `packs/retro-games/` | 한 손 레트로 게임 | 18 틱택토 · 19 스네이크 · 20 미로 찾기 · 21 벽돌깨기 |
+
+### 도구별 단독 페이지 21개 (`tools/{slug}/`)
+| # | slug | 도구 | # | slug | 도구 |
+| --- | --- | --- | --- | --- | --- |
+| 01 | `loan-interest` | 대출 이자 계산기 | 12 | `lotto-picker` | 로또 번호 조합기 |
+| 02 | `salary-net` | 급여·시급 실수령 계산기 | 13 | `equations` | 1차·2차 방정식 & 근의 공식 |
+| 03 | `percent-discount` | 퍼센트·할인율 계산기 | 14 | `fractions-gcd` | 분수·약분·통분 & GCD/LCM |
+| 04 | `date-age` | 날짜·만 나이 계산기 | 15 | `geometry-area-volume` | 도형 넓이·부피 계산기 |
+| 05 | `text-counter` | 글자수·단어수·바이트 계산기 | 16 | `chem-physics` | 기초 화학·물리 계산기 |
+| 06 | `unit-temp` | 단위·온도 변환기 | 17 | `stats-probability` | 통계·확률 계산기 |
+| 07 | `qr-barcode` | QR 코드 & 바코드 생성기 | 18 | `tictactoe` | 틱택토 |
+| 08 | `color-contrast` | 색상 변환기 & 대비 검사기 | 19 | `snake` | 스네이크 |
+| 09 | `password-uuid` | 안전 암호 & UUID v4 생성기 | 20 | `maze` | 미로 찾기 |
+| 10 | `bmi-bmr` | BMI & 기초대사량 계산기 | 21 | `bricks` | 벽돌깨기 |
+| 11 | `menu-picker` | 오늘 뭐 먹지 메뉴 추천기 | | | |
+
+- 허브의 도구 화면에서도 `단독 페이지 ↗`(이동) · `단독 링크 복사`(URL 클립보드 복사) · `묶음 · {묶음명}`(이동) 버튼으로 바로 연결됩니다.
+- 단독 페이지 하단 바 6버튼: **초기화 · 복사 · PNG 카드 · 저장 · 공유 · 허브** (모든 터치 영역 ≥44px, 화면 하단 고정).
+
+## 내 도구 표시 관리 — 숨기기 / 켜기 (21개 전체 허브)
+필요한 도구만 켜서 쓰는 기능이 허브(웹·토스 미니앱 공통)에 들어 있습니다.
+
+- **표시 관리 시트**: 검색창 아래 `표시 관리` 버튼 → 바텀 시트에서 21종 도구별 스위치 ON/OFF. 현재 상태 요약(`12 / 21 사용 중 · 숨김 9개`) 표시.
+- **원탭 버튼**: `전체 켜기` · `추천만 남기기`(12종) · `초기화`.
+- **숨기기 편집 모드**: `숨기기 편집` 버튼을 누르면 각 도구 카드 오른쪽에 `숨기기` 버튼이 나타나 카드에서 바로 숨길 수 있습니다.
+- **저장**: 숨긴 도구 ID 목록을 `localStorage` 키 `usefultools.v1.hidden`에 저장 → 새로고침·재방문·토스 앱 재실행 후에도 유지.
+- **반영 범위**: 허브 목록, 카테고리별 개수, 칩 개수, 검색 결과, 즐겨찾기/최근 스트립.
+- **모두 숨긴 경우**: "표시할 도구가 없어요" 안내 카드 + `표시 관리 열기` · `전체 켜기` 원탭 복구 버튼 표시.
 
 ## 도구 21종
 
@@ -40,29 +87,34 @@
 ## 디자인 · 원핸드 · 퀵쉐어
 - **에디토리얼 페이퍼**: 종이 `#FAF7F0` · 패널 `#F3EDE1`/`#FFFDF8` · 딥 포레스트 `#1B3A31` · 테라코타 `#B4552E` 1색 · 헤어라인 `#DCD3C1`/`#ECE5D7`
 - **타이포**: Noto Serif KR 700/900(디스플레이) + Pretendard 400~700(본문) — WOFF2 번들(오프라인 동작)
-- **원핸드 하단 바**: 검색 · 카테고리 · 즐겨찾기 · 최근 · 공유 (버튼 높이 54px, 모든 터치 타깃 ≥44px)
+- **원핸드 하단 바**: 허브 검색 · 카테고리 · 즐겨찾기 · 최근 · 공유 / 묶음 도구 · 초기화 · 단독 · 허브 · 공유 / 단독 초기화 · 복사 · PNG 카드 · 저장 · 공유 · 허브 (버튼 높이 ≥44px)
 - **결과 액션**: 원탭 복사 · PNG 결과 카드(1080×1350, Canvas) · `.md`/`.csv`/`.svg` 파일 저장 · Web Share API 퀵쉐어(미지원·차단 시 선택 가능한 textarea 폴백)
-- **저장**: 즐겨찾기(`usefultools.v1.favs`) · 최근 사용(`usefultools.v1.recents`) · 로또 기록 · 게임 최고 기록
+- **저장**: 즐겨찾기(`usefultools.v1.favs`) · 최근 사용(`usefultools.v1.recents`) · 숨긴 도구(`usefultools.v1.hidden`) · 로또 기록 · 게임 최고 기록
 
 ## 파일 구조
 ```
 useful-tools/
-  index.html
-  styles.css
-  js/util.js          공용 유틸(포맷·DOM 빌더·저장소·아이콘)
-  js/qr.js            자체 구현 QR(모델 2) & Code 128 인코더
-  js/tools-core.js    01~06
-  js/tools-core2.js   07~12
-  js/tools-math.js    13~17
-  js/tools-games.js   18~21
-  js/app.js           셸(검색·카테고리·즐겨찾기·최근·결과 액션·원핸드 바·라우팅)
-  assets/fonts/       웹폰트(OFL)
+  index.html              통합 허브 (검색·카테고리·즐겨찾기·최근·표시 관리·용도별 묶음 바로가기)
+  styles.css              에디토리얼 페이퍼 스타일 + 묶음/단독/표시 관리 레이어
+  js/util.js              공용 유틸(포맷·DOM 빌더·저장소·아이콘 21종 포함)
+  js/qr.js                자체 구현 QR(모델 2) & Code 128 인코더
+  js/tools-core.js        01~06
+  js/tools-core2.js       07~12
+  js/tools-math.js        13~17
+  js/tools-games.js       18~21
+  js/packs.js             용도별 5묶음 · 도구별 slug 메타데이터(window.ToolPacks)
+  js/app.js               허브 셸(검색·카테고리·즐겨찾기·최근·표시 관리(숨기기/켜기)·결과 액션·원핸드 바)
+  js/standalone.js        단독 도구 페이지(tools/{slug}/) · 묶음 페이지(packs/{slug}/) 셸
+  tools/{slug}/index.html 21개 단독 페이지
+  packs/{slug}/index.html 5개 묶음 페이지
+  assets/fonts/           웹폰트(OFL)
 ```
 
-## 테스트
-- 1차: Playwright 헤드리스 Chromium 모바일 390×844 — 143/143 PASS
-- 2차: 320/430/1280 회귀 + 21종 전수 재검증 — 42/42 PASS, 콘솔·페이지 오류 0건
-- QR은 OpenCV `QRCodeDetector`로 실제 디코드 일치 확인, 결과 카드 PNG(1080×1350)·CSV·MD·SVG 파일 저장 확인
+## 테스트 (2회 검증 · 2026-12-21)
+- 테스트 스크립트: `/workspace/tools/useful-tools-tests/verify_v2.py` (로컬 2회) · `live_v2.py` (라이브) · `gen_pages.py` (단독·묶음 HTML 생성기)
+- **1차 (390×844)**: 468 / 468 PASS — 허브 표시 관리(숨기기→사라짐→새로고침 유지→다시 켜기→추천만→전체 켜기→전부 숨김 빈 안내→원탭 복구), 21개 단독 페이지 전수(HTTP 200·전용 타이틀·실제 계산/동작·하단 바 6버튼≥44·복사/PNG/CSV/공유 폴백·초기화), 5개 묶음 페이지 전수(탭 전환·21종 동작·공유 폴백), 콘솔·페이지 오류 0건
+- **2차**: 94 / 94 PASS — 390 재검증 + 320/1280 회귀 + 표시 관리 재검증(모바일·데스크톱) + 터치 타깃 ≥44px + 스크린샷 검수
+- QR은 OpenCV `QRCodeDetector`로 실제 디코드 일치 확인, PNG 카드 1080×1350·CSV 파일 저장 확인
 
 ## 라이선스
 코드: MIT (저장소 LICENSE). 폰트: Noto Serif KR·Pretendard (SIL OFL 1.1, `assets/fonts/OFL-LICENSE.txt`).

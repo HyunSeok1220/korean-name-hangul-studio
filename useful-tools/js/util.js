@@ -41,6 +41,8 @@
     snake: '<path d="M5 7h9a3 3 0 010 6h-4a3 3 0 000 6h9"/><circle cx="17.5" cy="7" r="1.2"/>',
     maze: '<path d="M4 4h16v16H4z"/><path d="M8 4v8h4V8h4v8h-8M20 12h-4M12 20v-4"/>',
     bricks: '<rect x="4" y="6" width="6.5" height="3.5" rx=".8"/><rect x="13.5" y="6" width="6.5" height="3.5" rx=".8"/><rect x="8.5" y="11.5" width="6.5" height="3.5" rx=".8"/><path d="M6 19h12"/><circle cx="17" cy="16.5" r="1.1"/>',
+    sliders: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+    eyeOff: '<path d="M3.5 3.5l17 17"/><path d="M10.6 6.2A9.6 9.6 0 0112 6c5 0 8.5 6 8.5 6a15.7 15.7 0 01-3.2 3.8M6.6 7.6A15.4 15.4 0 003.5 12s3.5 6 8.5 6c1.3 0 2.5-.4 3.5-.9"/><path d="M9.9 9.9a3 3 0 004.2 4.2"/>',
   };
 
   function icon(name, size) {

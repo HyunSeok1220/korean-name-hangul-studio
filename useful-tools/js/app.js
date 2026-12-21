@@ -11,7 +11,8 @@
   ];
   const TOOLS = window.Tools ? window.Tools.list.slice() : [];
   TOOLS.forEach(function (t, i) { t.no = i + 1; });
-  const FAV_KEY = "usefultools.v1.favs", RECENT_KEY = "usefultools.v1.recents";
+  const FAV_KEY = "usefultools.v1.favs", RECENT_KEY = "usefultools.v1.recents", HIDE_KEY = "usefultools.v1.hidden";
+  const RECOMMENDED = ["loan", "pay", "percent", "date", "textcount", "qr", "color", "secret", "bmi", "menu", "lotto", "stats"];
   const HUB_URL = "https://hyunseok1220.github.io/korean-name-hangul-studio/useful-tools/";
   const HUB_TEXT = "유용한 도구 허브 — 대출·급여·날짜 계산, QR, 색상 대비, 수학·과학, 레트로 미니게임까지 무료 도구 21가지 (광고·로그인 없음)\n" + HUB_URL;
 
@@ -19,6 +20,10 @@
   if (!Array.isArray(favs)) favs = [];
   let recents = U.storage.get(RECENT_KEY, []);
   if (!Array.isArray(recents)) recents = [];
+  let hidden = U.storage.get(HIDE_KEY, []);
+  if (!Array.isArray(hidden)) hidden = [];
+  hidden = hidden.filter(function (id) { return !!byId(id); });
+  let editing = false;
   let filter = { cat: "all", q: "" };
   let view = { name: "home" };
   let active = { def: null, inst: null, result: null };
@@ -27,7 +32,17 @@
   function catName(id) { for (let i = 0; i < CATS.length; i++) if (CATS[i].id === id) return CATS[i].name; return id; }
   function byId(id) { for (let i = 0; i < TOOLS.length; i++) if (TOOLS[i].id === id) return TOOLS[i]; return null; }
   function pad2(n) { return String(n).padStart(2, "0"); }
-  function countIn(catId) { return TOOLS.filter(function (t) { return t.cat === catId; }).length; }
+  function isHidden(id) { return hidden.indexOf(id) >= 0; }
+  function visibleTools() { return TOOLS.filter(function (t) { return !isHidden(t.id); }); }
+  function countIn(catId) { return visibleTools().filter(function (t) { return t.cat === catId; }).length; }
+  function saveHidden() { U.storage.set(HIDE_KEY, hidden); }
+  function hideTool(id) {
+    const t = byId(id);
+    if (!t || isHidden(id)) return;
+    hidden.push(id); saveHidden();
+    toast("‘" + t.name + "’ 숨김 — 표시 관리에서 다시 켤 수 있어요.");
+    if (view.name === "home") renderHome();
+  }
 
   /* ───────────── 토스트 ───────────── */
   function track(name, params) {
@@ -92,6 +107,7 @@
     const q = filter.q.trim().toLowerCase();
     const terms = q ? q.split(/\s+/) : [];
     return TOOLS.filter(function (t) {
+      if (isHidden(t.id)) return false;
       if (filter.cat === "fav" && favs.indexOf(t.id) < 0) return false;
       if (filter.cat !== "all" && filter.cat !== "fav" && t.cat !== filter.cat) return false;
       if (!terms.length) return true;
@@ -110,13 +126,16 @@
         h("span", { class: "tc-sub", text: t.sub }),
         h("span", { class: "tc-go", text: "열기 →" })
       ),
-      h("button", { type: "button", class: "tc-star", "data-star": t.id, "aria-pressed": on ? "true" : "false", "aria-label": t.name + " 즐겨찾기", html: U.icon("star", 22) })
+      h("button", { type: "button", class: "tc-star", "data-star": t.id, "aria-pressed": on ? "true" : "false", "aria-label": t.name + " 즐겨찾기", html: U.icon("star", 22) }),
+      h("button", { type: "button", class: "tc-hide", "data-hide": t.id, "aria-label": t.name + " 숨기기", title: "숨기기", html: U.icon("eyeOff", 20) })
     );
   }
   function toolList(list) {
-    const wrap = h("div", { class: "tool-list" });
+    const wrap = h("div", { class: "tool-list" + (editing ? " editing" : "") });
     list.forEach(function (t) { wrap.appendChild(toolCard(t)); });
     wrap.addEventListener("click", function (e) {
+      const hideBtn = e.target.closest(".tc-hide");
+      if (hideBtn) { e.stopPropagation(); hideTool(hideBtn.getAttribute("data-hide")); return; }
       const star = e.target.closest(".tc-star");
       if (star) { e.stopPropagation(); toggleFav(star.getAttribute("data-star")); return; }
       const card = e.target.closest(".tool-card");
@@ -143,6 +162,24 @@
     return h("div", { class: "strip" }, h("div", { class: "strip-head" }, h("h3", { text: title })), row);
   }
 
+  function packStrip() {
+    const TP = window.ToolPacks;
+    if (!TP) return null;
+    const row = h("div", { class: "pack-grid", id: "homePacks" });
+    TP.list.forEach(function (p) {
+      row.appendChild(h("a", { class: "pack-card", href: "packs/" + p.slug + "/", "data-pack": p.slug, "aria-label": p.name + " 묶음 " + p.tools.length + "종 열기" },
+        h("span", { class: "pc-no", text: "PACK " + pad2(p.no) }),
+        h("span", { class: "pc-name", text: p.name }),
+        h("span", { class: "pc-desc", text: p.tagline }),
+        h("span", { class: "pc-meta", text: p.tools.length + "종 · " + p.en })
+      ));
+    });
+    return h("section", { class: "home-sec pack-sec", "aria-label": "용도별 묶음" },
+      sectionHead("용도별 묶음", "<b>5</b> · PACKS"),
+      row
+    );
+  }
+
   function renderHome() {
     document.title = "유용한 도구 허브 — 무료 계산기·변환기·미니게임 21선";
     const app = $("#app");
@@ -158,7 +195,7 @@
       h("h1", { class: "mast-title", html: "매일 쓰는<br><em>유용한 도구</em> " + TOOLS.length + "선" }),
       h("p", { class: "mast-lede", html: "대출·급여·날짜 계산부터 QR, 색상 대비, 수학·과학, 레트로 미니게임까지 — 스마트폰 <b>한 손으로 바로 쓰는</b> 무료 도구 모음이에요. 모든 계산은 이 기기 안에서만 이뤄지고, 광고·로그인·결제는 없어요." }),
       h("div", { class: "mast-stats" },
-        h("div", { class: "mast-stat" }, h("strong", { text: String(TOOLS.length) }), h("span", { text: "무료 도구" })),
+        h("div", { class: "mast-stat" }, h("strong", { text: visibleTools().length + " / " + TOOLS.length }), h("span", { text: "사용 중인 도구" })),
         h("div", { class: "mast-stat" }, h("strong", { text: String(CATS.length) }), h("span", { text: "분야" })),
         h("div", { class: "mast-stat" }, h("strong", { text: "0" }), h("span", { text: "광고 · 로그인" }))
       )
@@ -177,7 +214,7 @@
     clearBtn.addEventListener("click", function () { searchInput.value = ""; filter.q = ""; clearBtn.hidden = true; renderListArea(); searchInput.focus(); });
 
     const chipsEl = h("div", { class: "chips", id: "homeCats", role: "tablist", "aria-label": "카테고리" });
-    const chipDefs = [{ v: "all", t: "전체", n: TOOLS.length }].concat(CATS.map(function (c) { return { v: c.id, t: c.name, n: countIn(c.id) }; }));
+    const chipDefs = [{ v: "all", t: "전체", n: visibleTools().length }].concat(CATS.map(function (c) { return { v: c.id, t: c.name, n: countIn(c.id) }; }));
     chipDefs.forEach(function (c) {
       const on = filter.cat === c.v || (filter.cat === "fav" && c.v === "all" && false);
       const b = h("button", { type: "button", class: "chip" + (filter.cat === c.v ? " on" : ""), role: "tab", "aria-selected": filter.cat === c.v ? "true" : "false", "data-cat": c.v },
@@ -188,7 +225,23 @@
 
     const listHost = h("div", { id: "homeList" });
     shell.appendChild(mast);
+    const packs = packStrip();
+    if (packs) shell.appendChild(packs);
     shell.appendChild(searchWrap);
+
+    const visText = visibleTools().length + " / " + TOOLS.length + " 사용 중" + (hidden.length ? " · 숨김 " + hidden.length : "");
+    const visOpen = h("button", { type: "button", class: "vis-open", id: "openVisSheet", "aria-label": "표시 관리 열기", html: U.icon("sliders", 19) + '<span class="vo-txt"><b>표시 관리</b><small id="visCount">' + visText + "</small></span>" });
+    visOpen.addEventListener("click", openVisSheet);
+    const editBtn = h("button", { type: "button", class: "vis-edit" + (editing ? " on" : ""), id: "editToggle", "aria-pressed": editing ? "true" : "false", html: U.icon(editing ? "check" : "eyeOff", 18) + "<span>" + (editing ? "편집 완료" : "숨기기 편집") + "</span>" });
+    editBtn.addEventListener("click", function () {
+      editing = !editing;
+      renderHome();
+      if (editing) toast("카드의 ‘숨기기’를 눌러 필요 없는 도구를 숨겨요.");
+    });
+    const visRow = h("div", { class: "vis-row", id: "visRow" }, visOpen, editBtn,
+      editing ? h("p", { class: "vis-edit-note", id: "editNote", text: "편집 모드 — 카드 오른쪽 ‘숨기기’로 도구를 숨겨요. 다시 켜려면 ‘표시 관리’를 열어 주세요." }) : null
+    );
+    shell.appendChild(visRow);
     shell.appendChild(h("nav", { class: "cats-row", "aria-label": "카테고리 필터" }, chipsEl));
     shell.appendChild(listHost);
     app.appendChild(shell);
@@ -196,22 +249,91 @@
     updateHandActive();
   }
 
+  function openVisSheet() {
+    const wrap = h("div", null);
+    const summary = h("p", { class: "mini-note vis-summary", id: "visSummary" });
+    function refreshSummary() {
+      summary.textContent = visibleTools().length + " / " + TOOLS.length + " 사용 중 · 숨김 " + hidden.length + "개";
+    }
+    function syncRows() {
+      wrap.querySelectorAll(".vis-item").forEach(function (row) {
+        row.setAttribute("aria-checked", isHidden(row.getAttribute("data-id")) ? "false" : "true");
+      });
+    }
+    function applyHidden(next, msg) {
+      hidden = next.slice();
+      saveHidden();
+      syncRows();
+      refreshSummary();
+      if (view.name === "home") renderHome();
+      if (msg) toast(msg);
+    }
+    const quick = h("div", { class: "vis-quick" },
+      (function () { const b = h("button", { type: "button", class: "btn primary", id: "visAllOn", text: "전체 켜기" }); b.addEventListener("click", function () { applyHidden([], "모든 도구를 켰어요. (" + TOOLS.length + " / " + TOOLS.length + ")"); }); return b; })(),
+      (function () { const b = h("button", { type: "button", class: "btn", id: "visRecommended", text: "추천만 남기기" }); b.addEventListener("click", function () { applyHidden(TOOLS.filter(function (t) { return RECOMMENDED.indexOf(t.id) < 0; }).map(function (t) { return t.id; }), "추천 도구 " + RECOMMENDED.length + "개만 남겼어요."); }); return b; })(),
+      (function () { const b = h("button", { type: "button", class: "btn ghost", id: "visReset", text: "초기화" }); b.addEventListener("click", function () { applyHidden([], "표시 설정을 초기화했어요."); }); return b; })()
+    );
+    const list = h("div", { class: "vis-list", id: "visList" });
+    TOOLS.forEach(function (t) {
+      const row = h("button", { type: "button", class: "vis-item", id: "vis-item-" + t.id, role: "switch", "aria-checked": isHidden(t.id) ? "false" : "true", "data-id": t.id },
+        h("span", { class: "vi-no", text: pad2(t.no) }),
+        h("span", { class: "vi-body" }, h("span", { class: "vi-name", text: t.name }), h("span", { class: "vi-cat", text: catName(t.cat) })),
+        h("span", { class: "vi-switch", "aria-hidden": "true", html: "<i></i>" })
+      );
+      row.addEventListener("click", function () {
+        const on = row.getAttribute("aria-checked") === "true";
+        if (on) { if (!isHidden(t.id)) hidden.push(t.id); }
+        else { hidden = hidden.filter(function (x) { return x !== t.id; }); }
+        applyHidden(hidden, on ? "‘" + t.name + "’ 숨김" : "‘" + t.name + "’ 다시 표시");
+      });
+      list.appendChild(row);
+    });
+    wrap.appendChild(sheetHeader("표시 관리 — 내 도구 편집"));
+    wrap.appendChild(summary);
+    wrap.appendChild(quick);
+    wrap.appendChild(list);
+    wrap.appendChild(h("p", { class: "mini-note", text: "숨긴 도구는 이 기기에만 저장돼요. 언제든 여기서 다시 켜거나 ‘전체 켜기’로 되돌릴 수 있어요." }));
+    refreshSummary();
+    openSheet(wrap);
+  }
+
+  function visEmptyCard() {
+    const openBtn = h("button", { type: "button", class: "btn primary", id: "emptyVisOpen", text: "표시 관리 열기" });
+    openBtn.addEventListener("click", openVisSheet);
+    const allBtn = h("button", { type: "button", class: "btn", id: "emptyVisAll", text: "전체 켜기" });
+    allBtn.addEventListener("click", function () {
+      hidden = []; saveHidden(); toast("21개 도구를 모두 켰어요."); renderHome();
+    });
+    return h("div", { class: "vis-empty", id: "visEmpty" },
+      h("span", { class: "ve-ic", html: U.icon("eyeOff", 28) }),
+      h("h3", { text: "표시할 도구가 없어요" }),
+      h("p", { text: "표시 관리에서 필요한 도구를 다시 켜 주세요. ‘전체 켜기’로 21개를 한 번에 복원할 수도 있어요." }),
+      h("div", { class: "ve-actions" }, openBtn, allBtn)
+    );
+  }
+
   function renderListArea() {
     const host = $("#homeList");
     if (!host) return;
     host.innerHTML = "";
+    if (!visibleTools().length) {
+      host.appendChild(visEmptyCard());
+      updateHandActive();
+      return;
+    }
     const q = filter.q.trim();
     if (filter.cat === "all" && !q) {
       if (favs.length) {
-        const items = favs.map(byId).filter(Boolean);
+        const items = favs.map(byId).filter(function (t) { return t && !isHidden(t.id); });
         if (items.length) host.appendChild(stripBlock("FAVORITES · 즐겨찾기", items));
       }
       if (recents.length) {
-        const items = recents.map(function (r) { return byId(r.id); }).filter(Boolean);
+        const items = recents.map(function (r) { return byId(r.id); }).filter(function (t) { return t && !isHidden(t.id); });
         if (items.length) host.appendChild(stripBlock("RECENT · 최근 사용", items));
       }
       CATS.forEach(function (c) {
-        const list = TOOLS.filter(function (t) { return t.cat === c.id; });
+        const list = visibleTools().filter(function (t) { return t.cat === c.id; });
+        if (!list.length) return;
         const sec = h("section", { class: "home-sec", "data-cat": c.id },
           sectionHead(c.name, "<b>" + list.length + "</b> · " + c.en),
           toolList(list)
@@ -227,7 +349,7 @@
       const sec = h("section", { class: "home-sec" }, sectionHead(title, meta));
       if (!list.length) {
         const msg = filter.cat === "fav" ? "아직 즐겨찾기에 핀한 도구가 없어요. 카드 오른쪽 별을 눌러 추가해 보세요."
-          : "검색 결과가 없어요. 다른 낱말로 찾아보거나 카테고리를 골라 보세요.";
+          : (hidden.length ? "표시 중인 도구에서 검색 결과가 없어요. ‘표시 관리’에서 숨긴 도구를 다시 켜 보세요." : "검색 결과가 없어요. 다른 낱말로 찾아보거나 카테고리를 골라 보세요.");
         sec.appendChild(h("p", { class: "empty-note", text: msg }));
       } else sec.appendChild(toolList(list));
       host.appendChild(sec);
@@ -286,11 +408,25 @@
       ),
       h("p", { class: "tool-sub", text: def.sub })
     );
+    const TP = window.ToolPacks;
+    let headLinks = null;
+    if (TP) {
+      const slug = TP.slugOf(id), pk = TP.packOf(id);
+      const standaloneLink = h("a", { class: "link-btn", id: "standaloneLink", href: "tools/" + slug + "/", html: U.icon("arrow", 17) + "<span>단독 페이지</span>" });
+      const packLink = pk ? h("a", { class: "link-btn", id: "toolPackLink", href: "packs/" + pk.slug + "/", html: "<span>묶음 · " + pk.name + " " + pk.tools.length + "종</span>" }) : null;
+      const copyUrlBtn = h("button", { type: "button", class: "link-btn", id: "copyToolUrl", html: U.icon("copy", 17) + "<span>단독 링크 복사</span>" });
+      copyUrlBtn.addEventListener("click", async function () {
+        const ok = await copyText(TP.urlTool(id));
+        if (ok) toast("단독 페이지 링크를 복사했어요.");
+      });
+      headLinks = h("div", { class: "tool-links", id: "toolLinks" }, standaloneLink, packLink, copyUrlBtn);
+    }
     const toolBody = h("div", { class: "tool-body", id: "toolBody" });
     const resultWrap = h("div", { id: "resultWrap" });
     const actionBar = buildActionBar();
     shell.appendChild(back);
     shell.appendChild(head);
+    if (headLinks) shell.appendChild(headLinks);
     shell.appendChild(toolBody);
     shell.appendChild(resultWrap);
     shell.appendChild(actionBar);
@@ -575,7 +711,8 @@
   async function actShare() {
     if (view.name === "tool" && active.def) {
       if (!active.result) { toast(NO_RESULT); return; }
-      await quickShare(active.def.name + " · 유용한 도구 허브", shareTextOf(active.result) + "\n\n" + HUB_URL);
+      const toolUrl = window.ToolPacks ? window.ToolPacks.urlTool(active.def.id) : HUB_URL;
+      await quickShare(active.def.name + " · 유용한 도구 허브", shareTextOf(active.result) + "\n\n" + toolUrl);
     } else {
       await quickShare("유용한 도구 허브", HUB_TEXT);
     }
