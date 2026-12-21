@@ -545,7 +545,7 @@ def build_dataset(per_page: int = 50, sell_per_page: int = 15, history_days: int
             and x["distTo52wHighPct"] >= -10.0
             and (x["foreignVol"] > 0 or x["institutionVol"] > 0)
         ],
-        lambda x: (x["distTo52wHighPct"] or -100),
+        lambda x: (x["distTo52wHighPct"] if x["distTo52wHighPct"] is not None else -100.0),
     )
 
     # 7) 오늘의 수급 브리프 (사실만)
