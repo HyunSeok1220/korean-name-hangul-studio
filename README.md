@@ -54,6 +54,10 @@ korean-name-hangul-studio/
 │   └── js/ …         # 자체 구현 도구 21종 (대출·급여·날짜·QR·색상·수학·과학·게임)
 ├── diary-apps-guide/ # 다이어리 앱 8선 비교 가이드 (한국어·English·日本語)
 ├── healing-music/    # 마음쉼 처방전 — 두통·마음 치유 음악 & 성향·타로·사주 웹앱
+├── sugup-radar/      # 수급레이더 — 외국인·기관 순매수 사실 정리 대시보드 & 데일리 브리프
+│   ├── index.html · styles.css · app.js
+│   ├── data/latest.json  # 일별 수급 데이터 (scripts/fetch_sugup.py)
+│   └── scripts/fetch_sugup.py
 ├── README.md
 └── LICENSE
 ```
@@ -74,6 +78,13 @@ korean-name-hangul-studio/
 - 결과 복사 · PNG 치유 카드 저장 · 퀵쉐어 · 근거 아카이브(검증 논문·서적 31건, [research-archive.md](healing-music/research-archive.md)).
 - 무료 · 광고 없음 · 로그인 없음. 입력은 기기(localStorage)에만 저장. 의학적 진단·치료가 아닌 일상 돌봄 참고용이며, 위험 신호(갑작스러운 벼락 두통·신경학적 결손·발열 동반 등)는 즉시 진료를 안내합니다.
 - Design: editorial paper (`#FAF7F0` paper · `#1B3A31` deep forest · `#B4552E` terracotta), Noto Serif KR + Pretendard (bundled OFL fonts), one-hand bottom bar (≥44px), 2-round QA at 390×844 · 1280×800.
+
+### 수급레이더 (sugup-radar)
+
+- Live: https://hyunseok1220.github.io/korean-name-hangul-studio/sugup-radar/
+- 코스피·코스닥 외국인·기관 순매수, 연속 순매수, 거래량 변화를 **공개 데이터 사실만**으로 정리한 무료 수급 대시보드 & A4 한 장 데일리 브리프.
+- 오늘의 수급 브리프 · 수급 레이더(시장/주체/정렬 필터 · 종목 상세 수급) · 기법별 데이터 필터 6종 · PNG/CSV/MD 내보내기 · 퀵쉐어 · 하단 원핸드 바.
+- 종목 추천·매수/매도 지시·목표가·투자자문 0건. 무료 · 광고·제휴·결제 없음. 데이터: Finance Daum 투자자별 매매동향(KRX 집계) · 네이버금융, `scripts/fetch_sugup.py`로 평일 장 마감 후 자동 갱신.
 
 ---
 
