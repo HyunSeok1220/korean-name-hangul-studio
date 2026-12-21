@@ -320,7 +320,7 @@
       h("div", { class: "foot-links" },
         h("a", { href: REPO_BASE + "/tree/main/workflow-mart", target: "_blank", rel: "noopener", text: "GitHub 저장소" }),
         h("a", { href: REPO_BASE + "/issues", target: "_blank", rel: "noopener", text: "템플릿 요청 · 질문 (이슈)" }),
-        h("a", { href: GUIDE_KEY ? "#/guide" : "#/guide", text: "5분 설치 가이드" })
+        h("a", { href: "#/guide", text: "5분 설치 가이드" })
       ));
   }
   function escapeHtml(s) {
