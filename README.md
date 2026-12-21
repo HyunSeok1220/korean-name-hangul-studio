@@ -48,10 +48,20 @@ Deploying is equally simple: push the folder to GitHub Pages, Netlify, Vercel, o
 
 ```
 korean-name-hangul-studio/
-├── index.html   # the whole app: HTML + CSS + JS (offline, single file)
+├── index.html        # Korean Name · Hangul Studio (single file)
+├── useful-tools/     # 유용한 도구 허브 — 무료 계산기·변환기·미니게임 21선
+│   ├── index.html
+│   └── js/ …         # 자체 구현 도구 21종 (대출·급여·날짜·QR·색상·수학·과학·게임)
+├── diary-apps-guide/ # 다이어리 앱 8선 비교 가이드 (한국어·English·日本語)
 ├── README.md
 └── LICENSE
 ```
+
+### 유용한 도구 허브 (useful-tools)
+
+- Live: https://hyunseok1220.github.io/korean-name-hangul-studio/useful-tools/
+- 21 free tools on one hand-friendly page: loan/pay/percent/date calculators, text counter, unit converter, self-implemented QR & Code 128 generator, color & WCAG contrast checker, password/UUID generator, BMI/BMR, menu picker, lotto, equation/fraction/geometry/science/stats calculators, and 4 retro mini games (tic-tac-toe, snake, maze, brick breaker).
+- No ads, no accounts, no external libraries — everything runs locally in your browser. Editorial paper design system (Noto Serif KR + Pretendard, bundled OFL fonts).
 
 ---
 

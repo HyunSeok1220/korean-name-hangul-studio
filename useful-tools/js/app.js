@@ -1,0 +1,716 @@
+/* 유용한 도구 허브 — 앱 셸: 라우팅 · 검색 · 카테고리 · 즐겨찾기 · 최근 사용 · 결과 액션(복사/PNG 카드/파일/공유) · 원핸드 바 */
+(function () {
+  "use strict";
+  const U = window.UT, h = U.h, $ = U.$;
+  const CATS = [
+    { id: "finance", name: "금융·생활", en: "MONEY & LIFE" },
+    { id: "doc", name: "문서·변환", en: "TEXT & FILES" },
+    { id: "fun", name: "생산성·재미", en: "DAILY & PLAY" },
+    { id: "math", name: "수학·과학", en: "MATH & SCIENCE" },
+    { id: "game", name: "레트로 게임", en: "RETRO GAMES" },
+  ];
+  const TOOLS = window.Tools ? window.Tools.list.slice() : [];
+  TOOLS.forEach(function (t, i) { t.no = i + 1; });
+  const FAV_KEY = "usefultools.v1.favs", RECENT_KEY = "usefultools.v1.recents";
+  const HUB_URL = "https://hyunseok1220.github.io/korean-name-hangul-studio/useful-tools/";
+  const HUB_TEXT = "유용한 도구 허브 — 대출·급여·날짜 계산, QR, 색상 대비, 수학·과학, 레트로 미니게임까지 무료 도구 21가지 (광고·로그인 없음)\n" + HUB_URL;
+
+  let favs = U.storage.get(FAV_KEY, []);
+  if (!Array.isArray(favs)) favs = [];
+  let recents = U.storage.get(RECENT_KEY, []);
+  if (!Array.isArray(recents)) recents = [];
+  let filter = { cat: "all", q: "" };
+  let view = { name: "home" };
+  let active = { def: null, inst: null, result: null };
+  let toastTimer = null, sheetKeyHandler = null;
+
+  function catName(id) { for (let i = 0; i < CATS.length; i++) if (CATS[i].id === id) return CATS[i].name; return id; }
+  function byId(id) { for (let i = 0; i < TOOLS.length; i++) if (TOOLS[i].id === id) return TOOLS[i]; return null; }
+  function pad2(n) { return String(n).padStart(2, "0"); }
+  function countIn(catId) { return TOOLS.filter(function (t) { return t.cat === catId; }).length; }
+
+  /* ───────────── 토스트 ───────────── */
+  function toast(msg) {
+    const el = $("#toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2400);
+  }
+
+  /* ───────────── 원핸드 하단 바 ───────────── */
+  const HANDS = [
+    { k: "search", t: "검색", i: "search", label: "검색 포커스" },
+    { k: "cats", t: "카테고리", i: "grid", label: "카테고리 열기" },
+    { k: "favs", t: "즐겨찾기", i: "star", label: "즐겨찾기 보기" },
+    { k: "recent", t: "최근", i: "clock", label: "최근 사용" },
+    { k: "share", t: "공유", i: "share", label: "공유하기" },
+  ];
+  function buildHandbar() {
+    const row = $("#handRow");
+    row.innerHTML = "";
+    HANDS.forEach(function (x) {
+      const b = h("button", { type: "button", class: "hand-btn", "data-hand": x.k, "aria-label": x.label, id: "hand-" + x.k, html: U.icon(x.i, 21) + "<span>" + x.t + "</span>" });
+      b.addEventListener("click", function () { onHand(x.k); });
+      row.appendChild(b);
+    });
+  }
+  function updateHandActive() {
+    const favBtn = $("#hand-favs");
+    if (favBtn) {
+      const on = view.name === "home" && filter.cat === "fav";
+      favBtn.classList.toggle("active", on);
+      favBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  /* ───────────── 즐겨찾기 · 최근 사용 ───────────── */
+  function toggleFav(id) {
+    const i = favs.indexOf(id);
+    if (i >= 0) { favs.splice(i, 1); toast("즐겨찾기에서 뺐어요."); }
+    else { favs.push(id); toast("즐겨찾기에 추가했어요."); }
+    U.storage.set(FAV_KEY, favs);
+    document.querySelectorAll('[data-star="' + id + '"]').forEach(function (b) { b.setAttribute("aria-pressed", favs.indexOf(id) >= 0 ? "true" : "false"); });
+    const ft = $("#favToggle");
+    if (ft && active.def && active.def.id === id) {
+      const on = favs.indexOf(id) >= 0;
+      ft.setAttribute("aria-pressed", on ? "true" : "false");
+      ft.innerHTML = U.icon("star", 18) + "<span>" + (on ? "즐겨찾기됨" : "즐겨찾기") + "</span>";
+    }
+    if (view.name === "home" && (filter.cat === "fav" || !filter.q)) renderListArea();
+  }
+  function recordRecent(id) {
+    recents = [{ id: id, ts: Date.now() }].concat(recents.filter(function (r) { return r && r.id !== id; })).slice(0, 8);
+    U.storage.set(RECENT_KEY, recents);
+  }
+
+  /* ───────────── 홈 화면 ───────────── */
+  function filteredTools() {
+    const q = filter.q.trim().toLowerCase();
+    const terms = q ? q.split(/\s+/) : [];
+    return TOOLS.filter(function (t) {
+      if (filter.cat === "fav" && favs.indexOf(t.id) < 0) return false;
+      if (filter.cat !== "all" && filter.cat !== "fav" && t.cat !== filter.cat) return false;
+      if (!terms.length) return true;
+      const hay = (t.name + " " + t.sub + " " + t.kw.join(" ") + " " + catName(t.cat) + " " + t.id).toLowerCase();
+      return terms.every(function (x) { return hay.indexOf(x) >= 0; });
+    });
+  }
+
+  function toolCard(t) {
+    const on = favs.indexOf(t.id) >= 0;
+    return h("article", { class: "tool-card", role: "button", tabindex: "0", "data-id": t.id, "aria-label": t.name + " 열기" },
+      h("span", { class: "tc-no", text: pad2(t.no) }),
+      h("span", { class: "tc-icon", html: U.icon(t.icon, 22) }),
+      h("span", { class: "tc-body" },
+        h("span", { class: "tc-title", text: t.name }),
+        h("span", { class: "tc-sub", text: t.sub }),
+        h("span", { class: "tc-go", text: "열기 →" })
+      ),
+      h("button", { type: "button", class: "tc-star", "data-star": t.id, "aria-pressed": on ? "true" : "false", "aria-label": t.name + " 즐겨찾기", html: U.icon("star", 22) })
+    );
+  }
+  function toolList(list) {
+    const wrap = h("div", { class: "tool-list" });
+    list.forEach(function (t) { wrap.appendChild(toolCard(t)); });
+    wrap.addEventListener("click", function (e) {
+      const star = e.target.closest(".tc-star");
+      if (star) { e.stopPropagation(); toggleFav(star.getAttribute("data-star")); return; }
+      const card = e.target.closest(".tool-card");
+      if (card) openTool(card.getAttribute("data-id"));
+    });
+    wrap.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const card = e.target.closest(".tool-card");
+      if (card && e.target === card) { e.preventDefault(); openTool(card.getAttribute("data-id")); }
+    });
+    return wrap;
+  }
+  function sectionHead(title, meta) {
+    return h("div", { class: "cat-head" }, h("h2", { text: title }), meta ? h("span", { class: "cat-meta", html: meta }) : null);
+  }
+  function stripBlock(title, items) {
+    const row = h("div", { class: "strip-row" });
+    items.forEach(function (t) {
+      const b = h("button", { type: "button", class: "mini-card", "data-id": t.id },
+        h("span", { class: "mc-no", text: pad2(t.no) }), h("span", { text: t.name }));
+      b.addEventListener("click", function () { openTool(t.id); });
+      row.appendChild(b);
+    });
+    return h("div", { class: "strip" }, h("div", { class: "strip-head" }, h("h3", { text: title })), row);
+  }
+
+  function renderHome() {
+    document.title = "유용한 도구 허브 — 무료 계산기·변환기·미니게임 21선";
+    const app = $("#app");
+    app.innerHTML = "";
+    const shell = h("div", { class: "shell" });
+
+    const mast = h("header", { class: "masthead" },
+      h("div", { class: "mast-rule" }),
+      h("div", { class: "mast-top" },
+        h("span", { class: "eyebrow", text: "USEFUL TOOLS · " + TOOLS.length }),
+        h("span", { class: "mast-right", text: "무료 · 광고 없음 · 가입 없음" })
+      ),
+      h("h1", { class: "mast-title", html: "매일 쓰는<br><em>유용한 도구</em> " + TOOLS.length + "선" }),
+      h("p", { class: "mast-lede", html: "대출·급여·날짜 계산부터 QR, 색상 대비, 수학·과학, 레트로 미니게임까지 — 스마트폰 <b>한 손으로 바로 쓰는</b> 무료 도구 모음이에요. 모든 계산은 이 기기 안에서만 이뤄지고, 광고·로그인·결제는 없어요." }),
+      h("div", { class: "mast-stats" },
+        h("div", { class: "mast-stat" }, h("strong", { text: String(TOOLS.length) }), h("span", { text: "무료 도구" })),
+        h("div", { class: "mast-stat" }, h("strong", { text: String(CATS.length) }), h("span", { text: "분야" })),
+        h("div", { class: "mast-stat" }, h("strong", { text: "0" }), h("span", { text: "광고 · 로그인" }))
+      )
+    );
+
+    const searchInput = h("input", { type: "search", class: "search-input", id: "search", placeholder: "도구 검색 — 예: 대출, QR, 로또, 표준편차", "aria-label": "도구 검색", autocomplete: "off", enterkeyhint: "search" });
+    searchInput.value = filter.q;
+    const clearBtn = h("button", { type: "button", class: "search-clear", id: "searchClear", "aria-label": "검색어 지우기", html: U.icon("close", 20) });
+    clearBtn.hidden = !filter.q;
+    const searchWrap = h("div", { class: "search-wrap" }, h("span", { class: "search-icon", html: U.icon("search", 20) }), searchInput, clearBtn);
+    searchInput.addEventListener("input", function () {
+      filter.q = searchInput.value;
+      clearBtn.hidden = !filter.q;
+      renderListArea();
+    });
+    clearBtn.addEventListener("click", function () { searchInput.value = ""; filter.q = ""; clearBtn.hidden = true; renderListArea(); searchInput.focus(); });
+
+    const chipsEl = h("div", { class: "chips", id: "homeCats", role: "tablist", "aria-label": "카테고리" });
+    const chipDefs = [{ v: "all", t: "전체", n: TOOLS.length }].concat(CATS.map(function (c) { return { v: c.id, t: c.name, n: countIn(c.id) }; }));
+    chipDefs.forEach(function (c) {
+      const on = filter.cat === c.v || (filter.cat === "fav" && c.v === "all" && false);
+      const b = h("button", { type: "button", class: "chip" + (filter.cat === c.v ? " on" : ""), role: "tab", "aria-selected": filter.cat === c.v ? "true" : "false", "data-cat": c.v },
+        h("span", { text: c.t }), h("small", { text: String(c.n) }));
+      b.addEventListener("click", function () { filter.cat = c.v; filter.q = ""; renderHome(); });
+      chipsEl.appendChild(b);
+    });
+
+    const listHost = h("div", { id: "homeList" });
+    shell.appendChild(mast);
+    shell.appendChild(searchWrap);
+    shell.appendChild(h("nav", { class: "cats-row", "aria-label": "카테고리 필터" }, chipsEl));
+    shell.appendChild(listHost);
+    app.appendChild(shell);
+    renderListArea();
+    updateHandActive();
+  }
+
+  function renderListArea() {
+    const host = $("#homeList");
+    if (!host) return;
+    host.innerHTML = "";
+    const q = filter.q.trim();
+    if (filter.cat === "all" && !q) {
+      if (favs.length) {
+        const items = favs.map(byId).filter(Boolean);
+        if (items.length) host.appendChild(stripBlock("FAVORITES · 즐겨찾기", items));
+      }
+      if (recents.length) {
+        const items = recents.map(function (r) { return byId(r.id); }).filter(Boolean);
+        if (items.length) host.appendChild(stripBlock("RECENT · 최근 사용", items));
+      }
+      CATS.forEach(function (c) {
+        const list = TOOLS.filter(function (t) { return t.cat === c.id; });
+        const sec = h("section", { class: "home-sec", "data-cat": c.id },
+          sectionHead(c.name, "<b>" + list.length + "</b> · " + c.en),
+          toolList(list)
+        );
+        host.appendChild(sec);
+      });
+    } else {
+      const list = filteredTools();
+      let title, meta = "<b>" + list.length + "</b>개";
+      if (filter.cat === "fav") title = "즐겨찾기";
+      else if (q) title = "‘" + q + "’ 검색 결과";
+      else title = catName(filter.cat);
+      const sec = h("section", { class: "home-sec" }, sectionHead(title, meta));
+      if (!list.length) {
+        const msg = filter.cat === "fav" ? "아직 즐겨찾기에 핀한 도구가 없어요. 카드 오른쪽 별을 눌러 추가해 보세요."
+          : "검색 결과가 없어요. 다른 낱말로 찾아보거나 카테고리를 골라 보세요.";
+        sec.appendChild(h("p", { class: "empty-note", text: msg }));
+      } else sec.appendChild(toolList(list));
+      host.appendChild(sec);
+    }
+    updateHandActive();
+  }
+
+  /* ───────────── 도구 화면 ───────────── */
+  function openTool(id) {
+    if (!byId(id)) return;
+    const target = "#/tool/" + id;
+    if (location.hash !== target) location.hash = target;
+    else { view = { name: "tool", id: id }; render(); }
+  }
+
+  function buildActionBar() {
+    const isToss = !!window.UT_TOSS;
+    const defs = [
+      { a: "copy", t: "복사", i: "copy" },
+      { a: "png", t: isToss ? "이미지" : "카드 저장", i: "image" },
+      { a: "file", t: "파일 저장", i: "download" },
+      { a: "share", t: "공유", i: "share" },
+    ].filter(function (d) { return !(isToss && d.a === "file"); });
+    const bar = h("div", { class: "action-bar" + (defs.length === 3 ? " three" : ""), id: "actionBar", role: "toolbar", "aria-label": "결과 저장 · 공유" });
+    defs.forEach(function (d) {
+      const b = h("button", { type: "button", class: "action-btn", id: "act-" + d.a, "data-act": d.a, "aria-label": d.t, html: U.icon(d.i, 19) + "<span>" + d.t + "</span>" });
+      b.addEventListener("click", function () { onAction(d.a); });
+      bar.appendChild(b);
+    });
+    return bar;
+  }
+
+  function renderTool(id) {
+    const def = byId(id);
+    if (!def) { location.hash = "#/"; return; }
+    if (active.inst && active.inst.destroy) { try { active.inst.destroy(); } catch (e) {} }
+    active = { def: def, inst: null, result: null };
+    recordRecent(id);
+    document.title = def.name + " · 유용한 도구 허브";
+
+    const app = $("#app");
+    app.innerHTML = "";
+    const shell = h("div", { class: "tool-shell tool-view" });
+    const back = h("button", { type: "button", class: "back-btn", id: "toolBack", html: U.icon("back", 20) + "<span>전체 도구</span>" });
+    back.addEventListener("click", function () { location.hash = "#/"; });
+
+    const favOn = favs.indexOf(id) >= 0;
+    const favBtn = h("button", { type: "button", class: "fav-toggle", id: "favToggle", "aria-pressed": favOn ? "true" : "false", html: U.icon("star", 18) + "<span>" + (favOn ? "즐겨찾기됨" : "즐겨찾기") + "</span>" });
+    favBtn.addEventListener("click", function () { toggleFav(id); });
+
+    const head = h("header", { class: "tool-head" },
+      h("span", { class: "eyebrow", text: "NO." + pad2(def.no) + " · " + catName(def.cat) }),
+      h("div", { class: "tool-head-row" },
+        h("h1", { class: "tool-title", text: def.name }),
+        favBtn
+      ),
+      h("p", { class: "tool-sub", text: def.sub })
+    );
+    const toolBody = h("div", { class: "tool-body", id: "toolBody" });
+    const resultWrap = h("div", { id: "resultWrap" });
+    const actionBar = buildActionBar();
+    shell.appendChild(back);
+    shell.appendChild(head);
+    shell.appendChild(toolBody);
+    shell.appendChild(resultWrap);
+    shell.appendChild(actionBar);
+    app.appendChild(shell);
+
+    const api = {
+      setResult: function (res) {
+        active.result = res || null;
+        renderResult();
+      },
+      toast: toast,
+    };
+    try {
+      active.inst = def.mount(toolBody, api) || null;
+    } catch (e) {
+      toolBody.appendChild(h("p", { class: "empty-note", text: "도구를 불러오다 문제가 생겼어요. 페이지를 새로고침해 주세요." }));
+      if (window.console && console.error) console.error(e);
+    }
+    renderResult();
+    window.scrollTo(0, 0);
+    updateHandActive();
+  }
+
+  function renderResult() {
+    const wrap = $("#resultWrap");
+    if (!wrap) return;
+    wrap.innerHTML = "";
+    const r = active.result;
+    if (!r) {
+      wrap.appendChild(h("div", { class: "result-placeholder", id: "resultPlaceholder", text: "값을 입력하면 결과가 여기에 바로 나타나요." }));
+      setActionState(false);
+      return;
+    }
+    setActionState(true);
+    const card = h("section", { class: "result-card", id: "resultCard", "aria-live": "polite" },
+      h("div", { class: "r-eyebrow", text: "RESULT · " + catName(active.def.cat) }),
+      h("div", { class: "r-big-label", id: "resultBigLabel", text: r.bigLabel || "" }),
+      h("div", { class: "r-big", id: "resultBig", text: r.big || "" })
+    );
+    if (r.rows && r.rows.length) {
+      const dl = h("dl", { class: "r-rows", id: "resultRows" });
+      r.rows.forEach(function (row) {
+        dl.appendChild(h("div", { class: "r-row" }, h("dt", { text: row.label }), h("dd", { text: String(row.value) })));
+      });
+      card.appendChild(dl);
+    }
+    if (r.table && r.table.rows && r.table.rows.length) {
+      const table = h("table", { class: "r-table", id: "resultTable" });
+      table.appendChild(h("thead", null, h("tr", null, r.table.head.map(function (th) { return h("th", { text: th }); }))));
+      const tb = h("tbody");
+      r.table.rows.slice(0, 12).forEach(function (row) {
+        tb.appendChild(h("tr", null, row.map(function (td) { return h("td", { text: String(td) }); })));
+      });
+      table.appendChild(tb);
+      card.appendChild(h("div", { class: "r-table-wrap" }, table));
+      if (r.table.rows.length > 12) card.appendChild(h("p", { class: "mini-note", text: "표는 앞 12행까지 보여요. 전체 표는 '파일 저장'으로 받을 수 있어요." }));
+    }
+    if (r.note) card.appendChild(h("p", { class: "r-note", text: r.note }));
+    wrap.appendChild(card);
+  }
+  function setActionState(enabled) {
+    document.querySelectorAll(".action-btn").forEach(function (b) {
+      b.style.opacity = enabled ? "1" : ".45";
+    });
+  }
+
+  /* ───────────── 결과 액션: 복사 · PNG 카드 · 파일 · 공유 ───────────── */
+  const NO_RESULT = "먼저 값을 입력해 결과를 만들어 주세요.";
+  function shareTextOf(r) {
+    if (r.text) return r.text;
+    const lines = [];
+    if (r.bigLabel) lines.push(r.bigLabel + ": " + r.big);
+    (r.rows || []).forEach(function (row) { lines.push(row.label + ": " + row.value); });
+    return lines.join("\n");
+  }
+  function legacyCopy(text) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0;";
+      document.body.appendChild(ta);
+      ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+  async function copyText(text) {
+    if (window.UT_TOSS && typeof window.UT_TOSS.copy === "function") {
+      try { const ok = await window.UT_TOSS.copy(text); if (ok) return true; } catch (e) {}
+    }
+    if (U.safeCopy) {
+      try { const ok = await U.safeCopy(text); if (ok) return true; } catch (e) {}
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); return true; }
+    } catch (e) { /* 아래 폴백 */ }
+    if (legacyCopy(text)) return true;
+    openTextSheet("복사하기 — 직접 선택", text, "브라우저가 클립보드를 막고 있어요. 아래 글을 길게 눌러 전체 선택한 뒤 복사해 주세요.");
+    return false;
+  }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = filename; a.rel = "noopener";
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1500);
+  }
+
+  function truncateText(g, text, maxW) {
+    text = String(text);
+    if (g.measureText(text).width <= maxW) return text;
+    let t = text;
+    while (t.length > 1 && g.measureText(t + "…").width > maxW) t = t.slice(0, -1);
+    return t + "…";
+  }
+  function wrapLines(g, text, maxW, maxLines) {
+    const words = String(text).split(/\s+/).filter(Boolean);
+    const lines = []; let cur = "";
+    for (let i = 0; i < words.length; i++) {
+      const w = words[i];
+      const test = cur ? cur + " " + w : w;
+      if (g.measureText(test).width <= maxW) { cur = test; continue; }
+      if (cur) { lines.push(cur); cur = w; } else {
+        // 긴 단어는 글자 단위로 자름
+        let chunk = "";
+        for (const ch of w) { if (g.measureText(chunk + ch).width > maxW) { lines.push(chunk); chunk = ch; } else chunk += ch; }
+        cur = chunk;
+      }
+      if (lines.length >= maxLines) break;
+    }
+    if (cur && lines.length < maxLines) lines.push(cur);
+    if (lines.length === maxLines && (cur !== lines[lines.length - 1] || words.length > lines.join(" ").split(/\s+/).length)) {
+      // 넘치는 부분은 마지막 줄을 줄여서 말줄임
+      let last = lines[lines.length - 1];
+      while (last.length > 1 && g.measureText(last + "…").width > maxW) last = last.slice(0, -1);
+      lines[lines.length - 1] = last + "…";
+    }
+    return lines;
+  }
+
+  async function drawResultCard(r, def) {
+    try {
+      if (document.fonts && document.fonts.load) {
+        await Promise.all([
+          document.fonts.load('900 62px "Noto Serif KR"'),
+          document.fonts.load('700 62px "Noto Serif KR"'),
+          document.fonts.load('600 30px "Pretendard"'),
+          document.fonts.load('500 26px "Pretendard"'),
+        ]);
+      }
+    } catch (e) {}
+    const W = 1080, H = 1350;
+    const c = document.createElement("canvas"); c.width = W; c.height = H;
+    const g = c.getContext("2d");
+    g.fillStyle = "#FAF7F0"; g.fillRect(0, 0, W, H);
+    // 종이 질감용 아주 옅은 점 격자 (코드 생성)
+    g.fillStyle = "rgba(27,58,49,0.035)";
+    for (let y = 20; y < H; y += 28) for (let x = 20; x < W; x += 28) g.fillRect(x, y, 2, 2);
+    g.fillStyle = "#DCD3C1"; g.fillRect(84, 96, W - 168, 2);
+    g.fillStyle = "#B4552E"; g.font = "600 26px Pretendard, sans-serif"; g.textAlign = "left"; g.textBaseline = "alphabetic";
+    g.fillText("USEFUL TOOLS · NO." + pad2(def.no), 84, 154);
+    g.textAlign = "right"; g.fillStyle = "#736B5E"; g.font = "500 24px Pretendard, sans-serif";
+    g.fillText(catName(def.cat), W - 84, 154);
+    // 제목
+    g.textAlign = "left"; g.fillStyle = "#1B3A31"; g.font = '900 62px "Noto Serif KR", serif';
+    const titleLines = wrapLines(g, def.name, W - 168, 2);
+    let y = 254;
+    titleLines.forEach(function (line) { g.fillText(line, 84, y); y += 78; });
+    g.fillStyle = "#B4552E"; g.fillRect(84, y - 34, 96, 8);
+    // 핵심 숫자
+    let yy = y + 52;
+    g.fillStyle = "#736B5E"; g.font = "500 28px Pretendard, sans-serif";
+    g.fillText(truncateText(g, r.bigLabel || "", W - 168), 84, yy);
+    yy += 34;
+    const big = String(r.big || "");
+    let fs = 88;
+    do { g.font = "900 " + fs + 'px "Noto Serif KR", serif'; if (g.measureText(big).width <= W - 168) break; fs -= 4; } while (fs > 30);
+    g.fillStyle = "#1B3A31";
+    yy += fs * 0.92;
+    g.fillText(truncateText(g, big, W - 168), 84, yy);
+    // 상세 행
+    const rows = (r.rows || []).slice(0, 8);
+    let ry = yy + 66;
+    rows.forEach(function (row) {
+      if (ry > 1180) return;
+      g.fillStyle = "#ECE5D7"; g.fillRect(84, ry - 32, W - 168, 2);
+      g.textAlign = "left"; g.fillStyle = "#736B5E"; g.font = "500 26px Pretendard, sans-serif";
+      g.fillText(truncateText(g, row.label, (W - 200) * 0.52), 84, ry + 22);
+      g.textAlign = "right"; g.fillStyle = "#2A2925"; g.font = "600 30px Pretendard, sans-serif";
+      g.fillText(truncateText(g, String(row.value), (W - 200) * 0.48), W - 84, ry + 22);
+      ry += 68;
+    });
+    // 하단
+    g.fillStyle = "#DCD3C1"; g.fillRect(84, 1246, W - 168, 2);
+    g.textAlign = "left"; g.fillStyle = "#736B5E"; g.font = "500 22px Pretendard, sans-serif";
+    g.fillText("무료 · 광고 없음 · 기기 안에서만 계산", 84, 1290);
+    g.textAlign = "right"; g.fillText("USEFUL TOOLS", W - 84, 1290);
+    g.textAlign = "left"; g.font = "500 20px Pretendard, sans-serif";
+    g.fillText("hyunseok1220.github.io/korean-name-hangul-studio/useful-tools", 84, 1324);
+    return await new Promise(function (resolve) { c.toBlob(function (b) { resolve(b); }, "image/png"); });
+  }
+
+  function buildMd(r, def) {
+    const now = new Date();
+    const date = U.todayStr(now) + " " + pad2(now.getHours()) + ":" + pad2(now.getMinutes());
+    const lines = ["# " + def.name + " 결과", "", "- 계산 시각: " + date, "", "## 핵심", "", "**" + (r.bigLabel || "결과") + "**: " + (r.big || ""), "", "## 상세", "", "| 항목 | 값 |", "| --- | --- |"];
+    (r.rows || []).forEach(function (row) { lines.push("| " + String(row.label).replace(/\|/g, "\\|") + " | " + String(row.value).replace(/\|/g, "\\|") + " |"); });
+    if (r.table && r.table.rows && r.table.rows.length) {
+      lines.push("", "## 표", "", "| " + r.table.head.join(" | ") + " |", "| " + r.table.head.map(function () { return "---"; }).join(" | ") + " |");
+      r.table.rows.forEach(function (row) { lines.push("| " + row.join(" | ") + " |"); });
+    }
+    if (r.note) lines.push("", "> " + r.note);
+    lines.push("", "---", "유용한 도구 허브 · " + HUB_URL);
+    return lines.join("\n") + "\n";
+  }
+
+  async function actPng() {
+    const r = active.result, def = active.def;
+    if (!r) { toast(NO_RESULT); return; }
+    let blob = null;
+    try { blob = r.png ? await r.png() : await drawResultCard(r, def); } catch (e) { blob = null; }
+    if (!blob) { toast("이미지를 만들지 못했어요."); return; }
+    const filename = "usefultools-" + def.id + "-card.png";
+    if (window.UT_TOSS && typeof window.UT_TOSS.showImage === "function") {
+      const url = URL.createObjectURL(blob);
+      openImageSheet(url, filename);
+      toast("이미지를 길게 눌러 사진에 저장할 수 있어요.");
+      return;
+    }
+    downloadBlob(blob, filename);
+    toast("결과 카드 PNG를 저장했어요.");
+  }
+  function actFile() {
+    const r = active.result, def = active.def;
+    if (!r) { toast(NO_RESULT); return; }
+    if (r.file) {
+      downloadBlob(new Blob([r.file.content], { type: r.file.mime || "application/octet-stream" }), r.file.name);
+      toast(r.file.name.split(".").pop().toUpperCase() + " 파일을 저장했어요.");
+    } else if (r.csv) {
+      downloadBlob(new Blob(["\uFEFF" + r.csv], { type: "text/csv;charset=utf-8" }), "usefultools-" + def.id + ".csv");
+      toast("CSV 파일을 저장했어요.");
+    } else {
+      downloadBlob(new Blob([buildMd(r, def)], { type: "text/markdown;charset=utf-8" }), "usefultools-" + def.id + ".md");
+      toast("MD 파일을 저장했어요.");
+    }
+  }
+  async function actCopy() {
+    if (!active.result) { toast(NO_RESULT); return; }
+    const ok = await copyText(shareTextOf(active.result));
+    if (ok) toast("결과를 복사했어요.");
+  }
+  async function quickShare(title, text) {
+    if (window.UT_TOSS && typeof window.UT_TOSS.share === "function") {
+      try { const handled = await window.UT_TOSS.share(title, text); if (handled) return; } catch (e) {}
+    }
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      try { await navigator.share({ title: title, text: text }); toast("공유했어요."); return; }
+      catch (e) { if (e && e.name === "AbortError") return; }
+    }
+    openTextSheet("공유하기", text, "이 브라우저에서는 공유 API를 쓸 수 없어요. 아래 글을 복사해서 노트북·친구에게 보내 보세요.");
+  }
+  async function actShare() {
+    if (view.name === "tool" && active.def) {
+      if (!active.result) { toast(NO_RESULT); return; }
+      await quickShare(active.def.name + " · 유용한 도구 허브", shareTextOf(active.result) + "\n\n" + HUB_URL);
+    } else {
+      await quickShare("유용한 도구 허브", HUB_TEXT);
+    }
+  }
+  function onAction(act) {
+    if (act === "copy") return actCopy();
+    if (act === "png") return actPng();
+    if (act === "file") return actFile();
+    if (act === "share") return actShare();
+  }
+
+  /* ───────────── 시트(모달) ───────────── */
+  function closeSheet() {
+    const root = $("#overlayRoot");
+    if (root) root.innerHTML = "";
+    if (sheetKeyHandler) { document.removeEventListener("keydown", sheetKeyHandler); sheetKeyHandler = null; }
+  }
+  function openSheet(node) {
+    closeSheet();
+    const root = $("#overlayRoot");
+    const backdrop = h("div", { class: "sheet-backdrop", id: "sheetBackdrop" });
+    const sheet = h("div", { class: "sheet", role: "dialog", "aria-modal": "true" }, h("div", { class: "sheet-grip" }), node);
+    backdrop.appendChild(sheet);
+    backdrop.addEventListener("click", function (e) { if (e.target === backdrop) closeSheet(); });
+    root.appendChild(backdrop);
+    sheetKeyHandler = function (e) { if (e.key === "Escape") closeSheet(); };
+    document.addEventListener("keydown", sheetKeyHandler);
+    return sheet;
+  }
+  function sheetHeader(title) {
+    const close = h("button", { type: "button", class: "sheet-close", "aria-label": "닫기", html: U.icon("close", 22) });
+    close.addEventListener("click", closeSheet);
+    return h("div", { class: "sheet-head" }, h("h2", { text: title }), close);
+  }
+
+  function openTextSheet(title, text, note) {
+    const ta = h("textarea", { class: "sheet-text", id: "sheetText", readonly: true, rows: "7", "aria-label": "공유 · 복사할 텍스트" });
+    ta.value = text;
+    const copyBtn = h("button", { type: "button", class: "btn primary", id: "sheetCopy", html: U.icon("copy", 18) + "<span>복사</span>" });
+    const selectBtn = h("button", { type: "button", class: "btn", id: "sheetSelect", text: "전체 선택" });
+    const closeBtn = h("button", { type: "button", class: "btn ghost", id: "sheetCloseBtn", text: "닫기" });
+    copyBtn.addEventListener("click", async function () {
+      let ok = false;
+      try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); ok = true; } } catch (e) {}
+      if (!ok) ok = legacyCopy(text);
+      ta.focus(); ta.select();
+      toast(ok ? "복사했어요." : "전체 선택했어요 — 길게 눌러 복사해 주세요.");
+    });
+    selectBtn.addEventListener("click", function () {
+      ta.focus(); ta.select();
+      try { ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+      toast("전체 선택했어요. 이제 복사할 수 있어요.");
+    });
+    closeBtn.addEventListener("click", closeSheet);
+    const node = h("div", null, sheetHeader(title),
+      note ? h("p", { class: "mini-note", text: note, style: "margin:0 0 12px" }) : null,
+      ta,
+      h("div", { class: "sheet-actions" }, copyBtn, selectBtn),
+      h("div", { class: "sheet-actions", style: "grid-template-columns:1fr" }, closeBtn)
+    );
+    openSheet(node);
+    setTimeout(function () { try { ta.focus(); ta.select(); } catch (e) {} }, 30);
+  }
+  function openImageSheet(url, filename) {
+    const img = h("img", { class: "share-poster", src: url, alt: "결과 카드 이미지 — 길게 눌러 저장" });
+    const node = h("div", null, sheetHeader("결과 카드 이미지"),
+      h("p", { class: "mini-note", text: "이미지를 길게 눌러 '사진에 저장'을 골라 주세요. (" + filename + ")", style: "margin:0 0 12px" }),
+      img,
+      h("div", { class: "sheet-actions", style: "grid-template-columns:1fr" }, (function () { const b = h("button", { type: "button", class: "btn", text: "닫기" }); b.addEventListener("click", closeSheet); return b; })())
+    );
+    openSheet(node);
+  }
+
+  function openCatSheet() {
+    const items = [{ v: "all", name: "전체 도구", n: TOOLS.length }].concat(CATS.map(function (c) { return { v: c.id, name: c.name, n: countIn(c.id) }; }));
+    const list = h("div", { class: "sheet-list", id: "catSheetList" });
+    items.forEach(function (it) {
+      const on = filter.cat === it.v;
+      const b = h("button", { type: "button", class: "sheet-item" + (on ? " on" : ""), "data-cat": it.v },
+        h("span", { text: it.name }), h("span", { class: "si-meta", text: it.n + "개" + (on ? " · 선택됨" : "") }));
+      b.addEventListener("click", function () {
+        filter.cat = it.v; filter.q = "";
+        closeSheet();
+        goHome();
+      });
+      list.appendChild(b);
+    });
+    openSheet(h("div", null, sheetHeader("카테고리"), list));
+  }
+  function relTime(ts) {
+    const d = new Date(ts);
+    const today = U.todayStr();
+    const ds = U.todayStr(d);
+    return (ds === today ? "오늘 " : ds) + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+  }
+  function openRecentSheet() {
+    const items = recents.map(function (r) { return { r: r, t: byId(r.id) }; }).filter(function (x) { return x.t; });
+    const list = h("div", { class: "sheet-list", id: "recentSheetList" });
+    if (!items.length) list.appendChild(h("p", { class: "empty-note", text: "최근에 연 도구가 없어요. 도구를 열면 여기에 기록돼요." }));
+    items.forEach(function (x) {
+      const b = h("button", { type: "button", class: "sheet-item", "data-id": x.t.id },
+        h("span", { text: pad2(x.t.no) + " · " + x.t.name }), h("span", { class: "si-meta", text: relTime(x.r.ts) }));
+      b.addEventListener("click", function () { closeSheet(); openTool(x.t.id); });
+      list.appendChild(b);
+    });
+    openSheet(h("div", null, sheetHeader("최근 사용"), list));
+  }
+
+  /* ───────────── 원핸드 바 동작 ───────────── */
+  function goHome() {
+    if (location.hash !== "#/" && location.hash !== "") { location.hash = "#/"; }
+    else { view = { name: "home" }; render(); }
+  }
+  function focusSearch() {
+    const el = $("#search");
+    if (el) { el.focus(); try { el.setSelectionRange(el.value.length, el.value.length); } catch (e) {} el.scrollIntoView({ block: "center", behavior: "smooth" }); }
+  }
+  function onHand(k) {
+    if (k === "search") {
+      if (view.name !== "home") { filter = { cat: "all", q: "" }; goHome(); setTimeout(focusSearch, 60); }
+      else { window.scrollTo({ top: 0, behavior: "smooth" }); focusSearch(); }
+    } else if (k === "cats") openCatSheet();
+    else if (k === "favs") {
+      filter.cat = filter.cat === "fav" ? "all" : "fav"; filter.q = "";
+      if (!favs.length) toast("즐겨찾기에 핀한 도구가 없어요. 카드의 별을 눌러 추가해 보세요.");
+      closeSheet();
+      if (view.name !== "home") goHome(); else renderHome();
+    } else if (k === "recent") openRecentSheet();
+    else if (k === "share") actShare();
+  }
+
+  /* ───────────── 라우팅 & 부팅 ───────────── */
+  function parseHash() {
+    const mh = (location.hash || "").match(/^#\/tool\/([a-z0-9-]+)/);
+    if (mh && byId(mh[1])) return { name: "tool", id: mh[1] };
+    return { name: "home" };
+  }
+  function render() {
+    closeSheet();
+    if (view.name === "tool") renderTool(view.id);
+    else renderHome();
+  }
+  function onHash() {
+    view = parseHash();
+    render();
+  }
+
+  function boot() {
+    buildHandbar();
+    view = parseHash();
+    window.addEventListener("hashchange", onHash);
+    render();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
