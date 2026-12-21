@@ -53,6 +53,7 @@ korean-name-hangul-studio/
 │   ├── index.html
 │   └── js/ …         # 자체 구현 도구 21종 (대출·급여·날짜·QR·색상·수학·과학·게임)
 ├── diary-apps-guide/ # 다이어리 앱 8선 비교 가이드 (한국어·English·日本語)
+├── healing-music/    # 마음쉼 처방전 — 두통·마음 치유 음악 & 성향·타로·사주 웹앱
 ├── README.md
 └── LICENSE
 ```
@@ -62,6 +63,17 @@ korean-name-hangul-studio/
 - Live: https://hyunseok1220.github.io/korean-name-hangul-studio/useful-tools/
 - 21 free tools on one hand-friendly page: loan/pay/percent/date calculators, text counter, unit converter, self-implemented QR & Code 128 generator, color & WCAG contrast checker, password/UUID generator, BMI/BMR, menu picker, lotto, equation/fraction/geometry/science/stats calculators, and 4 retro mini games (tic-tac-toe, snake, maze, brick breaker).
 - No ads, no accounts, no external libraries — everything runs locally in your browser. Editorial paper design system (Noto Serif KR + Pretendard, bundled OFL fonts).
+
+---
+
+### 마음쉼 처방전 (healing-music)
+
+- Live: https://hyunseok1220.github.io/korean-name-hangul-studio/healing-music/
+- 머리가 지끈거리거나 마음이 답답한 날, 지금 상태(머리 지끈·마음 답답·불면·지침) · MBTI 16유형 · 혈액형 · 생년월일(간이 사주 오행) · 오늘의 타로 카드 1장에 맞춰 **치유 음악·스트레스 해소 루틴·음식과 차·작은 대안**을 처방합니다.
+- 자체 제작 오리지널 힐링 인스트루멘탈 3곡(빗소리 & 어쿠스틱 피아노 · 따뜻한 첼로 & 로파이 패드 · 밤의 앰비언트)을 앱 안에서 바로 재생할 수 있어요.
+- 결과 복사 · PNG 치유 카드 저장 · 퀵쉐어 · 근거 아카이브(검증 논문·서적 31건, [research-archive.md](healing-music/research-archive.md)).
+- 무료 · 광고 없음 · 로그인 없음. 입력은 기기(localStorage)에만 저장. 의학적 진단·치료가 아닌 일상 돌봄 참고용이며, 위험 신호(갑작스러운 벼락 두통·신경학적 결손·발열 동반 등)는 즉시 진료를 안내합니다.
+- Design: editorial paper (`#FAF7F0` paper · `#1B3A31` deep forest · `#B4552E` terracotta), Noto Serif KR + Pretendard (bundled OFL fonts), one-hand bottom bar (≥44px), 2-round QA at 390×844 · 1280×800.
 
 ---
 
