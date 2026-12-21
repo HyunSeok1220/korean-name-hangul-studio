@@ -561,3 +561,83 @@ a.hand-btn { text-decoration: none; }
   .tool-list.editing .tc-hide { display: grid; }
   .vis-quick { max-width: 420px; }
 }
+
+/* ───────────── 오늘의 한 컷 · 데일리 루틴 + 내 도구 편집 시인성 강화 (2026-12-21) ───────────── */
+.mast-top-right { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; }
+.mast-edit {
+  min-height: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border-radius: 999px;
+  border: 1.5px solid var(--accent); background: #FBF0E8; color: var(--accent); font-size: 12px; font-weight: 700; white-space: nowrap;
+}
+.mast-edit b { font-weight: 700; }
+.mast-edit:active { background: var(--accent); color: var(--paper); }
+
+.daily-card {
+  margin-top: 22px; border: 1px solid var(--line); border-radius: 20px; background: var(--panel);
+  padding: 18px 16px 16px; position: relative; overflow: hidden;
+}
+.daily-card::before { content: ""; position: absolute; left: 0; top: 0; width: 3px; height: 100%; background: var(--accent); }
+.daily-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.daily-head-txt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.daily-title { font-family: var(--serif); font-weight: 900; font-size: clamp(22px, 6.4vw, 30px); color: var(--ink); letter-spacing: -.01em; line-height: 1.15; }
+.daily-title em { font-style: normal; color: var(--accent); }
+.daily-check {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 16px 0 10px;
+  border-radius: 999px; border: 1.5px solid var(--accent); background: var(--card); color: var(--ink); text-align: left;
+  box-shadow: 0 8px 20px -16px rgba(180, 85, 46, .7);
+}
+.daily-check .dc-ic { width: 34px; height: 34px; border-radius: 50%; background: #FBF0E8; display: grid; place-items: center; font-size: 17px; flex: 0 0 34px; }
+.daily-check .dc-txt { display: flex; flex-direction: column; line-height: 1.25; }
+.daily-check .dc-txt b { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.daily-check .dc-txt small { font-size: 11px; color: var(--muted); font-weight: 500; }
+.daily-check.done { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.daily-check.done .dc-txt b { color: var(--paper); }
+.daily-check.done .dc-txt small { color: rgba(250, 247, 240, .72); }
+.daily-check.done .dc-ic { background: rgba(250, 247, 240, .14); color: var(--paper); }
+.daily-check:active { transform: scale(.99); }
+
+.daily-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
+.daily-item { background: var(--card); border: 1px solid var(--line-2); border-radius: 16px; padding: 14px; display: grid; gap: 6px; align-content: start; }
+.di-label { font-size: 11px; font-weight: 600; letter-spacing: .14em; color: var(--accent); text-transform: uppercase; }
+.di-big { font-family: var(--serif); font-weight: 900; font-size: 24px; line-height: 1.2; color: var(--ink); letter-spacing: -.01em; }
+.di-sub { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.di-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.di-btn {
+  min-height: 44px; display: inline-flex; align-items: center; gap: 5px; padding: 0 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-size: 12px; font-weight: 600; white-space: nowrap;
+}
+.di-btn:active { background: var(--panel); }
+.daily-lucky { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; min-height: 42px; margin-top: 2px; }
+.daily-lucky .lball { width: 34px; height: 34px; font-size: 14px; }
+.fixed-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.di-chip {
+  min-height: 44px; display: inline-flex; align-items: center; gap: 5px; padding: 0 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-size: 12px; font-weight: 600;
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.di-chip.starter { border-style: dashed; color: var(--text); }
+.di-chip:active { background: var(--panel); }
+.di-chip svg { flex: 0 0 auto; }
+.di-empty { font-size: 12px; color: var(--muted); }
+
+/* 시인성 강화: 검색 아래 테라코타 ‘내 도구 편집 (21/21)’ 버튼 + 카드 숨기기 버튼 상시 표시 */
+.vis-open { background: var(--accent); border-color: var(--accent); color: #FAF7F0; min-height: 54px; }
+.vis-open svg { color: #FAF7F0; }
+.vo-txt b { font-size: 14px; font-weight: 700; }
+.vo-txt b i { font-style: normal; font-weight: 600; opacity: .88; }
+.vo-txt small { color: rgba(250, 247, 240, .86); }
+.vis-edit { border: 1.5px solid var(--ink); }
+.tool-card { grid-template-columns: 44px 1fr 46px 46px; }
+.tc-hide { display: grid; }
+.tool-list.editing .tc-hide { background: #FBF0E8; color: var(--accent); border: 1px solid var(--accent); }
+
+@media (min-width: 760px) {
+  .daily-card { padding: 22px 24px 20px; margin-top: 26px; }
+  .daily-grid { grid-template-columns: 1fr 1fr 1.15fr; gap: 12px; }
+  .daily-item { min-height: 152px; }
+  .tc-hide { position: absolute; top: 10px; right: 56px; display: grid; }
+}
+@media (max-width: 360px) {
+  .tool-card { grid-template-columns: 40px 1fr 44px 44px; column-gap: 6px; }
+  .tc-star, .tc-hide { width: 44px; height: 44px; }
+  .daily-check { padding-right: 12px; }
+}

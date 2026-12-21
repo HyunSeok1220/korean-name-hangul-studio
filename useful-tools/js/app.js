@@ -12,7 +12,23 @@
   const TOOLS = window.Tools ? window.Tools.list.slice() : [];
   TOOLS.forEach(function (t, i) { t.no = i + 1; });
   const FAV_KEY = "usefultools.v1.favs", RECENT_KEY = "usefultools.v1.recents", HIDE_KEY = "usefultools.v1.hidden";
+  const STREAK_KEY = "usefultools.v1.streak", DAILY_KEY = "usefultools.v1.daily";
   const RECOMMENDED = ["loan", "pay", "percent", "date", "textcount", "qr", "color", "secret", "bmi", "menu", "lotto", "stats"];
+  const DAILY_MENUS = [
+    { n: "김치찌개", c: "한식", t: "얼큰 · 밥 한 공기" }, { n: "된장찌개", c: "한식", t: "구수한 집밥" },
+    { n: "비빔밥", c: "한식", t: "나물 가득" }, { n: "불고기 덮밥", c: "한식", t: "달콤 짭짤" },
+    { n: "칼국수", c: "한식", t: "따뜻한 국물" }, { n: "제육볶음", c: "한식", t: "매콤 불맛" },
+    { n: "국밥", c: "한식", t: "든든한 한 그릇" }, { n: "삼겹살 구이", c: "한식", t: "고기 한 점" },
+    { n: "짜장면", c: "중식", t: "고전 한 그릇" }, { n: "짬뽕", c: "중식", t: "얼큰 해물" },
+    { n: "마라탕", c: "중식", t: "원하는 재료로" }, { n: "탕수육", c: "중식", t: "바삭 달콤" },
+    { n: "초밥", c: "일식", t: "한 점씩 골라" }, { n: "라멘", c: "일식", t: "진한 육수" },
+    { n: "돈카츠", c: "일식", t: "바삭한 튀김" }, { n: "우동", c: "일식", t: "가볍게 한 그릇" },
+    { n: "카레라이스", c: "일식", t: "부드러운 한 접시" }, { n: "파스타", c: "양식", t: "토마토·크림" },
+    { n: "함박스테이크", c: "양식", t: "밥과 함께" }, { n: "스테이크", c: "양식", t: "특별한 한 끼" },
+    { n: "샐러드", c: "양식", t: "가볍게 채소 가득" }, { n: "떡볶이", c: "분식", t: "매콤 쫄깃" },
+    { n: "김밥", c: "분식", t: "간단하고 든든" }, { n: "라볶이", c: "분식", t: "라면 + 떡볶이" },
+  ];
+  const STARTER_FAVS = ["loan", "qr", "lotto", "menu"];
   const HUB_URL = "https://hyunseok1220.github.io/korean-name-hangul-studio/useful-tools/";
   const HUB_TEXT = "유용한 도구 허브 — 대출·급여·날짜 계산, QR, 색상 대비, 수학·과학, 레트로 미니게임까지 무료 도구 21가지 (광고·로그인 없음)\n" + HUB_URL;
 
@@ -96,6 +112,7 @@
       ft.innerHTML = U.icon("star", 18) + "<span>" + (on ? "즐겨찾기됨" : "즐겨찾기") + "</span>";
     }
     if (view.name === "home" && (filter.cat === "fav" || !filter.q)) renderListArea();
+    refreshDailyFavs();
   }
   function recordRecent(id) {
     recents = [{ id: id, ts: Date.now() }].concat(recents.filter(function (r) { return r && r.id !== id; })).slice(0, 8);
@@ -162,6 +179,154 @@
     return h("div", { class: "strip" }, h("div", { class: "strip-head" }, h("h3", { text: title })), row);
   }
 
+  /* ───────────── 오늘의 한 컷 · 데일리 루틴 (100% 로컬) ───────────── */
+  function hashStr(s) {
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function seededRand(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function drawLucky(seedStr) {
+    const rnd = seededRand(hashStr(seedStr));
+    const set = [];
+    while (set.length < 6) { const n = 1 + Math.floor(rnd() * 45); if (set.indexOf(n) < 0) set.push(n); }
+    return set.sort(function (a, b) { return a - b; });
+  }
+  function loadStreak() {
+    let s = U.storage.get(STREAK_KEY, null);
+    if (!s || typeof s !== "object" || typeof s.count !== "number") s = { last: "", count: 0 };
+    return s;
+  }
+  function loadDaily(today) {
+    let ds = U.storage.get(DAILY_KEY, null);
+    if (!ds || typeof ds !== "object" || ds.date !== today || !Array.isArray(ds.lucky) || ds.lucky.length !== 6) {
+      ds = { date: today, reroll: 0, lucky: drawLucky("lucky:" + today) };
+      U.storage.set(DAILY_KEY, ds);
+    }
+    return ds;
+  }
+  function checkIn() {
+    const now = new Date(), today = U.todayStr(now), yest = U.todayStr(new Date(now.getTime() - U.DAY));
+    const s = loadStreak();
+    if (s.last === today) { toast("오늘은 이미 출석했어요 — " + s.count + "일째 방문"); return; }
+    s.count = s.last === yest ? (s.count || 0) + 1 : 1;
+    s.last = today;
+    U.storage.set(STREAK_KEY, s);
+    toast("🔥 " + s.count + "일째 방문! 오늘도 좋은 하루 보내세요.");
+    if (view.name === "home") renderHome();
+  }
+  function paintFavChips(host) {
+    host.innerHTML = "";
+    const items = favs.map(byId).filter(function (t) { return t && !isHidden(t.id); }).slice(0, 4);
+    if (items.length) {
+      items.forEach(function (t) {
+        const b = h("button", { type: "button", class: "di-chip", "data-id": t.id, html: U.icon("star", 15) + "<span>" + t.name + "</span>" });
+        b.addEventListener("click", function () { openTool(t.id); });
+        host.appendChild(b);
+      });
+      return;
+    }
+    const starters = STARTER_FAVS.map(byId).filter(function (t) { return t && !isHidden(t.id); }).slice(0, 4);
+    if (!starters.length) { host.appendChild(h("span", { class: "di-empty", text: "숨긴 도구를 켜면 바로가기가 여기에 모여요." })); return; }
+    starters.forEach(function (t) {
+      const b = h("button", { type: "button", class: "di-chip starter", "data-id": t.id, html: U.icon(t.icon, 16) + "<span>" + t.name + "</span>" });
+      b.addEventListener("click", function () { openTool(t.id); });
+      host.appendChild(b);
+    });
+  }
+  function refreshDailyFavs() {
+    const host = $("#dailyFavChips");
+    if (host) paintFavChips(host);
+  }
+  function dailyCard() {
+    const now = new Date();
+    const today = U.todayStr(now);
+    const yest = U.todayStr(new Date(now.getTime() - U.DAY));
+    const streak = loadStreak();
+    const ds = loadDaily(today);
+    const checked = streak.last === today;
+    const dateTxt = (now.getMonth() + 1) + "월 " + now.getDate() + "일 " + U.DOW[now.getDay()] + "요일";
+
+    let bigTxt, subTxt;
+    if (checked) { bigTxt = streak.count + "일째 방문"; subTxt = "오늘 출석 완료 ✓ · 내일 또 만나요"; }
+    else if (streak.last === yest && streak.count > 0) { bigTxt = "오늘 출석 체크"; subTxt = "🔥 " + streak.count + "일째에서 이어서 " + (streak.count + 1) + "일째"; }
+    else { bigTxt = "오늘 출석 체크"; subTxt = "눌러서 1일째 시작"; }
+    const checkBtn = h("button", { type: "button", class: "daily-check" + (checked ? " done" : ""), id: "dailyCheckin", "aria-pressed": checked ? "true" : "false", "aria-label": "오늘 출석 체크",
+      html: "<span class=\"dc-ic\" aria-hidden=\"true\">" + (checked ? "✓" : "🔥") + "</span><span class=\"dc-txt\"><b id=\"dailyStreakBig\">" + bigTxt + "</b><small id=\"dailyStreakSub\">" + subTxt + "</small></span>" });
+    checkBtn.addEventListener("click", checkIn);
+
+    const menuBig = h("strong", { class: "di-big", id: "dailyMenu" });
+    const menuSub = h("span", { class: "di-sub", id: "dailyMenuCat" });
+    function paintMenu() {
+      const list = DAILY_MENUS;
+      const idx = (hashStr("menu:" + today) + (ds.reroll || 0)) % list.length;
+      menuBig.textContent = list[idx].n;
+      menuSub.textContent = list[idx].c + " · " + list[idx].t;
+    }
+    paintMenu();
+    const menuReroll = h("button", { type: "button", class: "di-btn", id: "dailyMenuReroll", html: U.icon("refresh", 15) + "<span>새로 뽑기</span>" });
+    menuReroll.addEventListener("click", function () {
+      ds.reroll = (ds.reroll || 0) + 1;
+      U.storage.set(DAILY_KEY, ds);
+      paintMenu();
+      toast("오늘의 메뉴를 새로 뽑았어요 — " + menuBig.textContent);
+    });
+    const menuOpen = h("button", { type: "button", class: "di-btn", id: "dailyMenuOpen", html: "<span>메뉴 추천기</span>" + U.icon("arrow", 15) });
+    menuOpen.addEventListener("click", function () { openTool("menu"); });
+
+    const luckyRow = h("div", { class: "lucky-row daily-lucky", id: "dailyLucky", "aria-label": "오늘의 행운 번호" });
+    ds.lucky.forEach(function (n) {
+      const cls = n <= 10 ? "" : n <= 20 ? " n2" : n <= 30 ? " n3" : n <= 40 ? " n4" : " n5";
+      luckyRow.appendChild(h("span", { class: "lball" + cls, text: String(n) }));
+    });
+    const luckyCopy = h("button", { type: "button", class: "di-btn", id: "dailyLuckyCopy", html: U.icon("copy", 15) + "<span>복사</span>" });
+    luckyCopy.addEventListener("click", async function () {
+      const txt = ds.lucky.join(", ");
+      const ok = await copyText(txt);
+      if (ok) toast("오늘의 행운 번호를 복사했어요 — " + txt);
+    });
+    const luckyOpen = h("button", { type: "button", class: "di-btn", id: "dailyLuckyOpen", html: "<span>로또 조합기</span>" + U.icon("arrow", 15) });
+    luckyOpen.addEventListener("click", function () { openTool("lotto"); });
+
+    const favWrap = h("div", { class: "fixed-chips", id: "dailyFavChips" });
+    paintFavChips(favWrap);
+
+    return h("section", { class: "daily-card", id: "dailyCard", "aria-label": "오늘의 한 컷 · 데일리 루틴" },
+      h("div", { class: "daily-head" },
+        h("div", { class: "daily-head-txt" },
+          h("span", { class: "eyebrow", text: "DAILY · 오늘의 한 컷" }),
+          h("h2", { class: "daily-title", id: "dailyDate", html: dateTxt.replace(/(\S+요일)$/, "<em>$1</em>") })
+        ),
+        checkBtn
+      ),
+      h("div", { class: "daily-grid" },
+        h("div", { class: "daily-item dm-menu" },
+          h("span", { class: "di-label", text: "오늘의 추천 메뉴" }),
+          menuBig, menuSub,
+          h("div", { class: "di-actions" }, menuReroll, menuOpen)
+        ),
+        h("div", { class: "daily-item dm-lucky" },
+          h("span", { class: "di-label", text: "오늘의 행운 번호" }),
+          luckyRow,
+          h("div", { class: "di-actions" }, luckyCopy, luckyOpen)
+        ),
+        h("div", { class: "daily-item dm-fixed" },
+          h("span", { class: "di-label", text: "내 고정 도구" }),
+          favWrap,
+          h("span", { class: "di-sub", text: "카드의 ☆를 누르면 여기에 최대 4개까지 고정돼요." })
+        )
+      )
+    );
+  }
+
   function packStrip() {
     const TP = window.ToolPacks;
     if (!TP) return null;
@@ -186,11 +351,14 @@
     app.innerHTML = "";
     const shell = h("div", { class: "shell" });
 
+    const topVisText = visibleTools().length + "/" + TOOLS.length;
+    const topEdit = h("button", { type: "button", class: "mast-edit", id: "openVisSheetTop", "aria-label": "내 도구 편집 열기", html: U.icon("sliders", 16) + "<span>내 도구 편집 <b id=\"visTopCount\">(" + topVisText + ")</b></span>" });
+    topEdit.addEventListener("click", openVisSheet);
     const mast = h("header", { class: "masthead" },
       h("div", { class: "mast-rule" }),
       h("div", { class: "mast-top" },
         h("span", { class: "eyebrow", text: "USEFUL TOOLS · " + TOOLS.length }),
-        h("span", { class: "mast-right", text: "무료 · 광고 없음 · 가입 없음" })
+        h("div", { class: "mast-top-right" }, topEdit, h("span", { class: "mast-right", text: "무료 · 광고 없음 · 가입 없음" }))
       ),
       h("h1", { class: "mast-title", html: "매일 쓰는<br><em>유용한 도구</em> " + TOOLS.length + "선" }),
       h("p", { class: "mast-lede", html: "대출·급여·날짜 계산부터 QR, 색상 대비, 수학·과학, 레트로 미니게임까지 — 스마트폰 <b>한 손으로 바로 쓰는</b> 무료 도구 모음이에요. 모든 계산은 이 기기 안에서만 이뤄지고, 광고·로그인·결제는 없어요." }),
@@ -225,21 +393,22 @@
 
     const listHost = h("div", { id: "homeList" });
     shell.appendChild(mast);
+    shell.appendChild(dailyCard());
     const packs = packStrip();
     if (packs) shell.appendChild(packs);
     shell.appendChild(searchWrap);
 
     const visText = visibleTools().length + " / " + TOOLS.length + " 사용 중" + (hidden.length ? " · 숨김 " + hidden.length : "");
-    const visOpen = h("button", { type: "button", class: "vis-open", id: "openVisSheet", "aria-label": "표시 관리 열기", html: U.icon("sliders", 19) + '<span class="vo-txt"><b>표시 관리</b><small id="visCount">' + visText + "</small></span>" });
+    const visOpen = h("button", { type: "button", class: "vis-open", id: "openVisSheet", "aria-label": "내 도구 편집 — 표시 관리 열기", html: U.icon("sliders", 19) + '<span class="vo-txt"><b>내 도구 편집 <i id="visBadge">(' + visibleTools().length + '/' + TOOLS.length + ')</i></b><small id="visCount">' + visText + "</small></span>" });
     visOpen.addEventListener("click", openVisSheet);
-    const editBtn = h("button", { type: "button", class: "vis-edit" + (editing ? " on" : ""), id: "editToggle", "aria-pressed": editing ? "true" : "false", html: U.icon(editing ? "check" : "eyeOff", 18) + "<span>" + (editing ? "편집 완료" : "숨기기 편집") + "</span>" });
+    const editBtn = h("button", { type: "button", class: "vis-edit" + (editing ? " on" : ""), id: "editToggle", "aria-pressed": editing ? "true" : "false", html: U.icon(editing ? "check" : "eyeOff", 18) + "<span>" + (editing ? "편집 완료" : "숨기기 강조") + "</span>" });
     editBtn.addEventListener("click", function () {
       editing = !editing;
       renderHome();
-      if (editing) toast("카드의 ‘숨기기’를 눌러 필요 없는 도구를 숨겨요.");
+      if (editing) toast("카드의 ‘숨기기’ 버튼을 눌러 필요 없는 도구를 숨겨요.");
     });
     const visRow = h("div", { class: "vis-row", id: "visRow" }, visOpen, editBtn,
-      editing ? h("p", { class: "vis-edit-note", id: "editNote", text: "편집 모드 — 카드 오른쪽 ‘숨기기’로 도구를 숨겨요. 다시 켜려면 ‘표시 관리’를 열어 주세요." }) : null
+      editing ? h("p", { class: "vis-edit-note", id: "editNote", text: "숨기기 강조 모드 — 카드 오른쪽 ‘숨기기’ 버튼을 눌러 도구를 숨겨요. 다시 켜려면 ‘내 도구 편집’을 열어 주세요." }) : null
     );
     shell.appendChild(visRow);
     shell.appendChild(h("nav", { class: "cats-row", "aria-label": "카테고리 필터" }, chipsEl));
