@@ -1744,20 +1744,30 @@
       '<h2 class="sheet-title">보내기</h2>' +
       '<p class="sheet-desc">요약 카드를 이미지로 저장하거나, 회의 요약을 텍스트로 복사해 카톡 · 메일 어디든 붙여넣어 보내 보세요.</p>' +
       '<button type="button" class="share-opt primary" id="shImg"><span class="so-ic">' + IC.download + '</span><span><b>이미지로 저장 (퀵쉐어)</b><small>요약 카드 PNG 1080 × 1440</small></span></button>' +
-      '<button type="button" class="share-opt" id="shCopy"><span class="so-ic">' + IC.copy + '</span><span><b>요약 텍스트 복사</b><small>결정 · 할 일 · 타임스케줄을 글로</small></span></button>' +
+      '<button type="button" class="share-opt" id="shCopy"><span class="so-ic">' + IC.copy + '</span><span><b id="shCopyTitle">요약 텍스트 복사</b><small id="shCopySub">결정 · 할 일 · 타임스케줄을 글로</small></span></button>' +
       '<div class="share-box" id="shBox" tabindex="0" aria-label="공유용 요약 텍스트">' + esc(text) + '</div>' +
+      '<p class="share-hint">복사 버튼을 누르거나, 아래 글을 길게 눌러 직접 복사할 수도 있어요.</p>' +
       '<p class="rec-foot" style="margin-top:10px">서버로 보내지 않아요. 이미지와 글 모두 이 기기에서 만들어요.</p>',
       { label: '보내기', onMount: function (panel) {
+          var canClip = !!(navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext);
+          if (!canClip) {
+            panel.querySelector('#shCopyTitle').textContent = '요약 텍스트 선택';
+            panel.querySelector('#shCopySub').textContent = '아래 글을 길게 눌러 복사해요';
+          }
           panel.querySelector('#shImg').addEventListener('click', function () { saveCardImage(); });
           panel.querySelector('#shCopy').addEventListener('click', function () {
-            copyText(text).then(function (ok) {
-              if (ok) toast('요약 텍스트를 복사했어요 · 원하는 곳에 붙여넣어 보내세요');
-              else {
-                var box = panel.querySelector('#shBox');
+            var box = panel.querySelector('#shBox');
+            var selectBox = function () {
+              try {
                 var range = document.createRange(); range.selectNodeContents(box);
                 var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
-                toast('아래 글을 길게 눌러 ‘복사’를 눌러 주세요');
-              }
+                box.classList.add('is-picked');
+              } catch (e) {}
+            };
+            if (!canClip) { selectBox(); toast('아래 글을 길게 눌러 복사해 주세요'); return; }
+            copyText(text).then(function (ok) {
+              if (ok) toast('요약 텍스트를 복사했어요 · 원하는 곳에 붙여넣어 보내세요');
+              else { selectBox(); toast('아래 글을 길게 눌러 복사해 주세요'); }
             });
           });
         } }

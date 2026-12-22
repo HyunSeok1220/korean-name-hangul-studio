@@ -44,7 +44,7 @@ meeting-ttukttak/
 ├── logo.png              # 기존 회의뚝딱 앱 로고
 ├── sample-note.png       # 샘플 첨부 이미지
 ├── sample-namecard.png   # 샘플 명함 이미지 (김민지)
-└── fonts/                # Pretendard Regular/SemiBold/Bold (OFL, 자체 호스팅, woff2)
+└── fonts/                # Pretendard Regular/SemiBold/Bold (OFL, 자체 호스팅, woff)
 ```
 
 `mini-apps/meeting-ttukttak/`(피클 미니앱 원본)과 같은 파일입니다. 차이는 `fonts/OFL-LICENSE.txt`와 이 README뿐입니다.

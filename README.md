@@ -60,7 +60,7 @@ korean-name-hangul-studio/
 │   └── scripts/fetch_sugup.py
 ├── meeting-ttukttak/ # 회의뚝딱 v2.0.1 — 기존 버전 복원 (결정·약속 To-Do·타임스케줄·요약 카드·녹음 받아쓰기)
 │   ├── index.html · styles.css · app.js · logo.png
-│   └── fonts/        # Pretendard Regular/SemiBold/Bold (OFL, woff2)
+│   └── fonts/        # Pretendard Regular/SemiBold/Bold (OFL, woff)
 ├── README.md
 └── LICENSE
 ```

@@ -3,17 +3,17 @@
    ============================================================ */
 @font-face {
   font-family: 'Pretendard';
-  src: url('fonts/Pretendard-Regular.woff2') format('woff2');
+  src: url('fonts/Pretendard-Regular.woff') format('woff');
   font-weight: 400; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: 'Pretendard';
-  src: url('fonts/Pretendard-SemiBold.woff2') format('woff2');
+  src: url('fonts/Pretendard-SemiBold.woff') format('woff');
   font-weight: 500 600; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: 'Pretendard';
-  src: url('fonts/Pretendard-Bold.woff2') format('woff2');
+  src: url('fonts/Pretendard-Bold.woff') format('woff');
   font-weight: 700 800; font-style: normal; font-display: swap;
 }
 
@@ -1442,6 +1442,15 @@ img { max-width: 100%; }
   overflow-y: auto;
   user-select: text;
   -webkit-user-select: text;
+}
+.share-box.is-picked { border-color: #bcd4fb; background: #f5f9ff; }
+.share-hint {
+  margin: 8px 2px 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: center;
+  word-break: keep-all;
 }
 .share-opt {
   display: flex;
