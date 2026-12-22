@@ -64,105 +64,84 @@
     rx: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h9.5l4.5 4.5v10.5H5z"/><path d="M8.5 12h7M8.5 15.5h4.5"/><path d="M14.5 4.5V9H19"/></svg>'
   };
 
-  /* ───────── 타로 아트 (오리지널 SVG) ───────── */
-  var TAROT_ART = {
-    lantern:
-      '<circle cx="150" cy="176" r="78" fill="none" stroke="#B4552E" stroke-opacity=".3" stroke-dasharray="2 6"/>' +
-      '<line x1="150" y1="68" x2="150" y2="112" stroke="#1B3A31" stroke-width="2"/>' +
-      '<path d="M120 116h60" stroke="#1B3A31" stroke-width="2"/>' +
-      '<rect x="118" y="116" width="64" height="88" rx="14" fill="#F8EADF" stroke="#1B3A31" stroke-width="2"/>' +
-      '<rect x="133" y="130" width="34" height="60" rx="8" fill="none" stroke="#B4552E" stroke-width="1.5"/>' +
-      '<circle cx="150" cy="160" r="9" fill="#B4552E"/>' +
-      '<path d="M150 186v18M138 204h24" stroke="#1B3A31" stroke-width="2"/>' +
-      '<path d="M106 140l-8-6M194 140l8-6M104 176h-10M196 176h10M112 212l-8 6M188 212l8 6" stroke="#B4552E" stroke-width="1.5" stroke-linecap="round"/>' +
-      '<path d="M70 296h160" stroke="#DCD3C1" stroke-width="1.5"/>',
-    seed:
-      '<path d="M54 286Q150 248 246 286" fill="none" stroke="#1B3A31" stroke-width="2"/>' +
-      '<path d="M70 286Q150 264 230 286" fill="none" stroke="#DCD3C1" stroke-width="1.5"/>' +
-      '<path d="M150 264Q144 208 150 158" fill="none" stroke="#1B3A31" stroke-width="2.5" stroke-linecap="round"/>' +
-      '<path d="M150 204Q118 196 104 168Q138 164 150 194Z" fill="#F8EADF" stroke="#1B3A31" stroke-width="2"/>' +
-      '<path d="M150 180Q182 172 196 144Q162 140 150 170Z" fill="#F8EADF" stroke="#1B3A31" stroke-width="2"/>' +
-      '<circle cx="150" cy="264" r="7" fill="#B4552E"/>' +
-      '<circle cx="104" cy="112" r="2" fill="#B4552E"/><circle cx="200" cy="104" r="2" fill="#B4552E"/>' +
-      '<circle cx="122" cy="94" r="1.5" fill="#DCD3C1"/><circle cx="186" cy="124" r="1.5" fill="#DCD3C1"/>',
-    river:
-      '<circle cx="150" cy="108" r="22" fill="none" stroke="#B4552E" stroke-width="2"/>' +
-      '<path d="M40 170Q90 150 140 170T260 170" fill="none" stroke="#1B3A31" stroke-width="2"/>' +
-      '<path d="M40 208Q90 188 140 208T260 208" fill="none" stroke="#1B3A31" stroke-width="2"/>' +
-      '<path d="M40 246Q90 226 140 246T260 246" fill="none" stroke="#B4552E" stroke-width="1.5" stroke-opacity=".75"/>' +
-      '<path d="M40 284Q90 264 140 284T260 284" fill="none" stroke="#DCD3C1" stroke-width="1.5"/>' +
-      '<path d="M66 302q10-8 20 0M196 302q10-8 20 0" stroke="#DCD3C1" stroke-width="1.5" fill="none"/>',
-    window:
-      '<rect x="94" y="96" width="112" height="152" fill="#FAF7F0" stroke="#1B3A31" stroke-width="2.5"/>' +
-      '<line x1="150" y1="96" x2="150" y2="248" stroke="#1B3A31" stroke-width="2"/>' +
-      '<line x1="94" y1="172" x2="206" y2="172" stroke="#1B3A31" stroke-width="2"/>' +
-      '<circle cx="176" cy="132" r="14" fill="none" stroke="#B4552E" stroke-width="2"/>' +
-      '<path d="M94 248Q120 214 150 232T206 220V248" fill="none" stroke="#A98A4B" stroke-width="1.5"/>' +
-      '<path d="M78 96q-8 30 0 60M222 96q8 30 0 60" fill="none" stroke="#DCD3C1" stroke-width="1.5"/>' +
-      '<path d="M150 248v46M132 294h36" stroke="#1B3A31" stroke-width="2"/>' +
-      '<path d="M118 86l-16-18M150 82V60M182 86l16-18" stroke="#B4552E" stroke-width="1.5" stroke-linecap="round"/>',
-    stone:
-      '<ellipse cx="150" cy="274" rx="76" ry="24" fill="#F3EDE1" stroke="#1B3A31" stroke-width="2"/>' +
-      '<ellipse cx="144" cy="226" rx="54" ry="20" fill="#F3EDE1" stroke="#1B3A31" stroke-width="2"/>' +
-      '<ellipse cx="156" cy="184" rx="34" ry="15" fill="#F8EADF" stroke="#1B3A31" stroke-width="2"/>' +
-      '<path d="M80 302q70 18 140 0" fill="none" stroke="#DCD3C1" stroke-width="1.5"/>' +
-      '<circle cx="198" cy="168" r="10" fill="none" stroke="#B4552E" stroke-width="1.5"/>' +
-      '<path d="M96 140q8-8 16 0M180 124q8-8 16 0" fill="none" stroke="#DCD3C1" stroke-width="1.5"/>',
-    bridge:
-      '<circle cx="150" cy="104" r="20" fill="none" stroke="#B4552E" stroke-width="2"/>' +
-      '<path d="M52 246Q150 130 248 246" fill="none" stroke="#1B3A31" stroke-width="2.5"/>' +
-      '<path d="M52 262H248" stroke="#1B3A31" stroke-width="2.5"/>' +
-      '<path d="M84 246v16M116 206v56M150 178v84M184 206v56M216 246v16" stroke="#1B3A31" stroke-width="1.5"/>' +
-      '<path d="M40 296Q80 282 120 296T200 296T260 296" fill="none" stroke="#DCD3C1" stroke-width="2"/>' +
-      '<path d="M60 316q12-8 24 0M186 316q12-8 24 0" fill="none" stroke="#DCD3C1" stroke-width="1.5"/>',
-    sunset:
-      '<path d="M44 252H256" stroke="#1B3A31" stroke-width="2"/>' +
-      '<path d="M92 252A58 58 0 0 1 208 252Z" fill="#F8EADF" stroke="#B4552E" stroke-width="2.5"/>' +
-      '<path d="M150 176v-20M106 190l-14-14M194 190l14-14M72 252H52M248 252H228" stroke="#B4552E" stroke-width="1.5" stroke-linecap="round"/>' +
-      '<path d="M46 276Q90 262 134 276T222 276T256 272" fill="none" stroke="#1B3A31" stroke-width="1.5"/>' +
-      '<path d="M46 298Q90 286 134 298T222 298" fill="none" stroke="#DCD3C1" stroke-width="1.5"/>' +
-      '<path d="M118 130q8-8 16 0q8-8 16 0" fill="none" stroke="#1B3A31" stroke-width="1.5"/>',
-    flame:
-      '<path d="M150 300c-40 0-58-28-54-56 4-30 26-40 30-72 20 16 26 34 26 52 12-8 18-22 18-40 24 22 40 48 34 76-5 26-26 40-54 40Z" fill="#F8EADF" stroke="#B4552E" stroke-width="2.5"/>' +
-      '<path d="M150 286c-16 0-24-12-22-24 2-12 12-18 16-32 10 12 18 22 18 34 6-4 8-10 8-16 8 10 12 20 8 30-3 8-14 8-28 8Z" fill="none" stroke="#B4552E" stroke-width="1.5"/>' +
-      '<path d="M96 304l30 12M204 304l-30 12" stroke="#1B3A31" stroke-width="2.5" stroke-linecap="round"/>' +
-      '<circle cx="104" cy="124" r="2" fill="#B4552E"/><circle cx="198" cy="112" r="2" fill="#B4552E"/>' +
-      '<circle cx="128" cy="94" r="1.5" fill="#DCD3C1"/><circle cx="184" cy="88" r="1.5" fill="#DCD3C1"/>',
-    stars:
-      '<path d="M150 118a46 46 0 1 0 30 80 38 38 0 1 1-30-80Z" fill="#F8EADF" stroke="#B4552E" stroke-width="2"/>' +
-      '<path d="M196 116l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z" fill="#B4552E"/>' +
-      '<path d="M92 108l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#1B3A31"/>' +
-      '<path d="M120 176l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#1B3A31"/>' +
-      '<path d="M206 196l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#B4552E"/>' +
-      '<path d="M56 286Q120 250 180 272T250 268" fill="none" stroke="#1B3A31" stroke-width="1.5"/>' +
-      '<circle cx="86" cy="148" r="1.5" fill="#736B5E"/><circle cx="206" cy="150" r="1.5" fill="#736B5E"/>',
-    chair:
-      '<circle cx="150" cy="152" r="62" fill="none" stroke="#B4552E" stroke-opacity=".32" stroke-dasharray="2 6"/>' +
-      '<path d="M118 292v-92M118 200h64M182 200v92M182 292h24M118 292h-24" fill="none" stroke="#1B3A31" stroke-width="2.5" stroke-linecap="round"/>' +
-      '<path d="M118 200v-58q0-10 10-10h44q10 0 10 10v58" fill="none" stroke="#1B3A31" stroke-width="2.5"/>' +
-      '<path d="M124 260h52" stroke="#1B3A31" stroke-width="2"/>' +
-      '<path d="M70 312H230" stroke="#DCD3C1" stroke-width="1.5"/>' +
-      '<circle cx="206" cy="112" r="8" fill="none" stroke="#B4552E" stroke-width="1.5"/>'
-  };
-
-  function tarotSvg(card) {
-    return '<svg viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(card.title + ' 카드') + '">' +
-      '<rect width="300" height="420" fill="#FFFDF8"/>' +
-      '<rect x="10.5" y="10.5" width="279" height="399" rx="6" fill="none" stroke="#DCD3C1"/>' +
-      '<text x="150" y="48" text-anchor="middle" font-family="\'Noto Serif KR\',serif" font-weight="700" font-size="20" fill="#B4552E" letter-spacing="4">' + esc(card.num) + '</text>' +
-      '<line x1="132" y1="60" x2="168" y2="60" stroke="#DCD3C1"/>' +
-      (TAROT_ART[card.id] || '') +
-      '<line x1="46" y1="336" x2="254" y2="336" stroke="#DCD3C1"/>' +
-      '<text x="150" y="366" text-anchor="middle" font-family="\'Noto Serif KR\',serif" font-weight="700" font-size="21" fill="#1B3A31">' + esc(card.title) + '</text>' +
-      '<text x="150" y="390" text-anchor="middle" font-family="\'Pretendard\',sans-serif" font-weight="500" font-size="12" fill="#736B5E" letter-spacing="2">' + esc(card.keyword) + '</text>' +
-      '</svg>';
+  /* ───────── 타로 아트 (1909 RWS 퍼블릭 도메인 오리지널 카드 18장 + 자체 디자인 카드 뒷면) ─────────
+   * 앞면: Wikimedia Commons의 Rider-Waite-Smith 1909 (Public Domain) → tarot/{id}.webp (300×510)
+   *       피클 미니앱은 window.HM_TAROT_IMG(260×442 base64 data URI)를 사용한다.
+   * 뒷면: 딥 미드나잇 인디고 + 앤티크 골드 대칭 만다라(해·달·별) 자체 SVG. */
+  var TAROT_W = 300, TAROT_H = 510;
+  function tarotSrc(card) {
+    var inline = global.HM_TAROT_IMG;
+    if (inline && inline[card.id]) return inline[card.id];
+    return 'tarot/' + card.id + '.webp';
   }
+  function tarotImgHtml(card) {
+    return '<img src="' + esc(tarotSrc(card)) + '" width="' + TAROT_W + '" height="' + TAROT_H +
+      '" alt="' + esc(card.title + ' (' + card.en + ') 타로 카드') + '" draggable="false" decoding="async">';
+  }
+  var TAROT_BACK_CACHE = null;
   function tarotBackSvg() {
-    return '<svg viewBox="0 0 60 84" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-      '<circle cx="30" cy="34" r="15" fill="none" stroke="#FAF7F0" stroke-opacity=".85" stroke-width="1.4"/>' +
-      '<path d="M30 12v-8M30 56v8M8 34H0M52 34h8" stroke="#FAF7F0" stroke-opacity=".7" stroke-width="1.4"/>' +
-      '<path d="M30 25l9 9-9 9-9-9Z" fill="#B4552E"/>' +
-      '<circle cx="30" cy="70" r="1.6" fill="#FAF7F0" fill-opacity=".8"/></svg>';
+    if (TAROT_BACK_CACHE) return TAROT_BACK_CACHE;
+    var cx = 150, cy = 255, i, a, rays = '', dots = '', petals = '', sunRays = '';
+    for (i = 0; i < 24; i++) {
+      a = i * Math.PI / 12;
+      var r1 = 98, r2 = (i % 2 === 0) ? 114 : 104;
+      rays += '<line x1="' + (cx + Math.cos(a) * r1).toFixed(1) + '" y1="' + (cy + Math.sin(a) * r1).toFixed(1) +
+        '" x2="' + (cx + Math.cos(a) * r2).toFixed(1) + '" y2="' + (cy + Math.sin(a) * r2).toFixed(1) + '"/>';
+    }
+    for (i = 0; i < 12; i++) {
+      a = (i + 0.5) * Math.PI / 6;
+      dots += '<circle cx="' + (cx + Math.cos(a) * 91).toFixed(1) + '" cy="' + (cy + Math.sin(a) * 91).toFixed(1) + '" r="1.9"/>';
+    }
+    for (i = 0; i < 12; i++) {
+      petals += '<path d="M0 -72 C-16 -56 -16 -38 0 -28 C16 -38 16 -56 0 -72 Z" transform="translate(' + cx + ' ' + cy + ') rotate(' + (i * 30) + ')" fill="' + (i % 2 ? '#2A2068' : '#D9AE4E') + '" stroke="' + (i % 2 ? '#D9AE4E' : '#F7E3A1') + '" stroke-width="' + (i % 2 ? '1.3' : '.9') + '"/>';
+    }
+    for (i = 0; i < 12; i++) {
+      a = i * Math.PI / 6;
+      sunRays += '<line x1="' + (cx + Math.cos(a) * 14).toFixed(1) + '" y1="' + (420 + Math.sin(a) * 14).toFixed(1) +
+        '" x2="' + (cx + Math.cos(a) * 22).toFixed(1) + '" y2="' + (420 + Math.sin(a) * 22).toFixed(1) + '"/>';
+    }
+    function star(x, y, r, o) {
+      var q = r * 0.28;
+      return '<path d="M' + x + ' ' + (y - r) + 'L' + (x + q).toFixed(1) + ' ' + (y - q).toFixed(1) + 'L' + (x + r) + ' ' + y + 'L' + (x + q).toFixed(1) + ' ' + (y + q).toFixed(1) + 'L' + x + ' ' + (y + r) + 'L' + (x - q).toFixed(1) + ' ' + (y + q).toFixed(1) + 'L' + (x - r) + ' ' + y + 'L' + (x - q).toFixed(1) + ' ' + (y - q).toFixed(1) + 'Z" fill="#F7E3A1"' + (o ? ' fill-opacity="' + o + '"' : '') + '/>';
+    }
+    TAROT_BACK_CACHE = '<svg viewBox="0 0 300 510" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+      '<defs>' +
+        '<linearGradient id="tbBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101A3E"/><stop offset=".48" stop-color="#241A58"/><stop offset="1" stop-color="#0B1230"/></linearGradient>' +
+        '<radialGradient id="tbGlow" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#8B78E8" stop-opacity=".5"/><stop offset=".5" stop-color="#3C2C86" stop-opacity=".22"/><stop offset="1" stop-color="#0B1230" stop-opacity="0"/></radialGradient>' +
+        '<linearGradient id="tbGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F9E7AC"/><stop offset=".5" stop-color="#DDB254"/><stop offset="1" stop-color="#B3832C"/></linearGradient>' +
+        '<pattern id="tbLattice" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 11L11 0L22 11L11 22Z" fill="none" stroke="#E8C46A" stroke-opacity=".11" stroke-width=".8"/><circle cx="11" cy="11" r="1.1" fill="#E8C46A" fill-opacity=".2"/></pattern>' +
+      '</defs>' +
+      '<rect width="300" height="510" rx="14" fill="url(#tbBg)"/>' +
+      '<rect width="300" height="510" rx="14" fill="url(#tbGlow)"/>' +
+      '<rect x="17" y="17" width="266" height="476" rx="9" fill="url(#tbLattice)"/>' +
+      '<rect x="8.5" y="8.5" width="283" height="493" rx="13" fill="none" stroke="url(#tbGold)" stroke-width="2.6"/>' +
+      '<rect x="15.5" y="15.5" width="269" height="479" rx="10" fill="none" stroke="#E8C46A" stroke-opacity=".72" stroke-width="1"/>' +
+      star(33, 33, 8) + star(267, 33, 8) + star(33, 477, 8) + star(267, 477, 8) +
+      '<circle cx="48" cy="33" r="2" fill="#E8C46A"/><circle cx="252" cy="33" r="2" fill="#E8C46A"/><circle cx="48" cy="477" r="2" fill="#E8C46A"/><circle cx="252" cy="477" r="2" fill="#E8C46A"/>' +
+      '<path d="M150 72 A20 20 0 1 0 150 112 A25 25 0 1 1 150 72 Z" fill="url(#tbGold)"/>' +
+      star(167, 92, 7) +
+      '<line x1="150" y1="118" x2="150" y2="142" stroke="#E8C46A" stroke-width="1.5" stroke-opacity=".8"/>' +
+      '<path d="M150 124l4 6-4 6-4-6z" fill="#E8C46A"/>' +
+      '<g stroke="#E8C46A" stroke-width="2.2" stroke-linecap="round">' + sunRays + '</g>' +
+      '<circle cx="150" cy="420" r="11" fill="url(#tbGold)"/>' +
+      '<circle cx="150" cy="420" r="16" fill="none" stroke="#E8C46A" stroke-opacity=".55" stroke-width="1"/>' +
+      '<line x1="150" y1="368" x2="150" y2="393" stroke="#E8C46A" stroke-width="1.5" stroke-opacity=".8"/>' +
+      '<path d="M150 374l4 6-4 6-4-6z" fill="#E8C46A"/>' +
+      '<g stroke="#E8C46A" stroke-width="2" stroke-linecap="round" stroke-opacity=".85">' + rays + '</g>' +
+      '<g fill="#F7E3A1">' + dots + '</g>' +
+      '<circle cx="150" cy="255" r="84" fill="none" stroke="#E8C46A" stroke-opacity=".45" stroke-width="1" stroke-dasharray="2 5"/>' +
+      '<circle cx="150" cy="255" r="79" fill="#171B4A" fill-opacity=".55" stroke="url(#tbGold)" stroke-width="2.4"/>' +
+      petals +
+      '<circle cx="150" cy="255" r="27" fill="#0B1230" stroke="url(#tbGold)" stroke-width="2.4"/>' +
+      '<circle cx="150" cy="255" r="21" fill="none" stroke="#E8C46A" stroke-opacity=".6" stroke-width="1"/>' +
+      star(150, 255, 15) +
+      '<path d="M150 247l2.6 5.4 5.4 2.6-5.4 2.6-2.6 5.4-2.6-5.4-5.4-2.6 5.4-2.6z" fill="#241A58"/>' +
+      star(146, 140, 4, '.9') + star(154, 372, 4, '.9') +
+      star(46, 255, 6, '.85') + star(254, 255, 6, '.85') +
+      '<circle cx="46" cy="150" r="1.8" fill="#E8C46A" fill-opacity=".8"/><circle cx="254" cy="150" r="1.8" fill="#E8C46A" fill-opacity=".8"/>' +
+      '<circle cx="46" cy="360" r="1.8" fill="#E8C46A" fill-opacity=".8"/><circle cx="254" cy="360" r="1.8" fill="#E8C46A" fill-opacity=".8"/>' +
+      '</svg>';
+    return TAROT_BACK_CACHE;
   }
 
   /* ───────── 사주 간이 오행 계산 ───────── */
@@ -212,7 +191,7 @@
   }
 
   /* ───────── 앱 상태 ───────── */
-  var state = { condition: null, mbti: null, mbtiSkip: false, blood: null, birth: '', tarot: null, tarotIdx: -1 };
+  var state = { condition: null, mbti: null, mbtiSkip: false, blood: null, birth: '', tarot: null, tarotIdx: -1, tarotSpread: [] };
   var currentTrackId = null;
   var resultShown = false;
   var audioEls = {};
@@ -365,11 +344,36 @@
 
   /* ───────── 타로 ───────── */
   var tarotDeckBuilt = false;
+  var TAROT_HAND = 5;
+  function tarotRand() {
+    try { var buf = new Uint32Array(1); global.crypto.getRandomValues(buf); return buf[0] / 4294967296; } catch (e) { return Math.random(); }
+  }
+  /* 긍정 메이저 아르카나 18장 전체 풀에서 5장을 무작위로 섞어 손패를 만든다. mustId가 있으면 반드시 포함. */
+  function tarotHand(mustId) {
+    var ids = D.tarot.map(function (c) { return c.id; });
+    for (var i = ids.length - 1; i > 0; i--) {
+      var j = Math.floor(tarotRand() * (i + 1));
+      var t = ids[i]; ids[i] = ids[j]; ids[j] = t;
+    }
+    var hand = ids.slice(0, TAROT_HAND);
+    if (mustId && hand.indexOf(mustId) < 0) hand[Math.floor(tarotRand() * TAROT_HAND)] = mustId;
+    return hand;
+  }
+  function tarotSpreadFromStore() {
+    var raw = storeGet('hm_tarot_spread_' + todayKey());
+    if (!raw) return null;
+    var ids = String(raw).split(',');
+    if (ids.length !== TAROT_HAND) return null;
+    for (var i = 0; i < ids.length; i++) {
+      if (!tarotById(ids[i]) || ids.indexOf(ids[i]) !== i) return null;
+    }
+    return ids;
+  }
   function renderTarotDeck() {
     var deck = $('#tarotDeck');
     var back = tarotBackSvg();
     deck.innerHTML = '';
-    for (var i = 0; i < 5; i++) {
+    for (var i = 0; i < TAROT_HAND; i++) {
       var b = doc.createElement('button');
       b.type = 'button';
       b.className = 'tcard';
@@ -388,9 +392,15 @@
   function restoreTodayTarot() {
     var saved = tarotById(storeGet('hm_tarot_' + todayKey()));
     if (saved) {
+      var spread = tarotSpreadFromStore();
+      var idx = spread ? spread.indexOf(saved.id) : -1;
+      if (idx < 0) { spread = tarotHand(saved.id); idx = spread.indexOf(saved.id); }
+      state.tarotSpread = spread;
       state.tarot = saved;
-      state.tarotIdx = 0;
-      paintTarot(0, saved, false);
+      state.tarotIdx = idx;
+      paintTarot(idx, saved, false);
+    } else {
+      state.tarotSpread = tarotHand();
     }
   }
 
@@ -406,7 +416,7 @@
     if (!card) { var rv0 = $('#tarotReveal'); rv0.hidden = true; rv0.innerHTML = ''; return; }
     var chosen = cards[idx] || cards[0];
     var front = $('.tcard-front', chosen);
-    front.innerHTML = tarotSvg(card);
+    front.innerHTML = tarotImgHtml(card);
     if (animate) {
       // 다음 프레임에 뒤집어 애니메이션이 보이게
       requestAnimationFrame(function () { requestAnimationFrame(function () { chosen.classList.add('is-flipped'); }); });
@@ -421,9 +431,9 @@
     var rv = $('#tarotReveal');
     rv.hidden = false;
     rv.innerHTML = '<div class="tarot-reveal-in">' +
-      '<div class="tr-art">' + tarotSvg(card) + '</div>' +
+      '<div class="tr-art">' + tarotImgHtml(card) + '</div>' +
       '<div class="tr-body"><p class="tr-kicker">TODAY\'S TAROT · ' + esc(card.num) + '</p>' +
-      '<p class="tr-name">' + esc(card.title) + '</p><p class="tr-key">' + esc(card.keyword) + '</p>' +
+      '<p class="tr-name">' + esc(card.title) + '</p><p class="tr-en">' + esc(card.en) + '</p><p class="tr-key">' + esc(card.keyword) + '</p>' +
       '<p class="tr-msg">' + esc(card.message) + '</p>' +
       '<p class="tr-q">스스로에게 묻는 질문 — ' + esc(card.question) + '</p>' +
       '<p class="tr-act">작은 행동 — ' + esc(card.action) + '</p></div></div>' +
@@ -431,7 +441,9 @@
     $('#redrawBtn').addEventListener('click', function () {
       state.tarot = null; state.tarotIdx = -1;
       storeRemove('hm_tarot_' + todayKey());
+      storeRemove('hm_tarot_spread_' + todayKey());
       paintTarotEmpty();
+      state.tarotSpread = tarotHand(); // 18장 전체 풀에서 새 5장 셔플
       onInputChanged();
     });
   }
@@ -445,13 +457,13 @@
 
   function drawTarot(idx) {
     if (state.tarot) return; // 이미 뽑음
-    var pool = D.tarot.slice();
-    var rnd;
-    try { var buf = new Uint32Array(1); global.crypto.getRandomValues(buf); rnd = buf[0] / 4294967296; } catch (e) { rnd = Math.random(); }
-    var card = pool[Math.floor(rnd * pool.length) % pool.length];
+    if (!state.tarotSpread || state.tarotSpread.length !== TAROT_HAND) state.tarotSpread = tarotHand();
+    var card = tarotById(state.tarotSpread[idx]);
+    if (!card) { state.tarotSpread = tarotHand(); card = tarotById(state.tarotSpread[idx]) || D.tarot[0]; }
     state.tarot = card;
     state.tarotIdx = idx;
     storeSet('hm_tarot_' + todayKey(), card.id);
+    storeSet('hm_tarot_spread_' + todayKey(), state.tarotSpread.join(','));
     paintTarot(idx, card, true);
     onInputChanged();
     log('hm_tarot_draw', { card: card.id });
@@ -574,8 +586,9 @@
     }
     html += '<div class="tarot-res" id="tarotRes">';
     if (rx.tarot) {
-      html += '<div class="tarot-res-in"><div class="tr-art">' + tarotSvg(rx.tarot) + '</div><div class="tr-body">' +
+      html += '<div class="tarot-res-in"><div class="tr-art">' + tarotImgHtml(rx.tarot) + '</div><div class="tr-body">' +
         '<p class="tr-kicker">TODAY\'S TAROT · ' + esc(rx.tarot.num) + '</p><p class="tr-name">' + esc(rx.tarot.title) + '</p>' +
+        '<p class="tr-en">' + esc(rx.tarot.en) + '</p>' +
         '<p class="tr-key">' + esc(rx.tarot.keyword) + '</p><p class="tr-msg">' + esc(rx.tarot.message) + '</p>' +
         '<p class="tr-q">스스로에게 묻는 질문 — ' + esc(rx.tarot.question) + '</p>' +
         '<p class="tr-act">작은 행동 — ' + esc(rx.tarot.action) + '</p></div></div>';
@@ -782,7 +795,7 @@
       lines.push(rx.lackEl.care + ' (' + rx.lackEl.food + ')');
     }
     if (rx.tarot) {
-      lines.push('🃏 오늘의 타로 — ' + rx.tarot.num + ' ' + rx.tarot.title + ' (' + rx.tarot.keyword + ')');
+      lines.push('🃏 오늘의 타로 — ' + rx.tarot.num + ' ' + rx.tarot.title + ' (' + rx.tarot.en + ') · ' + rx.tarot.keyword);
       lines.push('"' + rx.tarot.message + '"');
       lines.push('질문: ' + rx.tarot.question + ' / 작은 행동: ' + rx.tarot.action);
     }
@@ -892,8 +905,17 @@
       doc.fonts.load('700 24px "Pretendard"'), doc.fonts.load('600 24px "Pretendard"'),
       doc.fonts.load('500 24px "Pretendard"'), doc.fonts.load('400 24px "Pretendard"')
     ]).catch(function () { /* 폰트 로드 실패해도 진행 */ }); }) : Promise.resolve();
+    // 타로 카드 미니 썸네일(실제 RWS 일러스트)을 캔버스에 그리기 위해 미리 로드
+    var tarotReady = (rx.tarot && typeof Image !== 'undefined') ? new Promise(function (resolve) {
+      var im = new Image();
+      im.onload = function () { resolve(im); };
+      im.onerror = function () { resolve(null); };
+      im.src = tarotSrc(rx.tarot);
+      if (im.complete && im.naturalWidth > 0) resolve(im);
+    }) : Promise.resolve(null);
 
-    return fontLoad.then(function () {
+    return Promise.all([fontLoad, tarotReady]).then(function (loaded) {
+      var tarotImg = loaded[1];
       var x = 76, maxW = W - 152;
 
       function rr(px, py, w, h, r) {
@@ -1053,13 +1075,30 @@
       if (rx.tarot) {
         pill('오늘의 타로', x, cur, '#EFE9FC', '#5740C0');
         var ty = cur + 42 + 12;
-        ctx.fillStyle = '#1B2A33'; ctx.font = '600 27px "Pretendard", sans-serif';
-        ctx.fillText(rx.tarot.num + ' · ' + rx.tarot.title + ' — ' + rx.tarot.keyword, x, ty + 24); ty += 34;
+        var thumbW = 92, thumbH = 156, tx = x;
+        if (tarotImg) {
+          ctx.save(); rr(x, ty, thumbW, thumbH, 10); ctx.clip();
+          ctx.drawImage(tarotImg, x, ty, thumbW, thumbH);
+          ctx.restore();
+          ctx.strokeStyle = '#D9CDB6'; ctx.lineWidth = 2; rr(x + 1, ty + 1, thumbW - 2, thumbH - 2, 9); ctx.stroke();
+          tx = x + thumbW + 18;
+        }
+        var tW = x + tLeftW - tx;
+        var tTitle = rx.tarot.num + ' · ' + rx.tarot.title;
+        var tfs = 27;
+        ctx.fillStyle = '#1B2A33'; ctx.font = '600 ' + tfs + 'px "Pretendard", sans-serif';
+        while (tfs > 19 && ctx.measureText(tTitle).width > tW) { tfs--; ctx.font = '600 ' + tfs + 'px "Pretendard", sans-serif'; }
+        ctx.fillText(tTitle, tx, ty + 24);
+        ctx.fillStyle = '#5740C0'; ctx.font = '600 21px "Pretendard", sans-serif';
+        var tSub = rx.tarot.en + ' · ' + rx.tarot.keyword;
+        while (tSub.length > 2 && ctx.measureText(tSub).width > tW) tSub = tSub.slice(0, -1);
+        if (tSub.length < (rx.tarot.en + ' · ' + rx.tarot.keyword).length) tSub += '…';
+        ctx.fillText(tSub, tx, ty + 52);
         ctx.font = '400 24px "Pretendard", sans-serif';
-        ty = drawParaTop(ctx, rx.tarot.message, x, ty, tLeftW, 32, 2, '#33454F');
+        var ty2 = drawParaTop(ctx, rx.tarot.message, tx, ty + 64, tW, 32, 2, '#33454F');
         ctx.font = '500 22px "Pretendard", sans-serif';
-        ty = drawParaTop(ctx, '작은 행동 — ' + rx.tarot.action, x, ty, tLeftW, 30, 1, '#2B3550');
-        leftBottom = ty;
+        ty2 = drawParaTop(ctx, '작은 행동 — ' + rx.tarot.action, tx, ty2, tW, 30, 1, '#2B3550');
+        leftBottom = Math.max(ty + (tarotImg ? thumbH : 0), ty2);
       }
       if (rx.saju) {
         pill('간이 오행', sLeft, cur, '#E1F2FA', '#1F5F8F');
@@ -1427,7 +1466,9 @@
   global.HM_APP = {
     computeSaju: computeSaju,
     getState: function () { return state; },
-    tarotSvg: tarotSvg,
+    tarotImgHtml: tarotImgHtml,
+    tarotSrc: tarotSrc,
+    tarotHand: tarotHand,
     renderCardCanvas: renderCardCanvas,
     buildShareText: buildShareText
   };
