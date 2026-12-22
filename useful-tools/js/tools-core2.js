@@ -506,6 +506,10 @@
     sub: "룰렛 메뉴 추천 + 내 위치 카카오맵·네이버지도 검색 + 평점 높은 가게 비교 + 더치페이 정산",
     kw: ["메뉴", "점심", "저녁", "뭐먹지", "음식", "추천", "룰렛", "한식", "중식", "일식", "분식", "혼밥", "카카오맵", "네이버지도", "지도", "평점", "가게", "맛집", "더치페이", "정산", "계좌", "위치"],
     mount: function (root, api) {
+      root.classList.add("menu-clay");
+      document.body.classList.add("menu-clay-theme");
+      function onThemeHash() { if (!document.querySelector(".menu-clay")) document.body.classList.remove("menu-clay-theme"); }
+      window.addEventListener("hashchange", onThemeHash);
       const MENUS = [
         { n: "김치찌개", c: "한식", t: ["spicy", "soup"] }, { n: "된장찌개", c: "한식", t: ["soup"] },
         { n: "비빔밥", c: "한식", t: [] }, { n: "제육볶음", c: "한식", t: ["spicy", "meat"] },
@@ -917,51 +921,69 @@
           if (document.fonts && document.fonts.load) {
             await Promise.race([
               Promise.all([
-                document.fonts.load('900 56px "Noto Serif KR"'),
-                document.fonts.load('700 34px "Noto Serif KR"'),
-                document.fonts.load('600 26px "Pretendard"'),
-                document.fonts.load('500 22px "Pretendard"'),
+                document.fonts.load('700 40px "Pretendard"'),
+                document.fonts.load('500 24px "Pretendard"'),
               ]),
-              new Promise(function (resolve) { setTimeout(resolve, 1500); }),
+              new Promise(function (resolve) { setTimeout(resolve, 600); }),
             ]);
           }
         } catch (e) {}
         const W = 1080, H = 1350;
         const c = document.createElement("canvas"); c.width = W; c.height = H;
         const g = c.getContext("2d");
-        g.fillStyle = "#FAF7F0"; g.fillRect(0, 0, W, H);
-        g.fillStyle = "rgba(27,58,49,0.035)";
-        for (let yy = 20; yy < H; yy += 28) for (let xx = 20; xx < W; xx += 28) g.fillRect(xx, yy, 2, 2);
-        g.fillStyle = "#DCD3C1"; g.fillRect(84, 96, W - 168, 2);
-        g.fillStyle = "#B4552E"; g.font = "600 26px Pretendard, sans-serif"; g.textAlign = "left"; g.textBaseline = "alphabetic";
-        g.fillText("USEFUL TOOLS · MENU COMPARE", 84, 154);
-        g.textAlign = "right"; g.fillStyle = "#736B5E"; g.font = "500 24px Pretendard, sans-serif";
-        g.fillText(normLoc() || (geo ? "내 위치 기준" : "내 주변"), W - 84, 154);
-        g.textAlign = "left"; g.fillStyle = "#1B3A31"; g.font = '900 56px "Noto Serif KR", serif';
-        g.fillText(truncText(g, picked ? picked.n + " 가게 비교" : "평점 높은 가게 비교", W - 168), 84, 242);
-        g.fillStyle = "#B4552E"; g.fillRect(84, 268, 96, 8);
+        function rr(x, y, w, h, r) {
+          g.beginPath();
+          g.moveTo(x + r, y);
+          g.arcTo(x + w, y, x + w, y + h, r);
+          g.arcTo(x + w, y + h, x, y + h, r);
+          g.arcTo(x, y + h, x, y, r);
+          g.arcTo(x, y, x + w, y, r);
+          g.closePath();
+        }
+        g.fillStyle = "#FAF6EE"; g.fillRect(0, 0, W, H);
+        g.fillStyle = "rgba(207,227,220,.5)"; g.beginPath(); g.arc(60, 40, 300, 0, Math.PI * 2); g.fill();
+        g.fillStyle = "rgba(250,210,192,.5)"; g.beginPath(); g.arc(1030, 60, 280, 0, Math.PI * 2); g.fill();
+        g.fillStyle = "rgba(212,228,242,.45)"; g.beginPath(); g.arc(540, 1400, 300, 0, Math.PI * 2); g.fill();
+        /* 버터 옐로우 히어로 배너 */
+        rr(48, 58, 984, 280, 56); g.fillStyle = "#E8CC84"; g.fill();
+        const hg = g.createLinearGradient(48, 48, 1032, 328); hg.addColorStop(0, "#FDEBB8"); hg.addColorStop(1, "#F9DB98");
+        rr(48, 48, 984, 280, 56); g.fillStyle = hg; g.fill();
+        rr(88, 86, 186, 46, 23); g.fillStyle = "rgba(255,255,255,.82)"; g.fill();
+        g.textAlign = "center"; g.fillStyle = "#8A6420"; g.font = "700 23px Pretendard, sans-serif";
+        g.fillText("오늘 뭐 먹지?", 181, 118);
+        g.beginPath(); g.arc(922, 188, 58, 0, Math.PI * 2); g.fillStyle = "#FFFDF8"; g.fill();
+        g.textAlign = "center"; g.fillStyle = "#F0B44A"; g.font = "700 60px Pretendard, sans-serif";
+        g.fillText("★", 922, 209);
+        g.textAlign = "left"; g.fillStyle = "#4B3A30"; g.font = "700 52px Pretendard, sans-serif";
+        g.fillText(truncText(g, picked ? picked.n + " 가게 비교" : "평점 높은 가게 비교", 690), 88, 214);
+        g.fillStyle = "#8B6B33"; g.font = "500 24px Pretendard, sans-serif";
+        g.fillText(truncText(g, "평점 높은 순 · " + (normLoc() || (geo ? "내 위치 기준" : "내 주변")), 690), 88, 262);
+        /* 가게 카드 — 1위는 버터빛, 나머지는 화이트 클레이 */
         const maxN = Math.max(1, Math.min(ranked.length, 5));
-        const topY = 316, rowH = Math.min(196, Math.floor((1150 - topY) / maxN));
+        const topY = 376, gapY = 14, bottomY = 1240;
+        const cardH = Math.min(maxN <= 3 ? 220 : 190, Math.floor((bottomY - topY - (maxN - 1) * gapY) / maxN));
         ranked.slice(0, 5).forEach(function (s, i) {
-          const y = topY + i * rowH;
-          g.fillStyle = i === 0 ? "#B4552E" : "#DCD3C1"; g.fillRect(84, y, W - 168, 2);
-          g.textAlign = "left"; g.fillStyle = i === 0 ? "#B4552E" : "#736B5E"; g.font = '700 28px "Noto Serif KR", serif';
-          g.fillText((i + 1) + "위", 84, y + 46);
-          g.fillStyle = "#1B3A31"; g.font = '900 36px "Noto Serif KR", serif';
-          g.fillText(truncText(g, s.name, 610), 176, y + 48);
-          g.textAlign = "right"; g.fillStyle = i === 0 ? "#B4552E" : "#1B3A31"; g.font = "700 30px Pretendard, sans-serif";
-          g.fillText(s.avg !== null ? "★ " + s.avg.toFixed(1) : "평점 없음", W - 84, y + 48);
-          g.textAlign = "left"; g.fillStyle = "#736B5E"; g.font = "500 22px Pretendard, sans-serif";
-          g.fillText("카카오맵 " + (s.kakao !== null ? "★ " + s.kakao.toFixed(1) : "—") + " · 네이버지도 " + (s.naver !== null ? "★ " + s.naver.toFixed(1) : "—"), 176, y + 84);
-          g.fillStyle = "#2A2925"; g.font = "500 23px Pretendard, sans-serif";
-          g.fillText(truncText(g, "메뉴판 · " + (s.menu.trim() || "미입력"), W - 176 - 8), 176, y + (rowH > 140 ? 118 : 110));
-          g.fillStyle = "#736B5E";
-          g.fillText(truncText(g, "찾아가는 방법 · " + (s.way.trim() || "미입력"), W - 176 - 8), 176, y + (rowH > 140 ? 148 : 136));
+          const y = topY + i * (cardH + gapY);
+          rr(48, y + 6, 984, cardH, 40); g.fillStyle = "rgba(150,115,80,.10)"; g.fill();
+          rr(48, y, 984, cardH, 40); g.fillStyle = i === 0 ? "#FCE8B2" : "#FFFDF8"; g.fill();
+          rr(80, y + 24, 74, 42, 21); g.fillStyle = i === 0 ? "#E88252" : "#F1E7D8"; g.fill();
+          g.textAlign = "center"; g.fillStyle = i === 0 ? "#FFFFFF" : "#8A7667"; g.font = "700 21px Pretendard, sans-serif";
+          g.fillText((i + 1) + "위", 117, y + 53);
+          g.textAlign = "left"; g.fillStyle = "#4B3A30"; g.font = "700 34px Pretendard, sans-serif";
+          g.fillText(truncText(g, s.name, 620), 172, y + 56);
+          g.textAlign = "right"; g.fillStyle = i === 0 ? "#C4652F" : "#4B3A30"; g.font = "700 30px Pretendard, sans-serif";
+          g.fillText(s.avg !== null ? "★ " + s.avg.toFixed(1) : "평점 없음", W - 88, y + 56);
+          g.textAlign = "left"; g.fillStyle = "#9A8878"; g.font = "500 21px Pretendard, sans-serif";
+          g.fillText("카카오맵 " + (s.kakao !== null ? "★ " + s.kakao.toFixed(1) : "—") + " · 네이버지도 " + (s.naver !== null ? "★ " + s.naver.toFixed(1) : "—"), 172, y + 88);
+          g.fillStyle = "#6E5C4F"; g.font = "500 22px Pretendard, sans-serif";
+          const yMenu = y + (cardH >= 190 ? 144 : cardH >= 150 ? 122 : 116);
+          g.fillText(truncText(g, "메뉴판 · " + (s.menu.trim() || "미입력"), 810), 172, yMenu);
+          g.fillStyle = "#9A8878";
+          g.fillText(truncText(g, "찾아가는 방법 · " + (s.way.trim() || "미입력"), 810), 172, yMenu + (cardH >= 190 ? 36 : cardH >= 150 ? 30 : 28));
         });
-        g.fillStyle = "#DCD3C1"; g.fillRect(84, 1246, W - 168, 2);
-        g.textAlign = "left"; g.fillStyle = "#736B5E"; g.font = "500 22px Pretendard, sans-serif";
-        g.fillText("무료 · 광고 없음 · 기기 안에서만 계산", 84, 1290);
-        g.textAlign = "right"; g.fillText("USEFUL TOOLS", W - 84, 1290);
+        g.textAlign = "left"; g.fillStyle = "#9A8878"; g.font = "500 22px Pretendard, sans-serif";
+        g.fillText("무료 · 광고 없음 · 기기 안에서만 계산", 84, 1298);
+        g.textAlign = "right"; g.fillText("오늘 뭐 먹지 · USEFUL TOOLS", W - 84, 1298);
         return await new Promise(function (resolve) { c.toBlob(function (b) { resolve(b); }, "image/png"); });
       }
       addStoreBtn.addEventListener("click", function () {
@@ -1185,29 +1207,110 @@
       }
       spinBtn.addEventListener("click", spin);
 
-      /* ── 화면 구성 ── */
-      root.appendChild(h("div", { class: "block" }, h("span", { class: "f-label", text: "음식 종류" }), cat.el));
-      root.appendChild(h("div", { class: "block" }, h("span", { class: "f-label", text: "제외 조건 (여러 개 선택)" }), excl.el));
-      root.appendChild(display);
-      root.appendChild(h("div", { class: "block" }, spinBtn));
-      root.appendChild(countEl);
+      /* ── 화면 구성 (파스텔 클레이 × 우리동네GS 리디자인) ── */
+      const ICO = {
+        pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>',
+        star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 17l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>',
+        coins: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M15.2 5.6a5.5 5.5 0 11-2 10.8"/><path d="M9 6.8v4.4M7.2 8h3.6M7.2 10h3.6"/></svg>',
+        spin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 5v6h-6"/></svg>'
+      };
+      const HERO_ART = '<svg class="hero-svg" viewBox="0 0 160 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+        '<defs>' +
+        '<linearGradient id="mcHeroBowl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8AC84"/><stop offset="1" stop-color="#E27E52"/></linearGradient>' +
+        '<linearGradient id="mcHeroRice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFEF9"/><stop offset="1" stop-color="#F6EDDD"/></linearGradient>' +
+        '<linearGradient id="mcHeroEgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset="1" stop-color="#F7C85A"/></linearGradient>' +
+        '</defs>' +
+        '<ellipse cx="80" cy="127" rx="46" ry="9" fill="#B98B3E" opacity=".22"/>' +
+        '<path d="M58 43c-6-7 6-10 0-18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>' +
+        '<path d="M80 37c-6-7 6-10 0-18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>' +
+        '<path d="M102 43c-6-7 6-10 0-18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>' +
+        '<rect x="104" y="18" width="40" height="6" rx="3" transform="rotate(24 104 18)" fill="#D9A66A"/>' +
+        '<rect x="112" y="24" width="40" height="6" rx="3" transform="rotate(18 112 24)" fill="#C9935A"/>' +
+        '<path d="M58 112h44l-6 12H64z" fill="#D6703F"/>' +
+        '<path d="M22 70c0 30 26 48 58 48s58-18 58-48z" fill="url(#mcHeroBowl)"/>' +
+        '<path d="M30 77c5 20 24 33 50 33s45-13 50-33" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".26"/>' +
+        '<path d="M30 70c4-20 24-30 50-30s46 10 50 30c-12 8-30 12-50 12S42 78 30 70z" fill="url(#mcHeroRice)"/>' +
+        '<rect x="46" y="46" width="16" height="16" rx="5" transform="rotate(-12 46 46)" fill="#3E5B4E"/>' +
+        '<circle cx="88" cy="53" r="10" fill="url(#mcHeroEgg)"/>' +
+        '<circle cx="110" cy="60" r="8" fill="#F08A63"/>' +
+        '<circle cx="70" cy="60" r="7" fill="#8CC2A9"/>' +
+        '<circle cx="98" cy="64" r="5" fill="#F7B36B"/>' +
+        '<circle cx="54" cy="62" r="4" fill="#F6C1B4"/>' +
+        '<circle cx="122" cy="52" r="4" fill="#FFF3C9"/>' +
+        '<ellipse cx="58" cy="91" rx="7" ry="4.5" fill="#F9B3A4" opacity=".85"/>' +
+        '<ellipse cx="102" cy="91" rx="7" ry="4.5" fill="#F9B3A4" opacity=".85"/>' +
+        '<circle cx="67" cy="86" r="4.2" fill="#4B3A30"/><circle cx="93" cy="86" r="4.2" fill="#4B3A30"/>' +
+        '<circle cx="68.5" cy="84.3" r="1.4" fill="#fff"/><circle cx="94.5" cy="84.3" r="1.4" fill="#fff"/>' +
+        '<path d="M74 94c3.5 4 8.5 4 12 0" fill="none" stroke="#4B3A30" stroke-width="3.4" stroke-linecap="round"/>' +
+        '<path d="M134 36l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#FFF7DA"/>' +
+        '<path d="M24 30l2 4.5 4.5 2-4.5 2-2 4.5-2-4.5-4.5-2 4.5-2z" fill="#fff" opacity=".9"/>' +
+        '<circle cx="138" cy="86" r="4" fill="#fff" opacity=".75"/><circle cx="20" cy="76" r="3" fill="#fff" opacity=".75"/>' +
+        '</svg>';
+      function sectionHead(tone, iconSvg, title, sub) {
+        return h("div", { class: "mc-head" },
+          h("span", { class: "mc-ico " + tone, "aria-hidden": "true", html: iconSvg }),
+          h("div", { class: "mc-head-txt" },
+            h("h2", { class: "mc-title", text: title }),
+            sub ? h("p", { class: "mc-sub", text: sub }) : null
+          )
+        );
+      }
+      function goToSec(id) {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      function quickTile(tone, iconSvg, title, sub, onClick) {
+        const b = h("button", { type: "button", class: "quick-tile " + tone, "aria-label": title + " — " + sub,
+          html: '<span class="qt-ico" aria-hidden="true">' + iconSvg + '</span><span class="qt-txt"><b>' + title + '</b><small>' + sub + '</small></span>' });
+        b.addEventListener("click", onClick);
+        return b;
+      }
 
-      root.appendChild(h("hr", { class: "rule" }));
-      root.appendChild(h("section", { class: "menu-sec", id: "menu-nearby" },
-        h("h2", { class: "sub-h", text: "① 내 주변 · 카카오맵·네이버지도에서 찾기" }),
+      /* 히어로 — 버터 옐로우 배너 + 클레이 그릇 일러스트 + 룰렛 */
+      root.appendChild(h("section", { class: "menu-hero", "aria-label": "오늘의 메뉴 룰렛" },
+        h("div", { class: "hero-top" },
+          h("div", { class: "hero-copy" },
+            h("span", { class: "hero-tag", text: "오늘 뭐 먹지?" }),
+            h("h2", { class: "hero-title", text: "오늘 뭐 먹을까?" }),
+            h("p", { class: "hero-sub", text: "룰렛 한 번 돌려서 3초 만에 정해요!" })
+          ),
+          h("div", { class: "hero-art", "aria-hidden": "true", html: HERO_ART })
+        ),
+        display,
+        spinBtn,
+        countEl
+      ));
+
+      /* 2열 퀵 타일 — 파스텔 민트 · 피치 · 스카이 · 버터 */
+      root.appendChild(h("div", { class: "menu-quick", role: "group", "aria-label": "빠른 이동" },
+        quickTile("mint", ICO.pin, "내 주변 맛집", "지도에서 찾기", function () { goToSec("menu-nearby"); }),
+        quickTile("peach", ICO.star, "가게 비교", "평점 랭킹", function () { goToSec("menu-stores"); }),
+        quickTile("sky", ICO.coins, "더치페이", "1/N 정산", function () { goToSec("menu-dutch"); }),
+        quickTile("butter", ICO.spin, "한 번 더 뽑기", "룰렛 돌리기", function () { spin(); })
+      ));
+
+      /* 음식 종류 · 제외 조건 (툴바 직계 .block 유지) */
+      root.appendChild(h("div", { class: "block menu-cat-block" },
+        h("span", { class: "f-label", text: "음식 종류" }), cat.el));
+      root.appendChild(h("div", { class: "block menu-excl-block" },
+        h("span", { class: "f-label", text: "제외 조건 (여러 개 선택)" }), excl.el));
+
+      /* ① 내 주변 */
+      root.appendChild(h("section", { class: "menu-card menu-sec", id: "menu-nearby", "aria-label": "내 주변 맛집 찾기" },
+        sectionHead("mint", ICO.pin, "내 주변 맛집", "동네·역명으로 카카오맵·네이버지도에서 바로 찾아요"),
         h("label", { class: "field" },
           h("span", { class: "f-label", text: "현재 위치 (동네·역명)" }),
           h("div", { class: "f-box" }, locInput)
         ),
-        h("div", { class: "btn-row" }, geoBtn),
+        h("div", { class: "btn-row geo-row" }, geoBtn),
         locStatus,
         mapBox
       ));
 
-      root.appendChild(h("hr", { class: "rule" }));
-      root.appendChild(h("section", { class: "menu-sec", id: "menu-stores" },
-        h("h2", { class: "sub-h", text: "② 후보 가게 비교 — 평점 높은 순" }),
-        h("p", { class: "mini-note", text: "지도에서 본 가게를 최대 5곳까지 적어 주세요. 카카오맵·네이버지도 평점의 평균이 높은 순서로 자동 정렬되고, 1위 가게는 테라코타로 강조돼요." }),
+      /* ② 후보 가게 비교 */
+      root.appendChild(h("section", { class: "menu-card menu-sec", id: "menu-stores", "aria-label": "가게 비교" },
+        sectionHead("peach", ICO.star, "가게 비교 — 평점 높은 순", "지도에서 본 가게를 최대 5곳 적으면 평균 평점 순으로 줄을 세워요"),
+        h("p", { class: "mini-note mc-note", text: "카카오맵·네이버지도 평점의 평균이 높은 순서로 자동 정렬되고, 1위 가게는 버터빛 카드로 강조돼요." }),
         editorBox,
         h("div", { class: "btn-row store-add-row" }, addStoreBtn, demoStoreBtn),
         compareBox,
@@ -1215,9 +1318,9 @@
         menuFallback
       ));
 
-      root.appendChild(h("hr", { class: "rule" }));
-      root.appendChild(h("section", { class: "menu-sec", id: "menu-dutch" },
-        h("h2", { class: "sub-h", text: "③ 더치페이 계산기 · 입금계좌 정산" }),
+      /* ③ 더치페이 계산기 · 입금계좌 정산 */
+      root.appendChild(h("section", { class: "menu-card menu-sec", id: "menu-dutch", "aria-label": "더치페이 계산기" },
+        sectionHead("sky", ICO.coins, "더치페이 계산기 · 입금계좌 정산", "총액과 인원만 넣으면 1인당 입금액과 정산 문구를 바로 만들어요"),
         h("label", { class: "field" },
           h("span", { class: "f-label", text: "총 식사 금액" }),
           h("div", { class: "dp-total-row" },
@@ -1245,6 +1348,8 @@
         h("div", { class: "dp-actions" }, dpCopyBtn, dpShareBtn)
       ));
 
+      root.appendChild(h("p", { class: "mc-foot", text: "무료 · 광고 없음 · 로그인 없음 — 모든 계산은 이 기기 안에서만 이뤄져요." }));
+
       const savedAcc = U.storage.get(ACC_KEY, null);
       if (savedAcc && typeof savedAcc === "object" && (savedAcc.bank || savedAcc.account || savedAcc.owner)) {
         bankInput.value = savedAcc.bank || "";
@@ -1261,7 +1366,11 @@
       calcDutch();
 
       return {
-        destroy: function () { clearTimeout(timer); closeLocalImageModal(); },
+        destroy: function () {
+          clearTimeout(timer); closeLocalImageModal();
+          window.removeEventListener("hashchange", onThemeHash);
+          document.body.classList.remove("menu-clay-theme");
+        },
       };
     },
   });
