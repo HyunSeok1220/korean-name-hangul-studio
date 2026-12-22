@@ -26,11 +26,11 @@
 ```
 healing-music/
 ├── index.html            # 화면 뼈대
-├── styles.css            # 에디토리얼 페이퍼 스타일 + 반응형 + 한 손 바
+├── styles.css            # 보그·매거진 에디토리얼 스타일 + 반응형 + 한 손 바
 ├── data.js               # 콘텐츠·근거 데이터
 ├── app.js                # 로직(입력·타로·오행·플레이어·PNG 카드·공유·기록·아카이브)
 ├── audio/                # 오리지널 힐링 음원 3곡 (mp3)
-├── fonts/                # Noto Serif KR · Pretendard (OFL, woff2)
+├── fonts/                # Bodoni Moda · Hahmlet · Barlow Condensed · Noto Serif KR · Pretendard (OFL, woff2)
 └── research-archive.md   # 학술 리서치 아카이브 (31건 + 업데이트 로그)
 ```
 
@@ -42,7 +42,7 @@ python3 -m http.server 8000
 ```
 
 ## 디자인·접근성
-- 에디토리얼 페이퍼: `#FAF7F0` 종이 · `#1B3A31` 딥 포레스트 · `#B4552E` 테라코타 1색
+- 보그·매거진 에디토리얼(Vogue edition, 2026-12-22): 아이보리 `#F4EFE5` · 에스프레소 `#1B1612` · 버건디 `#7A2A24` 3색. 마스트헤드 `MAEUM SHELTER`(Bodoni Moda 800) + 3중 괘선 · 한글 디스플레이 Hahmlet 900 · 라벨 Barlow Condensed · 본문 Pretendard. 카드 대신 얇은 헤어라인과 큰 Didone 번호(01~05)로 디파트먼트를 나누고, 추천곡은 에스프레소 풀패널로 강조합니다.
 - Noto Serif KR + Pretendard, 글자 대비 4.5:1 이상, 모든 터치 타깃 ≥44px
 - 한 손 하단 바(5버튼) · `env(safe-area-inset-bottom)` · `prefers-reduced-motion` 존중
 - 2회 검증: 390×844(모바일) · 1280×800(데스크톱), 콘솔 오류 0
