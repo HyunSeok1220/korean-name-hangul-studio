@@ -571,7 +571,13 @@
       const STORES_KEY = "usefultools.v1.menu.stores";
       const RECENT_LOC_KEY = "usefultools.v1.menu.recentLocs";
       const IS_TOSS = !!window.UT_TOSS;
-      const IS_APP_WEBVIEW = /;\s*wv\)|Pickle/i.test((typeof navigator !== "undefined" && navigator.userAgent) || "");
+      const IS_APP_WEBVIEW = (function () {
+        try {
+          if (/;\s*wv\)|Pickle/i.test((typeof navigator !== "undefined" && navigator.userAgent) || "")) return true;
+          try { if (window.top !== window.self) return true; } catch (e) { return true; }
+        } catch (e) {}
+        return false;
+      })();
       const MAX_STORES = 5;
       const BANKS = ["국민", "신한", "우리", "하나", "농협", "카카오뱅크", "토스뱅크", "케이뱅크"];
       const QUICK_LOCS = ["창동역", "쌍문역", "도봉산역", "노원역", "강남역", "홍대입구역", "잠실역", "서울역"];
