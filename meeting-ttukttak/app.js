@@ -1940,19 +1940,26 @@
     fr.onload = function () {
       var src = String(fr.result || '');
       var item = { id: uid('a'), name: file.name || '오디오 파일', src: src, dur: 0 };
-      var add = function () {
-        if (src.length > 1500000) {
-          try {
-            var url = URL.createObjectURL(file);
-            item.src = url; item.temp = true;
-          } catch (e) {}
+      if (src.length > 1500000) {
+        try {
+          var url = URL.createObjectURL(file);
+          item.src = url; item.temp = true;
+        } catch (e) {}
+      }
+      m.audios.push(item);
+      saveAudios(m);
+      renderOrganize();
+      toast('오디오 파일을 첨부했어요 · ' + (item.name || ''));
+      /* 길이는 뒤에서 읽어와 조용히 채워 넣기 */
+      readAudioDuration(src, function (dur) {
+        if (!dur) return;
+        item.dur = dur;
+        var cur = activeMeeting();
+        if (cur && cur.id === m.id && cur.audios.some(function (a) { return a.id === item.id; })) {
+          saveAudios(cur);
+          renderOrganize();
         }
-        m.audios.push(item);
-        saveAudios(m);
-        renderOrganize();
-        toast('오디오 파일을 첨부했어요 · ' + (item.name || ''));
-      };
-      readAudioDuration(src, function (dur) { item.dur = dur || 0; add(); });
+      });
     };
     fr.onerror = function () { toast('파일을 읽을 수 없어요'); };
     fr.readAsDataURL(file);
