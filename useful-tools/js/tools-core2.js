@@ -579,6 +579,13 @@
         return false;
       })();
       const MAX_STORES = 5;
+      /* 지도 링크는 HTML 파일에 정적으로 적어 둔 <a href> 앵커를 그대로 옮겨 씁니다.
+         피클 미니앱은 파일에 적힌 일반 <a href> 링크만 외부로 열어 주기 때문에,
+         스크립트로 새로 만든 앵커 대신 정적 앵커의 href만 바꿔 끼워요. */
+      const STATIC_MAP_IDS = ["menu-kakao", "menu-naver", "menu-google", "menu-route"];
+      for (let smi = 0; smi < 5; smi++) {
+        STATIC_MAP_IDS.push("menu-store-" + smi + "-kakao", "menu-store-" + smi + "-naver", "menu-store-" + smi + "-google");
+      }
       const BANKS = ["국민", "신한", "우리", "하나", "농협", "카카오뱅크", "토스뱅크", "케이뱅크"];
       const QUICK_LOCS = ["창동역", "쌍문역", "도봉산역", "노원역", "강남역", "홍대입구역", "잠실역", "서울역"];
 
@@ -690,6 +697,23 @@
       const unitState = { v: 1 };
 
       function blankStore() { return { name: "", kakao: "", naver: "", menu: "", way: "", cat: "", moods: [], feat: "", demo: false }; }
+      /* HTML에 적어 둔 정적 지도 링크 앵커 보관함 — 도구를 닫을 때는 #menu-map-links로 돌려놓아요. */
+      const staticMapAnchors = {};
+      function grabStaticAnchor(id) {
+        if (staticMapAnchors[id]) return staticMapAnchors[id];
+        const dock = document.getElementById("menu-map-links");
+        const el = dock ? dock.querySelector("#" + id) : null;
+        if (el && el.tagName === "A") { staticMapAnchors[id] = el; return el; }
+        return null;
+      }
+      function returnStaticAnchors() {
+        const dock = document.getElementById("menu-map-links");
+        if (!dock) return;
+        Object.keys(staticMapAnchors).forEach(function (id) {
+          const a = staticMapAnchors[id];
+          if (a && a.parentNode !== dock) dock.appendChild(a);
+        });
+      }
       function safeTrack(name, params) {
         try { if (window.UT_TOSS && typeof window.UT_TOSS.log === "function") window.UT_TOSS.log(name, params || {}); } catch (e) {}
       }
@@ -818,12 +842,24 @@
       }
       function googleSearchUrl(kw) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(kw); }
       function extLink(id, label, url, cls, extra) {
+        // target은 어디에도 붙이지 않아요 — 피클 미니앱은 확인 시트를 띄운 뒤 외부로 열어 주고,
+        // 일반 브라우저에서는 같은 창에서 지도가 열려요(뒤로 가기로 돌아오면 돼요).
+        const a = id ? grabStaticAnchor(id) : null;
+        if (a) {
+          a.setAttribute("href", url);
+          a.setAttribute("rel", "noopener noreferrer");
+          a.setAttribute("data-url", url);
+          a.removeAttribute("target");
+          a.removeAttribute("download");
+          a.className = cls || "btn";
+          a.textContent = label;
+          Object.keys(extra || {}).forEach(function (k) { a.setAttribute(k, String(extra[k])); });
+          if (a.parentNode) a.parentNode.removeChild(a);
+          return a;
+        }
         const attrs = Object.assign({ class: cls || "btn", href: url, rel: "noopener noreferrer", "data-url": url }, extra || {});
         if (id) attrs.id = id;
-        const a = h("a", attrs, label);
-        // 일반 브라우저에서는 새 탭, 피클 미니앱(앱 웹뷰)에서는 같은 창 링크(<a href>)로 바로 연결돼요.
-        if (!IS_APP_WEBVIEW) a.target = "_blank";
-        return a;
+        return h("a", attrs, label);
       }
       function haversine(lat1, lng1, lat2, lng2) {
         const R = 6371000, toRad = Math.PI / 180;
@@ -902,9 +938,14 @@
           btns.appendChild(extLink("menu-kakao", "카카오맵에서 검색", kakaoSearchUrl(kw), "btn", { "data-map": "kakao" }));
           btns.appendChild(extLink("menu-naver", "네이버지도에서 검색", naverSearchUrl(kw), "btn", { "data-map": "naver" }));
           btns.appendChild(extLink("menu-google", "구글지도에서 검색", googleSearchUrl(kw), "btn", { "data-map": "google" }));
+          const copyKwBtn = h("button", { type: "button", class: "btn", id: "menu-copy-kw", "data-query": kw, text: "지도 검색어 복사" });
+          copyKwBtn.addEventListener("click", function () { copyOut(kw, "지도 검색어 \"" + kw + "\"를 복사했어요 — 지도 앱에 붙여넣어 주세요.", menuFallback); });
+          btns.appendChild(copyKwBtn);
           btns.appendChild(extLink("menu-route", "추천 1곳 길찾기", kakaoSearchUrl(routeKeyword()), "btn accent", { "data-map": "route" }));
+          // 일반 브라우저에서만: 휴대폰 기본 지도 앱으로 바로 여는 geo: 링크(피클 미니앱은 https/tel만 열어 geo:는 넣지 않아요)
+          if (!IS_APP_WEBVIEW) btns.appendChild(extLink("menu-geo-app", "기본 지도 앱으로 열기", "geo:0,0?q=" + encodeURIComponent(kw), "btn", { "data-map": "geo" }));
           mapBox.appendChild(btns);
-          mapBox.appendChild(h("p", { class: "mini-note", id: "menu-map-note", text: IS_APP_WEBVIEW ? "버튼을 누르면 해당 지도 앱/웹으로 연결돼요. 평점·메뉴판은 지도에서 확인해 아래 비교표에 적어 주세요." : "버튼을 누르면 새 탭에서 지도가 열려요. 평점·메뉴판·찾아가는 방법을 확인한 뒤 아래 비교표에 적어 주세요." }));
+          mapBox.appendChild(h("p", { class: "mini-note", id: "menu-map-note", text: IS_APP_WEBVIEW ? "버튼을 누르면 확인 창이 뜬 뒤 지도 앱/웹으로 연결돼요. 안 열리면 ‘지도 검색어 복사’로 복사해 지도 앱에 붙여넣어 주세요. 평점·메뉴판은 지도에서 확인해 아래 비교표에 적어 주세요." : "버튼을 누르면 지도가 열려요. 평점·메뉴판·찾아가는 방법을 확인한 뒤 아래 비교표에 적어 주세요." }));
         }
         const top = storeRanked()[0];
         const from = normLoc() || (geo ? (geoNear ? geoNear.name + " (내 위치)" : "내 위치 (" + geo.lat + ", " + geo.lng + ")") : "현재 위치 (또는 동네·역명 입력)");
@@ -968,11 +1009,13 @@
         const onErr = function (err) {
           finish();
           let msg = "위치를 가져오지 못했어요. 동네·역명을 직접 입력하거나 빠른 지역 칩을 눌러 주세요.";
-          if (err && err.code === 1) msg = "위치 권한이 거부됐어요. 기기 설정에서 위치 권한을 허용하거나, 아래에서 동네·역명·빠른 지역을 골라 주세요.";
+          if (err && err.code === 1) msg = IS_APP_WEBVIEW
+            ? "피클 앱 위치 권한이 꺼져 있어요. 휴대폰 [설정 → 앱 → Pickle → 권한 → 위치]를 켜거나, 아래 동네·역명·빠른 지역을 눌러 주세요."
+            : "위치 권한이 꺼져 있어요. 피클 앱에서는 휴대폰 [설정 → 앱 → Pickle → 권한 → 위치]를, 브라우저에서는 주소창의 사이트 설정에서 위치를 켜거나, 아래 동네·역명·빠른 지역을 눌러 주세요.";
           else if (err && err.code === 2) msg = "위치 신호를 잡지 못했어요. 동네·역명을 입력하거나 빠른 지역 칩을 눌러 주세요.";
           else if (err && err.code === 3) msg = "위치 확인 시간이 초과됐어요. ‘내 위치 확인’을 한 번 더 누르거나 동네·역명을 직접 입력해 주세요.";
           locStatus.textContent = msg;
-          api.toast("위치를 확인하지 못했어요 — 동네·역명을 직접 입력해 주세요");
+          api.toast(err && err.code === 1 ? "위치 권한이 꺼져 있어요 — 설정에서 켜거나 동네·역명을 눌러 주세요" : "위치를 확인하지 못했어요 — 동네·역명을 직접 입력해 주세요");
           locInput.focus();
         };
         try {
@@ -1259,7 +1302,7 @@
         updateAddLabel();
         if (typeof focusIdx === "number") { const el = document.getElementById("store-name-" + focusIdx); if (el) el.focus(); }
       }
-      function storeMapLinks(s) {
+      function storeMapLinks(s, idx) {
         const sKw = [effectiveLoc(), s.name].filter(Boolean).join(" ");
         const links = h("div", { class: "rc-links" });
         if (IS_TOSS) {
@@ -1267,9 +1310,10 @@
           cp.addEventListener("click", function () { copyOut(sKw, "‘" + s.name + "’ 검색어를 복사했어요 — 지도 앱에 붙여넣어 주세요.", menuFallback); });
           links.appendChild(cp);
         } else {
-          links.appendChild(extLink(null, "카카오맵에서 보기", kakaoSearchUrl(sKw), "link-btn rc-map", { "data-map": "kakao", "data-name": s.name }));
-          links.appendChild(extLink(null, "네이버지도에서 보기", naverSearchUrl(sKw), "link-btn rc-map", { "data-map": "naver", "data-name": s.name }));
-          links.appendChild(extLink(null, "구글지도에서 보기", googleSearchUrl(sKw), "link-btn rc-map", { "data-map": "google", "data-name": s.name }));
+          const slot = (typeof idx === "number" && idx >= 0 && idx < MAX_STORES) ? idx : 0;
+          links.appendChild(extLink("menu-store-" + slot + "-kakao", "카카오맵에서 보기", kakaoSearchUrl(sKw), "link-btn rc-map", { "data-map": "kakao", "data-name": s.name }));
+          links.appendChild(extLink("menu-store-" + slot + "-naver", "네이버지도에서 보기", naverSearchUrl(sKw), "link-btn rc-map", { "data-map": "naver", "data-name": s.name }));
+          links.appendChild(extLink("menu-store-" + slot + "-google", "구글지도에서 보기", googleSearchUrl(sKw), "link-btn rc-map", { "data-map": "google", "data-name": s.name }));
         }
         return links;
       }
@@ -1304,7 +1348,7 @@
             h("div", { class: "rc-row" }, h("span", { class: "rc-k", text: "분위기" }), h("span", { class: "rc-v", text: s.moods.length ? s.moods.map(function (m) { return MOODNAME[m] || m; }).join(" · ") : "미입력" })),
             h("div", { class: "rc-row" }, h("span", { class: "rc-k", text: "특징" }), h("span", { class: "rc-v", text: s.featText || "미입력" })),
             h("div", { class: "rc-row" }, h("span", { class: "rc-k", text: "찾아가는 방법" }), h("span", { class: "rc-v", text: s.way.trim() || "경로 미입력" })),
-            storeMapLinks(s)
+            storeMapLinks(s, idx)
           );
           compareBox.appendChild(card);
         });
@@ -1464,7 +1508,7 @@
         }
         renderMap(); renderCompare(); syncResult();
         api.toast(madeSample ? "예시 가게로 비교표를 먼저 보여드려요 — 지도에서 찾은 실제 가게로 바꿔 보세요" : "조건에 잘 맞는 가게 순으로 비교했어요 — 👍 오이 추천을 확인해 보세요");
-        setTimeout(function () { goToSec("store-compare"); }, 80);
+        setTimeout(function () { goToSec("menu-stores"); }, 80);
       });
       addStoreBtn.addEventListener("click", function () {
         if (stores.length >= MAX_STORES) { api.toast("후보 가게는 최대 " + MAX_STORES + "곳까지 비교할 수 있어요."); return; }
@@ -1797,7 +1841,7 @@
         )
       ));
 
-      /* ② 위치 — 메뉴를 고르면 바로 밑에 위치 입력 */
+      /* ② 위치 — 메뉴를 고르면 바로 밑에 위치 입력 + 바로 아래에 ‘주변 가게 찾기’ 버튼 */
       root.appendChild(h("section", { class: "menu-card menu-sec", id: "menu-nearby", "aria-label": "내 위치 확인과 위치 입력" },
         sectionHead("mint", ICO.pin, "②", "어디서 먹을까요?", "내 위치를 확인하거나 동네·역명을 골라 주세요"),
         h("div", { class: "geo-row" }, geoBtn),
@@ -1806,7 +1850,8 @@
           h("div", { class: "f-box" }, locInput)
         ),
         locChipsBox,
-        locStatus
+        locStatus,
+        searchBtn
       ));
 
       /* ③ 종류 · 조건 */
@@ -1819,10 +1864,9 @@
         h("div", { class: "block menu-excl-block" }, h("span", { class: "f-label", text: "제외 조건 (메뉴 추천에서 빼기 · 여러 개 선택)" }), excl.el)
       ));
 
-      /* ④ 주변 가게 찾기 → 바로 아래 지도 링크 + 가게 비교 + 👍 오이 추천 */
+      /* ④ 주변 가게 비교 — ②의 ‘주변 가게 찾기’를 누르면 여기로 이어져요: 지도 링크 + 가게 비교 + 👍 오이 추천 */
       root.appendChild(h("section", { class: "menu-card menu-sec", id: "menu-stores", "aria-label": "주변 가게 찾기와 가게 비교" },
-        sectionHead("peach", ICO.shop, "④", "주변 가게 비교", "‘주변 가게 찾기’를 누르면 바로 아래에 가게 비교와 👍 오이 추천이 나타나요. 카카오맵·네이버지도·구글지도로 더 찾아볼 수도 있어요"),
-        searchBtn,
+        sectionHead("peach", ICO.shop, "④", "주변 가게 비교", "‘어디서 먹을까요?’의 ‘주변 가게 찾기’를 누르면 여기에 가게 비교와 👍 오이 추천이 나타나요. 카카오맵·네이버지도·구글지도로 더 찾아볼 수도 있어요"),
         compareBox,
         mapBox,
         editorDetails,
@@ -1892,6 +1936,7 @@
       return {
         destroy: function () {
           clearTimeout(timer); clearTimeout(locPulseTimer); closeLocalImageModal();
+          returnStaticAnchors();
           window.removeEventListener("hashchange", onThemeHash);
           document.body.classList.remove("menu-clay-theme");
         },
@@ -2032,6 +2077,7 @@
       resetBtn.addEventListener("click", function () {
         for (let n = 1; n <= 45; n++) { state[n] = 0; paint(n); }
         renderLegend();
+        if (current) emit();
       });
       clearBtn.addEventListener("click", function () {
         records = []; U.storage.set(KEY, records); paintHistory();

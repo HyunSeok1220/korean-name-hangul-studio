@@ -20,6 +20,31 @@
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="overlayRoot"></div>
 
+<!-- 오늘 뭐 먹지 · 지도 링크(정적 <a href>) — 피클 미니앱은 파일에 적힌 일반 <a href> 링크만 외부로 열어요.
+     tools-core2.js가 이 앵커들을 도구 화면으로 옮기고, 검색어에 맞게 href만 바꿔 씁니다. -->
+<div id="menu-map-links" hidden aria-hidden="true">
+  <a id="menu-kakao" data-static-map="1" href="https://map.kakao.com/link/search/맛집" rel="noopener noreferrer">카카오맵에서 검색</a>
+  <a id="menu-naver" data-static-map="1" href="https://map.naver.com/p/search/맛집" rel="noopener noreferrer">네이버지도에서 검색</a>
+  <a id="menu-google" data-static-map="1" href="https://www.google.com/maps/search/?api=1&amp;query=맛집" rel="noopener noreferrer">구글지도에서 검색</a>
+  <a id="menu-route" data-static-map="1" href="https://map.kakao.com/link/search/맛집" rel="noopener noreferrer">추천 1곳 길찾기</a>
+  <a id="menu-store-0-kakao" data-static-map="1" href="https://map.kakao.com/link/search/맛집" rel="noopener noreferrer">카카오맵에서 보기</a>
+  <a id="menu-store-0-naver" data-static-map="1" href="https://map.naver.com/p/search/맛집" rel="noopener noreferrer">네이버지도에서 보기</a>
+  <a id="menu-store-0-google" data-static-map="1" href="https://www.google.com/maps/search/?api=1&amp;query=맛집" rel="noopener noreferrer">구글지도에서 보기</a>
+  <a id="menu-store-1-kakao" data-static-map="1" href="https://map.kakao.com/link/search/맛집" rel="noopener noreferrer">카카오맵에서 보기</a>
+  <a id="menu-store-1-naver" data-static-map="1" href="https://map.naver.com/p/search/맛집" rel="noopener noreferrer">네이버지도에서 보기</a>
+  <a id="menu-store-1-google" data-static-map="1" href="https://www.google.com/maps/search/?api=1&amp;query=맛집" rel="noopener noreferrer">구글지도에서 보기</a>
+  <a id="menu-store-2-kakao" data-static-map="1" href="https://map.kakao.com/link/search/맛집" rel="noopener noreferrer">카카오맵에서 보기</a>
+  <a id="menu-store-2-naver" data-static-map="1" href="https://map.naver.com/p/search/맛집" rel="noopener noreferrer">네이버지도에서 보기</a>
+  <a id="menu-store-2-google" data-static-map="1" href="https://www.google.com/maps/search/?api=1&amp;query=맛집" rel="noopener noreferrer">구글지도에서 보기</a>
+  <a id="menu-store-3-kakao" data-static-map="1" href="https://map.kakao.com/link/search/맛집" rel="noopener noreferrer">카카오맵에서 보기</a>
+  <a id="menu-store-3-naver" data-static-map="1" href="https://map.naver.com/p/search/맛집" rel="noopener noreferrer">네이버지도에서 보기</a>
+  <a id="menu-store-3-google" data-static-map="1" href="https://www.google.com/maps/search/?api=1&amp;query=맛집" rel="noopener noreferrer">구글지도에서 보기</a>
+  <a id="menu-store-4-kakao" data-static-map="1" href="https://map.kakao.com/link/search/맛집" rel="noopener noreferrer">카카오맵에서 보기</a>
+  <a id="menu-store-4-naver" data-static-map="1" href="https://map.naver.com/p/search/맛집" rel="noopener noreferrer">네이버지도에서 보기</a>
+  <a id="menu-store-4-google" data-static-map="1" href="https://www.google.com/maps/search/?api=1&amp;query=맛집" rel="noopener noreferrer">구글지도에서 보기</a>
+</div>
+
+
 <noscript>
   <p style="max-width:640px;margin:40px auto;padding:0 20px;font-family:sans-serif;color:#2A2925">
     유용한 도구 허브를 쓰려면 브라우저에서 JavaScript를 켜 주세요. 모든 계산은 이 기기 안에서만 이뤄지고 광고·로그인은 없어요.
