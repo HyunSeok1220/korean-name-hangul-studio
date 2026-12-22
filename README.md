@@ -58,9 +58,9 @@ korean-name-hangul-studio/
 │   ├── index.html · styles.css · app.js
 │   ├── data/latest.json  # 일별 수급 데이터 (scripts/fetch_sugup.py)
 │   └── scripts/fetch_sugup.py
-├── meeting-ttukttak/ # 회의뚝딱 — 회의록 1분 완성 (요약 3줄·결정·담당자별 할 일·안건별 정리)
-│   ├── index.html · styles.css · app.js
-│   └── fonts/        # Hahmlet · Noto Serif KR · Pretendard · Bodoni Moda · Barlow Condensed (OFL)
+├── meeting-ttukttak/ # 회의뚝딱 v2.0.1 — 기존 버전 복원 (결정·약속 To-Do·타임스케줄·요약 카드·녹음 받아쓰기)
+│   ├── index.html · styles.css · app.js · logo.png
+│   └── fonts/        # Pretendard Regular/SemiBold/Bold (OFL, woff2)
 ├── README.md
 └── LICENSE
 ```
@@ -89,12 +89,13 @@ korean-name-hangul-studio/
 - 오늘의 수급 브리프 · 수급 레이더(시장/주체/정렬 필터 · 종목 상세 수급) · 기법별 데이터 필터 6종 · PNG/CSV/MD 내보내기 · 퀵쉐어 · 하단 원핸드 바.
 - 종목 추천·매수/매도 지시·목표가·투자자문 0건. 무료 · 광고·제휴·결제 없음. 데이터: Finance Daum 투자자별 매매동향(KRX 집계) · 네이버금융, `scripts/fetch_sugup.py`로 평일 장 마감 후 자동 갱신.
 
-### 회의뚝딱 (meeting-ttukttak)
+### 회의뚝딱 (meeting-ttukttak) — v2.0.1 기존 버전 복원
 
 - Live: https://hyunseok1220.github.io/korean-name-hangul-studio/meeting-ttukttak/
-- 회의 녹취록·메모·스크립트(또는 `.txt/.md/.srt/.vtt`)를 붙여넣고 **한 번 누르면** 핵심 요약 3줄 · 결정사항 · 담당자별 액션아이템(체크리스트·마감일) · 안건별 정리로 나눠 주는 무료 회의록 웹앱.
-- 샘플 회의록 3종(스타트업 주간회의 · 팀 프로젝트 킥오프 · 고객사 미팅) · 체크 상태/초안/최근 회의록 localStorage 저장 · 요약 카드 PNG(1080×1350) · MD/TXT/CSV · Google Docs/Sheets/메일 붙여넣기 · 기기 공유 시트 · 하단 원핸드 바(≥44px).
-- 규칙 기반 온디바이스 처리(서버 전송 없음) · 무료 · 광고·결제 없음. 보그·매거진 에디토리얼 편집 디자인(아이보리 `#F4EFE5` · 에스프레소 `#1B1612` · 버건디 `#7A2A24`).
+- 토스 앱인토스 콘솔에 출시돼 있던 **기존 「회의뚝딱」 v2.0.1의 디자인·인터페이스·기능 그대로**를 피클 미니앱과 무료 웹앱으로 올렸습니다.
+- 회의 메모를 붙여넣고 **뚝딱 정리하기** → `01 핵심 결정사항` · `02 약속 To-Do`(담당자·D-Day·체크) · `03 타임스케줄`(시간순 타임라인) · `04 정리 못한 줄`(탭해서 이동).
+- `● 녹음하며 받아쓰기`(Web Speech API, 미지원 환경 안내·메모 붙여넣기·오디오 첨부) · 참석자·명함 사진 첨부 · 본문에서 참석자 찾기 · `요약 카드` 페이퍼/잉크/민트 3종 캔버스 렌더링 · PNG 저장 · 보내기(Web Share/복사/퀵쉐어).
+- 샘플 `12월 정기 운영회의 (2026. 12. 18)` 내장 · `localStorage` 기기 저장 · 서버 전송·로그인·광고·결제 0건 · 화이트·블루(`#3182F6`) Toss 스타일 UI · 하단 플로팅 내비게이션 `회의록 | 정리 | ＋ | 카드 | 설정`.
 
 ---
 

@@ -4,209 +4,64 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#F4EFE5">
+<meta name="theme-color" content="#F2F4F6">
 <title>회의뚝딱 — 회의록 1분 완성</title>
-<meta name="description" content="회의 녹취록·메모·스크립트를 붙여넣으면 핵심 요약 3줄, 결정사항, 담당자별 액션아이템(체크리스트·마감일), 안건별 정리로 한 번에 정리해 주는 무료 회의록 웹앱. 서버 전송 없음, 광고·결제 없음.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23F4EFE5'/%3E%3Crect x='7' y='7' width='50' height='50' fill='none' stroke='%231B1612' stroke-width='2.5'/%3E%3Cpath d='M18 22h28M18 31h28M18 40h17' stroke='%231B1612' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M38 44l5 5 9-11' fill='none' stroke='%237A2A24' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="description" content="회의 메모를 붙여넣으면 핵심 결정사항·약속 To-Do·타임스케줄로 뚝딱 정리하고, 요약 카드 한 장으로 저장·전송하는 무료 회의록 앱. 기기 저장, 서버 전송·로그인·광고·결제 없음.">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div id="app">
+<div class="app" id="app">
 
-  <header class="masthead" id="masthead">
-    <div class="mast-frame" aria-hidden="true">
-      <span class="mast-corner tl"></span><span class="mast-corner tr"></span>
-      <span class="mast-corner bl"></span><span class="mast-corner br"></span>
+  <header class="topbar" id="topbar">
+    <div class="brand">
+      <img class="brand-logo" src="logo.png" alt="" width="30" height="30">
+      <span class="brand-name">회의뚝딱</span>
     </div>
-    <div class="mast-top">
-      <span class="kicker">VOL. 01 · EDITORIAL EDITION</span>
-      <span class="kicker kicker-right">무료 · 광고 없음</span>
-    </div>
-    <h1 class="mast-title">회의뚝딱</h1>
-    <p class="mast-latin" aria-hidden="true">MEETING TTUKTTAK</p>
-    <div class="mast-rule-short" aria-hidden="true"></div>
-    <p class="mast-tagline">회의가 끝나면, 1분 만에 완성되는 회의록.</p>
+    <button type="button" class="save-badge" id="saveBadge" data-act="open-settings" aria-label="기기 저장 · 저장 방식 보기">
+      <span class="save-dot" aria-hidden="true"></span>기기 저장
+    </button>
   </header>
 
-  <main id="main" class="shell">
-
-    <!-- ═════════════ VIEW 1 · 입력 (THE TRANSCRIPT) ═════════════ -->
-    <section id="view-input" class="view" aria-labelledby="inputH">
-
-      <header class="view-head">
-        <div class="issue-col">
-          <span class="issue-no">N°01</span>
-          <span class="issue-label">THE TRANSCRIPT</span>
-        </div>
-        <div class="view-head-main">
-          <h2 id="inputH" class="view-title">회의 기록을 <em>붙여넣으세요</em></h2>
-          <p class="view-lead">녹취록·메모·스크립트 어느 것이든 괜찮아요. <b>한 번 누르면</b> 핵심 요약 3줄, 결정사항, 담당자별 할 일, 안건별 정리로 나눠 드립니다.</p>
-        </div>
-      </header>
-
-      <div class="paper-card">
-        <div class="field-row">
-          <label class="field field-grow" for="meetingTitle">
-            <span class="field-label">회의 제목</span>
-            <input id="meetingTitle" type="text" placeholder="예: 스타트업 주간회의" maxlength="70" autocomplete="off" enterkeyhint="next">
-          </label>
-          <label class="field field-date" for="meetingDate">
-            <span class="field-label">회의 날짜</span>
-            <input id="meetingDate" type="date">
-          </label>
-        </div>
-
-        <label class="field field-text" for="meetingText">
-          <span class="field-label">회의록 원문 <span class="char-count" id="charCount">0자</span></span>
-          <textarea id="meetingText" rows="10" spellcheck="false" placeholder="예)&#10;지은: 이번 주 가입자는 320명으로 지난주보다 18% 늘었습니다.&#10;민호: 온보딩 3단계는 이탈이 많아서 2단계로 줄이는 게 좋겠어요.&#10;지은: 그럼 B안으로 확정하고, 민호 님이 목요일까지 시안을 반영해 주세요."></textarea>
-        </label>
-
-        <div class="input-actions">
-          <label class="file-btn" for="fileInput">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 16V5m0 0L7.5 9.5M12 5l4.5 4.5M5 16.5v1.8A1.7 1.7 0 0 0 6.7 20h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>파일 불러오기</span>
-            <span class="file-hint">.txt · .md · .srt · .vtt</span>
-            <input id="fileInput" type="file" accept=".txt,.md,.srt,.vtt,text/plain,text/markdown" hidden>
-          </label>
-          <button type="button" class="btn-quiet" id="btnClear">비우기</button>
-        </div>
-        <p class="file-status" id="fileStatus" hidden></p>
-      </div>
-
-      <div class="cta-block">
-        <button type="button" class="btn-primary" id="btnAnalyze">
-          <span class="btn-primary-label">뚝딱 정리하기</span>
-          <span class="btn-primary-sub">요약 3줄 · 결정 · 할 일 · 안건별</span>
-        </button>
-        <p class="cta-note">서버로 보내지 않아요. 모든 정리는 이 기기 안에서 끝납니다.</p>
-      </div>
-
-      <section class="samples" aria-labelledby="samplesH">
-        <header class="sec-head">
-          <span class="eyebrow">QUICK START</span>
-          <h3 id="samplesH" class="sec-title">샘플 회의록으로 바로 체험</h3>
-          <p class="sec-sub">처음이라면 하나를 눌러 채우고 <b>뚝딱 정리하기</b>를 눌러 보세요.</p>
-        </header>
-        <div class="sample-grid" id="sampleGrid"></div>
-      </section>
-
-      <section class="recent" id="recentSec" aria-labelledby="recentH" hidden>
-        <header class="sec-head">
-          <span class="eyebrow">RECENTLY</span>
-          <h3 id="recentH" class="sec-title">최근 정리한 회의록</h3>
-        </header>
-        <ul class="recent-list" id="recentList"></ul>
-      </section>
-    </section>
-
-    <!-- ═════════════ VIEW 2 · 정리 (THE MINUTES) ═════════════ -->
-    <section id="view-result" class="view" hidden aria-labelledby="resultH">
-      <div class="result-top">
-        <button type="button" class="link-btn" id="btnBackInput">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          입력으로
-        </button>
-        <span class="eyebrow">N°02 · THE MINUTES</span>
-      </div>
-      <div id="resultRoot" aria-live="polite"></div>
-    </section>
-
+  <main id="main" class="main">
+    <section class="tab-panel" id="panel-list" role="tabpanel" aria-labelledby="tab-list" hidden></section>
+    <section class="tab-panel" id="panel-organize" role="tabpanel" aria-labelledby="tab-organize"></section>
+    <section class="tab-panel" id="panel-card" role="tabpanel" aria-labelledby="tab-card" hidden></section>
+    <section class="tab-panel" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" hidden></section>
   </main>
 
-  <footer class="footer shell" id="footer">
-    <div class="foot-rule" aria-hidden="true"></div>
-    <p class="foot-title">회의뚝딱 <span>MEETING TTUKTTAK</span></p>
-    <p class="foot-note">무료 · 회원가입 없음 · 광고·결제·제휴 없음. 입력한 회의록은 서버로 전송되지 않고 이 기기의 저장소(localStorage)에만 저장됩니다.</p>
-    <p class="foot-meta">규칙 기반 온디바이스 정리 · GitHub Pages 정적 배포</p>
-  </footer>
-</div>
+  <div class="dock" id="dock"></div>
 
-<!-- ═════════════ 한 손 조작 바 ═════════════ -->
-<nav id="handbar" class="handbar" aria-label="한 손 조작 바">
-  <div class="handbar-in">
-    <button type="button" class="hand-btn is-on" data-nav="input" aria-current="page">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5.5 4.5h13a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1zM8 9h8M8 12.5h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>입력</span>
+  <nav class="bottom-nav" role="tablist" aria-label="회의뚝딱 메뉴">
+    <button type="button" class="nav-btn" id="tab-list" role="tab" data-act="tab" data-tab="list" aria-controls="panel-list" aria-selected="false">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="4.5" y="3.8" width="15" height="16.4" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 9h7.6M8.2 12.4h7.6M8.2 15.8h4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>회의록</span>
     </button>
-    <button type="button" class="hand-btn" data-nav="result">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 3.8h12v16.4H6zM9 8h6M9 11.6h6M9 15.2h3.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.2 16.8l1.5 1.5 2.6-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <button type="button" class="nav-btn" id="tab-organize" role="tab" data-act="tab" data-tab="organize" aria-controls="panel-organize" aria-selected="true">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 6.8h9.4M17.8 6.8H20M4 12h3.2M11.6 12H20M4 17.2h10.8M19 17.2h1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="15.8" cy="6.8" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9.4" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.8" cy="17.2" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
       <span>정리</span>
     </button>
-    <button type="button" class="hand-btn" data-nav="share">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 15.5V4.5m0 0L8 8.5m4-4l4 4M5.5 13.5v4.7a1.3 1.3 0 0 0 1.3 1.3h10.4a1.3 1.3 0 0 0 1.3-1.3v-4.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>공유</span>
+    <button type="button" class="nav-plus" id="btnPlus" data-act="open-record" aria-label="회의 녹음 · 녹음하며 받아쓰기">
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
     </button>
-  </div>
-</nav>
-
-<!-- ═════════════ 공유 시트 ═════════════ -->
-<div id="shareSheet" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shareTitle">
-  <div class="sheet-backdrop" data-close="1"></div>
-  <div class="sheet-panel" role="document" tabindex="-1">
-    <header class="sheet-head">
-      <div>
-        <span class="eyebrow">QUICK SHARE</span>
-        <h2 id="shareTitle">공유 · 내보내기</h2>
-      </div>
-      <button type="button" class="sheet-close" data-close="1" aria-label="공유 창 닫기">
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      </button>
-    </header>
-    <p class="sheet-lead" id="shareLead">정리한 회의록을 이미지·문서·시트·메일로 바로 옮겨요.</p>
-
-    <div class="share-grid">
-      <button type="button" class="share-item share-item-main" data-share="png">
-        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="9" cy="9.5" r="1.6" fill="currentColor"/><path d="M5 17l4.5-4.5 3 3 2.5-2.5L20 17.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="share-name">요약 카드 PNG</span><span class="share-sub">1080×1350 · 인스타 규격</span>
-      </button>
-      <button type="button" class="share-item share-item-main" data-share="native">
-        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="17.5" cy="5.5" r="2.3" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="6.5" cy="12" r="2.3" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.5" cy="18.5" r="2.3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.6 10.9l6.8-4M8.6 13.1l6.8 4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
-        <span class="share-name">기기 공유 시트</span><span class="share-sub">카톡 · 메일 · 메모 앱으로</span>
-      </button>
-      <button type="button" class="share-item" data-share="md">
-        <span class="share-format">.md</span><span class="share-name">마크다운 저장</span>
-      </button>
-      <button type="button" class="share-item" data-share="txt">
-        <span class="share-format">.txt</span><span class="share-name">텍스트 저장</span>
-      </button>
-      <button type="button" class="share-item" data-share="csv">
-        <span class="share-format">.csv</span><span class="share-name">할 일 표 저장</span>
-      </button>
-    </div>
-
-    <p class="share-sub-label">붙여넣기용 — 구글 문서 · 시트 · 메일</p>
-    <div class="share-list">
-      <button type="button" class="share-row" data-share="gdocs"><span>Google Docs 붙여넣기</span><small>제목·굵게 서식 유지</small></button>
-      <button type="button" class="share-row" data-share="tsv"><span>Google Sheets 표 복사</span><small>담당자·할 일·마감일</small></button>
-      <button type="button" class="share-row" data-share="mail"><span>메일 본문 복사</span><small>줄바꿈 그대로</small></button>
-      <button type="button" class="share-row" data-share="clip"><span>전체 텍스트 복사</span><small>마크다운 원문</small></button>
-    </div>
-    <p class="sheet-note">파일은 이 기기로 바로 저장돼요. 외부 서버로 보내지 않습니다.</p>
-  </div>
+    <button type="button" class="nav-btn" id="tab-card" role="tab" data-act="tab" data-tab="card" aria-controls="panel-card" aria-selected="false">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="4.5" y="3.8" width="15" height="16.4" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 8.6h7.6M8.2 12h4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="15.4" cy="15.3" r="1.7" fill="currentColor"/></svg>
+      <span>카드</span>
+    </button>
+    <button type="button" class="nav-btn" id="tab-settings" role="tab" data-act="tab" data-tab="settings" aria-controls="panel-settings" aria-selected="false">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 15.1a3.1 3.1 0 1 0 0-6.2 3.1 3.1 0 0 0 0 6.2Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19.2 13.4a7.6 7.6 0 0 0 0-2.8l1.7-1.4-1.9-3.3-2 .8a7.4 7.4 0 0 0-2.4-1.4L14.2 3h-4.4l-.4 2.3a7.4 7.4 0 0 0-2.4 1.4l-2-.8-1.9 3.3 1.7 1.4a7.6 7.6 0 0 0 0 2.8l-1.7 1.4 1.9 3.3 2-.8a7.4 7.4 0 0 0 2.4 1.4l.4 2.3h4.4l.4-2.3a7.4 7.4 0 0 0 2.4-1.4l2 .8 1.9-3.3-1.7-1.4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+      <span>설정</span>
+    </button>
+  </nav>
 </div>
 
-<!-- ═════════════ 선택 & 복사 대체 창 (자동 복사가 막힌 기기용) ═════════════ -->
-<div id="copySheet" class="sheet sheet-top" hidden role="dialog" aria-modal="true" aria-labelledby="copyTitle">
-  <div class="sheet-backdrop" data-copy-close="1"></div>
-  <div class="sheet-panel" role="document" tabindex="-1">
-    <header class="sheet-head">
-      <div>
-        <span class="eyebrow">SELECT &amp; COPY</span>
-        <h2 id="copyTitle">길게 눌러 복사하세요</h2>
-      </div>
-      <button type="button" class="sheet-close" data-copy-close="1" aria-label="복사 창 닫기">
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      </button>
-    </header>
-    <p class="sheet-lead">이 화면에서는 자동 복사가 막혀 있을 수 있어요. 아래 글을 길게 눌러 전체 선택한 뒤 ‘복사’를 누르고, 원하는 곳에 붙여넣으세요.</p>
-    <textarea id="copyArea" class="copy-area" readonly rows="12" aria-label="복사할 텍스트"></textarea>
-    <button type="button" class="btn-outline copy-select" id="btnCopySelectAll">전체 선택</button>
-  </div>
-</div>
-
-<div id="stampOverlay" class="stamp-overlay" aria-hidden="true">뚝딱!</div>
+<div id="sheetRoot" aria-live="polite"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<input type="file" id="hiddenAudioInput" accept="audio/*" hidden>
+<input type="file" id="hiddenImageInput" accept="image/*" hidden>
+<input type="file" id="hiddenCardInput" accept="image/*" capture="environment" hidden>
 <script src="app.js"></script>
 </body>
 </html>
