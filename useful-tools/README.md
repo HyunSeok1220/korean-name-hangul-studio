@@ -152,6 +152,15 @@ useful-tools/
 - **⑤ 👍 오이 추천(엄지척)**: 조건 점수가 가장 높은 1곳에 배지 + 한 줄 선정 이유. 지도 검색어(`위치 + 메뉴`)는 카카오맵(`map.kakao.com/link/search/…`)·네이버지도(`map.naver.com/p/search/…`)·구글지도(`google.com/maps/search/?api=1&query=…`)로 연결되고, 일반 브라우저는 새 탭, 피클 앱 웹뷰(`; wv)`·Pickle UA)는 `target` 없는 직접 `<a href>` 링크로 열려요. 토스 빌드(`window.UT_TOSS`)는 기존처럼 검색어 복사 버튼.
 - **검증**: `tools/useful-tools-tests/verify_menu_flow.py` — 로컬 1회차 **54/54 PASS**(390×844 단독·허브·권한 거부), 2회차 **59/59 PASS**(1280×800 데스크톱·390 재검증·320/430·피클 미니앱 폴더 웹뷰 UA·글꼴 404 0), 콘솔·페이지·HTTP 오류 0. 라이브(GitHub Pages) `verify_menu_flow_live.py` 1회차 **48/48 PASS**(390×844) · 2회차 **51/51 PASS**(1280×800 + 허브 `#/tool/menu` + 390 재검증). 스크린샷 `tools/useful-tools-tests/shots_flow/`·`shots_flow_live/`.
 
+## 오늘 뭐 먹지 지도 링크·버튼 위치 재수정 (2026-12-22c)
+사용자 피드백("내 위치 확인 버튼 오류 · 모든 지도 버튼 작동 안 함 · 주변 가게 찾기 버튼을 ‘어디서 먹을까요?’ 아래로 이동")을 반영했어요.
+
+- **지도 링크를 HTML 파일에 적은 정적 `<a href>` 앵커로 전환**: 피클 미니앱은 파일에 적힌 일반 `<a href>` 링크만 외부로 열어요(스크립트로 만든 앵커·`window.open`·`location` 이동은 동작하지 않음). `index.html`·`tools/menu-picker/index.html`·`packs/daily-fun/index.html`·미니앱 `index.html`의 숨김 도크(`#menu-map-links`)에 정적 앵커 19개(상단 카카오·네이버·구글·길찾기 + 가게 5곳×3)를 적어 두고, `tools-core2.js`가 그 앵커를 도구 화면으로 옮겨 `href`만 검색어에 맞게 갱신해요. 앵커에는 `target="_blank"`를 붙이지 않아 웹뷰에서 막히지 않아요(일반 브라우저는 같은 창에서 지도가 열리고 뒤로 가기로 돌아와요).
+- **보조 버튼**: 피클 웹뷰에서는 `geo:` 같은 앱 스킴 링크를 넣지 않고(웹뷰는 `https:`/`tel:`만 열림) https 지도 링크 + **‘지도 검색어 복사’** 버튼을 제공해요. 일반 브라우저에서는 **‘기본 지도 앱으로 열기’**(`geo:0,0?q=…`)가 함께 보여요.
+- **「주변 가게 찾기 · 비교하기」 버튼을 ②「어디서 먹을까요?」 안(위치 안내 바로 아래)으로 이동**하고, 누르면 ④「주변 가게 비교」 결과로 스크롤해요.
+- **위치 권한 거부 안내 구체화**: `피클 앱 위치 권한이 꺼져 있어요. 휴대폰 [설정 → 앱 → Pickle → 권한 → 위치]를 켜거나, 아래 동네·역명·빠른 지역을 눌러 주세요.` (일반 브라우저는 주소창 사이트 설정 안내)
+- 검증: `tools/useful-tools-tests/verify_menu_mapfix.py` 1회차 33/33 · 2회차 49/49 PASS(390·1280·320/430, 허브 `#/tool/menu`·묶음·미니앱 폴더 웹뷰 UA, 콘솔·HTTP 오류 0). 스크린샷 `tools/useful-tools-tests/shots_mapfix/`.
+
 ## 라이선스
 코드: MIT (저장소 LICENSE). 폰트: Noto Serif KR·Pretendard (SIL OFL 1.1, `assets/fonts/OFL-LICENSE.txt`).
 모든 계산식·UI·문구·아이콘은 100% 자체 구현이며 외부 서비스의 코드·문구를 복제하지 않았습니다.
