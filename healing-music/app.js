@@ -32,9 +32,19 @@
     sec = Math.floor(sec);
     return Math.floor(sec / 60) + ':' + pad2(sec % 60);
   }
-  function storeGet(k) { try { return global.localStorage.getItem(k); } catch (e) { return null; } }
-  function storeSet(k, v) { try { global.localStorage.setItem(k, v); } catch (e) { /* 저장 불가 기기 */ } }
+  function storeGet(k) { return null; }
+  function storeSet(k, v) { /* 기록을 남기지 않음 */ }
   function storeRemove(k) { try { global.localStorage.removeItem(k); } catch (e) { /* noop */ } }
+  function clearAllStored() {
+    try {
+      var ks = [];
+      for (var i = 0; i < global.localStorage.length; i++) {
+        var k = global.localStorage.key(i);
+        if (k && k.indexOf('hm_') === 0) ks.push(k);
+      }
+      ks.forEach(function (k) { global.localStorage.removeItem(k); });
+    } catch (e) { /* noop */ }
+  }
 
   var toastTimer = null;
   function toast(msg, high) {
@@ -456,14 +466,14 @@
   }
 
   function drawTarot(idx) {
-    if (state.tarot) return; // 이미 뽑음
-    if (!state.tarotSpread || state.tarotSpread.length !== TAROT_HAND) state.tarotSpread = tarotHand();
+    if (state.tarot && state.tarotIdx === idx) return; // 방금 뽑은 그 카드를 또 누른 경우만 유지
+    if (!state.tarotSpread || state.tarotSpread.length !== TAROT_HAND || state.tarot) {
+      state.tarotSpread = tarotHand();
+    }
     var card = tarotById(state.tarotSpread[idx]);
     if (!card) { state.tarotSpread = tarotHand(); card = tarotById(state.tarotSpread[idx]) || D.tarot[0]; }
     state.tarot = card;
     state.tarotIdx = idx;
-    storeSet('hm_tarot_' + todayKey(), card.id);
-    storeSet('hm_tarot_spread_' + todayKey(), state.tarotSpread.join(','));
     paintTarot(idx, card, true);
     onInputChanged();
     log('hm_tarot_draw', { card: card.id });
@@ -849,9 +859,7 @@
     } else { p = Promise.resolve(false); }
     return p.then(function (ok) {
       if (ok) return true;
-      if (global.navigator && navigator.clipboard && navigator.clipboard.writeText) {
-        return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopy(text); });
-      }
+      /* 피클 미니앱 화면에서는 클립보드 API가 막혀 있어요 — execCommand 복사를 시도하고, 실패하면 선택 가능한 텍스트 시트를 열어요. */
       return legacyCopy(text);
     });
   }
@@ -1221,45 +1229,16 @@
     if (share) share.addEventListener('click', quickShare);
   }
 
-  /* ───────── 기록 (localStorage) ───────── */
+  /* ───────── 기록 (남기지 않음) ───────── */
   function saveRecord() {
-    var rx = computeRx();
-    if (!rx) return;
-    var rec = {
-      date: todayKey(), condition: state.condition, mbti: state.mbti || '', blood: state.blood || '',
-      birth: state.birth || '', tarot: state.tarot ? state.tarot.id : '', track: rx.track.id,
-      lack: rx.saju ? rx.saju.lack : '', ts: Date.now()
-    };
-    storeSet('hm_record_' + todayKey(), JSON.stringify(rec));
     renderHistory();
   }
 
   function renderHistory() {
     var sec = $('#historySec');
     if (!sec) return;
-    var keys = [];
-    try {
-      for (var i = 0; i < localStorage.length; i++) {
-        var k = localStorage.key(i);
-        if (k && k.indexOf('hm_record_') === 0) keys.push(k);
-      }
-    } catch (e) { /* noop */ }
-    var recs = keys.map(function (k) {
-      try { return JSON.parse(storeGet(k)); } catch (e) { return null; }
-    }).filter(Boolean).sort(function (a, b) { return a.date < b.date ? 1 : -1; }).slice(0, 7);
-    if (!recs.length) { sec.hidden = true; sec.innerHTML = ''; return; }
-    sec.hidden = false;
-    sec.innerHTML = '<h2 id="historyH">나의 처방 기록</h2><div class="history-list">' + recs.map(function (r) {
-      var st = stateById(r.condition);
-      var tc = tarotById(r.tarot);
-      var parts = [];
-      if (st) parts.push('<span class="h-state">' + esc(st.label) + '</span>');
-      if (r.mbti) parts.push(esc(r.mbti));
-      if (r.blood) parts.push(esc(r.blood) + '형');
-      if (tc) parts.push('🃏 ' + esc(tc.title));
-      return '<div class="history-item"><span class="h-date">' + esc(dotDate(r.date)) + '</span>' + parts.join(' · ') +
-        (r.date === todayKey() ? ' <span class="meta-chip">오늘</span>' : '') + '</div>';
-    }).join('') + '</div>';
+    sec.hidden = true;
+    sec.innerHTML = '';
   }
 
   /* ───────── 아카이브 ───────── */
@@ -1394,6 +1373,7 @@
   }
 
   function init() {
+    clearAllStored();
     setupAudio();
     renderHeroChips();
     renderStateGrid();
