@@ -58,6 +58,9 @@ korean-name-hangul-studio/
 │   ├── index.html · styles.css · app.js
 │   ├── data/latest.json  # 일별 수급 데이터 (scripts/fetch_sugup.py)
 │   └── scripts/fetch_sugup.py
+├── meeting-ttukttak/ # 회의뚝딱 — 회의록 1분 완성 (요약 3줄·결정·담당자별 할 일·안건별 정리)
+│   ├── index.html · styles.css · app.js
+│   └── fonts/        # Hahmlet · Noto Serif KR · Pretendard · Bodoni Moda · Barlow Condensed (OFL)
 ├── README.md
 └── LICENSE
 ```
@@ -85,6 +88,13 @@ korean-name-hangul-studio/
 - 코스피·코스닥 외국인·기관 순매수, 연속 순매수, 거래량 변화를 **공개 데이터 사실만**으로 정리한 무료 수급 대시보드 & A4 한 장 데일리 브리프.
 - 오늘의 수급 브리프 · 수급 레이더(시장/주체/정렬 필터 · 종목 상세 수급) · 기법별 데이터 필터 6종 · PNG/CSV/MD 내보내기 · 퀵쉐어 · 하단 원핸드 바.
 - 종목 추천·매수/매도 지시·목표가·투자자문 0건. 무료 · 광고·제휴·결제 없음. 데이터: Finance Daum 투자자별 매매동향(KRX 집계) · 네이버금융, `scripts/fetch_sugup.py`로 평일 장 마감 후 자동 갱신.
+
+### 회의뚝딱 (meeting-ttukttak)
+
+- Live: https://hyunseok1220.github.io/korean-name-hangul-studio/meeting-ttukttak/
+- 회의 녹취록·메모·스크립트(또는 `.txt/.md/.srt/.vtt`)를 붙여넣고 **한 번 누르면** 핵심 요약 3줄 · 결정사항 · 담당자별 액션아이템(체크리스트·마감일) · 안건별 정리로 나눠 주는 무료 회의록 웹앱.
+- 샘플 회의록 3종(스타트업 주간회의 · 팀 프로젝트 킥오프 · 고객사 미팅) · 체크 상태/초안/최근 회의록 localStorage 저장 · 요약 카드 PNG(1080×1350) · MD/TXT/CSV · Google Docs/Sheets/메일 붙여넣기 · 기기 공유 시트 · 하단 원핸드 바(≥44px).
+- 규칙 기반 온디바이스 처리(서버 전송 없음) · 무료 · 광고·결제 없음. 보그·매거진 에디토리얼 편집 디자인(아이보리 `#F4EFE5` · 에스프레소 `#1B1612` · 버건디 `#7A2A24`).
 
 ---
 
