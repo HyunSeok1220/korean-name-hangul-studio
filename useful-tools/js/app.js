@@ -2,6 +2,9 @@
 (function () {
   "use strict";
   const U = window.UT, h = U.h, $ = U.$;
+  // 피클 미니앱 빌드(index.html 에서 window.UT_MINI = true): 하위 packs/·tools/ HTML 이 없으므로
+  // 묶음·단독 링크를 허브 안 전환/시트로 바꾸고, 클립보드 API 대신 선택 가능 텍스트 폴백을 쓴다.
+  const MINI = !!window.UT_MINI;
   const CATS = [
     { id: "finance", name: "금융·생활", en: "MONEY & LIFE" },
     { id: "doc", name: "문서·변환", en: "TEXT & FILES" },
@@ -340,12 +343,19 @@
     if (!TP) return null;
     const row = h("div", { class: "pack-grid", id: "homePacks" });
     TP.list.forEach(function (p) {
-      row.appendChild(h("a", { class: "pack-card", href: "packs/" + p.slug + "/", "data-pack": p.slug, "aria-label": p.name + " 묶음 " + p.tools.length + "종 열기" },
+      const parts = [
         h("span", { class: "pc-no", text: "PACK " + pad2(p.no) }),
         h("span", { class: "pc-name", text: p.name }),
         h("span", { class: "pc-desc", text: p.tagline }),
-        h("span", { class: "pc-meta", text: p.tools.length + "종 · " + p.en })
-      ));
+        h("span", { class: "pc-meta", text: p.tools.length + "종 · " + p.en }),
+      ];
+      if (MINI) {
+        const b = h("button", { type: "button", class: "pack-card", "data-pack": p.slug, "aria-label": p.name + " 묶음 " + p.tools.length + "종 열기" }, parts);
+        b.addEventListener("click", function () { openPackSheet(p.slug); });
+        row.appendChild(b);
+      } else {
+        row.appendChild(h("a", { class: "pack-card", href: "packs/" + p.slug + "/", "data-pack": p.slug, "aria-label": p.name + " 묶음 " + p.tools.length + "종 열기" }, parts));
+      }
     });
     return h("section", { class: "home-sec pack-sec", "aria-label": "용도별 묶음" },
       sectionHead("용도별 묶음", "<b>5</b> · PACKS"),
@@ -537,6 +547,7 @@
   /* ───────────── 도구 화면 ───────────── */
   function openTool(id) {
     if (!byId(id)) return;
+    if (MINI) { view = { name: "tool", id: id }; render(); return; }
     const target = "#/tool/" + id;
     if (location.hash !== target) location.hash = target;
     else { view = { name: "tool", id: id }; render(); }
@@ -559,11 +570,20 @@
     return bar;
   }
 
+  // 도구 화면을 떠날 때(홈 복귀·다른 도구 열기) 타이머·키보드 리스너를 반드시 정리한다.
+  function teardownActive() {
+    if (active.inst && active.inst.destroy) { try { active.inst.destroy(); } catch (e) {} }
+    active = { def: null, inst: null, result: null };
+    document.body.classList.remove("menu-clay-theme");
+  }
+
   function renderTool(id) {
     const def = byId(id);
-    if (!def) { location.hash = "#/"; return; }
-    if (active.inst && active.inst.destroy) { try { active.inst.destroy(); } catch (e) {} }
-    active = { def: def, inst: null, result: null };
+    if (!def) { goHome(); return; }
+    teardownActive();
+    // 이 마운트 전용 상태 객체 — 다른 도구로 옮긴 뒤 늦게 도착한 콜백(디바운스 등)이 새 도구 결과를 덮어쓰지 않게 한다.
+    const run = { def: def, inst: null, result: null };
+    active = run;
     recordRecent(id);
     document.title = def.name + " · 유용한 도구 허브";
 
@@ -571,7 +591,7 @@
     app.innerHTML = "";
     const shell = h("div", { class: "tool-shell tool-view" });
     const back = h("button", { type: "button", class: "back-btn", id: "toolBack", html: U.icon("back", 20) + "<span>전체 도구</span>" });
-    back.addEventListener("click", function () { location.hash = "#/"; });
+    back.addEventListener("click", function () { goHome(); });
 
     const favOn = favs.indexOf(id) >= 0;
     const favBtn = h("button", { type: "button", class: "fav-toggle", id: "favToggle", "aria-pressed": favOn ? "true" : "false", html: U.icon("star", 18) + "<span>" + (favOn ? "즐겨찾기됨" : "즐겨찾기") + "</span>" });
@@ -589,8 +609,16 @@
     let headLinks = null;
     if (TP) {
       const slug = TP.slugOf(id), pk = TP.packOf(id);
-      const standaloneLink = h("a", { class: "link-btn", id: "standaloneLink", href: "tools/" + slug + "/", html: U.icon("arrow", 17) + "<span>단독 페이지</span>" });
-      const packLink = pk ? h("a", { class: "link-btn", id: "toolPackLink", href: "packs/" + pk.slug + "/", html: "<span>묶음 · " + pk.name + " " + pk.tools.length + "종</span>" }) : null;
+      const standaloneLink = MINI ? null : h("a", { class: "link-btn", id: "standaloneLink", href: "tools/" + slug + "/", html: U.icon("arrow", 17) + "<span>단독 페이지</span>" });
+      let packLink = null;
+      if (pk) {
+        if (MINI) {
+          packLink = h("button", { type: "button", class: "link-btn", id: "toolPackLink", html: "<span>묶음 · " + pk.name + " " + pk.tools.length + "종</span>" });
+          packLink.addEventListener("click", function () { openPackSheet(pk.slug); });
+        } else {
+          packLink = h("a", { class: "link-btn", id: "toolPackLink", href: "packs/" + pk.slug + "/", html: "<span>묶음 · " + pk.name + " " + pk.tools.length + "종</span>" });
+        }
+      }
       const copyUrlBtn = h("button", { type: "button", class: "link-btn", id: "copyToolUrl", html: U.icon("copy", 17) + "<span>단독 링크 복사</span>" });
       copyUrlBtn.addEventListener("click", async function () {
         const ok = await copyText(TP.urlTool(id));
@@ -611,6 +639,7 @@
 
     const api = {
       setResult: function (res) {
+        if (active !== run) return;
         active.result = res || null;
         renderResult();
       },
@@ -700,11 +729,11 @@
     if (U.safeCopy) {
       try { const ok = await U.safeCopy(text); if (ok) return true; } catch (e) {}
     }
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); return true; }
-    } catch (e) { /* 아래 폴백 */ }
+    // 웹에서는 위 U.safeCopy(clipboard-web.js)가 브라우저 클립보드 API로 복사한다.
+    // 피클 미니앱에는 clipboard-web.js 가 없어, 탭 처리 안에서 바로 execCommand('copy') 를 시도하고
+    // 실패하면 선택된 텍스트 시트(길게 눌러 복사)를 띄운다.
     if (legacyCopy(text)) return true;
-    openTextSheet("복사하기 — 직접 선택", text, "브라우저가 클립보드를 막고 있어요. 아래 글을 길게 눌러 전체 선택한 뒤 복사해 주세요.");
+    openTextSheet("복사하기 — 길게 눌러 복사", text, "복사가 막혀 아래 글을 전체 선택했어요. 선택된 글을 길게 눌러 '복사'를 골라 주세요.");
     return false;
   }
 
@@ -864,12 +893,12 @@
     try { blob = r.png ? await r.png() : await drawResultCard(r, def); } catch (e) { blob = null; }
     if (!blob) { toast("이미지를 만들지 못했어요."); return; }
     const filename = "usefultools-" + def.id + "-card.png";
-    if (window.UT_TOSS && typeof window.UT_TOSS.showImage === "function") {
+    if ((window.UT_TOSS && typeof window.UT_TOSS.showImage === "function") || MINI) {
       let url = await blobToDataURL(blob);
       if (!url) url = URL.createObjectURL(blob);
       openImageSheet(url, filename);
       toast("이미지를 길게 눌러 사진에 저장할 수 있어요.");
-      track("ut_result_png_card", { tool: def.id, via: "toss_image" });
+      track("ut_result_png_card", { tool: def.id, via: MINI ? "mini_image" : "toss_image" });
       return;
     }
     downloadBlob(blob, filename);
@@ -900,7 +929,7 @@
     if (window.UT_TOSS && typeof window.UT_TOSS.share === "function") {
       try { const handled = await window.UT_TOSS.share(title, text); if (handled) return; } catch (e) {}
     }
-    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+    if (!MINI && typeof navigator !== "undefined" && typeof navigator.share === "function") {
       try { await navigator.share({ title: title, text: text }); toast("공유했어요."); track("ut_share_sent", { via: "web" }); return; }
       catch (e) { if (e && e.name === "AbortError") return; }
     }
@@ -954,9 +983,12 @@
     const closeBtn = h("button", { type: "button", class: "btn ghost", id: "sheetCloseBtn", text: "닫기" });
     copyBtn.addEventListener("click", async function () {
       let ok = false;
-      try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); ok = true; } } catch (e) {}
+      if (U.safeCopy) {
+        try { ok = await U.safeCopy(text); } catch (e) {}
+      }
       if (!ok) ok = legacyCopy(text);
       ta.focus(); ta.select();
+      ta.classList.add("is-selected");
       toast(ok ? "복사했어요." : "전체 선택했어요 — 길게 눌러 복사해 주세요.");
     });
     selectBtn.addEventListener("click", function () {
@@ -972,7 +1004,7 @@
       h("div", { class: "sheet-actions", style: "grid-template-columns:1fr" }, closeBtn)
     );
     openSheet(node);
-    setTimeout(function () { try { ta.focus(); ta.select(); } catch (e) {} }, 30);
+    setTimeout(function () { try { ta.focus(); ta.select(); ta.classList.add("is-selected"); } catch (e) {} }, 30);
   }
   function openImageSheet(url, filename) {
     const img = h("img", { class: "share-poster", src: url, alt: "결과 카드 이미지 — 길게 눌러 저장" });
@@ -982,6 +1014,26 @@
       h("div", { class: "sheet-actions", style: "grid-template-columns:1fr" }, (function () { const b = h("button", { type: "button", class: "btn", text: "닫기" }); b.addEventListener("click", closeSheet); return b; })())
     );
     openSheet(node);
+  }
+
+  function openPackSheet(slug) {
+    const TP = window.ToolPacks;
+    const pk = TP ? TP.bySlug(slug) : null;
+    if (!pk) return;
+    const list = h("div", { class: "sheet-list", id: "packSheetList" });
+    pk.tools.forEach(function (tid) {
+      const d = byId(tid);
+      if (!d) return;
+      const b = h("button", { type: "button", class: "sheet-item", "data-id": tid },
+        h("span", { text: pad2(d.no) + " · " + d.name }),
+        h("span", { class: "si-meta", text: "열기" }));
+      b.addEventListener("click", function () { closeSheet(); openTool(tid); });
+      list.appendChild(b);
+    });
+    openSheet(h("div", null, sheetHeader("묶음 · " + pk.name + " " + pk.tools.length + "종"),
+      h("p", { class: "mini-note", text: pk.tagline + " — " + pk.lede, style: "margin:0 0 10px" }),
+      list
+    ));
   }
 
   function openCatSheet() {
@@ -1021,6 +1073,7 @@
 
   /* ───────────── 원핸드 바 동작 ───────────── */
   function goHome() {
+    if (MINI) { view = { name: "home" }; render(); return; }
     if (location.hash !== "#/" && location.hash !== "") { location.hash = "#/"; }
     else { view = { name: "home" }; render(); }
   }
@@ -1052,7 +1105,7 @@
   function render() {
     closeSheet();
     if (view.name === "tool") renderTool(view.id);
-    else renderHome();
+    else { teardownActive(); renderHome(); }
   }
   function onHash() {
     view = parseHash();

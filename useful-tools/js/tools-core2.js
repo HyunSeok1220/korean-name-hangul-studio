@@ -743,9 +743,6 @@
         if (U.safeCopy) {
           try { const ok = await U.safeCopy(text); if (ok) { api.toast(okMsg); return true; } } catch (e) {}
         }
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); api.toast(okMsg); return true; }
-        } catch (e) {}
         if (legacyCopy(text)) { api.toast(okMsg); return true; }
         selectFallback(fallbackEl, text);
         api.toast("브라우저가 클립보드를 막고 있어요 — 아래 칸의 문구를 길게 눌러 복사해 주세요.");

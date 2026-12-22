@@ -210,7 +210,15 @@
       return b;
     });
     const el = h("div", { class: "chips" + (opts.multi ? " multi" : "") }, btns);
-    return { el: el, get: function () { return opts.multi ? cur.slice() : cur; }, set: function (v) { cur = opts.multi ? v.slice() : v; } };
+    return { el: el, get: function () { return opts.multi ? cur.slice() : cur; }, set: function (v) {
+      cur = opts.multi ? v.slice() : v;
+      btns.forEach(function (b) {
+        const dv = b.getAttribute("data-v");
+        const on = opts.multi ? cur.indexOf(dv) >= 0 : dv === cur;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    } };
   }
 
   window.Tools = window.Tools || { list: [], register: function (def) { this.list.push(def); } };

@@ -400,13 +400,14 @@
   }
   function mountInto(host, def) {
     destroyActive();
-    active.def = def; active.inst = null; active.result = null;
+    const run = { def: def, inst: null, result: null };
+    active = run;
     host.innerHTML = "";
     // 이전 도구가 남긴 테마 클래스(오늘 뭐 먹지 클레이) 잔여 제거 — 새 도구가 필요하면 mount에서 다시 붙입니다.
     host.classList.remove("menu-clay");
     document.body.classList.remove("menu-clay-theme");
     const api = {
-      setResult: function (res) { active.result = res || null; renderResult(); },
+      setResult: function (res) { if (active !== run) return; active.result = res || null; renderResult(); },
       toast: toast
     };
     try {

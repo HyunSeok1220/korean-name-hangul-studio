@@ -64,7 +64,7 @@
       root.appendChild(scoreEl);
       root.appendChild(h("div", { class: "block" }, resetBtn));
 
-      let board = new Array(9).fill(null), turn = "X", over = false, winLine = null, winPlayer = null, busy = false;
+      let board = new Array(9).fill(null), turn = "X", over = false, winLine = null, winPlayer = null, busy = false, gen = 0;
       const cells = [];
       for (let i = 0; i < 9; i++) {
         (function (i) {
@@ -104,8 +104,10 @@
       function aiMove() {
         if (over) return;
         busy = true;
+        const myGen = gen;
         status.textContent = "AI가 생각 중…";
         setTimeout(function () {
+          if (myGen !== gen) return; // 그 사이 새 게임/모드 변경 → 이전 AI 응수 취소
           busy = false;
           if (over) return;
           const best = minimax(board.slice(), "O", 0);
@@ -165,6 +167,7 @@
         });
       }
       function newGame() {
+        gen++;
         board = new Array(9).fill(null); turn = "X"; over = false; winLine = null; winPlayer = null; busy = false;
         status.textContent = "X 차례 — 칸을 눌러 주세요.";
         paint(); updateScore();

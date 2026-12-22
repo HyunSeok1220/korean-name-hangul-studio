@@ -122,7 +122,7 @@
       const mIn = U.numInput(3000000, { min: 0, step: 100000, id: "pay-m" });
       const hIn = U.numInput(MIN_WAGE_2026, { min: 0, step: 10, id: "pay-h" });
       const wIn = U.numInput(40, { min: 0, max: 168, step: 1, id: "pay-w" });
-      const holiday = U.chips([{ v: "on", t: "주휴수당 포함" }], "on", function () { calc(); });
+      const holiday = U.chips([{ v: "on", t: "주휴수당 포함" }], ["on"], function () { calc(); }, { multi: true });
 
       const monthlyBox = h("div", { class: "mode-box" }, U.field("월 세전 급여", mIn, "원"));
       const hourlyBox = h("div", { class: "mode-box" }, h("div", { class: "form-grid" },
@@ -293,7 +293,7 @@
           if (!isFinite(a) || !isFinite(b) || a === 0) { api.setResult(null); return; }
           const diff = b - a, rate = (diff / Math.abs(a)) * 100;
           bigLabel = "증감률"; big = (rate > 0 ? "+" : "") + U.pct(rate, 1);
-          rows = [{ label: rate >= 0 ? "증가" : "감소", value: rate >= 0 ? "증가" : "감소" }, { label: "증감액", value: (diff > 0 ? "+" : "") + U.num(diff, 2) }, { label: "이전 값", value: U.num(a, 2) }, { label: "이후 값", value: U.num(b, 2) }];
+          rows = [{ label: "증감", value: rate === 0 ? "변화 없음" : rate > 0 ? "증가" : "감소" }, { label: "증감액", value: (diff > 0 ? "+" : "") + U.num(diff, 2) }, { label: "이전 값", value: U.num(a, 2) }, { label: "이후 값", value: U.num(b, 2) }];
           text = "[증감률 계산]\n" + U.num(a, 2) + " → " + U.num(b, 2) + "\n증감액 " + (diff > 0 ? "+" : "") + U.num(diff, 2) + "\n증감률 " + (rate > 0 ? "+" : "") + U.pct(rate, 2);
         } else {
           const cost = U.parseNum(a4.value), price = U.parseNum(b4.value);
