@@ -165,27 +165,137 @@
     $("#methodRoot").innerHTML = html;
   }
 
-  /* ───────── ① 브리프 ───────── */
+  /* ───────── 인포그래픽 자체 제작 SVG 일러스트 (외부 이미지 0) ───────── */
+  var HERO_ART = '<svg viewBox="0 0 260 220" aria-hidden="true" focusable="false">' +
+    '<defs>' +
+    '<radialGradient id="bGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#F2C94C" stop-opacity=".4"/><stop offset="100%" stop-color="#F2C94C" stop-opacity="0"/></radialGradient>' +
+    '<linearGradient id="bSweep" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F2C94C" stop-opacity=".92"/><stop offset="100%" stop-color="#F2C94C" stop-opacity=".05"/></linearGradient>' +
+    '</defs>' +
+    '<circle cx="152" cy="102" r="100" fill="url(#bGlow)"/>' +
+    '<circle cx="152" cy="102" r="82" fill="#0A4A50" fill-opacity=".5" stroke="#8ED6D9" stroke-opacity=".5" stroke-width="2.2"/>' +
+    '<circle cx="152" cy="102" r="59" fill="none" stroke="#8ED6D9" stroke-opacity=".45" stroke-width="1.6" stroke-dasharray="2 6"/>' +
+    '<circle cx="152" cy="102" r="37" fill="none" stroke="#8ED6D9" stroke-opacity=".45" stroke-width="1.6"/>' +
+    '<circle cx="152" cy="102" r="15" fill="none" stroke="#8ED6D9" stroke-opacity=".5" stroke-width="1.6"/>' +
+    '<path d="M152 20v164M70 102h164" stroke="#8ED6D9" stroke-opacity=".28" stroke-width="1.3"/>' +
+    '<path d="M152 102 L152 20 A82 82 0 0 1 224 62 Z" fill="url(#bSweep)"/>' +
+    '<path d="M152 102 L209 45" stroke="#F2C94C" stroke-width="4.4" stroke-linecap="round"/>' +
+    '<circle cx="200" cy="64" r="15" fill="#F2C94C" fill-opacity=".2"/><circle cx="200" cy="64" r="6.4" fill="#F2C94C"/>' +
+    '<circle cx="100" cy="124" r="10" fill="#ffffff" fill-opacity=".16"/><circle cx="100" cy="124" r="4" fill="#EAF9F8"/>' +
+    '<circle cx="178" cy="154" r="12" fill="#F2C94C" fill-opacity=".18"/><circle cx="178" cy="154" r="4.8" fill="#F2C94C"/>' +
+    '<circle cx="152" cy="102" r="8.4" fill="#F2C94C"/><circle cx="152" cy="102" r="3.6" fill="#0A4A50"/>' +
+    '<g transform="rotate(-6 46 176)">' +
+    '<rect x="4" y="146" width="88" height="64" rx="12" fill="#F5F6F3"/>' +
+    '<rect x="18" y="182" width="9" height="20" rx="2.5" fill="#AFD2D5"/><rect x="33" y="174" width="9" height="28" rx="2.5" fill="#18828C"/>' +
+    '<rect x="48" y="166" width="9" height="36" rx="2.5" fill="#0E5E65"/><rect x="63" y="158" width="9" height="44" rx="2.5" fill="#F2C94C"/>' +
+    '<path d="M22 174 L40 164 L53 168 L74 153" fill="none" stroke="#0E5E65" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<circle cx="74" cy="153" r="4.4" fill="#F2C94C" stroke="#0E5E65" stroke-width="2.2"/>' +
+    '</g>' +
+    '<g transform="translate(228 182)"><circle r="22" fill="#F2C94C"/><circle r="22" fill="none" stroke="#D4A428" stroke-width="2.6"/>' +
+    '<path d="M-8 7v-7M0 7v-15M8 7v-10" stroke="#0A4A50" stroke-width="4" stroke-linecap="round" fill="none"/></g>' +
+    '</svg>';
+
+  var ART_MARKET = '<svg class="mk-art" viewBox="0 0 72 34" aria-hidden="true">' +
+    '<rect x="2" y="20" width="9" height="12" rx="2.5" fill="#B9D6D8"/>' +
+    '<rect x="16" y="14" width="9" height="18" rx="2.5" fill="#7FBDC2"/>' +
+    '<rect x="30" y="17" width="9" height="15" rx="2.5" fill="#3B98A0"/>' +
+    '<rect x="44" y="10" width="9" height="22" rx="2.5" fill="#0E5E65"/>' +
+    '<rect x="58" y="4" width="9" height="28" rx="2.5" fill="#F2C94C"/>' +
+    '<path d="M5 16 L20 10 L34 13 L49 5 L64 2" fill="none" stroke="#0E5E65" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '</svg>';
+
+  var ART_SPARK = '<svg class="kp-art" viewBox="0 0 48 48" aria-hidden="true">' +
+    '<rect x="1" y="1" width="46" height="46" rx="14" fill="#E3F0EF"/>' +
+    '<path d="M10 32 L18 24 L24 28 L32 16 L38 20" fill="none" stroke="#0E5E65" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<circle cx="32" cy="16" r="4" fill="#F2C94C" stroke="#0E5E65" stroke-width="2"/>' +
+    '</svg>';
+
+  var ART_TROPHY = '<svg class="kp-art" viewBox="0 0 96 96" aria-hidden="true">' +
+    '<circle cx="48" cy="48" r="44" fill="#0A4A50"/>' +
+    '<circle cx="48" cy="48" r="38" fill="none" stroke="#7FD3D6" stroke-opacity=".4" stroke-width="2" stroke-dasharray="3 6"/>' +
+    '<path d="M32 27h-9a5 5 0 0 0-5 5c0 10 6 17 15 19M64 27h9a5 5 0 0 1 5 5c0 10-6 17-15 19" fill="none" stroke="#E5B83B" stroke-width="5" stroke-linecap="round"/>' +
+    '<path d="M31 21h34v14a17 17 0 0 1-34 0z" fill="#F2C94C"/>' +
+    '<rect x="31" y="21" width="34" height="5" rx="2.5" fill="#E5B83B"/>' +
+    '<rect x="44" y="51" width="8" height="10" fill="#E5B83B"/>' +
+    '<rect x="34" y="60" width="28" height="7" rx="3.5" fill="#F2C94C"/>' +
+    '<rect x="28" y="67" width="40" height="8" rx="4" fill="#E5B83B"/>' +
+    '<path d="M48 28l2.4 5.2 5.7.8-4.2 3.9 1.1 5.6-5-2.8-5 2.8 1.1-5.6-4.2-3.9 5.7-.8z" fill="#0A4A50"/>' +
+    '</svg>';
+
+  var IC_UNIVERSE = '<svg class="stat-ic" viewBox="0 0 24 24" aria-hidden="true">' +
+    '<rect x="3" y="3" width="7.5" height="7.5" rx="2" fill="#F2C94C"/>' +
+    '<rect x="13.5" y="3" width="7.5" height="7.5" rx="2" fill="#ffffff" fill-opacity=".45"/>' +
+    '<rect x="3" y="13.5" width="7.5" height="7.5" rx="2" fill="#ffffff" fill-opacity=".45"/>' +
+    '<rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" fill="#F2C94C"/>' +
+    '</svg>';
+  var IC_BOTH = '<svg class="stat-ic" viewBox="0 0 24 24" aria-hidden="true">' +
+    '<path d="M7 19V7M7 7L3.6 10.4M7 7l3.4 3.4" fill="none" stroke="#F2C94C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M17 19V5M17 5l-3.4 3.4M17 5l3.4 3.4" fill="none" stroke="#ffffff" stroke-opacity=".75" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '</svg>';
+  var IC_SURGE = '<svg class="stat-ic" viewBox="0 0 24 24" aria-hidden="true">' +
+    '<path d="M13.5 2L5 13.2h5L9 22l8.6-12.2h-5.2z" fill="#F2C94C"/>' +
+    '</svg>';
+
+  /* 핵심 포인트 문장을 카드용 굵은 헤드 + 보조 줄로 나눔 (문구는 그대로 유지) */
+  function kpBodyHTML(line, isHl) {
+    var text = String(line == null ? "" : line);
+    if (!isHl) {
+      var parts = text.split(" · ");
+      var html = '<p class="kp-text"><strong class="kp-head">' + esc(parts[0]) + '</strong>';
+      for (var i = 1; i < parts.length; i++) html += '<span class="kp-sub">' + esc(parts[i]) + '</span>';
+      html += '</p>';
+      return html;
+    }
+    var markets = text.split(" / ");
+    var out = '<p class="kp-text kp-hl">';
+    markets.forEach(function (part) {
+      var seg = part.split(" · ");
+      var m = seg[0].match(/^(.*?1위)\s*([^(]+?)(\(.*)?$/);
+      out += '<span class="hl-line">';
+      if (m) {
+        out += '<span class="hl-label">' + esc(m[1].trim()) + '</span><strong class="hl-name">' + esc(m[2].trim()) + '</strong>';
+        if (m[3]) out += ' <span class="hl-meta">' + esc(m[3].trim()) + '</span>';
+      } else {
+        out += '<strong class="hl-name">' + esc(seg[0]) + '</strong>';
+      }
+      for (var i = 1; i < seg.length; i++) {
+        var sm = seg[i].match(/^(.*?1위)\s*([^(]+?)(\(.*)?$/);
+        if (sm) out += '<span class="kp-sub">' + esc(sm[1].trim()) + ' <b>' + esc(sm[2].trim()) + '</b>' + (sm[3] ? ' ' + esc(sm[3].trim()) : '') + '</span>';
+        else out += '<span class="kp-sub">' + esc(seg[i]) + '</span>';
+      }
+      out += '</span>';
+    });
+    out += '</p>';
+    return out;
+  }
+
+  /* ───────── ① 브리프 (틸 인포그래픽 포스터) ───────── */
   function renderBrief() {
     var d = state.data, meta = d.meta, mk = d.market, stats = d.stats;
+    var kp = (d.brief.keyPoints || []).slice(0, 3);
     var html = "";
 
     html += '<div class="brief-paper">';
-    html += '<div class="brief-head">';
-    html += '<p class="brief-eyebrow">DAILY FLOW BRIEF · NO.001</p>';
-    html += '<h2 class="brief-title" id="briefTitle">' + esc(meta.baseDateLabel) + '<br>수급 브리프</h2>';
-    html += '<div class="rule-accent" aria-hidden="true"></div>';
-    html += '<p class="brief-lead">코스피·코스닥에서 외국인과 기관이 순매수한 종목을 공개 데이터 사실만으로 정리했습니다. 종목 추천이나 투자자문이 아닙니다.</p>';
-    html += '</div>';
+    html += '<p class="ribbon brief-ribbon">오늘의 수급 TOP 시그널</p>';
 
-    // 시장 요약
+    // 히어로: 날짜 + 큰 타이틀 + 자체 제작 레이더 일러스트
+    html += '<div class="brief-hero">';
+    html += '<div class="hero-copy">';
+    html += '<h2 class="brief-title" id="briefTitle"><span class="bt-date">' + esc(meta.baseDateLabel) + '</span><span class="bt-main">수급 <em>브리프</em></span></h2>';
+    html += '</div>';
+    html += '<div class="hero-art" aria-hidden="true">' + HERO_ART + '</div>';
+    html += '</div>';
+    html += '<p class="brief-lead">코스피·코스닥에서 외국인과 기관이 순매수한 종목을 공개 데이터 사실만으로 정리했습니다. 종목 추천이나 투자자문이 아닙니다.</p>';
+
+    // 번호 배지 1·2 — 시장 요약 카드
     html += '<div class="market-grid">';
+    var mkNo = 1;
     ["KOSPI", "KOSDAQ"].forEach(function (m) {
       var v = mk[m] || {};
       var chg = v.changePct;
       html += '<article class="market-card" aria-label="' + esc(marketName(m)) + ' 시장 요약">';
+      html += '<span class="card-no" aria-hidden="true">' + (mkNo++) + '</span>';
       html += '<div class="mk-head"><span class="mk-name">' + esc(v.name || marketName(m)) + '</span><span class="mk-tag">' + m + '</span></div>';
-      html += '<div class="mk-index"><span class="mk-close num">' + fmtNum(v.close, 2) + '</span><span class="chg num ' + (chg > 0 ? "up" : (chg < 0 ? "down" : "flat")) + '">' + fmtPct(chg) + '</span></div>';
+      html += '<div class="mk-index"><span class="mk-close num">' + fmtNum(v.close, 2) + '</span><span class="chg num ' + (chg > 0 ? "up" : (chg < 0 ? "down" : "flat")) + '">' + fmtPct(chg) + '</span>' + ART_MARKET + '</div>';
       html += '<dl class="mk-flows">';
       html += '<div><dt>기관 순매수</dt><dd class="num ' + signClass(v.institutionNet) + '">' + fmtEok(v.institutionNet) + '</dd></div>';
       html += '<div><dt>외국인 순매수</dt><dd class="num ' + signClass(v.foreignNet) + '">' + fmtEok(v.foreignNet) + '</dd></div>';
@@ -194,20 +304,26 @@
     });
     html += '</div>';
 
-    // 핵심 수급 포인트 3줄
+    // 번호 배지 3·4 카드 + 5번 골드 풀폭 하이라이트 카드 (핵심 결론 = 1위 시그널)
     html += '<section class="brief-block" aria-labelledby="kpTitle">';
     html += '<h3 class="block-title" id="kpTitle"><span class="no">01</span> 핵심 수급 포인트 3줄</h3>';
     html += '<ol class="keypoints">';
-    (d.brief.keyPoints || []).slice(0, 3).forEach(function (line, i) {
-      html += '<li><span class="kp-no" aria-hidden="true">' + (i + 1) + '</span><p>' + esc(line) + '</p></li>';
+    kp.forEach(function (line, i) {
+      var isHl = (i === kp.length - 1);
+      html += '<li class="kp-card' + (isHl ? ' kp-highlight' : '') + '">';
+      html += '<span class="card-no" aria-hidden="true">' + (i + 3) + '</span>';
+      html += kpBodyHTML(line, isHl);
+      html += '<div class="kp-art-wrap" aria-hidden="true">' + (isHl ? ART_TROPHY : ART_SPARK) + '</div>';
+      html += '</li>';
     });
     html += '</ol></section>';
 
     // 오늘의 숫자
+    html += '<div class="stat-head"><span class="stat-cap">오늘의 숫자</span><span class="stat-note">수집 상위권 기준</span></div>';
     html += '<div class="stat-strip" aria-label="오늘의 숫자">';
-    html += '<div class="stat-item"><span class="stat-num num">' + fmtNum(stats.universe) + '<em>종목</em></span><span class="stat-label">수집 종목 (ETF 제외)</span></div>';
-    html += '<div class="stat-item"><span class="stat-num num">' + fmtNum(stats.bothBuyCount) + '<em>종목</em></span><span class="stat-label">외국인·기관 동반 순매수</span></div>';
-    html += '<div class="stat-item"><span class="stat-num num">' + fmtNum(stats.volumeSurgeCount) + '<em>종목</em></span><span class="stat-label">거래량 급증 + 수급 유입</span></div>';
+    html += '<div class="stat-item">' + IC_UNIVERSE + '<span class="stat-num num">' + fmtNum(stats.universe) + '<em>종목</em></span><span class="stat-label">수집 종목 (ETF 제외)</span></div>';
+    html += '<div class="stat-item">' + IC_BOTH + '<span class="stat-num num">' + fmtNum(stats.bothBuyCount) + '<em>종목</em></span><span class="stat-label">외국인·기관 동반 순매수</span></div>';
+    html += '<div class="stat-item">' + IC_SURGE + '<span class="stat-num num">' + fmtNum(stats.volumeSurgeCount) + '<em>종목</em></span><span class="stat-label">거래량 급증 + 수급 유입</span></div>';
     html += '</div>';
 
     // 순매수 상위 5종목
@@ -218,7 +334,7 @@
       var on = state.briefTop === t.key;
       html += '<button type="button" class="mini-tab' + (on ? " is-on" : "") + '" role="tab" aria-selected="' + (on ? "true" : "false") + '" data-brieftop="' + t.key + '">' + esc(t.label) + '</button>';
     });
-    html += '</div><ol class="top5" id="briefTopList"></ol></section>';
+    html += '</div><div class="top5-card"><ol class="top5" id="briefTopList"></ol></div></section>';
 
     // 버튼
     html += '<div class="brief-actions">';
@@ -303,6 +419,33 @@
     return list;
   }
 
+  /* 카드 우하단 미니 스파크라인 — 최근 10거래일 누적 순매수 수량 흐름 (자체 SVG) */
+  function sparklineSVG(s, who) {
+    var days = (s.days || []).slice().reverse();
+    if (days.length < 2) return "";
+    var vals = [], sum = 0;
+    days.forEach(function (d) {
+      var v = who === "BOTH" ? ((d.foreignVol || 0) + (d.instVol || 0)) : (who === "FOREIGN" ? (d.foreignVol || 0) : (d.instVol || 0));
+      sum += v; vals.push(sum);
+    });
+    var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+    if (min === 0 && max === 0) return "";
+    var span = (max - min) || 1;
+    var W = 76, H = 28, padX = 4, padY = 4;
+    var pts = vals.map(function (v, i) {
+      var x = padX + (W - padX * 2) * i / (vals.length - 1);
+      var y = padY + (H - padY * 2) * (1 - (v - min) / span);
+      return x.toFixed(1) + "," + y.toFixed(1);
+    });
+    var last = pts[pts.length - 1].split(",");
+    var rising = vals[vals.length - 1] >= vals[0];
+    var stroke = rising ? "#12808A" : "#8A9A98";
+    var area = '<path d="M' + padX + ',' + (H - 2) + ' L' + pts.join(" L") + ' L' + (W - padX) + ',' + (H - 2) + ' Z" fill="' + stroke + '" fill-opacity=".10"/>';
+    return '<svg class="sc-spark" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">' + area +
+      '<polyline points="' + pts.join(" ") + '" fill="none" stroke="' + stroke + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<circle cx="' + last[0] + '" cy="' + last[1] + '" r="3.2" fill="#F2C94C" stroke="#0E5E65" stroke-width="1.6"/></svg>';
+  }
+
   function stockCardHTML(s, idx, who) {
     var net = who === "BOTH" ? combinedNet(s) : netOf(s, who);
     var mainValue = fmtEok(net.value, { approx: net.approx });
@@ -318,6 +461,7 @@
     html += '<div class="sc-main"><span class="sc-label">' + esc(labelFor(who)) + '</span><span class="sc-value num ' + signClass(net.value) + '">' + mainValue + '</span></div>';
     html += '</div>';
 
+    html += '<div class="sc-foot">';
     html += '<div class="sc-metrics">';
     if (streak >= 2) html += '<span class="m">연속 <b class="num">' + streak + '일</b></span>';
     else if (streak === 1) html += '<span class="m">오늘 순매수</span>';
@@ -325,6 +469,8 @@
     if (isNum(s.volumeRatio)) html += '<span class="m">거래량 <b class="num">' + s.volumeRatio.toFixed(1) + '배</b></span>';
     if (s.bothBuy && who !== "BOTH") html += '<span class="tag tag-both">양매수</span>';
     if (s.volumeSurge) html += '<span class="tag tag-surge">거래량 급증</span>';
+    html += '</div>';
+    html += sparklineSVG(s, who);
     html += '</div>';
     html += '</button>';
     return html;
@@ -500,11 +646,10 @@
     if (!fromHash) {
       try { history.replaceState(null, "", "#" + view); } catch (e) {}
     }
-    var rootEl = document.documentElement;
-    var prevBehavior = rootEl.style.scrollBehavior;
-    rootEl.style.scrollBehavior = "auto";
-    window.scrollTo(0, 0);
-    rootEl.style.scrollBehavior = prevBehavior;
+    // 뷰 전환 시 항상 즉시 맨 위로 (CSS smooth 스크롤에 영향받지 않도록)
+    try { window.scrollTo({ top: 0, left: 0, behavior: "instant" }); }
+    catch (e) { window.scrollTo(0, 0); }
+    if (window.scrollY > 0) { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; }
   }
 
   /* ───────── 토스트 ───────── */
@@ -711,145 +856,234 @@
     canvas.width = W; canvas.height = H;
     var ctx = canvas.getContext("2d");
     var meta = state.data.meta, mk = state.data.market;
+    var kp = (state.data.brief.keyPoints || []).slice(0, 3);
 
     try {
       if (document.fonts && document.fonts.load) {
         await Promise.all([
-          document.fonts.load('900 88px "Noto Serif KR"', "수급 브리프 " + meta.baseDateLabel),
-          document.fonts.load('700 40px "Noto Serif KR"', "코스피 5,290.34"),
-          document.fonts.load('700 28px "Pretendard"', "핵심 수급 포인트"),
-          document.fonts.load('500 26px "Pretendard"', "코스피·코스닥 외국인·기관 순매수 사실 정리"),
-          document.fonts.load('400 22px "Pretendard"', meta.disclaimer)
+          document.fonts.load('700 88px "Pretendard"', "수급 브리프 " + meta.baseDateLabel),
+          document.fonts.load('700 50px "Pretendard"', "5,290.34"),
+          document.fonts.load('700 30px "Pretendard"', "코스피 KOSPI"),
+          document.fonts.load('500 24px "Pretendard"', "코스피·코스닥 외국인·기관 순매수 사실 정리"),
+          document.fonts.load('400 18px "Pretendard"', meta.disclaimer)
         ]);
         if (document.fonts.ready) await document.fonts.ready;
       }
     } catch (e) {}
 
-    // 바탕
-    ctx.fillStyle = "#FAF7F0";
-    ctx.fillRect(0, 0, W, H);
-    ctx.strokeStyle = "#DCD3C1";
-    ctx.lineWidth = 2;
-    ctx.strokeRect(40, 40, W - 80, H - 80);
+    // 배경: 딥 틸 그라데이션 + 도트 패턴 + 링 장식
+    var bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, "#157983"); bg.addColorStop(0.48, "#0E5E65"); bg.addColorStop(1, "#094348");
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "rgba(255,255,255,.07)";
+    for (var gx = 12; gx < W; gx += 24) {
+      for (var gy = 12; gy < H; gy += 24) { ctx.beginPath(); ctx.arc(gx, gy, 1.4, 0, Math.PI * 2); ctx.fill(); }
+    }
+    ctx.strokeStyle = "rgba(255,255,255,.05)"; ctx.lineWidth = 70;
+    ctx.beginPath(); ctx.arc(W - 60, -40, 330, 0, Math.PI * 2); ctx.stroke();
+    ctx.lineWidth = 30; ctx.beginPath(); ctx.arc(40, H + 30, 220, 0, Math.PI * 2); ctx.stroke();
 
-    // 상단 헤어라인
-    ctx.fillStyle = "#1B3A31";
-    ctx.fillRect(84, 92, W - 168, 3);
-    ctx.fillStyle = "#B4552E";
-    ctx.font = '700 24px "Pretendard", sans-serif';
-    ctx.fillText("MARKET FLOW · DAILY BRIEF", 84, 148);
-    ctx.fillStyle = "#6A6255";
-    ctx.font = '500 24px "Pretendard", sans-serif';
-    ctx.textAlign = "right";
-    ctx.fillText("무료 · 광고 없음", W - 84, 148);
+    // 골드 리본
+    ctx.fillStyle = "#F2C94C";
+    ctx.beginPath(); ctx.moveTo(0, 44); ctx.lineTo(436, 44); ctx.lineTo(408, 68); ctx.lineTo(436, 92); ctx.lineTo(0, 92); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#063B41"; ctx.font = '700 25px "Pretendard", sans-serif'; ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
+    ctx.fillText("오늘의 수급 TOP 시그널", 40, 77);
+    ctx.fillStyle = "#BFE0DE"; ctx.font = '600 19px "Pretendard", sans-serif'; ctx.textAlign = "right";
+    ctx.fillText("DAILY FLOW BRIEF", W - 40, 77);
     ctx.textAlign = "left";
 
-    // 제목
-    ctx.fillStyle = "#1B3A31";
-    ctx.font = '900 86px "Noto Serif KR", serif';
-    ctx.fillText(meta.baseDateLabel, 84, 264);
-    ctx.font = '900 96px "Noto Serif KR", serif';
-    ctx.fillText("수급 브리프", 84, 372);
-    ctx.fillStyle = "#B4552E";
-    ctx.fillRect(84, 400, 96, 8);
-    ctx.fillStyle = "#6A6255";
-    ctx.font = '500 26px "Pretendard", sans-serif';
-    ctx.fillText("코스피·코스닥 외국인·기관 순매수 사실 정리 · 종목 추천 아님", 84, 456);
+    // 날짜 알약
+    ctx.font = '700 24px "Pretendard", sans-serif';
+    var dateW = ctx.measureText(meta.baseDateLabel).width + 38;
+    ctx.fillStyle = "#F2C94C"; roundRect(ctx, 64, 116, dateW, 44, 22); ctx.fill();
+    ctx.fillStyle = "#063B41"; ctx.fillText(meta.baseDateLabel, 64 + 19, 146);
 
-    // 시장 요약 2단
-    var cards = [
-      { name: "코스피", tag: "KOSPI", v: mk.KOSPI },
-      { name: "코스닥", tag: "KOSDAQ", v: mk.KOSDAQ }
-    ];
-    var cardY = 492, cardH = 236, cardW = 444, gap = 24;
-    cards.forEach(function (c, idx) {
-      var x = 84 + idx * (cardW + gap);
-      ctx.fillStyle = "#F3EDE1";
-      roundRect(ctx, x, cardY, cardW, cardH, 16);
-      ctx.fill();
-      ctx.fillStyle = "#1B3A31";
-      ctx.fillRect(x, cardY, cardW, 4);
-      ctx.font = '700 30px "Noto Serif KR", serif';
-      ctx.fillText(c.name, x + 26, cardY + 48);
-      ctx.fillStyle = "#6A6255";
-      ctx.font = '600 18px "Pretendard", sans-serif';
-      ctx.textAlign = "right";
-      ctx.fillText(c.tag, x + cardW - 26, cardY + 44);
-      ctx.textAlign = "left";
-      ctx.fillStyle = "#1B3A31";
-      ctx.font = '700 56px "Noto Serif KR", serif';
-      ctx.fillText(fmtNum(c.v.close, 2), x + 26, cardY + 118);
-      ctx.font = '700 26px "Pretendard", sans-serif';
-      ctx.fillStyle = (c.v.changePct > 0) ? "#B4552E" : ((c.v.changePct < 0) ? "#5A6660" : "#6A6255");
-      ctx.textAlign = "right";
-      ctx.fillText(fmtPct(c.v.changePct), x + cardW - 26, cardY + 116);
-      ctx.textAlign = "left";
-      ctx.fillStyle = "#DCD3C1";
-      ctx.fillRect(x + 26, cardY + 138, cardW - 52, 1.5);
-      ctx.font = '500 22px "Pretendard", sans-serif';
-      ctx.fillStyle = "#6A6255";
-      ctx.fillText("기관 순매수", x + 26, cardY + 176);
-      ctx.fillText("외국인 순매수", x + 26, cardY + 214);
-      ctx.textAlign = "right";
-      ctx.font = '700 25px "Pretendard", sans-serif';
-      ctx.fillStyle = (c.v.institutionNet > 0) ? "#B4552E" : "#5A6660";
-      ctx.fillText(fmtEok(c.v.institutionNet), x + cardW - 26, cardY + 176);
-      ctx.fillStyle = (c.v.foreignNet > 0) ? "#B4552E" : "#5A6660";
-      ctx.fillText(fmtEok(c.v.foreignNet), x + cardW - 26, cardY + 214);
-      ctx.textAlign = "left";
-    });
+    // 큰 타이틀: 수급(흰색) + 브리프(골드)
+    ctx.font = '700 86px "Pretendard", sans-serif';
+    ctx.fillStyle = "#FFFFFF"; ctx.fillText("수급", 64, 254);
+    var w1 = ctx.measureText("수급").width;
+    ctx.fillStyle = "#F2C94C"; ctx.fillText("브리프", 64 + w1 + 18, 254);
+    ctx.fillStyle = "#C9E3E1"; ctx.font = '500 24px "Pretendard", sans-serif';
+    ctx.fillText("코스피·코스닥 외국인·기관 순매수 사실 정리 · 종목 추천 아님", 64, 302);
 
-    // 핵심 수급 포인트
-    var blockTop = 788;
-    ctx.fillStyle = "#1B3A31";
-    ctx.font = '700 32px "Noto Serif KR", serif';
-    ctx.fillText("핵심 수급 포인트 3줄", 84, blockTop);
-    ctx.fillStyle = "#DCD3C1";
-    ctx.fillRect(84, blockTop + 16, W - 168, 2);
+    // 레이더 일러스트 (우상단, 자체 벡터)
+    (function drawRadar() {
+      var cx = 894, cy = 204, R = 108;
+      var glow = ctx.createRadialGradient(cx, cy, 10, cx, cy, R * 1.35);
+      glow.addColorStop(0, "rgba(242,201,76,.4)"); glow.addColorStop(1, "rgba(242,201,76,0)");
+      ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(cx, cy, R * 1.35, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(10,74,80,.55)"; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "rgba(142,214,217,.5)"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([4, 10]); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, R * 0.72, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([]); ctx.beginPath(); ctx.arc(cx, cy, R * 0.45, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, R * 0.19, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = "rgba(142,214,217,.28)"; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(cx, cy - R); ctx.lineTo(cx, cy + R); ctx.moveTo(cx - R, cy); ctx.lineTo(cx + R, cy); ctx.stroke();
+      var sweep = ctx.createLinearGradient(cx, cy, cx + R * 0.8, cy - R * 0.6);
+      sweep.addColorStop(0, "rgba(242,201,76,.92)"); sweep.addColorStop(1, "rgba(242,201,76,.05)");
+      ctx.fillStyle = sweep; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + 0.74); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = "#F2C94C"; ctx.lineWidth = 5.5; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + R * 0.62, cy - R * 0.79); ctx.stroke();
+      function blip(bx, by, r, halo) {
+        ctx.fillStyle = "rgba(242,201,76,.2)"; ctx.beginPath(); ctx.arc(bx, by, halo, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#F2C94C"; ctx.beginPath(); ctx.arc(bx, by, r, 0, Math.PI * 2); ctx.fill();
+      }
+      blip(cx + R * 0.62, cy - R * 0.5, 9, 19);
+      blip(cx - R * 0.45, cy + R * 0.25, 5.5, 12);
+      blip(cx + R * 0.35, cy + R * 0.55, 6.5, 14);
+      ctx.fillStyle = "#F2C94C"; ctx.beginPath(); ctx.arc(cx, cy, 11, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#0A4A50"; ctx.beginPath(); ctx.arc(cx, cy, 4.6, 0, Math.PI * 2); ctx.fill();
+    })();
 
-    var points = (state.data.brief.keyPoints || []).slice(0, 3);
-    var maxBottom = 1136;
-    var sizes = [30, 28, 26, 24, 22];
-    var chosen = null;
-    for (var si = 0; si < sizes.length; si++) {
-      var fs = sizes[si], lh = Math.round(fs * 1.45);
-      ctx.font = '500 ' + fs + 'px "Pretendard", sans-serif';
-      var total = 0;
-      points.forEach(function (p) { total += wrapLines(ctx, p, W - 168 - 64).length * lh + 10; });
-      if (blockTop + 44 + total <= maxBottom) { chosen = { fs: fs, lh: lh }; break; }
+    function drawBadge(x, y, num, onGold) {
+      roundRect(ctx, x, y, 46, 46, 10);
+      ctx.fillStyle = onGold ? "#063B41" : "#0E5E65"; ctx.fill();
+      ctx.fillStyle = onGold ? "#F2C94C" : "#FFFFFF";
+      ctx.font = '700 23px "Pretendard", sans-serif'; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(String(num), x + 23, y + 24);
+      ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
     }
-    if (!chosen) chosen = { fs: 22, lh: 32 };
 
-    var y = blockTop + 44;
-    ctx.font = '500 ' + chosen.fs + 'px "Pretendard", sans-serif';
-    points.forEach(function (p, idx) {
-      ctx.fillStyle = "#B4552E";
-      ctx.font = '700 26px "Noto Serif KR", serif';
-      ctx.fillText(String(idx + 1).padStart(2, "0"), 84, y + chosen.fs - 2);
-      ctx.fillStyle = "#2A2925";
-      ctx.font = '500 ' + chosen.fs + 'px "Pretendard", sans-serif';
-      var lines = wrapLines(ctx, p, W - 168 - 64);
-      lines.forEach(function (ln, li) {
-        ctx.fillText(ln, 84 + 58, y + chosen.fs - 2 + li * chosen.lh);
+    // 1·2번 시장 요약 카드
+    var cardY = 344, cardH = 240, cardW = 464, gap = 24;
+    [
+      { name: "코스피", tag: "KOSPI", v: mk.KOSPI || {}, no: 1 },
+      { name: "코스닥", tag: "KOSDAQ", v: mk.KOSDAQ || {}, no: 2 }
+    ].forEach(function (c, idx) {
+      var x = 64 + idx * (cardW + gap), y = cardY, v = c.v;
+      ctx.fillStyle = "#F5F6F3"; roundRect(ctx, x, y, cardW, cardH, 22); ctx.fill();
+      drawBadge(x + cardW - 60, y + 14, c.no, false);
+      ctx.fillStyle = "#12312F"; ctx.font = '700 30px "Pretendard", sans-serif';
+      ctx.fillText(c.name, x + 24, y + 48);
+      var nameW = ctx.measureText(c.name).width;
+      ctx.fillStyle = "#136F78"; ctx.font = '700 15px "Pretendard", sans-serif';
+      ctx.fillText(c.tag, x + 24 + nameW + 10, y + 44);
+      ctx.fillStyle = "#12312F"; ctx.font = '700 50px "Pretendard", sans-serif';
+      ctx.fillText(fmtNum(v.close, 2), x + 24, y + 110);
+      var closeW = ctx.measureText(fmtNum(v.close, 2)).width;
+      var chgText = fmtPct(v.changePct);
+      ctx.font = '700 21px "Pretendard", sans-serif';
+      var chgW = ctx.measureText(chgText).width + 26;
+      var px = x + 24 + closeW + 14, py = y + 76;
+      var up = v.changePct > 0, down = v.changePct < 0;
+      ctx.fillStyle = up ? "#FCE7DA" : (down ? "#DFEEEE" : "#E8ECE8");
+      roundRect(ctx, px, py, chgW, 36, 18); ctx.fill();
+      ctx.fillStyle = up ? "#A8421C" : (down ? "#23606A" : "#6B7A78");
+      ctx.fillText(chgText, px + 13, py + 26);
+      ctx.strokeStyle = "#C7D2CE"; ctx.lineWidth = 1.5; ctx.setLineDash([5, 6]);
+      ctx.beginPath(); ctx.moveTo(x + 24, y + 132); ctx.lineTo(x + cardW - 24, y + 132); ctx.stroke(); ctx.setLineDash([]);
+      var rows = [["기관 순매수", v.institutionNet], ["외국인 순매수", v.foreignNet], ["개인 순매수", v.personalNet]];
+      rows.forEach(function (r, ri) {
+        var ry = y + 166 + ri * 30;
+        ctx.fillStyle = "#5F6F6C"; ctx.font = '500 20px "Pretendard", sans-serif'; ctx.textAlign = "left";
+        ctx.fillText(r[0], x + 24, ry);
+        ctx.fillStyle = r[1] > 0 ? "#BC4A24" : (r[1] < 0 ? "#2C6870" : "#6B7A78");
+        ctx.font = '700 22px "Pretendard", sans-serif'; ctx.textAlign = "right";
+        ctx.fillText(fmtEok(r[1]), x + cardW - 24, ry);
       });
-      y += lines.length * chosen.lh + 10;
+      ctx.textAlign = "left";
     });
 
-    // 하단 고지
-    var footY = 1168;
-    ctx.fillStyle = "#1B3A31";
-    ctx.fillRect(84, footY, W - 168, 2);
-    ctx.fillStyle = "#6A6255";
-    ctx.font = '500 21px "Pretendard", sans-serif';
-    ctx.fillText("출처: Finance Daum 투자자별 매매동향(KRX 집계) · 네이버금융 · " + meta.baseDateLabel + " 정규장 마감 기준", 84, footY + 32);
-    ctx.font = '400 19px "Pretendard", sans-serif';
+    // 3·4번 핵심 포인트 카드
+    var kpY = 604, kpH = 190;
+    function drawKpCard(x, y, no, text) {
+      ctx.fillStyle = "#F5F6F3"; roundRect(ctx, x, y, cardW, kpH, 22); ctx.fill();
+      drawBadge(x + cardW - 60, y + 14, no, false);
+      var parts = String(text || "").split(" · ");
+      var availW = cardW - 48 - 64;
+      var headW = cardW - 48 - 54;
+      var sizes = [[25, 19], [23, 18], [21, 17], [19, 16]];
+      var chosen = sizes[sizes.length - 1];
+      for (var si = 0; si < sizes.length; si++) {
+        var hs = sizes[si][0], ss = sizes[si][1];
+        ctx.font = '700 ' + hs + 'px "Pretendard", sans-serif';
+        var hLines = wrapLines(ctx, parts[0] || "", headW);
+        ctx.font = '500 ' + ss + 'px "Pretendard", sans-serif';
+        var sLines = [];
+        for (var i = 1; i < parts.length; i++) sLines = sLines.concat(wrapLines(ctx, parts[i], availW));
+        var tot = 22 + hLines.length * Math.round(hs * 1.36) + 12 + sLines.length * Math.round(ss * 1.5);
+        if (tot <= kpH - 26) { chosen = sizes[si]; break; }
+      }
+      var hs2 = chosen[0], ss2 = chosen[1];
+      var hlh = Math.round(hs2 * 1.36), slh = Math.round(ss2 * 1.5);
+      var ty = y + 46;
+      ctx.fillStyle = "#12312F"; ctx.font = '700 ' + hs2 + 'px "Pretendard", sans-serif'; ctx.textAlign = "left";
+      wrapLines(ctx, parts[0] || "", headW).forEach(function (ln) { ctx.fillText(ln, x + 24, ty); ty += hlh; });
+      ty += 8;
+      ctx.fillStyle = "#5F6F6C"; ctx.font = '500 ' + ss2 + 'px "Pretendard", sans-serif';
+      for (var i = 1; i < parts.length; i++) {
+        wrapLines(ctx, parts[i], availW).forEach(function (ln) { ctx.fillText(ln, x + 24, ty); ty += slh; });
+      }
+      // 우하단 미니 스파크 아이콘 (카드 3·4)
+      var ix = x + cardW - 78, iy = y + kpH - 68;
+      roundRect(ctx, ix, iy, 54, 54, 16); ctx.fillStyle = "#E3F0EF"; ctx.fill();
+      ctx.strokeStyle = "#0E5E65"; ctx.lineWidth = 3.4; ctx.lineCap = "round"; ctx.lineJoin = "round";
+      ctx.beginPath(); ctx.moveTo(ix + 12, iy + 36); ctx.lineTo(ix + 21, iy + 26); ctx.lineTo(ix + 28, iy + 31); ctx.lineTo(ix + 37, iy + 18); ctx.lineTo(ix + 43, iy + 22); ctx.stroke();
+      ctx.fillStyle = "#F2C94C"; ctx.beginPath(); ctx.arc(ix + 37, iy + 18, 4.6, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#0E5E65"; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(ix + 37, iy + 18, 4.6, 0, Math.PI * 2); ctx.stroke();
+    }
+    drawKpCard(64, kpY, 3, kp[0]);
+    drawKpCard(64 + cardW + gap, kpY, 4, kp[1]);
+
+    // 5번 골드 풀폭 하이라이트 카드 (1위 시그널)
+    var gX = 64, gY = kpY + kpH + 16, gW = 952, gH = 258;
+    ctx.save();
+    roundRect(ctx, gX, gY, gW, gH, 22); ctx.clip();
+    var gg = ctx.createLinearGradient(gX, gY, gX + gW, gY + gH);
+    gg.addColorStop(0, "#F7D76B"); gg.addColorStop(0.5, "#F2C94C"); gg.addColorStop(1, "#E7B734");
+    ctx.fillStyle = gg; ctx.fillRect(gX, gY, gW, gH);
+    drawBadge(gX + gW - 60, gY + 14, 5, true);
+    var tx = gX + gW - 88, ty2 = gY + gH / 2 + 6;
+    ctx.fillStyle = "#0A4A50"; ctx.beginPath(); ctx.arc(tx, ty2, 52, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "rgba(127,211,214,.4)"; ctx.lineWidth = 2; ctx.setLineDash([4, 8]);
+    ctx.beginPath(); ctx.arc(tx, ty2, 42, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = "#F2C94C"; ctx.font = '700 34px "Pretendard", sans-serif'; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("1위", tx, ty2 + 1);
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+
+    var groups = String(kp[2] || "").split(" / ").map(function (part) {
+      var seg = part.split(" · ");
+      var m = seg[0].match(/^(.*?1위)\s*([^(]+?)(\(.*)?$/);
+      return {
+        label: m ? m[1].trim() : "",
+        name: m ? m[2].trim() : seg[0],
+        meta: (m && m[3]) ? m[3].trim() : "",
+        sub: seg.slice(1).join(" · ")
+      };
+    });
+    var maxW = gW - 52 - 140;
+    var gy2 = gY + 44;
+    groups.forEach(function (g) {
+      if (g.label) { ctx.fillStyle = "#5A4709"; ctx.font = '700 19px "Pretendard", sans-serif'; ctx.fillText(g.label, gX + 26, gy2); }
+      gy2 += 38;
+      ctx.fillStyle = "#063B41"; ctx.font = '700 36px "Pretendard", sans-serif';
+      ctx.fillText(g.name, gX + 26, gy2);
+      var nw = ctx.measureText(g.name).width;
+      if (g.meta) {
+        ctx.fillStyle = "#4A3B08"; ctx.font = '600 20px "Pretendard", sans-serif';
+        ctx.fillText(g.meta, gX + 26 + nw + 10, gy2);
+      }
+      gy2 += 28;
+      if (g.sub) {
+        ctx.fillStyle = "#4A3B08"; ctx.font = '600 18px "Pretendard", sans-serif';
+        wrapLines(ctx, g.sub, maxW).slice(0, 2).forEach(function (ln) { ctx.fillText(ln, gX + 26, gy2); gy2 += 24; });
+      }
+      gy2 += 10;
+    });
+    ctx.restore();
+
+    // 푸터: 출처 · 고지 · URL
+    ctx.strokeStyle = "rgba(255,255,255,.28)"; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(64, 1106); ctx.lineTo(W - 64, 1106); ctx.stroke();
+    ctx.fillStyle = "#BFE0DE"; ctx.font = '500 20px "Pretendard", sans-serif'; ctx.textAlign = "left";
+    ctx.fillText("출처: Finance Daum 투자자별 매매동향(KRX 집계) · 네이버금융 · " + meta.baseDateLabel + " 정규장 마감 기준", 64, 1140);
+    ctx.fillStyle = "#9FC6C4"; ctx.font = '400 18px "Pretendard", sans-serif';
     var disc = "본 서비스는 공개 시장 수급 데이터의 사실 정리 도구이며, 특정 종목의 매수·매도 추천이나 투자자문이 아닙니다. 모든 투자에는 원금 손실 위험이 있습니다.";
-    var discLines = wrapLines(ctx, disc, W - 168);
-    discLines.slice(0, 2).forEach(function (ln, i) { ctx.fillText(ln, 84, footY + 62 + i * 25); });
-    ctx.fillStyle = "#B4552E";
-    ctx.font = '600 20px "Pretendard", sans-serif';
-    ctx.textAlign = "right";
-    ctx.fillText("hyunseok1220.github.io/korean-name-hangul-studio/sugup-radar/", W - 84, footY + 114);
+    wrapLines(ctx, disc, W - 128).slice(0, 2).forEach(function (ln, i) { ctx.fillText(ln, 64, 1172 + i * 27); });
+    ctx.fillStyle = "#BFE0DE"; ctx.font = '600 18px "Pretendard", sans-serif'; ctx.textAlign = "left";
+    ctx.fillText("무료 · 회원가입 없음 · 광고 없음", 64, 1256);
+    ctx.fillStyle = "#F2C94C"; ctx.font = '700 19px "Pretendard", sans-serif'; ctx.textAlign = "right";
+    ctx.fillText("hyunseok1220.github.io/korean-name-hangul-studio/sugup-radar/", W - 64, 1256);
     ctx.textAlign = "left";
 
     return canvas;

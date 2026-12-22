@@ -71,12 +71,14 @@ sugup-radar/
 
 ## 디자인
 
-`plans/design-benchmark-guide.md`의 **에디토리얼 페이퍼** 토큰을 따릅니다.
+2026-12-22 Pinterest 인포그래픽 포스터(`kr.pinterest.com/pin/170292429645415487/`)를 벤치마킹해 **틸 × 골드 인포그래픽 포스터**로 리디자인했습니다.
 
-- 종이 `#FAF7F0` · 패널 `#F3EDE1` · 카드 `#FFFDF8` · 잉크 딥포레스트 `#1B3A31` · 포인트 테라코타 `#B4552E` 한 색
-- Noto Serif KR(제목·큰 숫자) + Pretendard(본문), tabular 숫자
-- 벤치마크 레퍼런스: Ledger financial broadsheet(크림 신문지·괘선·단일 적색 포인트), FT salmon newsprint briefing(멀티컬럼·스파크라인), Warm Editorial(세리프 헤드라인·괘선 구조), Tallyfold editorial dashboard(웜 페이퍼·tabular figures)
-- 여백 30% 이상, 그라데이션·원색 남용·세로 격자 표 배제
+- 딥 틸 헤더·포스터 `#0E5E65` / `#136F78` / `#0A4D54` · 오프화이트 카드 `#F5F6F3` · 머스타드 골드 `#F2C94C` / `#E5B83B`
+- 상단 골드 리본 배지(`오늘의 수급 TOP 시그널`) + 큰 타이틀 + 자체 제작 레이더 일러스트(SVG)
+- 번호 배지(`1`~`5`) 2열 카드 그리드: 1·2 시장 요약 → 3·4 핵심 수급 포인트 → **5번 골드 풀폭 하이라이트 카드(1위 시그널)**
+- 오늘의 숫자 타일 · 상위 5종목 리더보드 · 레이더 종목 카드의 최근 10거래일 스파크라인(SVG)
+- 요약 카드 PNG(1080×1350)도 같은 틸 × 골드 포스터 양식으로 생성
+- 모든 일러스트·아이콘·패턴은 자체 제작 SVG/CSS (외부 이미지 0 · 저작권 100% 안전), Pretendard Bold 중심 + tabular 숫자
 
 ---
 

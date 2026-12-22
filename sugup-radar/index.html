@@ -4,28 +4,82 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#FAF7F0">
+<meta name="theme-color" content="#0E5E65">
 <title>수급레이더 — 매일 아침 돈의 흐름 지도 한 장</title>
 <meta name="description" content="코스피·코스닥 외국인·기관 순매수, 연속 순매수, 거래량 변화를 공개 데이터 사실만으로 정리한 무료 수급 대시보드. 종목 추천·투자자문이 아닙니다.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF7F0'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%231B3A31' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='9' fill='none' stroke='%231B3A31' stroke-width='2.5'/%3E%3Cpath d='M32 32 L47 19' stroke='%23B4552E' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='3.2' fill='%23B4552E'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E5E65'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23F2C94C' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='9' fill='none' stroke='%23F2C94C' stroke-width='2.5'/%3E%3Cpath d='M32 32 L47 19' stroke='%23F2C94C' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='3.4' fill='%23F2C94C'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div id="app">
 
-  <header class="masthead shell">
-    <div class="mast-rule" aria-hidden="true"></div>
-    <div class="mast-top">
-      <span class="eyebrow">MARKET FLOW · DAILY BRIEF</span>
-      <div class="mast-right">
-        <span class="pill" id="baseDatePill">기준일 확인 중</span>
-        <span class="pill pill-quiet">무료 · 광고 없음</span>
+  <header class="masthead">
+    <svg class="mast-deco" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+      <circle cx="200" cy="200" r="70" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="2"/>
+      <circle cx="200" cy="200" r="118" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="2"/>
+      <circle cx="200" cy="200" r="168" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="2"/>
+      <circle cx="200" cy="200" r="190" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="14"/>
+    </svg>
+    <div class="shell mast-inner">
+      <div class="mast-top">
+        <span class="ribbon mast-ribbon">MARKET FLOW · DAILY BRIEF</span>
+        <div class="mast-right">
+          <span class="pill pill-date" id="baseDatePill">기준일 확인 중</span>
+          <span class="pill pill-quiet">무료 · 광고 없음</span>
+        </div>
+      </div>
+      <div class="mast-grid">
+        <div class="mast-copy">
+          <h1 class="mast-title">수급<span>레이더</span></h1>
+          <p class="mast-sub">매일 아침, 돈의 흐름 지도 한 장.<br>공개된 외국인·기관 수급 데이터를 사실 그대로 정리합니다.</p>
+          <p class="mast-meta"><span id="updatedAt">데이터 불러오는 중…</span><span class="dot" aria-hidden="true">·</span><span>출처 Finance Daum(투자자별 매매동향, KRX 집계) · 네이버금융</span></p>
+        </div>
+        <div class="mast-art" aria-hidden="true">
+          <svg viewBox="0 0 320 260" focusable="false">
+            <defs>
+              <radialGradient id="mgGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#F2C94C" stop-opacity=".38"/>
+                <stop offset="100%" stop-color="#F2C94C" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="mgSweep" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#F2C94C" stop-opacity=".95"/>
+                <stop offset="100%" stop-color="#F2C94C" stop-opacity=".06"/>
+              </linearGradient>
+            </defs>
+            <circle cx="188" cy="126" r="128" fill="url(#mgGlow)"/>
+            <circle cx="188" cy="126" r="102" fill="#0A4A50" fill-opacity=".5" stroke="#8ED6D9" stroke-opacity=".5" stroke-width="2.4"/>
+            <circle cx="188" cy="126" r="74" fill="none" stroke="#8ED6D9" stroke-opacity=".45" stroke-width="1.8" stroke-dasharray="2 7"/>
+            <circle cx="188" cy="126" r="46" fill="none" stroke="#8ED6D9" stroke-opacity=".45" stroke-width="1.8"/>
+            <circle cx="188" cy="126" r="19" fill="none" stroke="#8ED6D9" stroke-opacity=".5" stroke-width="1.8"/>
+            <path d="M188 24v204M86 126h204" stroke="#8ED6D9" stroke-opacity=".28" stroke-width="1.5"/>
+            <path d="M188 126 L188 24 A102 102 0 0 1 276 72 Z" fill="url(#mgSweep)"/>
+            <path d="M188 126 L258 56" stroke="#F2C94C" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="250" cy="78" r="18" fill="#F2C94C" fill-opacity=".2"/>
+            <circle cx="250" cy="78" r="8" fill="#F2C94C"/>
+            <circle cx="126" cy="150" r="12" fill="#ffffff" fill-opacity=".16"/>
+            <circle cx="126" cy="150" r="5" fill="#EAF9F8"/>
+            <circle cx="220" cy="188" r="14" fill="#F2C94C" fill-opacity=".18"/>
+            <circle cx="220" cy="188" r="5.5" fill="#F2C94C"/>
+            <circle cx="188" cy="126" r="10" fill="#F2C94C"/>
+            <circle cx="188" cy="126" r="4.2" fill="#0A4A50"/>
+            <g transform="rotate(-6 56 197)">
+              <rect x="6" y="160" width="100" height="74" rx="14" fill="#F5F6F3"/>
+              <rect x="22" y="200" width="10" height="22" rx="3" fill="#AFD2D5"/>
+              <rect x="39" y="190" width="10" height="32" rx="3" fill="#18828C"/>
+              <rect x="56" y="180" width="10" height="42" rx="3" fill="#0E5E65"/>
+              <rect x="73" y="170" width="10" height="52" rx="3" fill="#F2C94C"/>
+              <path d="M26 188 L47 176 L63 181 L86 164" fill="none" stroke="#0E5E65" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="86" cy="164" r="5" fill="#F2C94C" stroke="#0E5E65" stroke-width="2.4"/>
+            </g>
+            <g transform="translate(42 68)">
+              <circle r="26" fill="#F2C94C"/>
+              <circle r="26" fill="none" stroke="#D4A428" stroke-width="3"/>
+              <path d="M-10 9v-9M0 9v-18M10 9v-13" stroke="#0A4A50" stroke-width="4.4" stroke-linecap="round" fill="none"/>
+            </g>
+          </svg>
+        </div>
       </div>
     </div>
-    <h1 class="mast-title">수급레이더</h1>
-    <div class="mast-rule-short" aria-hidden="true"></div>
-    <p class="mast-sub">매일 아침, 돈의 흐름 지도 한 장.<br>공개된 외국인·기관 수급 데이터를 사실 그대로 정리합니다.</p>
-    <p class="mast-meta"><span id="updatedAt">데이터 불러오는 중…</span><span class="dot" aria-hidden="true">·</span><span>출처 Finance Daum(투자자별 매매동향, KRX 집계) · 네이버금융</span></p>
   </header>
 
   <main class="shell" id="main">
@@ -48,7 +102,7 @@
 
     <!-- ② 수급 레이더 대시보드 -->
     <section id="view-radar" class="view" data-view="radar" aria-label="수급 레이더 대시보드" hidden>
-      <header class="view-head">
+      <header class="view-band">
         <div>
           <p class="eyebrow-sm">RADAR</p>
           <h2 class="view-title">수급 레이더</h2>
@@ -85,12 +139,12 @@
       <div class="more-wrap">
         <button type="button" class="btn btn-ghost" id="radarMore" hidden>더 보기</button>
       </div>
-      <p class="fine-note">금액 표기: <b>억원</b> · <b>≈</b> 표시는 순매수 수량 × 종가로 추정한 값(상위권 밖 종목)입니다. 5일 누적 금액도 일별 수량 × 종가 추정이며, 연속 일수는 최근 40거래일 기준입니다.</p>
+      <p class="fine-note">금액 표기: <b>억원</b> · <b>≈</b> 표시는 순매수 수량 × 종가로 추정한 값(상위권 밖 종목)입니다. 5일 누적 금액도 일별 수량 × 종가 추정이며, 연속 일수는 최근 40거래일 기준입니다. 카드 우하단 스파크라인은 최근 10거래일 누적 순매수 수량의 흐름입니다.</p>
     </section>
 
     <!-- ③ 기법별 필터 뷰 -->
     <section id="view-screens" class="view" data-view="screens" aria-label="기법별 필터" hidden>
-      <header class="view-head">
+      <header class="view-band">
         <div>
           <p class="eyebrow-sm">SCREENS</p>
           <h2 class="view-title">기법별 필터</h2>
