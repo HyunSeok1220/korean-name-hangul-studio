@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-22T19:31:02.536278+09:00",
+  "generatedAt": "2026-12-23T06:32:48.673102+09:00",
   "source": "조달청_나라장터 입찰공고정보서비스 (공공데이터포털)",
   "isSample": false,
   "period": {
-    "begin": "2026-12-21T19:31:02.536278+09:00",
-    "end": "2026-12-22T19:31:02.536278+09:00",
+    "begin": "2026-12-22T06:32:48.673102+09:00",
+    "end": "2026-12-23T06:32:48.673102+09:00",
     "days": 1
   },
   "stats": {
-    "fetched": 2048,
-    "normalized": 1938,
-    "live": 1714,
-    "matched": 365,
+    "fetched": 1993,
+    "normalized": 1888,
+    "live": 1684,
+    "matched": 357,
     "shown": 300
   },
   "notices": [
@@ -106,6 +106,54 @@
       "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01916886&bidPbancOrd=000",
       "matchedKeywords": [
         "유지관리"
+      ]
+    },
+    {
+      "id": "R26BK01913743-000",
+      "source": "나라장터 입찰공고",
+      "noticeNo": "R26BK01913743",
+      "order": "000",
+      "kind": "재공고",
+      "category": "용역",
+      "title": "(디지털혁신과) 2027년 기록물관리정보시스템 통합 유지관리 사업",
+      "agency": "조달청",
+      "demandAgency": "행정안전부 국가기록원",
+      "postedAt": "2026-12-22T21:27:21+09:00",
+      "beginAt": "2026-12-23T10:00:00+09:00",
+      "closeAt": "2026-12-23T11:00:00+09:00",
+      "budget": 1718181818,
+      "budgetSource": "추정가격",
+      "budgetText": "1,718,181,818원",
+      "method": "전자시담",
+      "contractMethod": "수의계약",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01913743&bidPbancOrd=000",
+      "matchedKeywords": [
+        "유지관리",
+        "정보시스템"
+      ]
+    },
+    {
+      "id": "R26BK01913689-000",
+      "source": "나라장터 입찰공고",
+      "noticeNo": "R26BK01913689",
+      "order": "000",
+      "kind": "재공고",
+      "category": "용역",
+      "title": "2027~2028년 소방정보시스템 통합 유지보수 용역",
+      "agency": "조달청",
+      "demandAgency": "세종특별자치시 소방본부",
+      "postedAt": "2026-12-22T21:26:57+09:00",
+      "beginAt": "2026-12-23T10:00:00+09:00",
+      "closeAt": "2026-12-23T11:00:00+09:00",
+      "budget": 1680909091,
+      "budgetSource": "추정가격",
+      "budgetText": "1,680,909,091원",
+      "method": "전자시담",
+      "contractMethod": "수의계약",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01913689&bidPbancOrd=000",
+      "matchedKeywords": [
+        "소방",
+        "정보시스템"
       ]
     },
     {
@@ -244,6 +292,29 @@
       "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920387&bidPbancOrd=000",
       "matchedKeywords": [
         "공원"
+      ]
+    },
+    {
+      "id": "R26BK01920807-000",
+      "source": "나라장터 입찰공고",
+      "noticeNo": "R26BK01920807",
+      "order": "000",
+      "kind": "등록공고",
+      "category": "물품",
+      "title": "2026년 광치농공단지 도로열선 제작 설치",
+      "agency": "전북특별자치도 남원시",
+      "demandAgency": "전북특별자치도 남원시",
+      "postedAt": "2026-12-22T20:08:44+09:00",
+      "beginAt": "2026-12-23T10:00:00+09:00",
+      "closeAt": "2026-12-23T12:00:00+09:00",
+      "budget": 90454545,
+      "budgetSource": "추정가격",
+      "budgetText": "90,454,545원",
+      "method": "전자시담",
+      "contractMethod": "수의계약",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920807&bidPbancOrd=000",
+      "matchedKeywords": [
+        "제작"
       ]
     },
     {
@@ -1195,29 +1266,6 @@
       ]
     },
     {
-      "id": "R26BK01918474-000",
-      "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01918474",
-      "order": "000",
-      "kind": "등록공고",
-      "category": "용역",
-      "title": "당진시 지능형 교통체계(ITS) 유지관리 용역 입찰 공고(긴급)",
-      "agency": "충청남도 당진시",
-      "demandAgency": "충청남도 당진시",
-      "postedAt": "2026-12-21T21:37:43+09:00",
-      "beginAt": "2026-12-21T23:00:00+09:00",
-      "closeAt": "2026-12-28T10:00:00+09:00",
-      "budget": 520218182,
-      "budgetSource": "추정가격",
-      "budgetText": "520,218,182원",
-      "method": "전자입찰",
-      "contractMethod": "제한경쟁",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918474&bidPbancOrd=000",
-      "matchedKeywords": [
-        "유지관리"
-      ]
-    },
-    {
       "id": "R26BK01919316-000",
       "source": "나라장터 입찰공고",
       "noticeNo": "R26BK01919316",
@@ -1238,29 +1286,6 @@
       "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01919316&bidPbancOrd=000",
       "matchedKeywords": [
         "AI"
-      ]
-    },
-    {
-      "id": "R26BK01918526-000",
-      "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01918526",
-      "order": "000",
-      "kind": "등록공고",
-      "category": "공사",
-      "title": "대구교육해양수련원 급식시설 개선 및 기타 기계설비공사",
-      "agency": "대구광역시교육청",
-      "demandAgency": "대구광역시교육청",
-      "postedAt": "2026-12-21T22:42:20+09:00",
-      "beginAt": "2026-12-23T10:00:00+09:00",
-      "closeAt": "2026-12-28T10:00:00+09:00",
-      "budget": 483652727,
-      "budgetSource": "추정가격",
-      "budgetText": "483,652,727원",
-      "method": "전자입찰",
-      "contractMethod": "제한경쟁",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918526&bidPbancOrd=000",
-      "matchedKeywords": [
-        "교육"
       ]
     },
     {
@@ -1307,29 +1332,6 @@
       "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01919371&bidPbancOrd=000",
       "matchedKeywords": [
         "유지관리"
-      ]
-    },
-    {
-      "id": "R26BK01918537-000",
-      "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01918537",
-      "order": "000",
-      "kind": "등록공고",
-      "category": "공사",
-      "title": "대구교육해양수련원 급식시설 개선 및 기타 전기공사",
-      "agency": "대구광역시교육청",
-      "demandAgency": "대구광역시교육청",
-      "postedAt": "2026-12-21T23:01:57+09:00",
-      "beginAt": "2026-12-23T10:00:00+09:00",
-      "closeAt": "2026-12-28T10:00:00+09:00",
-      "budget": 372957273,
-      "budgetSource": "추정가격",
-      "budgetText": "372,957,273원",
-      "method": "전자입찰",
-      "contractMethod": "제한경쟁",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918537&bidPbancOrd=000",
-      "matchedKeywords": [
-        "교육"
       ]
     },
     {
@@ -1403,49 +1405,26 @@
       ]
     },
     {
-      "id": "R26BK01918262-001",
+      "id": "R26BK01920828-000",
       "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01918262",
-      "order": "001",
-      "kind": "변경공고",
-      "category": "용역",
-      "title": "2027년 상반기 도시공원 청소관리용역(청원) [긴급]",
-      "agency": "충청북도 청주시",
-      "demandAgency": "충청북도 청주시",
-      "postedAt": "2026-12-21T19:38:02+09:00",
-      "beginAt": "2026-12-22T10:00:00+09:00",
-      "closeAt": "2026-12-28T10:00:00+09:00",
-      "budget": 233727273,
-      "budgetSource": "추정가격",
-      "budgetText": "233,727,273원",
-      "method": "전자입찰",
-      "contractMethod": "제한경쟁",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918262&bidPbancOrd=001",
-      "matchedKeywords": [
-        "공원"
-      ]
-    },
-    {
-      "id": "R26BK01917616-000",
-      "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01917616",
+      "noticeNo": "R26BK01920828",
       "order": "000",
-      "kind": "재공고",
-      "category": "용역",
-      "title": "2027년 소래포구전통어시장 시설관리용역",
-      "agency": "인천광역시 남동구",
-      "demandAgency": "인천광역시 남동구",
-      "postedAt": "2026-12-21T21:40:11+09:00",
-      "beginAt": "2026-12-22T10:00:00+09:00",
+      "kind": "등록공고",
+      "category": "공사",
+      "title": "비금중 기숙사 간이스프링클러 설치 소방공사",
+      "agency": "전남광주통합특별시교육청 전남광주통합특별시신안교육지원청",
+      "demandAgency": "전남광주통합특별시교육청 전남광주통합특별시신안교육지원청",
+      "postedAt": "2026-12-22T20:34:15+09:00",
+      "beginAt": "2026-12-23T10:00:00+09:00",
       "closeAt": "2026-12-28T10:00:00+09:00",
-      "budget": 214546048,
+      "budget": 238822727,
       "budgetSource": "추정가격",
-      "budgetText": "214,546,048원",
+      "budgetText": "238,822,727원",
       "method": "전자입찰",
       "contractMethod": "제한경쟁",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01917616&bidPbancOrd=000",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920828&bidPbancOrd=000",
       "matchedKeywords": [
-        "시설관리"
+        "소방"
       ]
     },
     {
@@ -1564,29 +1543,6 @@
       ]
     },
     {
-      "id": "R26BK01918391-000",
-      "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01918391",
-      "order": "000",
-      "kind": "등록공고",
-      "category": "공사",
-      "title": "북면 도시재생 골목환경정비 및 오작교 골목 조성사업",
-      "agency": "강원특별자치도 인제군",
-      "demandAgency": "강원특별자치도 인제군",
-      "postedAt": "2026-12-21T20:41:26+09:00",
-      "beginAt": "2026-12-22T10:00:00+09:00",
-      "closeAt": "2026-12-28T10:00:00+09:00",
-      "budget": 152508181,
-      "budgetSource": "추정가격",
-      "budgetText": "152,508,181원",
-      "method": "전자입찰",
-      "contractMethod": "수의계약",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918391&bidPbancOrd=000",
-      "matchedKeywords": [
-        "환경정비"
-      ]
-    },
-    {
       "id": "R26BK01920466-000",
       "source": "나라장터 입찰공고",
       "noticeNo": "R26BK01920466",
@@ -1606,99 +1562,6 @@
       "contractMethod": "제한경쟁",
       "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920466&bidPbancOrd=000",
       "matchedKeywords": [
-        "소방"
-      ]
-    },
-    {
-      "id": "R26BK01918464-000",
-      "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01918464",
-      "order": "000",
-      "kind": "등록공고",
-      "category": "물품",
-      "title": "도로유지관리용 백호03W 구입 입찰공고(긴급)",
-      "agency": "충청남도 당진시",
-      "demandAgency": "충청남도 당진시",
-      "postedAt": "2026-12-21T21:30:09+09:00",
-      "beginAt": "2026-12-21T23:00:00+09:00",
-      "closeAt": "2026-12-28T10:00:00+09:00",
-      "budget": 132500000,
-      "budgetSource": "추정가격",
-      "budgetText": "132,500,000원",
-      "method": "전자입찰",
-      "contractMethod": "제한경쟁",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918464&bidPbancOrd=000",
-      "matchedKeywords": [
-        "유지관리"
-      ]
-    },
-    {
-      "id": "R26BK01918396-000",
-      "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01918396",
-      "order": "000",
-      "kind": "등록공고",
-      "category": "공사",
-      "title": "장흥고 외 1교(한국말산업고) 여자기숙사 보수 소방공사 수의계약 안내 공고",
-      "agency": "전남광주통합특별시교육청 전남광주통합특별시장흥교육지원청",
-      "demandAgency": "전남광주통합특별시교육청 전남광주통합특별시장흥교육지원청",
-      "postedAt": "2026-12-21T20:31:03+09:00",
-      "beginAt": "2026-12-22T10:00:00+09:00",
-      "closeAt": "2026-12-28T10:00:00+09:00",
-      "budget": 129270000,
-      "budgetSource": "추정가격",
-      "budgetText": "129,270,000원",
-      "method": "전자입찰",
-      "contractMethod": "수의계약",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918396&bidPbancOrd=000",
-      "matchedKeywords": [
-        "소방"
-      ]
-    },
-    {
-      "id": "R26BK01918476-000",
-      "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01918476",
-      "order": "000",
-      "kind": "등록공고",
-      "category": "용역",
-      "title": "2027년 소규모수도시설 유지관리 용역 입찰 공고(긴급)",
-      "agency": "충청남도 당진시",
-      "demandAgency": "충청남도 당진시",
-      "postedAt": "2026-12-21T21:41:46+09:00",
-      "beginAt": "2026-12-21T23:00:00+09:00",
-      "closeAt": "2026-12-28T10:00:00+09:00",
-      "budget": 118881818,
-      "budgetSource": "추정가격",
-      "budgetText": "118,881,818원",
-      "method": "전자입찰",
-      "contractMethod": "제한경쟁",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918476&bidPbancOrd=000",
-      "matchedKeywords": [
-        "유지관리"
-      ]
-    },
-    {
-      "id": "R26BK01918525-000",
-      "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01918525",
-      "order": "000",
-      "kind": "등록공고",
-      "category": "공사",
-      "title": "대구교육해양수련원 급식시설 개선 및 기타 소방시설공사",
-      "agency": "대구광역시교육청",
-      "demandAgency": "대구광역시교육청",
-      "postedAt": "2026-12-21T22:31:55+09:00",
-      "beginAt": "2026-12-23T10:00:00+09:00",
-      "closeAt": "2026-12-28T10:00:00+09:00",
-      "budget": 99610000,
-      "budgetSource": "추정가격",
-      "budgetText": "99,610,000원",
-      "method": "전자입찰",
-      "contractMethod": "수의계약",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918525&bidPbancOrd=000",
-      "matchedKeywords": [
-        "교육",
         "소방"
       ]
     },
@@ -1726,121 +1589,6 @@
       ]
     },
     {
-      "id": "R26BK01913433-000",
-      "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01913433",
-      "order": "000",
-      "kind": "등록공고",
-      "category": "용역",
-      "title": "2027년 강남교육지원청 학교생활회복지원센터 전문속기사 운영 용역(단가계약)",
-      "agency": "울산광역시교육청 울산광역시강남교육지원청",
-      "demandAgency": "울산광역시교육청 울산광역시강남교육지원청",
-      "postedAt": "2026-12-21T20:41:28+09:00",
-      "beginAt": "2026-12-23T09:00:00+09:00",
-      "closeAt": "2026-12-28T10:00:00+09:00",
-      "budget": 92727273,
-      "budgetSource": "추정가격",
-      "budgetText": "92,727,273원",
-      "method": "전자입찰",
-      "contractMethod": "수의계약",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01913433&bidPbancOrd=000",
-      "matchedKeywords": [
-        "교육"
-      ]
-    },
-    {
-      "id": "R26BK01918463-000",
-      "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01918463",
-      "order": "000",
-      "kind": "등록공고",
-      "category": "용역",
-      "title": "2027년 도서관자동화시스템 유지관리 용역",
-      "agency": "경상북도 구미시",
-      "demandAgency": "경상북도 구미시 시립중앙도서관",
-      "postedAt": "2026-12-21T21:39:00+09:00",
-      "beginAt": "2026-12-22T10:00:00+09:00",
-      "closeAt": "2026-12-28T10:00:00+09:00",
-      "budget": 88390000,
-      "budgetSource": "추정가격",
-      "budgetText": "88,390,000원",
-      "method": "전자입찰",
-      "contractMethod": "수의계약",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918463&bidPbancOrd=000",
-      "matchedKeywords": [
-        "유지관리"
-      ]
-    },
-    {
-      "id": "R26BK01918316-000",
-      "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01918316",
-      "order": "000",
-      "kind": "등록공고",
-      "category": "용역",
-      "title": "2027년 갈매도서관 ICT장비 통합유지관리 용역",
-      "agency": "경기도 구리시",
-      "demandAgency": "경기도 구리시",
-      "postedAt": "2026-12-21T19:45:32+09:00",
-      "beginAt": "2026-12-22T10:00:00+09:00",
-      "closeAt": "2026-12-28T10:00:00+09:00",
-      "budget": 85062727,
-      "budgetSource": "추정가격",
-      "budgetText": "85,062,727원",
-      "method": "전자입찰",
-      "contractMethod": "수의계약",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918316&bidPbancOrd=000",
-      "matchedKeywords": [
-        "유지관리"
-      ]
-    },
-    {
-      "id": "R26BK01915871-000",
-      "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01915871",
-      "order": "000",
-      "kind": "등록공고",
-      "category": "용역",
-      "title": "2027년 정보시스템 통합 유지보수 용역",
-      "agency": "충청남도 서산시",
-      "demandAgency": "충청남도 서산시",
-      "postedAt": "2026-12-21T21:47:41+09:00",
-      "beginAt": "2026-12-23T10:00:00+09:00",
-      "closeAt": "2026-12-28T10:00:00+09:00",
-      "budget": 80400000,
-      "budgetSource": "추정가격",
-      "budgetText": "80,400,000원",
-      "method": "전자입찰",
-      "contractMethod": "수의계약",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01915871&bidPbancOrd=000",
-      "matchedKeywords": [
-        "정보시스템"
-      ]
-    },
-    {
-      "id": "R26BK01918348-000",
-      "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01918348",
-      "order": "000",
-      "kind": "등록공고",
-      "category": "용역",
-      "title": "2027년 제천시정소식지 「푸른제천」 인쇄 용역",
-      "agency": "충청북도 제천시",
-      "demandAgency": "충청북도 제천시",
-      "postedAt": "2026-12-21T20:12:31+09:00",
-      "beginAt": "2026-12-22T10:00:00+09:00",
-      "closeAt": "2026-12-28T10:00:00+09:00",
-      "budget": 79090909,
-      "budgetSource": "추정가격",
-      "budgetText": "79,090,909원",
-      "method": "전자입찰",
-      "contractMethod": "수의계약",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918348&bidPbancOrd=000",
-      "matchedKeywords": [
-        "인쇄"
-      ]
-    },
-    {
       "id": "R26BK01918840-000",
       "source": "나라장터 입찰공고",
       "noticeNo": "R26BK01918840",
@@ -1861,29 +1609,6 @@
       "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918840&bidPbancOrd=000",
       "matchedKeywords": [
         "청사관리"
-      ]
-    },
-    {
-      "id": "R26BK01918399-000",
-      "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01918399",
-      "order": "000",
-      "kind": "등록공고",
-      "category": "공사",
-      "title": "영천시 로컬푸드 직매장 신축공사(소방)",
-      "agency": "경상북도 영천시 농업기술센터",
-      "demandAgency": "경상북도 영천시 농업기술센터",
-      "postedAt": "2026-12-21T20:44:22+09:00",
-      "beginAt": "2026-12-22T09:00:00+09:00",
-      "closeAt": "2026-12-28T10:00:00+09:00",
-      "budget": 75580000,
-      "budgetSource": "추정가격",
-      "budgetText": "75,580,000원",
-      "method": "전자입찰",
-      "contractMethod": "수의계약",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918399&bidPbancOrd=000",
-      "matchedKeywords": [
-        "소방"
       ]
     },
     {
@@ -1933,76 +1658,6 @@
       ]
     },
     {
-      "id": "R26BK01918498-000",
-      "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01918498",
-      "order": "000",
-      "kind": "등록공고",
-      "category": "용역",
-      "title": "2027년 구미시립도서관 정보시스템 유지관리 용역",
-      "agency": "경상북도 구미시",
-      "demandAgency": "경상북도 구미시 시립중앙도서관",
-      "postedAt": "2026-12-21T22:10:47+09:00",
-      "beginAt": "2026-12-22T10:00:00+09:00",
-      "closeAt": "2026-12-28T10:00:00+09:00",
-      "budget": 70627273,
-      "budgetSource": "추정가격",
-      "budgetText": "70,627,273원",
-      "method": "전자입찰",
-      "contractMethod": "수의계약",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918498&bidPbancOrd=000",
-      "matchedKeywords": [
-        "유지관리",
-        "정보시스템"
-      ]
-    },
-    {
-      "id": "R26BK01918317-000",
-      "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01918317",
-      "order": "000",
-      "kind": "등록공고",
-      "category": "용역",
-      "title": "2027년 동락공원 야간경비용역",
-      "agency": "경상북도 구미시",
-      "demandAgency": "경상북도 구미시",
-      "postedAt": "2026-12-21T19:53:13+09:00",
-      "beginAt": "2026-12-22T10:00:00+09:00",
-      "closeAt": "2026-12-28T10:00:00+09:00",
-      "budget": 68363636,
-      "budgetSource": "추정가격",
-      "budgetText": "68,363,636원",
-      "method": "전자입찰",
-      "contractMethod": "수의계약",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918317&bidPbancOrd=000",
-      "matchedKeywords": [
-        "공원"
-      ]
-    },
-    {
-      "id": "R26BK01918488-000",
-      "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01918488",
-      "order": "000",
-      "kind": "등록공고",
-      "category": "용역",
-      "title": "2027년 산동도서관 ICT시스템 유지관리 용역",
-      "agency": "경상북도 구미시",
-      "demandAgency": "경상북도 구미시 시립중앙도서관",
-      "postedAt": "2026-12-21T21:57:12+09:00",
-      "beginAt": "2026-12-22T10:00:00+09:00",
-      "closeAt": "2026-12-28T10:00:00+09:00",
-      "budget": 64467273,
-      "budgetSource": "추정가격",
-      "budgetText": "64,467,273원",
-      "method": "전자입찰",
-      "contractMethod": "수의계약",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918488&bidPbancOrd=000",
-      "matchedKeywords": [
-        "유지관리"
-      ]
-    },
-    {
       "id": "R26BK01919244-000",
       "source": "나라장터 입찰공고",
       "noticeNo": "R26BK01919244",
@@ -2023,121 +1678,6 @@
       "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01919244&bidPbancOrd=000",
       "matchedKeywords": [
         "AI"
-      ]
-    },
-    {
-      "id": "R26BK01918351-000",
-      "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01918351",
-      "order": "000",
-      "kind": "등록공고",
-      "category": "용역",
-      "title": "2027년 장성소방서 구내식당 조리인력 용역",
-      "agency": "전남광주통합특별시 장성소방서",
-      "demandAgency": "전남광주통합특별시 장성소방서",
-      "postedAt": "2026-12-21T20:22:07+09:00",
-      "beginAt": "2026-12-22T09:00:00+09:00",
-      "closeAt": "2026-12-28T10:00:00+09:00",
-      "budget": 54434545,
-      "budgetSource": "추정가격",
-      "budgetText": "54,434,545원",
-      "method": "전자입찰",
-      "contractMethod": "수의계약",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918351&bidPbancOrd=000",
-      "matchedKeywords": [
-        "소방"
-      ]
-    },
-    {
-      "id": "R26BK01918349-000",
-      "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01918349",
-      "order": "000",
-      "kind": "등록공고",
-      "category": "공사",
-      "title": "장흥교육지원청 청사 외 1교(연립관사 장초 다온동) 석면해체∙제거 외 1건 전기공사 수의계약 안내공고",
-      "agency": "전남광주통합특별시교육청 전남광주통합특별시장흥교육지원청",
-      "demandAgency": "전남광주통합특별시교육청 전남광주통합특별시장흥교육지원청",
-      "postedAt": "2026-12-21T20:00:52+09:00",
-      "beginAt": "2026-12-22T10:00:00+09:00",
-      "closeAt": "2026-12-28T10:00:00+09:00",
-      "budget": 43140000,
-      "budgetSource": "추정가격",
-      "budgetText": "43,140,000원",
-      "method": "전자입찰",
-      "contractMethod": "수의계약",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918349&bidPbancOrd=000",
-      "matchedKeywords": [
-        "교육"
-      ]
-    },
-    {
-      "id": "R26BK01918527-000",
-      "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01918527",
-      "order": "000",
-      "kind": "등록공고",
-      "category": "용역",
-      "title": "새만금 해수 인배수시설 유지관리 용역",
-      "agency": "전북특별자치도 군산시",
-      "demandAgency": "전북특별자치도 군산시",
-      "postedAt": "2026-12-21T22:43:30+09:00",
-      "beginAt": "2026-12-22T09:00:00+09:00",
-      "closeAt": "2026-12-28T10:00:00+09:00",
-      "budget": 38250000,
-      "budgetSource": "추정가격",
-      "budgetText": "38,250,000원",
-      "method": "전자입찰",
-      "contractMethod": "수의계약",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918527&bidPbancOrd=000",
-      "matchedKeywords": [
-        "유지관리"
-      ]
-    },
-    {
-      "id": "R26BK01918320-000",
-      "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01918320",
-      "order": "000",
-      "kind": "등록공고",
-      "category": "공사",
-      "title": "장흥교육지원청 청사 외 1교(장흥남초) 석면해체·제거공사 안내 공고",
-      "agency": "전남광주통합특별시교육청 전남광주통합특별시장흥교육지원청",
-      "demandAgency": "전남광주통합특별시교육청 전남광주통합특별시장흥교육지원청",
-      "postedAt": "2026-12-21T19:45:00+09:00",
-      "beginAt": "2026-12-22T10:00:00+09:00",
-      "closeAt": "2026-12-28T10:00:00+09:00",
-      "budget": 37950000,
-      "budgetSource": "추정가격",
-      "budgetText": "37,950,000원",
-      "method": "전자입찰",
-      "contractMethod": "수의계약",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918320&bidPbancOrd=000",
-      "matchedKeywords": [
-        "교육"
-      ]
-    },
-    {
-      "id": "R26BK01918507-000",
-      "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01918507",
-      "order": "000",
-      "kind": "등록공고",
-      "category": "공사",
-      "title": "대구교육해양수련원 급식시설 개선 및 기타 정보통신공사",
-      "agency": "대구광역시교육청",
-      "demandAgency": "대구광역시교육청",
-      "postedAt": "2026-12-21T22:17:53+09:00",
-      "beginAt": "2026-12-23T10:00:00+09:00",
-      "closeAt": "2026-12-28T10:00:00+09:00",
-      "budget": 34020000,
-      "budgetSource": "추정가격",
-      "budgetText": "34,020,000원",
-      "method": "전자입찰",
-      "contractMethod": "수의계약",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918507&bidPbancOrd=000",
-      "matchedKeywords": [
-        "교육"
       ]
     },
     {
@@ -2187,49 +1727,49 @@
       ]
     },
     {
-      "id": "R26BK01918278-000",
+      "id": "R26BK01915802-000",
       "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01918278",
+      "noticeNo": "R26BK01915802",
       "order": "000",
       "kind": "등록공고",
-      "category": "용역",
-      "title": "전남광주통합특별시교육청 송정다가치문화도서관 자료실 장서.서가 및 집기 이전 용역 수의계약 안내공고",
-      "agency": "전남광주통합특별시교육청 전남광주통합특별시교육청송정다가치문화도서관",
-      "demandAgency": "전남광주통합특별시교육청 전남광주통합특별시교육청송정다가치문화도서관",
-      "postedAt": "2026-12-21T19:44:51+09:00",
-      "beginAt": "2026-12-22T10:00:00+09:00",
-      "closeAt": "2026-12-28T10:00:00+09:00",
-      "budget": 27272727,
+      "category": "물품",
+      "title": "(가칭)왕숙1초 신축공사 냉난방기 구매 및 설치(계속비)",
+      "agency": "경기도교육청 경기도구리남양주교육지원청",
+      "demandAgency": "경기도교육청 경기도구리남양주교육지원청",
+      "postedAt": "2026-12-22T19:56:57+09:00",
+      "beginAt": "2026-12-23T11:00:00+09:00",
+      "closeAt": "2026-12-28T11:00:00+09:00",
+      "budget": 1452908181,
       "budgetSource": "추정가격",
-      "budgetText": "27,272,727원",
+      "budgetText": "1,452,908,181원",
       "method": "전자입찰",
-      "contractMethod": "수의계약",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918278&bidPbancOrd=000",
+      "contractMethod": "일반경쟁",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01915802&bidPbancOrd=000",
       "matchedKeywords": [
-        "교육"
+        "냉난방"
       ]
     },
     {
-      "id": "R26BK01915873-000",
+      "id": "R26BK01915794-000",
       "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01915873",
+      "noticeNo": "R26BK01915794",
       "order": "000",
       "kind": "등록공고",
-      "category": "용역",
-      "title": "2027년 서산시 업무관리시스템 유지관리 용역",
-      "agency": "충청남도 서산시",
-      "demandAgency": "충청남도 서산시",
-      "postedAt": "2026-12-21T21:49:55+09:00",
-      "beginAt": "2026-12-23T10:00:00+09:00",
-      "closeAt": "2026-12-28T10:00:00+09:00",
-      "budget": 26270000,
+      "category": "물품",
+      "title": "(가칭)진접1초 외 1교(진접2유)신축공사 냉난방기 구매 및 설치(계속비)",
+      "agency": "경기도교육청 경기도구리남양주교육지원청",
+      "demandAgency": "경기도교육청 경기도구리남양주교육지원청",
+      "postedAt": "2026-12-22T20:00:05+09:00",
+      "beginAt": "2026-12-23T11:00:00+09:00",
+      "closeAt": "2026-12-28T11:00:00+09:00",
+      "budget": 1316760000,
       "budgetSource": "추정가격",
-      "budgetText": "26,270,000원",
+      "budgetText": "1,316,760,000원",
       "method": "전자입찰",
-      "contractMethod": "수의계약",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01915873&bidPbancOrd=000",
+      "contractMethod": "일반경쟁",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01915794&bidPbancOrd=000",
       "matchedKeywords": [
-        "유지관리"
+        "냉난방"
       ]
     },
     {
@@ -2256,6 +1796,52 @@
       ]
     },
     {
+      "id": "R26BK01915790-000",
+      "source": "나라장터 입찰공고",
+      "noticeNo": "R26BK01915790",
+      "order": "000",
+      "kind": "등록공고",
+      "category": "물품",
+      "title": "(가칭)진접1중 신축공사 냉난방기 구매 및 설치(계속비)",
+      "agency": "경기도교육청 경기도구리남양주교육지원청",
+      "demandAgency": "경기도교육청 경기도구리남양주교육지원청",
+      "postedAt": "2026-12-22T20:14:00+09:00",
+      "beginAt": "2026-12-23T11:00:00+09:00",
+      "closeAt": "2026-12-28T11:00:00+09:00",
+      "budget": 886525454,
+      "budgetSource": "추정가격",
+      "budgetText": "886,525,454원",
+      "method": "전자입찰",
+      "contractMethod": "일반경쟁",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01915790&bidPbancOrd=000",
+      "matchedKeywords": [
+        "냉난방"
+      ]
+    },
+    {
+      "id": "R26BK01915782-000",
+      "source": "나라장터 입찰공고",
+      "noticeNo": "R26BK01915782",
+      "order": "000",
+      "kind": "등록공고",
+      "category": "물품",
+      "title": "도림초 냉난방개선공사 냉난방기 구매 및 설치",
+      "agency": "경기도교육청 경기도구리남양주교육지원청",
+      "demandAgency": "경기도교육청 경기도구리남양주교육지원청",
+      "postedAt": "2026-12-22T20:28:01+09:00",
+      "beginAt": "2026-12-23T11:00:00+09:00",
+      "closeAt": "2026-12-28T11:00:00+09:00",
+      "budget": 331227272,
+      "budgetSource": "추정가격",
+      "budgetText": "331,227,272원",
+      "method": "전자입찰",
+      "contractMethod": "제한경쟁",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01915782&bidPbancOrd=000",
+      "matchedKeywords": [
+        "냉난방"
+      ]
+    },
+    {
       "id": "R26BK01920497-000",
       "source": "나라장터 입찰공고",
       "noticeNo": "R26BK01920497",
@@ -2279,49 +1865,49 @@
       ]
     },
     {
-      "id": "R26BK01918514-000",
+      "id": "R26BK01915785-000",
       "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01918514",
+      "noticeNo": "R26BK01915785",
       "order": "000",
       "kind": "등록공고",
-      "category": "용역",
-      "title": "강릉시 항로 유지관리 장비 임차 용역(북부권)",
-      "agency": "강원특별자치도 강릉시",
-      "demandAgency": "강원특별자치도 강릉시",
-      "postedAt": "2026-12-21T22:23:00+09:00",
-      "beginAt": "2026-12-22T11:00:00+09:00",
+      "category": "물품",
+      "title": "도농고 화장실개선 냉난방기 구매 및 설치(계속비)",
+      "agency": "경기도교육청 경기도구리남양주교육지원청",
+      "demandAgency": "경기도교육청 경기도구리남양주교육지원청",
+      "postedAt": "2026-12-22T20:21:58+09:00",
+      "beginAt": "2026-12-23T11:00:00+09:00",
       "closeAt": "2026-12-28T11:00:00+09:00",
-      "budget": 53636364,
+      "budget": 126968181,
       "budgetSource": "추정가격",
-      "budgetText": "53,636,364원",
+      "budgetText": "126,968,181원",
       "method": "전자입찰",
-      "contractMethod": "수의계약",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918514&bidPbancOrd=000",
+      "contractMethod": "제한경쟁",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01915785&bidPbancOrd=000",
       "matchedKeywords": [
-        "유지관리"
+        "냉난방"
       ]
     },
     {
-      "id": "R26BK01918494-000",
+      "id": "R26BK01915780-000",
       "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01918494",
+      "noticeNo": "R26BK01915780",
       "order": "000",
       "kind": "등록공고",
-      "category": "용역",
-      "title": "강릉시 항로 유지관리 장비 임차 용역(남부권)",
-      "agency": "강원특별자치도 강릉시",
-      "demandAgency": "강원특별자치도 강릉시",
-      "postedAt": "2026-12-21T22:24:20+09:00",
-      "beginAt": "2026-12-22T11:00:00+09:00",
+      "category": "물품",
+      "title": "교문중 급식실 현대화 및 증축공사 냉난방기 구매 및 설치",
+      "agency": "경기도교육청 경기도구리남양주교육지원청",
+      "demandAgency": "경기도교육청 경기도구리남양주교육지원청",
+      "postedAt": "2026-12-22T20:24:53+09:00",
+      "beginAt": "2026-12-23T11:00:00+09:00",
       "closeAt": "2026-12-28T11:00:00+09:00",
-      "budget": 53636364,
+      "budget": 118795454,
       "budgetSource": "추정가격",
-      "budgetText": "53,636,364원",
+      "budgetText": "118,795,454원",
       "method": "전자입찰",
-      "contractMethod": "수의계약",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918494&bidPbancOrd=000",
+      "contractMethod": "제한경쟁",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01915780&bidPbancOrd=000",
       "matchedKeywords": [
-        "유지관리"
+        "냉난방"
       ]
     },
     {
@@ -2348,118 +1934,26 @@
       ]
     },
     {
-      "id": "R26BK01918397-000",
+      "id": "R26BK01920788-000",
       "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01918397",
+      "noticeNo": "R26BK01920788",
       "order": "000",
-      "kind": "등록공고",
-      "category": "공사",
-      "title": "2027년 순천 낙안읍성 녹지관리 사업",
-      "agency": "전남광주통합특별시 순천시",
-      "demandAgency": "전남광주통합특별시 순천시",
-      "postedAt": "2026-12-21T20:39:19+09:00",
-      "beginAt": "2026-12-23T09:00:00+09:00",
+      "kind": "재공고",
+      "category": "물품",
+      "title": "야미도 컨테이너 버섯 스마트팜 구축사업 저온저장고(대형냉장고) 제작 구매",
+      "agency": "전북특별자치도 군산시",
+      "demandAgency": "전북특별자치도 군산시",
+      "postedAt": "2026-12-22T19:52:13+09:00",
+      "beginAt": "2026-12-23T12:00:00+09:00",
       "closeAt": "2026-12-28T12:00:00+09:00",
-      "budget": 181818182,
+      "budget": 35081818,
       "budgetSource": "추정가격",
-      "budgetText": "181,818,182원",
-      "method": "전자입찰",
-      "contractMethod": "수의계약",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918397&bidPbancOrd=000",
-      "matchedKeywords": [
-        "녹지"
-      ]
-    },
-    {
-      "id": "R26BK01918452-000",
-      "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01918452",
-      "order": "000",
-      "kind": "등록공고",
-      "category": "용역",
-      "title": "2027년 음식물류 폐기물 종량기(RFID) 유지관리 용역(긴급)",
-      "agency": "경상북도 안동시",
-      "demandAgency": "경상북도 안동시",
-      "postedAt": "2026-12-21T21:17:47+09:00",
-      "beginAt": "2026-12-22T10:00:00+09:00",
-      "closeAt": "2026-12-28T12:00:00+09:00",
-      "budget": 152227273,
-      "budgetSource": "추정가격",
-      "budgetText": "152,227,273원",
+      "budgetText": "35,081,818원",
       "method": "전자입찰",
       "contractMethod": "제한경쟁",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918452&bidPbancOrd=000",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920788&bidPbancOrd=000",
       "matchedKeywords": [
-        "유지관리"
-      ]
-    },
-    {
-      "id": "R26BK01918311-000",
-      "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01918311",
-      "order": "000",
-      "kind": "재공고",
-      "category": "용역",
-      "title": "2027년 대기환경측정망 유지관리 용역",
-      "agency": "전남광주통합특별시 순천시",
-      "demandAgency": "전남광주통합특별시 순천시",
-      "postedAt": "2026-12-21T19:39:29+09:00",
-      "beginAt": "2026-12-23T09:00:00+09:00",
-      "closeAt": "2026-12-28T12:00:00+09:00",
-      "budget": 78096364,
-      "budgetSource": "추정가격",
-      "budgetText": "78,096,364원",
-      "method": "전자입찰",
-      "contractMethod": "수의계약",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918311&bidPbancOrd=000",
-      "matchedKeywords": [
-        "유지관리"
-      ]
-    },
-    {
-      "id": "R26BK01918321-000",
-      "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01918321",
-      "order": "000",
-      "kind": "재공고",
-      "category": "용역",
-      "title": "2027년 순천시립추모공원 대기 자가측정 대행 용역",
-      "agency": "전남광주통합특별시 순천시",
-      "demandAgency": "전남광주통합특별시 순천시",
-      "postedAt": "2026-12-21T19:43:39+09:00",
-      "beginAt": "2026-12-23T09:00:00+09:00",
-      "closeAt": "2026-12-28T12:00:00+09:00",
-      "budget": 38520000,
-      "budgetSource": "추정가격",
-      "budgetText": "38,520,000원",
-      "method": "전자입찰",
-      "contractMethod": "수의계약",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918321&bidPbancOrd=000",
-      "matchedKeywords": [
-        "공원"
-      ]
-    },
-    {
-      "id": "R26BK01918240-000",
-      "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01918240",
-      "order": "000",
-      "kind": "등록공고",
-      "category": "공사",
-      "title": "거제초외 1교(마전초) 화장실 보수 소방공사  수의계약 안내 공고",
-      "agency": "경상남도교육청 경상남도거제교육지원청",
-      "demandAgency": "경상남도교육청 경상남도거제교육지원청",
-      "postedAt": "2026-12-21T19:41:02+09:00",
-      "beginAt": "2026-12-21T20:00:00+09:00",
-      "closeAt": "2026-12-28T12:00:00+09:00",
-      "budget": 20021818,
-      "budgetSource": "추정가격",
-      "budgetText": "20,021,818원",
-      "method": "전자입찰",
-      "contractMethod": "수의계약",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918240&bidPbancOrd=000",
-      "matchedKeywords": [
-        "소방"
+        "제작"
       ]
     },
     {
@@ -2506,29 +2000,6 @@
       "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01916931&bidPbancOrd=000",
       "matchedKeywords": [
         "냉난방"
-      ]
-    },
-    {
-      "id": "R26BK01918301-000",
-      "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01918301",
-      "order": "000",
-      "kind": "등록공고",
-      "category": "용역",
-      "title": "2027년 여수국가산단 진입도로 사설항로표지 유지관리용역",
-      "agency": "전남광주통합특별시 무안청사",
-      "demandAgency": "전남광주통합특별시 무안청사",
-      "postedAt": "2026-12-21T19:38:27+09:00",
-      "beginAt": "2026-12-22T09:00:00+09:00",
-      "closeAt": "2026-12-28T14:00:00+09:00",
-      "budget": 66530000,
-      "budgetSource": "추정가격",
-      "budgetText": "66,530,000원",
-      "method": "전자입찰",
-      "contractMethod": "수의계약",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918301&bidPbancOrd=000",
-      "matchedKeywords": [
-        "유지관리"
       ]
     },
     {
@@ -2740,26 +2211,26 @@
       ]
     },
     {
-      "id": "R26BK01918274-000",
+      "id": "R26BK01920921-000",
       "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01918274",
+      "noticeNo": "R26BK01920921",
       "order": "000",
       "kind": "등록공고",
       "category": "용역",
-      "title": "국민건강보험공단 본부 제2사옥 청소조경관리 용역",
-      "agency": "국민건강보험공단",
-      "demandAgency": "국민건강보험공단",
-      "postedAt": "2026-12-21T19:31:39+09:00",
-      "beginAt": "2026-12-24T09:00:00+09:00",
+      "title": "2027년 화성시 병점구 터널 및 지하차도 등 시설관리 용역",
+      "agency": "경기도 화성시 병점구",
+      "demandAgency": "경기도 화성시 병점구",
+      "postedAt": "2026-12-22T22:05:36+09:00",
+      "beginAt": "2026-12-23T09:00:00+09:00",
       "closeAt": "2026-12-29T10:00:00+09:00",
-      "budget": 767489700,
+      "budget": 636363636,
       "budgetSource": "추정가격",
-      "budgetText": "767,489,700원",
+      "budgetText": "636,363,636원",
       "method": "전자입찰",
-      "contractMethod": "제한경쟁",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918274&bidPbancOrd=000",
+      "contractMethod": "일반경쟁",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920921&bidPbancOrd=000",
       "matchedKeywords": [
-        "조경"
+        "시설관리"
       ]
     },
     {
@@ -2809,29 +2280,6 @@
       ]
     },
     {
-      "id": "R26BK01918096-000",
-      "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01918096",
-      "order": "000",
-      "kind": "등록공고",
-      "category": "공사",
-      "title": "동부초등학교 교육환경개선공사 수의계약  안내 공고",
-      "agency": "경상남도교육청 경상남도창원교육지원청 동부초등학교",
-      "demandAgency": "경상남도교육청 경상남도창원교육지원청 동부초등학교",
-      "postedAt": "2026-12-21T20:07:18+09:00",
-      "beginAt": "2026-12-22T10:00:00+09:00",
-      "closeAt": "2026-12-29T10:00:00+09:00",
-      "budget": 145120000,
-      "budgetSource": "추정가격",
-      "budgetText": "145,120,000원",
-      "method": "전자입찰",
-      "contractMethod": "수의계약",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918096&bidPbancOrd=000",
-      "matchedKeywords": [
-        "교육"
-      ]
-    },
-    {
       "id": "R26BK01919947-000",
       "source": "나라장터 입찰공고",
       "noticeNo": "R26BK01919947",
@@ -2852,29 +2300,6 @@
       "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01919947&bidPbancOrd=000",
       "matchedKeywords": [
         "냉난방"
-      ]
-    },
-    {
-      "id": "R26BK01918543-000",
-      "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01918543",
-      "order": "000",
-      "kind": "등록공고",
-      "category": "공사",
-      "title": "[대학혁신사업] 광운대학교 80주년기념관 4층 소방설비 공사",
-      "agency": "광운대학교",
-      "demandAgency": "광운대학교",
-      "postedAt": "2026-12-21T23:31:05+09:00",
-      "beginAt": "2026-12-22T10:00:00+09:00",
-      "closeAt": "2026-12-29T10:00:00+09:00",
-      "budget": 136208182,
-      "budgetSource": "추정가격",
-      "budgetText": "136,208,182원",
-      "method": "전자입찰",
-      "contractMethod": "제한경쟁",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918543&bidPbancOrd=000",
-      "matchedKeywords": [
-        "소방"
       ]
     },
     {
@@ -3247,6 +2672,30 @@
       ]
     },
     {
+      "id": "R26BK01920769-000",
+      "source": "나라장터 입찰공고",
+      "noticeNo": "R26BK01920769",
+      "order": "000",
+      "kind": "등록공고",
+      "category": "용역",
+      "title": "2040 경주시 공원녹지기본계획 전략환경영향평가 용역",
+      "agency": "경상북도 경주시",
+      "demandAgency": "경상북도 경주시",
+      "postedAt": "2026-12-22T19:53:34+09:00",
+      "beginAt": "2026-12-23T10:00:00+09:00",
+      "closeAt": "2026-12-29T10:00:00+09:00",
+      "budget": 90280000,
+      "budgetSource": "추정가격",
+      "budgetText": "90,280,000원",
+      "method": "전자입찰",
+      "contractMethod": "수의계약",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920769&bidPbancOrd=000",
+      "matchedKeywords": [
+        "공원",
+        "녹지"
+      ]
+    },
+    {
       "id": "R26BK01920572-000",
       "source": "나라장터 입찰공고",
       "noticeNo": "R26BK01920572",
@@ -3340,6 +2789,29 @@
       ]
     },
     {
+      "id": "R26BK01920927-000",
+      "source": "나라장터 입찰공고",
+      "noticeNo": "R26BK01920927",
+      "order": "000",
+      "kind": "등록공고",
+      "category": "공사",
+      "title": "하의중고 기숙사 간이스프링클러 설치 소방공사",
+      "agency": "전남광주통합특별시교육청 전남광주통합특별시신안교육지원청",
+      "demandAgency": "전남광주통합특별시교육청 전남광주통합특별시신안교육지원청",
+      "postedAt": "2026-12-22T22:11:09+09:00",
+      "beginAt": "2026-12-23T10:00:00+09:00",
+      "closeAt": "2026-12-29T10:00:00+09:00",
+      "budget": 84960000,
+      "budgetSource": "추정가격",
+      "budgetText": "84,960,000원",
+      "method": "전자입찰",
+      "contractMethod": "수의계약",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920927&bidPbancOrd=000",
+      "matchedKeywords": [
+        "소방"
+      ]
+    },
+    {
       "id": "R26BK01919422-000",
       "source": "나라장터 입찰공고",
       "noticeNo": "R26BK01919422",
@@ -3383,6 +2855,52 @@
       "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01919385&bidPbancOrd=000",
       "matchedKeywords": [
         "유지관리"
+      ]
+    },
+    {
+      "id": "R26BK01920866-000",
+      "source": "나라장터 입찰공고",
+      "noticeNo": "R26BK01920866",
+      "order": "000",
+      "kind": "등록공고",
+      "category": "용역",
+      "title": "2027년 독서창의교육 위탁용역",
+      "agency": "경상북도 구미시",
+      "demandAgency": "경상북도 구미시",
+      "postedAt": "2026-12-22T20:53:28+09:00",
+      "beginAt": "2026-12-23T10:00:00+09:00",
+      "closeAt": "2026-12-29T10:00:00+09:00",
+      "budget": 79800000,
+      "budgetSource": "추정가격",
+      "budgetText": "79,800,000원",
+      "method": "전자입찰",
+      "contractMethod": "수의계약",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920866&bidPbancOrd=000",
+      "matchedKeywords": [
+        "교육"
+      ]
+    },
+    {
+      "id": "R26BK01920911-000",
+      "source": "나라장터 입찰공고",
+      "noticeNo": "R26BK01920911",
+      "order": "000",
+      "kind": "등록공고",
+      "category": "공사",
+      "title": "압해서초 급식실 외 2건(압해동초, 신안교육지원청 관사) 보수 공사",
+      "agency": "전남광주통합특별시교육청 전남광주통합특별시신안교육지원청",
+      "demandAgency": "전남광주통합특별시교육청 전남광주통합특별시신안교육지원청",
+      "postedAt": "2026-12-22T21:52:57+09:00",
+      "beginAt": "2026-12-23T10:00:00+09:00",
+      "closeAt": "2026-12-29T10:00:00+09:00",
+      "budget": 77700000,
+      "budgetSource": "추정가격",
+      "budgetText": "77,700,000원",
+      "method": "전자입찰",
+      "contractMethod": "수의계약",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920911&bidPbancOrd=000",
+      "matchedKeywords": [
+        "교육"
       ]
     },
     {
@@ -3662,6 +3180,29 @@
       ]
     },
     {
+      "id": "R26BK01920967-001",
+      "source": "나라장터 입찰공고",
+      "noticeNo": "R26BK01920967",
+      "order": "001",
+      "kind": "변경공고",
+      "category": "용역",
+      "title": "2027년 서산시 버스정보수집장치 정보이용 및 통신 유지관리 용역",
+      "agency": "충청남도 서산시",
+      "demandAgency": "충청남도 서산시",
+      "postedAt": "2026-12-22T23:13:11+09:00",
+      "beginAt": "2026-12-24T10:00:00+09:00",
+      "closeAt": "2026-12-29T10:00:00+09:00",
+      "budget": 59990000,
+      "budgetSource": "추정가격",
+      "budgetText": "59,990,000원",
+      "method": "전자입찰",
+      "contractMethod": "수의계약",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920967&bidPbancOrd=001",
+      "matchedKeywords": [
+        "유지관리"
+      ]
+    },
+    {
       "id": "R26BK01914195-000",
       "source": "나라장터 입찰공고",
       "noticeNo": "R26BK01914195",
@@ -3846,6 +3387,29 @@
       "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01915722&bidPbancOrd=000",
       "matchedKeywords": [
         "연수"
+      ]
+    },
+    {
+      "id": "R26BK01920851-000",
+      "source": "나라장터 입찰공고",
+      "noticeNo": "R26BK01920851",
+      "order": "000",
+      "kind": "등록공고",
+      "category": "용역",
+      "title": "2027년 소금산그랜드밸리 에스컬레이터 유지관리 용역",
+      "agency": "원주시 시설관리공단",
+      "demandAgency": "원주시 시설관리공단",
+      "postedAt": "2026-12-22T20:52:45+09:00",
+      "beginAt": "2026-12-22T22:00:00+09:00",
+      "closeAt": "2026-12-29T10:00:00+09:00",
+      "budget": 49247273,
+      "budgetSource": "추정가격",
+      "budgetText": "49,247,273원",
+      "method": "전자입찰",
+      "contractMethod": "수의계약",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920851&bidPbancOrd=000",
+      "matchedKeywords": [
+        "유지관리"
       ]
     },
     {
@@ -4056,6 +3620,29 @@
       ]
     },
     {
+      "id": "R26BK01920877-000",
+      "source": "나라장터 입찰공고",
+      "noticeNo": "R26BK01920877",
+      "order": "000",
+      "kind": "등록공고",
+      "category": "용역",
+      "title": "2027년 원주추모공원 대기오염물질 자가측정대행 용역",
+      "agency": "원주시 시설관리공단",
+      "demandAgency": "원주시 시설관리공단",
+      "postedAt": "2026-12-22T21:11:44+09:00",
+      "beginAt": "2026-12-22T22:00:00+09:00",
+      "closeAt": "2026-12-29T10:00:00+09:00",
+      "budget": 39102000,
+      "budgetSource": "추정가격",
+      "budgetText": "39,102,000원",
+      "method": "전자입찰",
+      "contractMethod": "수의계약",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920877&bidPbancOrd=000",
+      "matchedKeywords": [
+        "공원"
+      ]
+    },
+    {
       "id": "R26BK01920232-000",
       "source": "나라장터 입찰공고",
       "noticeNo": "R26BK01920232",
@@ -4076,6 +3663,29 @@
       "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920232&bidPbancOrd=000",
       "matchedKeywords": [
         "인쇄"
+      ]
+    },
+    {
+      "id": "R26BK01920968-000",
+      "source": "나라장터 입찰공고",
+      "noticeNo": "R26BK01920968",
+      "order": "000",
+      "kind": "등록공고",
+      "category": "용역",
+      "title": "2027 서산시 클라우드 컴퓨팅 기반 버스정보안내기(BIT) 유지보수 용역",
+      "agency": "충청남도 서산시",
+      "demandAgency": "충청남도 서산시",
+      "postedAt": "2026-12-22T23:08:42+09:00",
+      "beginAt": "2026-12-24T10:00:00+09:00",
+      "closeAt": "2026-12-29T10:00:00+09:00",
+      "budget": 37870000,
+      "budgetSource": "추정가격",
+      "budgetText": "37,870,000원",
+      "method": "전자입찰",
+      "contractMethod": "수의계약",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920968&bidPbancOrd=000",
+      "matchedKeywords": [
+        "클라우드"
       ]
     },
     {
@@ -4403,6 +4013,29 @@
       ]
     },
     {
+      "id": "R26BK01920272-000",
+      "source": "나라장터 입찰공고",
+      "noticeNo": "R26BK01920272",
+      "order": "000",
+      "kind": "등록공고",
+      "category": "용역",
+      "title": "2027년 포항시청사 기계설비 유지관리 위탁용역 견적제출 공고",
+      "agency": "포항시시설관리공단",
+      "demandAgency": "포항시시설관리공단",
+      "postedAt": "2026-12-22T19:40:06+09:00",
+      "beginAt": "2026-12-23T10:00:00+09:00",
+      "closeAt": "2026-12-29T10:00:00+09:00",
+      "budget": 29090909,
+      "budgetSource": "추정가격",
+      "budgetText": "29,090,909원",
+      "method": "전자입찰",
+      "contractMethod": "수의계약",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920272&bidPbancOrd=000",
+      "matchedKeywords": [
+        "유지관리"
+      ]
+    },
+    {
       "id": "R26BK01918572-000",
       "source": "나라장터 입찰공고",
       "noticeNo": "R26BK01918572",
@@ -4424,6 +4057,29 @@
       "matchedKeywords": [
         "승강기",
         "유지관리"
+      ]
+    },
+    {
+      "id": "R26BK01920819-000",
+      "source": "나라장터 입찰공고",
+      "noticeNo": "R26BK01920819",
+      "order": "000",
+      "kind": "등록공고",
+      "category": "용역",
+      "title": "2027년 전통시장 소방안전관리대행 용역",
+      "agency": "전남광주통합특별시 광양시",
+      "demandAgency": "전남광주통합특별시 광양시",
+      "postedAt": "2026-12-22T20:13:55+09:00",
+      "beginAt": "2026-12-23T09:00:00+09:00",
+      "closeAt": "2026-12-29T10:00:00+09:00",
+      "budget": 27384545,
+      "budgetSource": "추정가격",
+      "budgetText": "27,384,545원",
+      "method": "전자입찰",
+      "contractMethod": "수의계약",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920819&bidPbancOrd=000",
+      "matchedKeywords": [
+        "소방"
       ]
     },
     {
@@ -4565,6 +4221,29 @@
       ]
     },
     {
+      "id": "R26BK01920852-000",
+      "source": "나라장터 입찰공고",
+      "noticeNo": "R26BK01920852",
+      "order": "000",
+      "kind": "등록공고",
+      "category": "용역",
+      "title": "2027년 전통시장 무인경비 CCTV 유지관리 용역",
+      "agency": "전남광주통합특별시 광양시",
+      "demandAgency": "전남광주통합특별시 광양시",
+      "postedAt": "2026-12-22T20:37:49+09:00",
+      "beginAt": "2026-12-23T09:00:00+09:00",
+      "closeAt": "2026-12-29T10:00:00+09:00",
+      "budget": 22806364,
+      "budgetSource": "추정가격",
+      "budgetText": "22,806,364원",
+      "method": "전자입찰",
+      "contractMethod": "수의계약",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920852&bidPbancOrd=000",
+      "matchedKeywords": [
+        "유지관리"
+      ]
+    },
+    {
       "id": "R26BK01920426-000",
       "source": "나라장터 입찰공고",
       "noticeNo": "R26BK01920426",
@@ -4677,6 +4356,29 @@
       "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920526&bidPbancOrd=000",
       "matchedKeywords": [
         "교육"
+      ]
+    },
+    {
+      "id": "R26BK01920734-000",
+      "source": "나라장터 입찰공고",
+      "noticeNo": "R26BK01920734",
+      "order": "000",
+      "kind": "등록공고",
+      "category": "용역",
+      "title": "낙동고등학교 냉난방기교체 전기공사 건설재해예방 기술지도용역",
+      "agency": "부산광역시교육청 부산광역시북부교육지원청",
+      "demandAgency": "부산광역시교육청 부산광역시북부교육지원청",
+      "postedAt": "2026-12-22T19:56:57+09:00",
+      "beginAt": "2026-12-24T10:00:00+09:00",
+      "closeAt": "2026-12-29T10:00:00+09:00",
+      "budget": 657273,
+      "budgetSource": "추정가격",
+      "budgetText": "657,273원",
+      "method": "전자입찰",
+      "contractMethod": "수의계약",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920734&bidPbancOrd=000",
+      "matchedKeywords": [
+        "냉난방"
       ]
     },
     {
@@ -4795,6 +4497,52 @@
       ]
     },
     {
+      "id": "R26BK01920848-000",
+      "source": "나라장터 입찰공고",
+      "noticeNo": "R26BK01920848",
+      "order": "000",
+      "kind": "등록공고",
+      "category": "공사",
+      "title": "2026년 국가하천 유지보수(지장수목 제거)사업",
+      "agency": "전남광주통합특별시 구례군",
+      "demandAgency": "전남광주통합특별시 구례군",
+      "postedAt": "2026-12-22T20:33:02+09:00",
+      "beginAt": "2026-12-24T12:00:00+09:00",
+      "closeAt": "2026-12-29T12:00:00+09:00",
+      "budget": 150812464,
+      "budgetSource": "추정가격",
+      "budgetText": "150,812,464원",
+      "method": "전자입찰",
+      "contractMethod": "수의계약",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920848&bidPbancOrd=000",
+      "matchedKeywords": [
+        "수목"
+      ]
+    },
+    {
+      "id": "R26BK01920780-000",
+      "source": "나라장터 입찰공고",
+      "noticeNo": "R26BK01920780",
+      "order": "000",
+      "kind": "등록공고",
+      "category": "물품",
+      "title": "내이동 제9공원 조성사업-미스트폴 구입 소액수의 견적 제출 공고",
+      "agency": "경상남도 밀양시",
+      "demandAgency": "경상남도 밀양시",
+      "postedAt": "2026-12-22T20:01:22+09:00",
+      "beginAt": "2026-12-23T09:00:00+09:00",
+      "closeAt": "2026-12-29T12:00:00+09:00",
+      "budget": 73600000,
+      "budgetSource": "추정가격",
+      "budgetText": "73,600,000원",
+      "method": "전자입찰",
+      "contractMethod": "수의계약",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920780&bidPbancOrd=000",
+      "matchedKeywords": [
+        "공원"
+      ]
+    },
+    {
       "id": "R26BK01920402-000",
       "source": "나라장터 입찰공고",
       "noticeNo": "R26BK01920402",
@@ -4884,6 +4632,29 @@
       "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01919010&bidPbancOrd=000",
       "matchedKeywords": [
         "소프트웨어"
+      ]
+    },
+    {
+      "id": "R26BK01920884-000",
+      "source": "나라장터 입찰공고",
+      "noticeNo": "R26BK01920884",
+      "order": "000",
+      "kind": "등록공고",
+      "category": "용역",
+      "title": "남원시 공공체육시설 개보수 및 시설관리 용역",
+      "agency": "전북특별자치도 남원시",
+      "demandAgency": "전북특별자치도 남원시",
+      "postedAt": "2026-12-22T21:15:39+09:00",
+      "beginAt": "2026-12-22T23:00:00+09:00",
+      "closeAt": "2026-12-29T12:00:00+09:00",
+      "budget": 43530000,
+      "budgetSource": "추정가격",
+      "budgetText": "43,530,000원",
+      "method": "전자입찰",
+      "contractMethod": "수의계약",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920884&bidPbancOrd=000",
+      "matchedKeywords": [
+        "시설관리"
       ]
     },
     {
@@ -5118,6 +4889,30 @@
       ]
     },
     {
+      "id": "R26BK01920774-000",
+      "source": "나라장터 입찰공고",
+      "noticeNo": "R26BK01920774",
+      "order": "000",
+      "kind": "등록공고",
+      "category": "용역",
+      "title": "2027년 청주도시공사 체육사업부 승강기 유지관리 위탁 용역 소액수의 견적 제출",
+      "agency": "청주도시공사",
+      "demandAgency": "청주도시공사",
+      "postedAt": "2026-12-22T19:54:09+09:00",
+      "beginAt": "2026-12-23T10:00:00+09:00",
+      "closeAt": "2026-12-29T15:00:00+09:00",
+      "budget": 48743636,
+      "budgetSource": "추정가격",
+      "budgetText": "48,743,636원",
+      "method": "전자입찰",
+      "contractMethod": "수의계약",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920774&bidPbancOrd=000",
+      "matchedKeywords": [
+        "승강기",
+        "유지관리"
+      ]
+    },
+    {
       "id": "R26BK01919538-000",
       "source": "나라장터 입찰공고",
       "noticeNo": "R26BK01919538",
@@ -5184,6 +4979,30 @@
       "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01886650&bidPbancOrd=000",
       "matchedKeywords": [
         "냉난방"
+      ]
+    },
+    {
+      "id": "R26BK01918674-000",
+      "source": "나라장터 입찰공고",
+      "noticeNo": "R26BK01918674",
+      "order": "000",
+      "kind": "등록공고",
+      "category": "물품",
+      "title": "인공지능 학습용 고성능 GPU 서버 구매",
+      "agency": "주식회사 인이지(Ineeji)",
+      "demandAgency": "주식회사 인이지(Ineeji)",
+      "postedAt": "2026-12-22T19:36:34+09:00",
+      "beginAt": "2026-12-23T10:00:00+09:00",
+      "closeAt": "2026-12-30T10:00:00+09:00",
+      "budget": 691200000,
+      "budgetSource": "추정가격",
+      "budgetText": "691,200,000원",
+      "method": "전자입찰",
+      "contractMethod": "일반경쟁",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918674&bidPbancOrd=000",
+      "matchedKeywords": [
+        "인공지능",
+        "학습"
       ]
     },
     {
@@ -5953,53 +5772,6 @@
       ]
     },
     {
-      "id": "R26BK01918467-000",
-      "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01918467",
-      "order": "000",
-      "kind": "등록공고",
-      "category": "공사",
-      "title": "(가칭)경기도교육청유아교육진흥원 리모델링 전기공사",
-      "agency": "경기도교육청",
-      "demandAgency": "경기도교육청",
-      "postedAt": "2026-12-21T21:42:32+09:00",
-      "beginAt": "2026-12-28T10:00:00+09:00",
-      "closeAt": "2026-12-31T10:00:00+09:00",
-      "budget": 941991818,
-      "budgetSource": "추정가격",
-      "budgetText": "941,991,818원",
-      "method": "전자입찰",
-      "contractMethod": "제한경쟁",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918467&bidPbancOrd=000",
-      "matchedKeywords": [
-        "교육"
-      ]
-    },
-    {
-      "id": "R26BK01918429-000",
-      "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01918429",
-      "order": "000",
-      "kind": "등록공고",
-      "category": "공사",
-      "title": "(가칭)경기도교육청유아교육진흥원 리모델링 소방공사",
-      "agency": "경기도교육청",
-      "demandAgency": "경기도교육청",
-      "postedAt": "2026-12-21T21:25:34+09:00",
-      "beginAt": "2026-12-28T10:00:00+09:00",
-      "closeAt": "2026-12-31T10:00:00+09:00",
-      "budget": 881900000,
-      "budgetSource": "추정가격",
-      "budgetText": "881,900,000원",
-      "method": "전자입찰",
-      "contractMethod": "제한경쟁",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918429&bidPbancOrd=000",
-      "matchedKeywords": [
-        "교육",
-        "소방"
-      ]
-    },
-    {
       "id": "R26BK01918622-000",
       "source": "나라장터 입찰공고",
       "noticeNo": "R26BK01918622",
@@ -6023,29 +5795,6 @@
       ]
     },
     {
-      "id": "R26BK01918398-000",
-      "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01918398",
-      "order": "000",
-      "kind": "등록공고",
-      "category": "공사",
-      "title": "(가칭)경기도교육청유아교육진흥원 리모델링 통신공사",
-      "agency": "경기도교육청",
-      "demandAgency": "경기도교육청",
-      "postedAt": "2026-12-21T20:48:14+09:00",
-      "beginAt": "2026-12-28T10:00:00+09:00",
-      "closeAt": "2026-12-31T10:00:00+09:00",
-      "budget": 412025455,
-      "budgetSource": "추정가격",
-      "budgetText": "412,025,455원",
-      "method": "전자입찰",
-      "contractMethod": "제한경쟁",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918398&bidPbancOrd=000",
-      "matchedKeywords": [
-        "교육"
-      ]
-    },
-    {
       "id": "R26BK01919689-000",
       "source": "나라장터 입찰공고",
       "noticeNo": "R26BK01919689",
@@ -6064,6 +5813,29 @@
       "method": "전자입찰",
       "contractMethod": "제한경쟁",
       "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01919689&bidPbancOrd=000",
+      "matchedKeywords": [
+        "공원"
+      ]
+    },
+    {
+      "id": "R26BK01920116-000",
+      "source": "나라장터 입찰공고",
+      "noticeNo": "R26BK01920116",
+      "order": "000",
+      "kind": "등록공고",
+      "category": "용역",
+      "title": "캠프 라과디아 체육공원 지하주차장 조성공사 폐기물처리 용역",
+      "agency": "의정부도시공사",
+      "demandAgency": "의정부도시공사",
+      "postedAt": "2026-12-22T19:54:31+09:00",
+      "beginAt": "2026-12-23T10:00:00+09:00",
+      "closeAt": "2026-12-31T10:00:00+09:00",
+      "budget": 105363636,
+      "budgetSource": "추정가격",
+      "budgetText": "105,363,636원",
+      "method": "전자입찰",
+      "contractMethod": "제한경쟁",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920116&bidPbancOrd=000",
       "matchedKeywords": [
         "공원"
       ]
@@ -6158,6 +5930,52 @@
       "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01919218&bidPbancOrd=000",
       "matchedKeywords": [
         "소방"
+      ]
+    },
+    {
+      "id": "R26BK01920778-000",
+      "source": "나라장터 입찰공고",
+      "noticeNo": "R26BK01920778",
+      "order": "000",
+      "kind": "등록공고",
+      "category": "공사",
+      "title": "동양미래대학교 2호관 지하 1층 GHP 냉난방기 교체 공사",
+      "agency": "동양미래대학교",
+      "demandAgency": "동양미래대학교",
+      "postedAt": "2026-12-22T19:52:09+09:00",
+      "beginAt": "2026-12-23T10:00:00+09:00",
+      "closeAt": "2026-12-31T11:00:00+09:00",
+      "budget": 159090909,
+      "budgetSource": "추정가격",
+      "budgetText": "159,090,909원",
+      "method": "전자입찰",
+      "contractMethod": "제한경쟁",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920778&bidPbancOrd=000",
+      "matchedKeywords": [
+        "냉난방"
+      ]
+    },
+    {
+      "id": "R26BK01920065-000",
+      "source": "나라장터 입찰공고",
+      "noticeNo": "R26BK01920065",
+      "order": "000",
+      "kind": "등록공고",
+      "category": "용역",
+      "title": "2027년 주차관제시스템 유지관리 용역",
+      "agency": "의정부도시공사",
+      "demandAgency": "의정부도시공사",
+      "postedAt": "2026-12-22T19:55:34+09:00",
+      "beginAt": "2026-12-23T12:00:00+09:00",
+      "closeAt": "2026-12-31T12:00:00+09:00",
+      "budget": 89127273,
+      "budgetSource": "추정가격",
+      "budgetText": "89,127,273원",
+      "method": "전자입찰",
+      "contractMethod": "수의계약",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920065&bidPbancOrd=000",
+      "matchedKeywords": [
+        "유지관리"
       ]
     },
     {
@@ -6577,30 +6395,6 @@
       ]
     },
     {
-      "id": "R26BK01918468-000",
-      "source": "나라장터 입찰공고",
-      "noticeNo": "R26BK01918468",
-      "order": "000",
-      "kind": "등록공고",
-      "category": "용역",
-      "title": "2027년 중앙모자의료센터 정보시스템 운영 및 유지관리 사업",
-      "agency": "국립중앙의료원",
-      "demandAgency": "국립중앙의료원",
-      "postedAt": "2026-12-21T21:39:00+09:00",
-      "beginAt": "2026-12-22T00:00:00+09:00",
-      "closeAt": "2027-01-04T11:00:00+09:00",
-      "budget": 44545455,
-      "budgetSource": "추정가격",
-      "budgetText": "44,545,455원",
-      "method": "전자입찰",
-      "contractMethod": "제한경쟁",
-      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918468&bidPbancOrd=000",
-      "matchedKeywords": [
-        "유지관리",
-        "정보시스템"
-      ]
-    },
-    {
       "id": "R26BK01920438-000",
       "source": "나라장터 입찰공고",
       "noticeNo": "R26BK01920438",
@@ -6948,6 +6742,216 @@
       "method": "전자입찰",
       "contractMethod": "제한경쟁",
       "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01919857&bidPbancOrd=000",
+      "matchedKeywords": [
+        "유지관리"
+      ]
+    },
+    {
+      "id": "R26BK01918786-000",
+      "source": "나라장터 입찰공고",
+      "noticeNo": "R26BK01918786",
+      "order": "000",
+      "kind": "등록공고",
+      "category": "용역",
+      "title": "26/27년 EIPP 필리핀 국가 AI 데이터센터로의 전환·활용을 위한 기본계획 수립",
+      "agency": "한국해외인프라도시개발지원공사",
+      "demandAgency": "한국해외인프라도시개발지원공사",
+      "postedAt": "2026-12-22T09:42:30+09:00",
+      "beginAt": "2026-12-22T19:00:00+09:00",
+      "closeAt": "2027-01-05T10:00:00+09:00",
+      "budget": 264545455,
+      "budgetSource": "추정가격",
+      "budgetText": "264,545,455원",
+      "method": "전자입찰",
+      "contractMethod": "일반경쟁",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918786&bidPbancOrd=000",
+      "matchedKeywords": [
+        "AI",
+        "데이터"
+      ]
+    },
+    {
+      "id": "R26BK01919516-000",
+      "source": "나라장터 입찰공고",
+      "noticeNo": "R26BK01919516",
+      "order": "000",
+      "kind": "재공고",
+      "category": "용역",
+      "title": "2027년 제주시 공영주차장 주차관제설비 전산장비 유지관리 용역",
+      "agency": "조달청 제주지방조달청",
+      "demandAgency": "제주특별자치도 제주시",
+      "postedAt": "2026-12-22T15:51:12+09:00",
+      "beginAt": "2026-12-31T10:00:00+09:00",
+      "closeAt": "2027-01-05T10:00:00+09:00",
+      "budget": 226367273,
+      "budgetSource": "추정가격",
+      "budgetText": "226,367,273원",
+      "method": "전자입찰",
+      "contractMethod": "제한경쟁",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01919516&bidPbancOrd=000",
+      "matchedKeywords": [
+        "유지관리"
+      ]
+    },
+    {
+      "id": "R26BK01919405-000",
+      "source": "나라장터 입찰공고",
+      "noticeNo": "R26BK01919405",
+      "order": "000",
+      "kind": "재공고",
+      "category": "용역",
+      "title": "2027년 경남형 진로교육지원 플랫폼 유지관리 및 기능개선 용역",
+      "agency": "조달청 경남지방조달청",
+      "demandAgency": "경상남도교육청 경상남도교육청진로교육원",
+      "postedAt": "2026-12-22T15:13:07+09:00",
+      "beginAt": "2026-12-31T10:00:00+09:00",
+      "closeAt": "2027-01-05T10:00:00+09:00",
+      "budget": 225636364,
+      "budgetSource": "추정가격",
+      "budgetText": "225,636,364원",
+      "method": "전자입찰",
+      "contractMethod": "제한경쟁",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01919405&bidPbancOrd=000",
+      "matchedKeywords": [
+        "교육",
+        "유지관리"
+      ]
+    },
+    {
+      "id": "R26BK01920112-000",
+      "source": "나라장터 입찰공고",
+      "noticeNo": "R26BK01920112",
+      "order": "000",
+      "kind": "재공고",
+      "category": "용역",
+      "title": "2027년도 무형유산 기록자원 유지관리 운영",
+      "agency": "조달청 대전지방조달청",
+      "demandAgency": "국가유산청",
+      "postedAt": "2026-12-22T17:52:34+09:00",
+      "beginAt": "2026-12-31T10:00:00+09:00",
+      "closeAt": "2027-01-05T10:00:00+09:00",
+      "budget": 182181818,
+      "budgetSource": "추정가격",
+      "budgetText": "182,181,818원",
+      "method": "전자입찰",
+      "contractMethod": "제한경쟁",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920112&bidPbancOrd=000",
+      "matchedKeywords": [
+        "유지관리"
+      ]
+    },
+    {
+      "id": "R26BK01919067-000",
+      "source": "나라장터 입찰공고",
+      "noticeNo": "R26BK01919067",
+      "order": "000",
+      "kind": "등록공고",
+      "category": "용역",
+      "title": "2027년 보령시 SNS  동영상 콘텐츠 제작",
+      "agency": "조달청 대전지방조달청",
+      "demandAgency": "충청남도 보령시",
+      "postedAt": "2026-12-22T11:15:16+09:00",
+      "beginAt": "2026-12-31T10:00:00+09:00",
+      "closeAt": "2027-01-05T10:00:00+09:00",
+      "budget": 181818182,
+      "budgetSource": "추정가격",
+      "budgetText": "181,818,182원",
+      "method": "전자입찰",
+      "contractMethod": "제한경쟁",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01919067&bidPbancOrd=000",
+      "matchedKeywords": [
+        "제작"
+      ]
+    },
+    {
+      "id": "R26BK01920596-000",
+      "source": "나라장터 입찰공고",
+      "noticeNo": "R26BK01920596",
+      "order": "000",
+      "kind": "재공고",
+      "category": "용역",
+      "title": "2027-2028년 국방기술품질원  미디어룸 콘텐츠 제작 및 운영",
+      "agency": "국방기술품질원",
+      "demandAgency": "국방기술품질원",
+      "postedAt": "2026-12-22T18:03:39+09:00",
+      "beginAt": "2026-12-28T10:00:00+09:00",
+      "closeAt": "2027-01-05T10:00:00+09:00",
+      "budget": 178181818,
+      "budgetSource": "추정가격",
+      "budgetText": "178,181,818원",
+      "method": "전자입찰",
+      "contractMethod": "제한경쟁",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920596&bidPbancOrd=000",
+      "matchedKeywords": [
+        "제작"
+      ]
+    },
+    {
+      "id": "R26BK01918715-000",
+      "source": "나라장터 입찰공고",
+      "noticeNo": "R26BK01918715",
+      "order": "000",
+      "kind": "등록공고",
+      "category": "물품",
+      "title": "울산다운2 A-10BL 아파트 소방시설공사 8공구 유도등 제작 및 납품",
+      "agency": "조달청 부산지방조달청",
+      "demandAgency": "한국토지주택공사 부산울산지역본부",
+      "postedAt": "2026-12-22T13:40:42+09:00",
+      "beginAt": "2026-12-31T10:00:00+09:00",
+      "closeAt": "2027-01-05T10:00:00+09:00",
+      "budget": 149480000,
+      "budgetSource": "추정가격",
+      "budgetText": "149,480,000원",
+      "method": "전자입찰",
+      "contractMethod": "제한경쟁",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918715&bidPbancOrd=000",
+      "matchedKeywords": [
+        "소방",
+        "제작"
+      ]
+    },
+    {
+      "id": "R26BK01916007-000",
+      "source": "나라장터 입찰공고",
+      "noticeNo": "R26BK01916007",
+      "order": "000",
+      "kind": "등록공고",
+      "category": "용역",
+      "title": "2027년 국립대학교 시설담당자 국외연수 위탁 용역(긴급)",
+      "agency": "전남대학교",
+      "demandAgency": "전남대학교",
+      "postedAt": "2026-12-22T13:30:46+09:00",
+      "beginAt": "2026-12-23T10:00:00+09:00",
+      "closeAt": "2027-01-05T10:00:00+09:00",
+      "budget": 136363636,
+      "budgetSource": "추정가격",
+      "budgetText": "136,363,636원",
+      "method": "전자입찰",
+      "contractMethod": "제한경쟁",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01916007&bidPbancOrd=000",
+      "matchedKeywords": [
+        "연수"
+      ]
+    },
+    {
+      "id": "R26BK01919264-000",
+      "source": "나라장터 입찰공고",
+      "noticeNo": "R26BK01919264",
+      "order": "000",
+      "kind": "재공고",
+      "category": "용역",
+      "title": "2027년 영월군 CCTV 통합관제시스템 통합유지관리",
+      "agency": "조달청 강원지방조달청",
+      "demandAgency": "강원특별자치도 영월군",
+      "postedAt": "2026-12-22T14:15:22+09:00",
+      "beginAt": "2026-12-31T10:00:00+09:00",
+      "closeAt": "2027-01-05T10:00:00+09:00",
+      "budget": 127454545,
+      "budgetSource": "추정가격",
+      "budgetText": "127,454,545원",
+      "method": "전자입찰",
+      "contractMethod": "제한경쟁",
+      "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01919264&bidPbancOrd=000",
       "matchedKeywords": [
         "유지관리"
       ]
