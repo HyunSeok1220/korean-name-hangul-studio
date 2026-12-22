@@ -249,11 +249,15 @@
   }
 
   /* ───────── 입력 UI 렌더 ───────── */
+  var STATE_EMOJI = { head: '😣', heart: '💗', sleep: '🌙', tired: '🔋' };
+
   function renderStateGrid() {
     var g = $('#stateGrid');
     g.innerHTML = D.states.map(function (s) {
       return '<button class="state-btn" type="button" data-state="' + s.id + '" aria-pressed="' + (state.condition === s.id) + '">' +
-        IC[s.icon] + '<span class="st-label">' + esc(s.label) + '</span><span class="st-sub">' + esc(s.sub) + '</span></button>';
+        '<span class="st-ic" aria-hidden="true">' + IC[s.icon] + '</span>' +
+        '<span class="st-txt"><span class="st-label">' + esc(s.label) + '</span><span class="st-sub">' + esc(s.sub) + '</span></span>' +
+        '<span class="st-check" aria-hidden="true"></span></button>';
     }).join('');
     $all('.state-btn', g).forEach(function (b) {
       b.addEventListener('click', function () {
@@ -266,11 +270,31 @@
     });
   }
 
+  function renderHeroChips() {
+    var box = $('#heroChips');
+    if (!box) return;
+    box.innerHTML = D.states.map(function (s) {
+      return '<button class="hero-chip" type="button" data-state="' + s.id + '" aria-pressed="' + (state.condition === s.id) + '">' +
+        '<span class="hc-emoji" aria-hidden="true">' + (STATE_EMOJI[s.id] || '💛') + '</span>' + esc(s.label) + '</button>';
+    }).join('');
+    $all('.hero-chip', box).forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.condition = b.getAttribute('data-state');
+        storeSet('hm_state', state.condition);
+        syncSelections();
+        onInputChanged();
+        log('hm_state_select', { state: state.condition, via: 'hero' });
+        var st = stateById(state.condition);
+        toast((st ? st.label : '상태') + ' 선택 — 아래로 내려가 처방전을 받아 보세요');
+      });
+    });
+  }
+
   function renderMbtiGrid() {
     var g = $('#mbtiGrid');
     var codes = ['ISTJ', 'ISFJ', 'INFJ', 'INTJ', 'ISTP', 'ISFP', 'INFP', 'INTP', 'ESTP', 'ESFP', 'ENFP', 'ENTP', 'ESTJ', 'ESFJ', 'ENFJ', 'ENTJ'];
     g.innerHTML = codes.map(function (c) {
-      return '<button class="mbti-btn" type="button" data-mbti="' + c + '" aria-pressed="' + (state.mbti === c) + '">' +
+      return '<button class="mbti-btn grp-' + mbtiGroupOf(c) + '" type="button" data-mbti="' + c + '" aria-pressed="' + (state.mbti === c) + '">' +
         '<span class="code">' + c + '</span><span class="name">' + esc(D.mbtiTypes[c]) + '</span></button>';
     }).join('');
     $all('.mbti-btn', g).forEach(function (b) {
@@ -314,6 +338,7 @@
     $all('.state-btn').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-state') === state.condition)); b.classList.toggle('is-on', b.getAttribute('data-state') === state.condition); });
     $all('.mbti-btn').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-mbti') === state.mbti)); b.classList.toggle('is-on', b.getAttribute('data-mbti') === state.mbti); });
     $all('.blood-btn').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-blood') === state.blood)); b.classList.toggle('is-on', b.getAttribute('data-blood') === state.blood); });
+    $all('.hero-chip').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-state') === state.condition)); b.classList.toggle('is-on', b.getAttribute('data-state') === state.condition); });
     var sk = $('#mbtiSkip');
     if (sk) { sk.classList.toggle('is-on', state.mbtiSkip); sk.setAttribute('aria-pressed', String(state.mbtiSkip)); }
     var birth = $('#birth');
@@ -465,14 +490,14 @@
     var axes = state.mbti ? state.mbti.split('').map(function (k) { return D.axes[k]; }) : [];
 
     var html = '';
-    html += '<div class="rx-head"><p class="eyebrow">TODAY\'S PRESCRIPTION</p>' +
+    html += '<div class="rx-head"><p class="eyebrow">오늘의 마음 처방</p>' +
       '<h2 class="rx-title" id="rxTitle">오늘의 처방전</h2>' +
       '<p class="rx-date">' + esc(todayLabel()) + '</p>' +
       '<div class="rx-meta-chips">' + metaChips.join('') + '</div></div>';
 
     /* 1. 추천 치유곡 */
     html += '<article class="rx-card" id="rxMusic">' +
-      '<p class="rx-kicker">01 — HEALING MUSIC</p><h3 class="rx-h">🎵 추천 치유곡</h3>' +
+      '<p class="rx-kicker">HEALING MUSIC</p><h3 class="rx-h">🎵 추천 치유곡</h3>' +
       '<p class="track-kicker">' + esc(rx.track.kicker) + ' · ' + esc(rx.track.bpm) + '</p>' +
       '<p class="track-name" id="trackName">' + esc(rx.track.id) + ' · ' + esc(rx.track.title) + '</p>' +
       '<p class="track-desc" id="trackDesc">' + esc(rx.track.desc) + '</p>' +
@@ -490,7 +515,7 @@
 
     /* 2. 루틴 */
     html += '<article class="rx-card" id="rxRoutine">' +
-      '<p class="rx-kicker">02 — ROUTINE</p><h3 class="rx-h">🌿 성향별 스트레스 해소 루틴</h3>';
+      '<p class="rx-kicker">ROUTINE</p><h3 class="rx-h">🌿 성향별 스트레스 해소 루틴</h3>';
     if (rx.group) {
       html += '<p class="rx-p"><strong>' + esc(rx.group.label) + '</strong> · ' + esc(rx.group.headline) + ' ' + evChips(rx.group.ev) + '</p>';
     } else {
@@ -514,7 +539,7 @@
 
     /* 3. 음식·차 */
     html += '<article class="rx-card" id="rxFood">' +
-      '<p class="rx-kicker">03 — FOOD &amp; TEA</p><h3 class="rx-h">🍵 지금 먹으면 좋은 음식 &amp; 따뜻한 차</h3>' +
+      '<p class="rx-kicker">FOOD &amp; TEA</p><h3 class="rx-h">🍵 지금 먹으면 좋은 음식 &amp; 따뜻한 차</h3>' +
       '<div class="food-block"><p class="food-sub">음식</p><ul class="food-list">' + c.foods.map(function (f) {
         return '<li class="food-item"><p class="food-n">' + esc(f.n) + '</p><p class="food-why">' + esc(f.why) + '</p>' + evChips(f.ev) + '</li>';
       }).join('') + '</ul></div>' +
@@ -530,7 +555,7 @@
 
     /* 4. 오행 & 타로 */
     html += '<article class="rx-card" id="rxGuide">' +
-      '<p class="rx-kicker">04 — ELEMENT &amp; TAROT</p><h3 class="rx-h">🔮 사주 오행 &amp; 오늘의 타로</h3>';
+      '<p class="rx-kicker">ELEMENT &amp; TAROT</p><h3 class="rx-h">🔮 사주 오행 &amp; 오늘의 타로</h3>';
     if (rx.saju) {
       html += '<div class="el-bars" aria-label="오행 균형">' + D.elementOrder.map(function (k) {
         var e = D.elements[k], n = rx.saju.counts[k];
@@ -795,7 +820,7 @@
     root.innerHTML = '<div class="sheet" role="dialog" aria-modal="true" aria-label="처방전 텍스트">' +
       '<div class="sheet-inner" style="width:min(92vw,520px)">' +
       '<p class="sheet-cap">아래 글을 길게 눌러 전체를 선택한 뒤 복사해 주세요.</p>' +
-      '<textarea id="sheetText" readonly style="width:100%;height:46vh;padding:14px;border-radius:12px;border:1px solid #DCD3C1;background:#FFFDF8;color:#2A2925;font:14px Pretendard,system-ui,sans-serif;line-height:1.6;user-select:text;-webkit-user-select:text">' + esc(text) + '</textarea>' +
+      '<textarea id="sheetText" readonly style="width:100%;height:46vh;padding:14px;border-radius:16px;border:1.5px solid #DCE8EE;background:#FFFFFF;color:#24313A;font:14px Pretendard,system-ui,sans-serif;line-height:1.6;user-select:text;-webkit-user-select:text">' + esc(text) + '</textarea>' +
       '<div class="sheet-btns"><button class="sheet-btn is-solid" id="sheetSelectAll" type="button">전체 선택</button>' +
       '<button class="sheet-btn" id="sheetClose" type="button">닫기</button></div></div></div>';
     var ta = $('#sheetText');
@@ -830,7 +855,7 @@
     } catch (e) { return false; }
   }
 
-  /* ───────── PNG 치유 카드 ───────── */
+  /* ───────── PNG 치유 카드 (3D 아바타 · 파스텔 카드) ───────── */
   function wrapLines(ctx, text, maxWidth) {
     var words = String(text).split(/\s+/);
     var lines = [], line = '';
@@ -842,11 +867,18 @@
     return lines;
   }
   function drawParagraph(ctx, text, x, y, maxWidth, lineHeight, maxLines, color) {
-    ctx.fillStyle = color || '#2A2925';
+    ctx.fillStyle = color || '#33454F';
     var lines = wrapLines(ctx, text, maxWidth);
     if (maxLines && lines.length > maxLines) { lines = lines.slice(0, maxLines); lines[maxLines - 1] = lines[maxLines - 1].replace(/.{2}$/, '…'); }
     for (var i = 0; i < lines.length; i++) { ctx.fillText(lines[i], x, y + i * lineHeight); }
     return y + lines.length * lineHeight;
+  }
+  function drawParaTop(ctx, text, x, top, maxWidth, lineHeight, maxLines, color) {
+    ctx.fillStyle = color || '#33454F';
+    var lines = wrapLines(ctx, text, maxWidth);
+    if (maxLines && lines.length > maxLines) { lines = lines.slice(0, maxLines); lines[maxLines - 1] = lines[maxLines - 1].replace(/.{2}$/, '…'); }
+    for (var i = 0; i < lines.length; i++) ctx.fillText(lines[i], x, top + i * lineHeight + Math.round(lineHeight * 0.76));
+    return top + lines.length * lineHeight;
   }
 
   function renderCardCanvas() {
@@ -856,105 +888,213 @@
     cv.width = W; cv.height = H;
     var ctx = cv.getContext('2d');
     var fontLoad = (doc.fonts && doc.fonts.load) ? Promise.resolve().then(function () { return Promise.all([
-      doc.fonts.load('900 76px "Noto Serif KR"'), doc.fonts.load('700 36px "Noto Serif KR"'),
-      doc.fonts.load('700 19px "Pretendard"'), doc.fonts.load('600 24px "Pretendard"'),
-      doc.fonts.load('500 24px "Pretendard"'), doc.fonts.load('400 23px "Pretendard"')
+      doc.fonts.load('900 64px "Noto Serif KR"'), doc.fonts.load('700 40px "Noto Serif KR"'),
+      doc.fonts.load('700 24px "Pretendard"'), doc.fonts.load('600 24px "Pretendard"'),
+      doc.fonts.load('500 24px "Pretendard"'), doc.fonts.load('400 24px "Pretendard"')
     ]).catch(function () { /* 폰트 로드 실패해도 진행 */ }); }) : Promise.resolve();
 
     return fontLoad.then(function () {
-      // 종이 바탕 + 얇은 프레임
-      ctx.fillStyle = '#FAF7F0'; ctx.fillRect(0, 0, W, H);
-      ctx.strokeStyle = '#DCD3C1'; ctx.lineWidth = 2;
-      ctx.strokeRect(28, 28, W - 56, H - 56);
-      var x = 84, maxW = W - 168, y = 112;
-      ctx.textBaseline = 'alphabetic';
+      var x = 76, maxW = W - 152;
 
-      // eyebrow + title
-      ctx.fillStyle = '#B4552E'; ctx.font = '700 21px "Pretendard", sans-serif';
-      ctx.fillText('SOUND · TEMPERAMENT · TAROT · SAJU', x, y); y += 78;
-      ctx.fillStyle = '#1B3A31'; ctx.font = '900 76px "Noto Serif KR", serif';
-      ctx.fillText('마음쉼 처방전', x, y); y += 38;
-      ctx.fillStyle = '#B4552E'; ctx.fillRect(x, y, 82, 6); y += 44;
-
-      // meta line
-      ctx.fillStyle = '#736B5E'; ctx.font = '500 24px "Pretendard", sans-serif';
-      var meta = dotDate(todayKey()) + '  ·  ' + rx.cond.label;
-      if (state.mbti) meta += '  ·  ' + state.mbti + ' ' + rx.mbtiName;
-      if (state.blood) meta += '  ·  ' + state.blood + '형';
-      if (rx.saju) meta += '  ·  ' + rx.lackEl.full + ' 부족';
-      ctx.fillText(meta, x, y); y += 34;
-      ctx.strokeStyle = '#DCD3C1'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(W - x, y); ctx.stroke(); y += 44;
-
-      function block(kicker, title, drawBody) {
-        ctx.fillStyle = '#B4552E'; ctx.font = '700 19px "Pretendard", sans-serif';
-        ctx.fillText(kicker, x, y); y += 36;
-        ctx.fillStyle = '#1B3A31'; ctx.font = '700 36px "Noto Serif KR", serif';
-        ctx.fillText(title, x, y); y += 30;
-        drawBody(); y += 16;
+      function rr(px, py, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(px + r, py);
+        ctx.arcTo(px + w, py, px + w, py + h, r);
+        ctx.arcTo(px + w, py + h, px, py + h, r);
+        ctx.arcTo(px, py + h, px, py, r);
+        ctx.arcTo(px, py, px + w, py, r);
+        ctx.closePath();
+      }
+      function pill(text, px, py, bg, fg) {
+        ctx.font = '700 22px "Pretendard", sans-serif';
+        var w = ctx.measureText(text).width + 40, h = 42;
+        ctx.fillStyle = bg; rr(px, py, w, h, 21); ctx.fill();
+        ctx.fillStyle = fg; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        ctx.fillText(text, px + 20, py + h / 2 + 1);
+        ctx.textBaseline = 'alphabetic';
+        return w;
+      }
+      function banner(text, px, py, w, h, bg, num) {
+        ctx.fillStyle = bg; rr(px, py, w, h, 20); ctx.fill();
+        var tx = px + 22;
+        if (num) {
+          ctx.fillStyle = '#6A53D6'; ctx.beginPath(); ctx.arc(px + 32, py + h / 2, 18, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#FFFFFF'; ctx.font = '700 21px "Pretendard", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(String(num), px + 32, py + h / 2 + 1);
+          ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; tx = px + 62;
+        }
+        ctx.fillStyle = '#1B2A33'; ctx.font = '600 24px "Pretendard", sans-serif';
+        var maxw = w - (tx - px) - 20, orig = String(text), str = orig;
+        while (str.length > 1 && ctx.measureText(str + (str.length < orig.length ? '…' : '')).width > maxw) str = str.slice(0, -1);
+        if (str.length < orig.length) str += '…';
+        ctx.fillText(str, tx, py + h / 2 + 8);
       }
 
-      // 01 music
-      block('01 — HEALING MUSIC', rx.track.id + ' · ' + rx.track.title, function () {
-        var first = String(rx.track.desc).split('. ')[0];
-        if (first.indexOf('.') < 0) first += '.';
-        ctx.font = '400 23px "Pretendard", sans-serif';
-        y = drawParagraph(ctx, rx.track.kicker + ' · ' + rx.track.bpm + ' — ' + first, x, y, maxW, 33, 2, '#2A2925');
-      });
+      // 1) 스카이블루~민트 히어로 배너
+      var g = ctx.createLinearGradient(0, 0, 0, 470);
+      g.addColorStop(0, '#26738B'); g.addColorStop(.34, '#3E97AF'); g.addColorStop(.66, '#7CC8D5'); g.addColorStop(1, '#C9EFEA');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, 470);
+      ctx.fillStyle = 'rgba(255,255,255,.16)';
+      ctx.beginPath(); ctx.arc(910, 96, 150, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.5)';
+      ctx.beginPath(); ctx.ellipse(150, 228, 58, 20, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(196, 212, 36, 18, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(920, 190, 54, 18, 0, 0, Math.PI * 2); ctx.fill();
+      // hills
+      ctx.fillStyle = '#A9DF8E';
+      ctx.beginPath(); ctx.moveTo(0, 404); ctx.bezierCurveTo(200, 334, 420, 404, 560, 384); ctx.bezierCurveTo(760, 354, 900, 404, 1080, 384); ctx.lineTo(1080, 470); ctx.lineTo(0, 470); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#7CCB78';
+      ctx.beginPath(); ctx.moveTo(0, 440); ctx.bezierCurveTo(240, 400, 480, 450, 700, 430); ctx.bezierCurveTo(880, 415, 980, 440, 1080, 432); ctx.lineTo(1080, 470); ctx.lineTo(0, 470); ctx.closePath(); ctx.fill();
 
-      // 02 routine
-      block('02 — ROUTINE', '오늘의 작은 루틴', function () {
-        var items = [rx.cond.routine[0].t];
-        if (rx.group) items.push(rx.group.routine[0].t);
-        else items.push(rx.cond.routine[1].t);
-        items.forEach(function (t, i) {
-          ctx.fillStyle = '#B4552E'; ctx.font = '700 24px "Pretendard", sans-serif';
-          ctx.fillText((i + 1) + '.', x, y);
-          ctx.font = '500 24px "Pretendard", sans-serif';
-          y = drawParagraph(ctx, t, x + 32, y, maxW - 32, 33, 1, '#2A2925') + 4;
-        });
-      });
+      // 2) 친근한 아바타 (자체 draw)
+      ctx.fillStyle = 'rgba(20,70,80,.16)'; ctx.beginPath(); ctx.ellipse(540, 292, 110, 16, 0, 0, Math.PI * 2); ctx.fill();
+      // hoodie
+      ctx.fillStyle = '#F3FBFE';
+      ctx.beginPath(); ctx.moveTo(428, 304); ctx.quadraticCurveTo(430, 236, 540, 226); ctx.quadraticCurveTo(650, 236, 652, 304); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#C9E1EA'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(506, 230); ctx.quadraticCurveTo(540, 258, 574, 230); ctx.stroke();
+      // neck + ears
+      ctx.fillStyle = '#F1B791'; rr(506, 190, 68, 46, 18); ctx.fill();
+      ctx.fillStyle = '#F7C7A4';
+      ctx.beginPath(); ctx.arc(460, 152, 16, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(620, 152, 16, 0, Math.PI * 2); ctx.fill();
+      // head
+      var hg = ctx.createRadialGradient(510, 118, 16, 540, 155, 96);
+      hg.addColorStop(0, '#FFEBD9'); hg.addColorStop(1, '#F3BC94');
+      ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(540, 150, 78, 0, Math.PI * 2); ctx.fill();
+      // hair
+      ctx.fillStyle = '#63402A';
+      ctx.beginPath(); ctx.moveTo(461, 152); ctx.quadraticCurveTo(452, 66, 540, 62); ctx.quadraticCurveTo(628, 66, 619, 152);
+      ctx.quadraticCurveTo(598, 100, 566, 94); ctx.quadraticCurveTo(538, 106, 512, 88); ctx.quadraticCurveTo(478, 98, 461, 152); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#9C744E'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(486, 84); ctx.quadraticCurveTo(516, 66, 548, 72); ctx.stroke();
+      // sprout
+      ctx.strokeStyle = '#4FA45F'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(540, 64); ctx.lineTo(540, 30); ctx.stroke();
+      ctx.fillStyle = '#7FD07E'; ctx.beginPath(); ctx.moveTo(540, 42); ctx.quadraticCurveTo(510, 36, 504, 12); ctx.quadraticCurveTo(534, 12, 542, 38); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#5FBB74'; ctx.beginPath(); ctx.moveTo(543, 38); ctx.quadraticCurveTo(568, 26, 580, 6); ctx.quadraticCurveTo(548, 6, 536, 32); ctx.closePath(); ctx.fill();
+      // eyebrows
+      ctx.strokeStyle = '#6A4630'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(488, 124); ctx.quadraticCurveTo(502, 116, 514, 123); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(566, 123); ctx.quadraticCurveTo(578, 116, 592, 124); ctx.stroke();
+      // eyes
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath(); ctx.ellipse(512, 152, 16, 19, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(568, 152, 16, 19, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#3A2B27';
+      ctx.beginPath(); ctx.arc(514, 154, 11, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(566, 154, 11, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath(); ctx.arc(518, 149, 4, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(570, 149, 4, 0, Math.PI * 2); ctx.fill();
+      // cheeks
+      ctx.fillStyle = 'rgba(255,142,168,.42)';
+      ctx.beginPath(); ctx.arc(484, 186, 18, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(596, 186, 18, 0, Math.PI * 2); ctx.fill();
+      // mouth
+      ctx.strokeStyle = '#8A4B3A'; ctx.lineWidth = 7;
+      ctx.beginPath(); ctx.moveTo(508, 188); ctx.quadraticCurveTo(540, 214, 572, 188); ctx.stroke();
 
-      // 03 food
-      block('03 — FOOD & TEA', '음식과 차', function () {
-        ctx.font = '400 23px "Pretendard", sans-serif';
-        y = drawParagraph(ctx, rx.cond.foods[0].n + ' · ' + rx.cond.teas[0].n, x, y, maxW, 33, 1, '#2A2925');
-        if (rx.lackEl) y = drawParagraph(ctx, '오행 힌트: ' + rx.lackEl.food, x, y + 2, maxW, 31, 1, '#736B5E');
-      });
+      // 3) 히어로 타이틀 · 날짜 · 오늘 정보
+      ctx.fillStyle = '#FFFFFF'; ctx.font = '900 44px "Noto Serif KR", serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      ctx.fillText('마음쉼 처방전', x, 104);
+      ctx.font = '600 24px "Pretendard", sans-serif'; ctx.fillStyle = '#EAF8FB';
+      ctx.fillText('오늘도 마음을 쉬어 가요', x, 142);
+      var dateTxt = dotDate(todayKey());
+      ctx.font = '700 24px "Pretendard", sans-serif';
+      var dw = ctx.measureText(dateTxt).width + 40;
+      ctx.fillStyle = 'rgba(255,255,255,.84)'; rr(W - x - dw, 64, dw, 46, 23); ctx.fill();
+      ctx.fillStyle = '#173A33'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(dateTxt, W - x - dw / 2, 88);
+      ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = '#12262E'; ctx.font = '900 64px "Noto Serif KR", serif';
+      ctx.fillText('오늘의 처방전', 540, 364);
+      var meta = rx.cond.label;
+      if (state.mbti) meta += ' · ' + state.mbti + ' ' + rx.mbtiName;
+      if (state.blood) meta += ' · ' + state.blood + '형';
+      if (rx.saju) meta += ' · ' + rx.lackEl.full + ' 부족';
+      if (rx.tarot) meta += ' · ' + rx.tarot.title;
+      ctx.fillStyle = '#173A33'; ctx.font = '600 25px "Pretendard", sans-serif';
+      var metaTxt = meta;
+      while (metaTxt.length > 8 && ctx.measureText(metaTxt).width > maxW) metaTxt = metaTxt.slice(0, -2);
+      if (metaTxt !== meta) metaTxt += '…';
+      ctx.fillText(metaTxt, 540, 408);
 
-      // 04 tarot
+      // 4) 흰 시트 (둥근 상단)
+      ctx.fillStyle = '#FFFFFF'; rr(0, 436, W, H - 436 + 60, 46); ctx.fill();
+      ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+
+      var cur = 466;
+      // 01 치유 음악
+      pill('HEALING MUSIC', x, cur, '#EFE9FC', '#5740C0'); cur += 42 + 14;
+      ctx.fillStyle = '#1B2A33'; ctx.font = '700 40px "Noto Serif KR", serif';
+      ctx.fillText(rx.track.id + ' · ' + rx.track.title, x, cur + 40); cur += 52;
+      ctx.font = '400 26px "Pretendard", sans-serif';
+      var first = String(rx.track.desc).split('. ')[0]; if (first.indexOf('.') < 0) first += '.';
+      cur = drawParaTop(ctx, rx.track.kicker + ' · ' + rx.track.bpm + ' — ' + first, x, cur, maxW, 36, 2, '#33454F');
+      cur += 24;
+
+      // 02·03 2단 (루틴 · 음식과 차)
+      var rowTop = cur, colW = (maxW - 28) / 2, colR = x + colW + 28;
+      // 루틴
+      pill('오늘의 루틴', x, rowTop, '#DDF4EE', '#1C6A58');
+      var ry = rowTop + 42 + 12;
+      var items = [rx.cond.routine[0].t];
+      if (rx.group) items.push(rx.group.routine[0].t); else items.push(rx.cond.routine[1].t);
+      items.forEach(function (t, i) { banner(t, x, ry, colW, 58, '#F5FAFD', i + 1); ry += 58 + 8; });
+      // 음식과 차
+      pill('음식 & 차', colR, rowTop, '#FDE8D3', '#8A4A14');
+      var fy = rowTop + 42 + 12;
+      banner(rx.cond.foods[0].n + ' · ' + rx.cond.teas[0].n, colR, fy, colW, 58, '#FEF3E4', 0); fy += 58 + 8;
+      if (rx.lackEl) { ctx.font = '500 21px "Pretendard", sans-serif'; fy = drawParaTop(ctx, '오행 힌트: ' + rx.lackEl.food, colR, fy, colW, 29, 2, '#5E6F79'); }
+      cur = Math.max(ry, fy) + 24;
+
+      // 04 타로 + 간이 오행
+      var tLeftW = 560, sLeft = x + tLeftW + 24, sW = maxW - tLeftW - 24;
+      var leftBottom = cur, rightBottom = cur;
       if (rx.tarot) {
-        block('04 — TODAY\'S TAROT', rx.tarot.num + ' · ' + rx.tarot.title + ' — ' + rx.tarot.keyword, function () {
-          ctx.font = '400 23px "Pretendard", sans-serif';
-          y = drawParagraph(ctx, rx.tarot.message, x, y, maxW, 33, 2, '#2A2925');
-          y = drawParagraph(ctx, '작은 행동 — ' + rx.tarot.action, x, y + 1, maxW, 31, 1, '#1B3A31');
-        });
+        pill('오늘의 타로', x, cur, '#EFE9FC', '#5740C0');
+        var ty = cur + 42 + 12;
+        ctx.fillStyle = '#1B2A33'; ctx.font = '600 27px "Pretendard", sans-serif';
+        ctx.fillText(rx.tarot.num + ' · ' + rx.tarot.title + ' — ' + rx.tarot.keyword, x, ty + 24); ty += 34;
+        ctx.font = '400 24px "Pretendard", sans-serif';
+        ty = drawParaTop(ctx, rx.tarot.message, x, ty, tLeftW, 32, 2, '#33454F');
+        ctx.font = '500 22px "Pretendard", sans-serif';
+        ty = drawParaTop(ctx, '작은 행동 — ' + rx.tarot.action, x, ty, tLeftW, 30, 1, '#2B3550');
+        leftBottom = ty;
       }
-
-      // 오행 막대 — 남은 공간에 맞춰 아래쪽에 배치
       if (rx.saju) {
-        var rowsH = 5 * 26, blockH = 22 + rowsH;
-        var by = Math.min(H - 150 - blockH, Math.max(y + 4, H - 150 - blockH));
-        var bw = maxW - 90;
-        ctx.fillStyle = '#736B5E'; ctx.font = '600 18px "Pretendard", sans-serif';
-        ctx.fillText('간이 오행 균형 · ' + rx.saju.pillars, x, by); by += 22;
-        D.elementOrder.forEach(function (k, i) {
+        pill('간이 오행', sLeft, cur, '#E1F2FA', '#1F5F8F');
+        var sy = cur + 42 + 12;
+        ctx.font = '600 19px "Pretendard", sans-serif'; ctx.fillStyle = '#5E6F79';
+        ctx.fillText(rx.saju.pillars, sLeft, sy + 15); sy += 26;
+        D.elementOrder.forEach(function (k) {
           var e = D.elements[k], n = rx.saju.counts[k];
-          var ry = by + i * 26;
-          ctx.fillStyle = e.color; ctx.font = '700 18px "Pretendard", sans-serif';
-          ctx.fillText(e.full, x, ry + 15);
-          ctx.fillStyle = '#ECE5D7'; ctx.fillRect(x + 86, ry + 3, bw - 62, 12);
-          ctx.fillStyle = e.color; ctx.fillRect(x + 86, ry + 3, (bw - 62) * (n / 5), 12);
-          ctx.fillStyle = '#736B5E'; ctx.font = '500 17px "Pretendard", sans-serif';
-          ctx.fillText(n + '개', x + maxW - 34, ry + 15);
+          ctx.fillStyle = e.color; ctx.font = '700 20px "Pretendard", sans-serif';
+          ctx.fillText(e.full, sLeft, sy + 15);
+          ctx.fillStyle = '#E3EEF4'; rr(sLeft + 72, sy + 3, sW - 118, 14, 7); ctx.fill();
+          ctx.fillStyle = e.color; rr(sLeft + 72, sy + 3, Math.max(14, (sW - 118) * (n / 5)), 14, 7); ctx.fill();
+          ctx.fillStyle = '#5E6F79'; ctx.font = '500 19px "Pretendard", sans-serif';
+          ctx.fillText(n + '개', sLeft + sW - 34, sy + 15);
+          sy += 27;
         });
+        rightBottom = sy;
       }
+      cur = Math.max(leftBottom, rightBottom) + 20;
+
+      // 마무리 배너
+      var bTop = Math.min(cur, H - 232);
+      ctx.fillStyle = '#F4F0FD'; rr(x, bTop, maxW, 86, 24); ctx.fill();
+      ctx.fillStyle = '#1B2A33'; ctx.font = '700 28px "Pretendard", sans-serif';
+      ctx.fillText('오늘도 마음을 잘 챙겼어요', x + 28, bTop + 38);
+      ctx.fillStyle = '#5E6F79'; ctx.font = '500 21px "Pretendard", sans-serif';
+      ctx.fillText('hyunseok1220.github.io/korean-name-hangul-studio/healing-music', x + 28, bTop + 68);
 
       // footer
-      ctx.strokeStyle = '#DCD3C1'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, H - 106); ctx.lineTo(W - x, H - 106); ctx.stroke();
-      ctx.fillStyle = '#736B5E'; ctx.font = '500 20px "Pretendard", sans-serif';
-      ctx.fillText('hyunseok1220.github.io/korean-name-hangul-studio/healing-music', x, H - 68);
-      ctx.fillStyle = '#B4552E'; ctx.font = '700 19px "Pretendard", sans-serif';
-      ctx.fillText('무료 · 광고 없음 · 의학적 진단 아님', x, H - 40);
+      ctx.strokeStyle = '#E4EEF3'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, H - 112); ctx.lineTo(W - x, H - 112); ctx.stroke();
+      ctx.fillStyle = '#5740C0'; ctx.font = '700 22px "Pretendard", sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('무료 · 광고 없음 · 의학적 진단 아님', x, H - 64);
+      ctx.fillStyle = '#5E6F79'; ctx.font = '500 20px "Pretendard", sans-serif'; ctx.textAlign = 'right';
+      ctx.fillText('마음쉼 처방전', W - x, H - 64);
+      ctx.textAlign = 'left';
       return cv;
     });
   }
@@ -1147,7 +1287,7 @@
       { id: 'handShare', label: '공유', icon: IC.share }
     ];
     row.innerHTML = items.map(function (it) {
-      return '<button class="hand-btn' + (it.primary ? ' is-primary' : '') + '" id="' + it.id + '" type="button">' + it.icon + '<span>' + it.label + '</span></button>';
+      return '<button class="hand-btn' + (it.primary ? ' is-primary' : '') + '" id="' + it.id + '" type="button"><span class="hand-ic" aria-hidden="true">' + it.icon + '</span><span class="hand-lb">' + it.label + '</span></button>';
     }).join('');
     $('#handRx').addEventListener('click', function () {
       if ($('#viewArchive').hidden === false) switchView('rx');
@@ -1216,11 +1356,31 @@
 
   function init() {
     setupAudio();
+    renderHeroChips();
     renderStateGrid();
     renderMbtiGrid();
     renderBloodGrid();
     renderTarotDeck();
     renderHandbar();
+
+    // 카테고리 원 → 해당 입력 단계로 이동
+    $all('.cat-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var t = $('#' + b.getAttribute('data-step'));
+        if (!t) return;
+        t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        t.classList.remove('is-flash'); void t.offsetWidth; t.classList.add('is-flash');
+      });
+    });
+    // 히어로 상단 원형 버튼
+    var ta = $('#topArchive');
+    if (ta) ta.addEventListener('click', function () { switchView('archive'); });
+    var tt = $('#topTarot');
+    if (tt) tt.addEventListener('click', function () {
+      if ($('#viewArchive').hidden === false) switchView('rx');
+      var t = $('#stepTarot');
+      if (t) { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); t.classList.remove('is-flash'); void t.offsetWidth; t.classList.add('is-flash'); }
+    });
 
     var birth = $('#birth');
     if (birth) {

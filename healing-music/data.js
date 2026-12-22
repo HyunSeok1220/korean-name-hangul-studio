@@ -210,7 +210,7 @@
 
     elements: {
       wood: {
-        key: 'wood', name: '목', hanja: '木', full: '목(木)', color: '#4F6B3A',
+        key: 'wood', name: '목', hanja: '木', full: '목(木)', color: '#2F7A45',
         keywords: '성장 · 시작 · 뻗어 나감',
         lack: '새로운 시작과 뻗어 나가는 기운이 조금 부족해요.',
         care: '아침에 10분 밖을 걷거나 창문을 활짝 열어 보세요. 초록빛과 신맛이 오늘의 작은 힌트예요.',
@@ -218,7 +218,7 @@
         music: '01번 빗소리 & 어쿠스틱 피아노'
       },
       fire: {
-        key: 'fire', name: '화', hanja: '火', full: '화(火)', color: '#B4552E',
+        key: 'fire', name: '화', hanja: '火', full: '화(火)', color: '#B23A2E',
         keywords: '표현 · 온기 · 연결',
         lack: '표현하고 나누는 온기가 조금 부족해요.',
         care: '좋아하는 사람에게 안부를 전하거나, 오늘 고마운 일을 소리 내어 말해 보세요. 햇빛을 5분 쬐는 것도 좋아요.',
@@ -226,7 +226,7 @@
         music: '02번 따뜻한 첼로 & 로파이 패드'
       },
       earth: {
-        key: 'earth', name: '토', hanja: '土', full: '토(土)', color: '#A98A4B',
+        key: 'earth', name: '토', hanja: '土', full: '토(土)', color: '#7A5210',
         keywords: '안정 · 중심 · 규칙',
         lack: '몸을 땅에 붙여 주는 안정감이 조금 부족해요.',
         care: '오늘 할 일은 딱 하나만 고르고, 정해진 시간에 밥과 물을 챙겨 보세요. 발바닥을 바닥에 딛고 30초 서 있어 보세요.',
@@ -234,7 +234,7 @@
         music: '02번 따뜻한 첼로 & 로파이 패드'
       },
       metal: {
-        key: 'metal', name: '금', hanja: '金', full: '금(金)', color: '#8A8577',
+        key: 'metal', name: '금', hanja: '金', full: '금(金)', color: '#4E5866',
         keywords: '정리 · 결실 · 호흡',
         lack: '정리하고 비워 내는 결실의 기운이 조금 부족해요.',
         care: '책상 위 한 칸만 정리하고, 숨을 길게 내쉬며 3분간 창밖을 바라보세요. 흰빛과 배·도라지가 힌트예요.',
@@ -242,7 +242,7 @@
         music: '01번 빗소리 & 어쿠스틱 피아노'
       },
       water: {
-        key: 'water', name: '수', hanja: '水', full: '수(水)', color: '#3E5A6B',
+        key: 'water', name: '수', hanja: '水', full: '수(水)', color: '#1A5E9E',
         keywords: '휴식 · 깊이 · 지혜',
         lack: '쉬고 가라앉는 휴식의 기운이 조금 부족해요.',
         care: '오늘은 30분 일찍 누워 불을 끄고, 아무것도 하지 않는 10분을 허락해 주세요. 물을 자주 마시는 것도 좋아요.',
