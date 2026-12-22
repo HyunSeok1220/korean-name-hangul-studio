@@ -125,8 +125,7 @@
     try {
       if (document.fonts && document.fonts.load) {
         await Promise.all([
-          document.fonts.load('900 62px "Noto Serif KR"'),
-          document.fonts.load('700 62px "Noto Serif KR"'),
+          document.fonts.load('700 60px "Pretendard"'),
           document.fonts.load('600 30px "Pretendard"'),
           document.fonts.load('500 26px "Pretendard"'),
         ]);
@@ -135,46 +134,67 @@
     const W = 1080, H = 1350;
     const c = document.createElement("canvas"); c.width = W; c.height = H;
     const g = c.getContext("2d");
-    g.fillStyle = "#FAF7F0"; g.fillRect(0, 0, W, H);
-    g.fillStyle = "rgba(27,58,49,0.035)";
-    for (let y = 20; y < H; y += 28) for (let x = 20; x < W; x += 28) g.fillRect(x, y, 2, 2);
-    g.fillStyle = "#DCD3C1"; g.fillRect(84, 96, W - 168, 2);
-    g.fillStyle = "#B4552E"; g.font = "600 26px Pretendard, sans-serif"; g.textAlign = "left"; g.textBaseline = "alphabetic";
-    g.fillText("USEFUL TOOLS · NO." + pad2(metaOf(def.id).no || def.no || 0), 84, 154);
-    g.textAlign = "right"; g.fillStyle = "#736B5E"; g.font = "500 24px Pretendard, sans-serif";
-    g.fillText(catName(def.cat), W - 84, 154);
-    g.textAlign = "left"; g.fillStyle = "#1B3A31"; g.font = '900 62px "Noto Serif KR", serif';
-    const titleLines = wrapLines(g, def.name, W - 168, 2);
-    let y = 254;
-    titleLines.forEach(function (line) { g.fillText(line, 84, y); y += 78; });
-    g.fillStyle = "#B4552E"; g.fillRect(84, y - 34, 96, 8);
-    let yy = y + 52;
-    g.fillStyle = "#736B5E"; g.font = "500 28px Pretendard, sans-serif";
-    g.fillText(truncateText(g, r.bigLabel || "", W - 168), 84, yy);
-    yy += 34;
+    function rr(x, y, w, h, rad) {
+      const q = Math.min(rad, w / 2, h / 2);
+      g.beginPath(); g.moveTo(x + q, y);
+      g.arcTo(x + w, y, x + w, y + h, q); g.arcTo(x + w, y + h, x, y + h, q);
+      g.arcTo(x, y + h, x, y, q); g.arcTo(x, y, x + w, y, q); g.closePath();
+    }
+    function blob(bx, by, rad, col) {
+      const gr = g.createRadialGradient(bx, by, 0, bx, by, rad);
+      gr.addColorStop(0, col); gr.addColorStop(1, "rgba(255,255,255,0)");
+      g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    }
+    g.fillStyle = "#EDF5FB"; g.fillRect(0, 0, W, H);
+    blob(60, 30, 520, "rgba(191,223,244,.85)");
+    blob(1050, 70, 460, "rgba(207,226,198,.8)");
+    blob(540, 1330, 560, "rgba(251,232,180,.7)");
+    g.save();
+    g.shadowColor = "rgba(54,94,130,.20)"; g.shadowBlur = 44; g.shadowOffsetY = 18;
+    rr(48, 48, W - 96, H - 96, 56); g.fillStyle = "#FFFFFF"; g.fill();
+    g.restore();
+    g.textBaseline = "alphabetic";
+    rr(96, 104, 326, 56, 28); g.fillStyle = "#E6F3FC"; g.fill();
+    g.textAlign = "left"; g.fillStyle = "#2E6E9A"; g.font = "700 24px Pretendard, sans-serif";
+    g.fillText("USEFUL TOOLS · NO." + pad2(metaOf(def.id).no || def.no || 0), 122, 141);
+    const catTxt = catName(def.cat);
+    g.font = "700 24px Pretendard, sans-serif";
+    const cw = g.measureText(catTxt).width + 48;
+    rr(W - 96 - cw, 104, cw, 56, 28); g.fillStyle = "#EBF4E6"; g.fill();
+    g.textAlign = "right"; g.fillStyle = "#46714C";
+    g.fillText(catTxt, W - 120, 141);
+    g.textAlign = "left"; g.fillStyle = "#1F2B37"; g.font = "700 60px Pretendard, sans-serif";
+    const titleLines = wrapLines(g, def.name, W - 192, 2);
+    let y = 266;
+    titleLines.forEach(function (line) { g.fillText(line, 96, y); y += 76; });
+    rr(96, y - 40, 112, 12, 6); g.fillStyle = "#8CC2E6"; g.fill();
+    let yy = y + 50;
+    g.fillStyle = "#7C8B99"; g.font = "500 28px Pretendard, sans-serif";
+    g.fillText(truncateText(g, r.bigLabel || "", W - 192), 96, yy);
+    yy += 36;
     const big = String(r.big || "");
-    let fs = 88;
-    do { g.font = "900 " + fs + 'px "Noto Serif KR", serif'; if (g.measureText(big).width <= W - 168) break; fs -= 4; } while (fs > 30);
-    g.fillStyle = "#1B3A31";
-    yy += fs * 0.92;
-    g.fillText(truncateText(g, big, W - 168), 84, yy);
+    let fs = 86;
+    do { g.font = "700 " + fs + 'px Pretendard, sans-serif'; if (g.measureText(big).width <= W - 192) break; fs -= 4; } while (fs > 30);
+    g.fillStyle = "#1F2B37";
+    yy += fs * 0.9;
+    g.fillText(truncateText(g, big, W - 192), 96, yy);
     const rows = (r.rows || []).slice(0, 8);
     let ry = yy + 66;
     rows.forEach(function (row) {
-      if (ry > 1180) return;
-      g.fillStyle = "#ECE5D7"; g.fillRect(84, ry - 32, W - 168, 2);
-      g.textAlign = "left"; g.fillStyle = "#736B5E"; g.font = "500 26px Pretendard, sans-serif";
-      g.fillText(truncateText(g, row.label, (W - 200) * 0.52), 84, ry + 22);
-      g.textAlign = "right"; g.fillStyle = "#2A2925"; g.font = "600 30px Pretendard, sans-serif";
-      g.fillText(truncateText(g, String(row.value), (W - 200) * 0.48), W - 84, ry + 22);
-      ry += 68;
+      if (ry > 1120) return;
+      g.fillStyle = "#E6F0F7"; g.fillRect(96, ry - 32, W - 192, 2);
+      g.textAlign = "left"; g.fillStyle = "#7C8B99"; g.font = "500 26px Pretendard, sans-serif";
+      g.fillText(truncateText(g, row.label, (W - 220) * 0.52), 96, ry + 22);
+      g.textAlign = "right"; g.fillStyle = "#22303D"; g.font = "600 30px Pretendard, sans-serif";
+      g.fillText(truncateText(g, String(row.value), (W - 220) * 0.48), W - 96, ry + 22);
+      ry += 66;
     });
-    g.fillStyle = "#DCD3C1"; g.fillRect(84, 1246, W - 168, 2);
-    g.textAlign = "left"; g.fillStyle = "#736B5E"; g.font = "500 22px Pretendard, sans-serif";
-    g.fillText("무료 · 광고 없음 · 기기 안에서만 계산", 84, 1290);
-    g.textAlign = "right"; g.fillText(mode === "pack" ? "PACK " + pad2(pack.no) : "USEFUL TOOLS", W - 84, 1290);
-    g.textAlign = "left"; g.font = "500 20px Pretendard, sans-serif";
-    g.fillText(truncateText(g, shortUrl(), W - 168), 84, 1324);
+    g.fillStyle = "#E1EDF6"; g.fillRect(96, 1196, W - 192, 2);
+    g.textAlign = "left"; g.fillStyle = "#7C8B99"; g.font = "500 22px Pretendard, sans-serif";
+    g.fillText("무료 · 광고 없음 · 기기 안에서만 계산", 96, 1242);
+    g.textAlign = "right"; g.fillText(mode === "pack" ? "PACK " + pad2(pack.no) : "USEFUL TOOLS", W - 96, 1242);
+    g.textAlign = "left"; g.fillStyle = "#A5B4C1"; g.font = "500 20px Pretendard, sans-serif";
+    g.fillText(truncateText(g, shortUrl(), W - 192), 96, 1280);
     return await new Promise(function (resolve) { c.toBlob(function (b) { resolve(b); }, "image/png"); });
   }
   function buildMd(r, def) {
@@ -382,6 +402,9 @@
     destroyActive();
     active.def = def; active.inst = null; active.result = null;
     host.innerHTML = "";
+    // 이전 도구가 남긴 테마 클래스(오늘 뭐 먹지 클레이) 잔여 제거 — 새 도구가 필요하면 mount에서 다시 붙입니다.
+    host.classList.remove("menu-clay");
+    document.body.classList.remove("menu-clay-theme");
     const api = {
       setResult: function (res) { active.result = res || null; renderResult(); },
       toast: toast

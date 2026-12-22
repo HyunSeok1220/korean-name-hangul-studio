@@ -3,7 +3,8 @@
 (function () {
   "use strict";
   const U = window.UT, h = U.h, T = window.Tools;
-  const INK = "#1B3A31", ACCENT = "#B4552E", PAPER = "#FAF7F0", CARD = "#FFFDF8", LINE = "#DCD3C1", LINE2 = "#ECE5D7", MUTED = "#736B5E";
+  const INK = "#2B3D4E", ACCENT = "#5B9FD2", PAPER = "#F5FAFE", CARD = "#F5FAFE", LINE = "#DFEAF3", LINE2 = "#E3EEF6", MUTED = "#7C8B99";
+  const SNAKE_BODY = "#6FAF8A", BRICK_COLORS = ["#5B9FD2", "#6FAF8A", "#E0AE52", "#D99472", "#9A8BC9"];
 
   function setupCanvas(canvas, w, hgt) {
     const dpr = Math.min(3, window.devicePixelRatio || 1);
@@ -234,7 +235,7 @@
         // 몸통
         snake.forEach(function (s, i) {
           const pad = i === 0 ? 1.5 : 2.5;
-          ctx.fillStyle = i === 0 ? INK : "#2F5A4C";
+          ctx.fillStyle = i === 0 ? INK : SNAKE_BODY;
           roundRect(ctx, s.x * CELL + pad, s.y * CELL + pad, CELL - pad * 2, CELL - pad * 2, 5);
           ctx.fill();
         });
@@ -245,8 +246,8 @@
         const px = dir.x !== 0 ? 0 : 3.5, py = dir.y !== 0 ? 0 : 3.5;
         ctx.beginPath(); ctx.arc(cx - px, cy - py, 1.7, 0, Math.PI * 2); ctx.arc(cx + px, cy + py, 1.7, 0, Math.PI * 2); ctx.fill();
         if (state === "idle" || state === "over" || state === "paused") {
-          ctx.fillStyle = "rgba(250,247,240,.82)"; ctx.fillRect(0, SIZE / 2 - 44, SIZE, 88);
-          ctx.fillStyle = INK; ctx.textAlign = "center"; ctx.font = "900 30px 'Noto Serif KR', serif";
+          ctx.fillStyle = "rgba(245,250,254,.86)"; ctx.fillRect(0, SIZE / 2 - 44, SIZE, 88);
+          ctx.fillStyle = INK; ctx.textAlign = "center"; ctx.font = "700 30px Pretendard, sans-serif";
           ctx.fillText(state === "over" ? "게임 오버" : state === "paused" ? "일시정지" : "스네이크", SIZE / 2, SIZE / 2 - 4);
           ctx.fillStyle = MUTED; ctx.font = "500 15px Pretendard, sans-serif";
           ctx.fillText(state === "over" ? "점수 " + score + " · 최고 " + high : state === "paused" ? "계속을 누르면 이어서 움직여요" : "시작을 누르세요 · 점수 " + score, SIZE / 2, SIZE / 2 + 22);
@@ -393,8 +394,8 @@
         ctx.arc(PAD + px * cs + cs / 2, PAD + py * cs + cs / 2, cs * 0.3, 0, Math.PI * 2);
         ctx.fill();
         if (done) {
-          ctx.fillStyle = "rgba(250,247,240,.85)"; ctx.fillRect(0, SIZE / 2 - 40, SIZE, 80);
-          ctx.fillStyle = INK; ctx.textAlign = "center"; ctx.font = "900 28px 'Noto Serif KR', serif";
+          ctx.fillStyle = "rgba(245,250,254,.88)"; ctx.fillRect(0, SIZE / 2 - 40, SIZE, 80);
+          ctx.fillStyle = INK; ctx.textAlign = "center"; ctx.font = "700 28px Pretendard, sans-serif";
           ctx.fillText("도착!", SIZE / 2, SIZE / 2 + 8);
         }
       }
@@ -496,7 +497,7 @@
         // 벽돌 — 잉크·차분한 톤 위주, 한 줄만 테라코타
         bricks.forEach(function (b) {
           if (!b.alive) return;
-          ctx.fillStyle = b.row === 0 ? ACCENT : b.row === 1 ? INK : b.row === 2 ? "#2F5A4C" : b.row === 3 ? "#4E6F64" : MUTED;
+          ctx.fillStyle = b.row === 0 ? ACCENT : BRICK_COLORS[(b.row + 1) % BRICK_COLORS.length];
           ctx.fillRect(b.x, b.y, b.w, b.h);
         });
         // 패들
@@ -511,8 +512,8 @@
         ctx.textAlign = "center"; ctx.fillText("레벨 " + level, W / 2, 24);
         ctx.textAlign = "right"; ctx.fillText("♥ " + lives, W - PADX, 24);
         if (state !== "running") {
-          ctx.fillStyle = "rgba(250,247,240,.84)"; ctx.fillRect(0, H / 2 - 46, W, 92);
-          ctx.fillStyle = INK; ctx.textAlign = "center"; ctx.font = "900 30px 'Noto Serif KR', serif";
+          ctx.fillStyle = "rgba(245,250,254,.88)"; ctx.fillRect(0, H / 2 - 46, W, 92);
+          ctx.fillStyle = INK; ctx.textAlign = "center"; ctx.font = "700 30px Pretendard, sans-serif";
           ctx.fillText(state === "over" ? "게임 오버" : state === "paused" ? "일시정지" : "벽돌깨기", W / 2, H / 2 - 4);
           ctx.fillStyle = MUTED; ctx.font = "500 15px Pretendard, sans-serif";
           ctx.fillText(state === "over" ? "점수 " + score + " · 최고 " + high : state === "paused" ? "계속을 누르면 이어서 움직여요" : "시작을 누르세요 · 공을 패들로 받아내세요", W / 2, H / 2 + 24);
