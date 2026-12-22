@@ -184,6 +184,10 @@
           "label": "취향 진단"
         },
         {
+          "href": "#timeline",
+          "label": "타임라인"
+        },
+        {
           "href": "#matrix",
           "label": "비교표"
         },
@@ -204,25 +208,28 @@
         "quizEyebrow": "01 — FIND YOUR APP",
         "quizTitle": "1분 취향 진단",
         "quizDesc": "세 가지만 고르면 지금 쓰기 좋은 다이어리 앱을 골라 드립니다.",
-        "matrixEyebrow": "02 — AT A GLANCE",
+        "matrixEyebrow": "03 — AT A GLANCE",
         "matrixTitle": "8개 앱 한눈에 비교",
         "matrixDesc": "기기와 기록 스타일로 걸러 볼 수 있습니다. 표는 좌우로 넘겨서 보세요.",
-        "cardsEyebrow": "03 — IN DEPTH",
+        "cardsEyebrow": "04 — IN DEPTH",
         "cardsTitle": "앱별 상세 카드",
         "cardsDesc": "무료와 유료의 경계, 장단점, 2026년에 달라진 점을 앱마다 정리했습니다.",
-        "notesEyebrow": "05 — HOW WE CHECKED",
+        "notesEyebrow": "06 — HOW WE CHECKED",
         "notesTitle": "확인 기준과 출처",
         "notesBody": "가격·기능·기기 지원은 각 앱의 공식 홈페이지, 도움말 문서, Apple App Store, Google Play 목록을 2026년 12월 20일에 직접 열어 확인했습니다. 앱 이름이 같거나 서비스가 바뀐 경우(My Diary, Across)는 스토어 개발자 정보와 공식 도메인으로 대조했습니다. 이 가이드는 제휴 링크·광고·유료 판매가 없으며, 특정 앱에서 유료 결제를 유도하지 않습니다.",
         "sourcesTitle": "참고한 공식 출처",
         "footerNote": "2026.12.20 확인 · 앱 가격과 정책은 이후 달라질 수 있습니다.",
-        "faqEyebrow": "04 — FAQ",
+        "faqEyebrow": "05 — FAQ",
         "faqTitle": "자주 묻는 질문",
         "faqDesc": "다이어리 앱을 고를 때 가장 많이 묻는 다섯 가지 — PC·웹, 광고, 무료 한도, 백업·동기화, 내보내기 — 를 먼저 정리했습니다.",
         "heroArtQuote": "하루를 남기는 데\n글이 꼭 필요하진 않다.",
         "heroArtFootLeft": "FIG. 1",
         "heroArtFootRight": "8 APPS · 2026",
         "heroArtMood": "오늘의 기분",
-        "heroIndexTitle": "이 가이드가 먼저 답하는 다섯 가지"
+        "heroIndexTitle": "이 가이드가 먼저 답하는 다섯 가지",
+        "timelineEyebrow": "02 — A DAY IN ENTRIES",
+        "timelineTitle": "하루의 기록 타임라인",
+        "timelineDesc": "아침부터 밤까지 — 그 순간에 어울리는 다이어리 앱을 시간 순서로 정리했습니다. 앱 이름을 누르면 상세 카드로 이동합니다."
       },
       "filterLabels": {
         "device": "기기 지원",
@@ -529,6 +536,147 @@
         "noFilter": "전체 앱",
         "appCount": "표시한 앱 {n}개",
         "generatedAt": "2026년 12월 20일 기준 · 무료 비교 가이드 · 제휴 링크·광고 없음"
+      },
+      "v6": {
+        "heroCard": {
+          "title": "2026. 12. 20.",
+          "day": "SUN",
+          "week": [
+            "월",
+            "화",
+            "수",
+            "목",
+            "금",
+            "토",
+            "일"
+          ],
+          "metrics": [
+            {
+              "label": "광고 없음",
+              "tone": "purple",
+              "kind": "noAds"
+            },
+            {
+              "label": "PC·웹 지원",
+              "tone": "pink",
+              "kind": "pcweb"
+            },
+            {
+              "label": "자동 동기화",
+              "tone": "mint",
+              "kind": "autoSync"
+            }
+          ],
+          "timeline": [
+            {
+              "time": "7:00",
+              "text": "기분 한 줄"
+            },
+            {
+              "time": "12:30",
+              "text": "점심 사진"
+            },
+            {
+              "time": "21:00",
+              "text": "오늘의 정리"
+            }
+          ]
+        },
+        "timeline": {
+          "eyebrow": "02 — A DAY IN ENTRIES",
+          "title": "하루의 기록 타임라인",
+          "desc": "아침부터 밤까지 — 그 순간에 어울리는 다이어리 앱을 시간 순서로 정리했습니다. 앱 이름을 누르면 상세 카드로 이동합니다.",
+          "entries": [
+            {
+              "time": "07:00",
+              "tone": "purple",
+              "icon": "mood",
+              "title": "기분 한 줄로 시작",
+              "desc": "출근 전, 오늘의 기분을 한 줄로 남겨요. 감정 기록이 간단한 앱이 잘 맞아요.",
+              "apps": [
+                "daylio",
+                "dailybean",
+                "mooda"
+              ]
+            },
+            {
+              "time": "12:30",
+              "tone": "pink",
+              "icon": "photo",
+              "title": "점심 사진 한 장",
+              "desc": "먹은 걸 사진으로 남기고 메모를 붙여요. 사진·멀티미디어 기록이 편한 앱을 골라요.",
+              "apps": [
+                "mydiary",
+                "diaro"
+              ]
+            },
+            {
+              "time": "21:00",
+              "tone": "sun",
+              "icon": "pen",
+              "title": "하루를 글로 정리",
+              "desc": "조용한 밤, 긴 글과 태그로 하루를 정리해요. 텍스트·체계형 앱이 잘 맞아요.",
+              "apps": [
+                "dayone",
+                "diarly"
+              ]
+            },
+            {
+              "time": "23:00",
+              "tone": "mint",
+              "icon": "sync",
+              "title": "백업과 동기화 확인",
+              "desc": "기기를 바꿔도 일기가 남도록 백업·동기화와 내보내기 방법을 확인해 두세요.",
+              "apps": [
+                "dayone",
+                "diarly",
+                "diaro"
+              ]
+            }
+          ]
+        },
+        "pill": {
+          "label": "빠른 메뉴",
+          "top": "맨 위로",
+          "quiz": "1분 취향 진단",
+          "share": "공유하기",
+          "matrix": "비교표",
+          "cards": "상세 카드"
+        },
+        "eyebrows": {
+          "quiz": "01 — FIND YOUR APP",
+          "timeline": "02 — A DAY IN ENTRIES",
+          "matrix": "03 — AT A GLANCE",
+          "cards": "04 — IN DEPTH",
+          "faq": "05 — FAQ",
+          "notes": "06 — HOW WE CHECKED"
+        },
+        "nav": [
+          {
+            "href": "#quiz",
+            "label": "취향 진단"
+          },
+          {
+            "href": "#timeline",
+            "label": "타임라인"
+          },
+          {
+            "href": "#matrix",
+            "label": "비교표"
+          },
+          {
+            "href": "#cards",
+            "label": "상세 카드"
+          },
+          {
+            "href": "#faq",
+            "label": "FAQ"
+          },
+          {
+            "href": "#notes",
+            "label": "확인 기준"
+          }
+        ]
       }
     },
     "en": {
@@ -564,6 +712,10 @@
           "label": "Find your app"
         },
         {
+          "href": "#timeline",
+          "label": "Day timeline"
+        },
+        {
           "href": "#matrix",
           "label": "Comparison"
         },
@@ -584,25 +736,28 @@
         "quizEyebrow": "01 — FIND YOUR APP",
         "quizTitle": "1-minute match",
         "quizDesc": "Pick three answers and we'll suggest a diary app that fits how you write.",
-        "matrixEyebrow": "02 — AT A GLANCE",
+        "matrixEyebrow": "03 — AT A GLANCE",
         "matrixTitle": "All 8 apps at a glance",
         "matrixDesc": "Filter by device and journaling style. Swipe the table sideways to see every column.",
-        "cardsEyebrow": "03 — IN DEPTH",
+        "cardsEyebrow": "04 — IN DEPTH",
         "cardsTitle": "App-by-app cards",
         "cardsDesc": "Where free ends and paid begins, pros and cons, and what changed in 2026 — one card per app.",
-        "notesEyebrow": "05 — HOW WE CHECKED",
+        "notesEyebrow": "06 — HOW WE CHECKED",
         "notesTitle": "How we checked & sources",
         "notesBody": "Prices, features and device support were checked on December 20, 2026 by opening each app's official site, help pages, Apple App Store and Google Play listings. Where app names collide or a service changed (My Diary, Across), we cross-checked the store developer details and official domains. This guide has no affiliate links, ads or paid placements, and does not push paid upgrades.",
         "sourcesTitle": "Official sources",
         "footerNote": "Checked Dec 20, 2026 · App prices and policies may change.",
-        "faqEyebrow": "04 — FAQ",
+        "faqEyebrow": "05 — FAQ",
         "faqTitle": "Frequently asked questions",
         "faqDesc": "The five questions people ask most — PC & web, ads, free limits, backup & sync, export — answered first.",
         "heroArtQuote": "Not every day\nneeds a paragraph.",
         "heroArtFootLeft": "FIG. 1",
         "heroArtFootRight": "8 APPS · 2026",
         "heroArtMood": "TODAY'S MOOD",
-        "heroIndexTitle": "Five questions this guide answers first"
+        "heroIndexTitle": "Five questions this guide answers first",
+        "timelineEyebrow": "02 — A DAY IN ENTRIES",
+        "timelineTitle": "A day in your diary",
+        "timelineDesc": "From morning to night — which diary app fits each moment, in time order. Tap an app name to jump to its card."
       },
       "filterLabels": {
         "device": "Device",
@@ -907,6 +1062,147 @@
         "noFilter": "All apps",
         "appCount": "{n} apps shown",
         "generatedAt": "Checked Dec 20, 2026 · Free comparison guide · No affiliate links or ads"
+      },
+      "v6": {
+        "heroCard": {
+          "title": "Dec 20, 2026",
+          "day": "SUN",
+          "week": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri",
+            "Sat",
+            "Sun"
+          ],
+          "metrics": [
+            {
+              "label": "No ads",
+              "tone": "purple",
+              "kind": "noAds"
+            },
+            {
+              "label": "PC & web",
+              "tone": "pink",
+              "kind": "pcweb"
+            },
+            {
+              "label": "Auto-sync",
+              "tone": "mint",
+              "kind": "autoSync"
+            }
+          ],
+          "timeline": [
+            {
+              "time": "7:00",
+              "text": "One-line mood"
+            },
+            {
+              "time": "12:30",
+              "text": "Lunch photo"
+            },
+            {
+              "time": "21:00",
+              "text": "Evening notes"
+            }
+          ]
+        },
+        "timeline": {
+          "eyebrow": "02 — A DAY IN ENTRIES",
+          "title": "A day in your diary",
+          "desc": "From morning to night — which diary app fits each moment, in time order. Tap an app name to jump to its card.",
+          "entries": [
+            {
+              "time": "07:00",
+              "tone": "purple",
+              "icon": "mood",
+              "title": "Start with one line",
+              "desc": "Before you head out, note how you feel in a single line. Simple mood apps fit best.",
+              "apps": [
+                "daylio",
+                "dailybean",
+                "mooda"
+              ]
+            },
+            {
+              "time": "12:30",
+              "tone": "pink",
+              "icon": "photo",
+              "title": "A lunch photo",
+              "desc": "Keep a picture of what you ate and add a short note. Photo-friendly apps make it easy.",
+              "apps": [
+                "mydiary",
+                "diaro"
+              ]
+            },
+            {
+              "time": "21:00",
+              "tone": "sun",
+              "icon": "pen",
+              "title": "Write the day out",
+              "desc": "A quiet evening with long entries and tags. Text-first, structured apps shine here.",
+              "apps": [
+                "dayone",
+                "diarly"
+              ]
+            },
+            {
+              "time": "23:00",
+              "tone": "mint",
+              "icon": "sync",
+              "title": "Check backup & sync",
+              "desc": "Make sure your diary survives a new phone — check backup, sync and export.",
+              "apps": [
+                "dayone",
+                "diarly",
+                "diaro"
+              ]
+            }
+          ]
+        },
+        "pill": {
+          "label": "Quick menu",
+          "top": "Back to top",
+          "quiz": "1-minute match",
+          "share": "Share",
+          "matrix": "Comparison",
+          "cards": "In-depth cards"
+        },
+        "eyebrows": {
+          "quiz": "01 — FIND YOUR APP",
+          "timeline": "02 — A DAY IN ENTRIES",
+          "matrix": "03 — AT A GLANCE",
+          "cards": "04 — IN DEPTH",
+          "faq": "05 — FAQ",
+          "notes": "06 — HOW WE CHECKED"
+        },
+        "nav": [
+          {
+            "href": "#quiz",
+            "label": "Find your app"
+          },
+          {
+            "href": "#timeline",
+            "label": "Day timeline"
+          },
+          {
+            "href": "#matrix",
+            "label": "Comparison"
+          },
+          {
+            "href": "#cards",
+            "label": "In-depth cards"
+          },
+          {
+            "href": "#faq",
+            "label": "FAQ"
+          },
+          {
+            "href": "#notes",
+            "label": "How we checked"
+          }
+        ]
       }
     },
     "ja": {
@@ -942,6 +1238,10 @@
           "label": "好み診断"
         },
         {
+          "href": "#timeline",
+          "label": "タイムライン"
+        },
+        {
           "href": "#matrix",
           "label": "比較表"
         },
@@ -962,25 +1262,28 @@
         "quizEyebrow": "01 — FIND YOUR APP",
         "quizTitle": "1分でわかる好み診断",
         "quizDesc": "3つ選ぶだけで、今の自分に合う日記アプリを提案します。",
-        "matrixEyebrow": "02 — AT A GLANCE",
+        "matrixEyebrow": "03 — AT A GLANCE",
         "matrixTitle": "8アプリをひと目で比較",
         "matrixDesc": "端末と記録スタイルで絞り込めます。表は左右にスクロールできます。",
-        "cardsEyebrow": "03 — IN DEPTH",
+        "cardsEyebrow": "04 — IN DEPTH",
         "cardsTitle": "アプリ別 詳細カード",
         "cardsDesc": "無料と有料の境目、長所と短所、2026年に変わった点をアプリごとにまとめました。",
-        "notesEyebrow": "05 — HOW WE CHECKED",
+        "notesEyebrow": "06 — HOW WE CHECKED",
         "notesTitle": "確認基準と出典",
         "notesBody": "価格・機能・対応端末は、各アプリの公式サイト、ヘルプページ、Apple App Store、Google Playの掲載内容を2026年12月20日に直接開いて確認しました。名前が同じアプリやサービスが変わった場合（My Diary、Across）は、ストアの開発者情報と公式ドメインで照合しました。このガイドはアフィリエイトリンク・広告・有料販売がなく、特定のアプリの有料課金を勧めるものでもありません。",
         "sourcesTitle": "参考にした公式出典",
         "footerNote": "2026.12.20 確認 · 価格とポリシーは今後変わる可能性があります。",
-        "faqEyebrow": "04 — FAQ",
+        "faqEyebrow": "05 — FAQ",
         "faqTitle": "よくある質問",
         "faqDesc": "日記アプリを選ぶときによく聞かれる5つのポイント — PC・Web、広告、無料の範囲、バックアップ・同期、エクスポート — を先に整理しました。",
         "heroArtQuote": "毎日を残すのに\n文章は必須じゃない。",
         "heroArtFootLeft": "FIG. 1",
         "heroArtFootRight": "8 APPS · 2026",
         "heroArtMood": "今日の気分",
-        "heroIndexTitle": "このガイドが先に答える5つのこと"
+        "heroIndexTitle": "このガイドが先に答える5つのこと",
+        "timelineEyebrow": "02 — A DAY IN ENTRIES",
+        "timelineTitle": "一日の記録タイムライン",
+        "timelineDesc": "朝から夜まで — その時間に合う日記アプリを順番にまとめました。アプリ名を押すと詳細カードへ移動します。"
       },
       "filterLabels": {
         "device": "対応端末",
@@ -1285,6 +1588,147 @@
         "noFilter": "すべてのアプリ",
         "appCount": "表示中のアプリ {n}件",
         "generatedAt": "2026年12月20日時点 · 無料比較ガイド · アフィリエイトリンク・広告なし"
+      },
+      "v6": {
+        "heroCard": {
+          "title": "2026. 12. 20.",
+          "day": "SUN",
+          "week": [
+            "月",
+            "火",
+            "水",
+            "木",
+            "金",
+            "土",
+            "日"
+          ],
+          "metrics": [
+            {
+              "label": "広告なし",
+              "tone": "purple",
+              "kind": "noAds"
+            },
+            {
+              "label": "PC・Web対応",
+              "tone": "pink",
+              "kind": "pcweb"
+            },
+            {
+              "label": "自動同期",
+              "tone": "mint",
+              "kind": "autoSync"
+            }
+          ],
+          "timeline": [
+            {
+              "time": "7:00",
+              "text": "気分をひとこと"
+            },
+            {
+              "time": "12:30",
+              "text": "ランチの写真"
+            },
+            {
+              "time": "21:00",
+              "text": "今日の振り返り"
+            }
+          ]
+        },
+        "timeline": {
+          "eyebrow": "02 — A DAY IN ENTRIES",
+          "title": "一日の記録タイムライン",
+          "desc": "朝から夜まで — その時間に合う日記アプリを順番にまとめました。アプリ名を押すと詳細カードへ移動します。",
+          "entries": [
+            {
+              "time": "07:00",
+              "tone": "purple",
+              "icon": "mood",
+              "title": "気分をひとことで始める",
+              "desc": "出かける前に、今日の気分をひとことだけ。感情記録がかんたんなアプリが合います。",
+              "apps": [
+                "daylio",
+                "dailybean",
+                "mooda"
+              ]
+            },
+            {
+              "time": "12:30",
+              "tone": "pink",
+              "icon": "photo",
+              "title": "ランチの写真を一枚",
+              "desc": "食べたものを写真で残してメモを添える。写真・メディア記録が便利なアプリを。",
+              "apps": [
+                "mydiary",
+                "diaro"
+              ]
+            },
+            {
+              "time": "21:00",
+              "tone": "sun",
+              "icon": "pen",
+              "title": "一日を文章で整理",
+              "desc": "静かな夜に、長い文章とタグで一日を整理。テキスト重視のアプリが向いています。",
+              "apps": [
+                "dayone",
+                "diarly"
+              ]
+            },
+            {
+              "time": "23:00",
+              "tone": "mint",
+              "icon": "sync",
+              "title": "バックアップと同期を確認",
+              "desc": "機種を変えても日記が残るように、バックアップ・同期・エクスポートの方法を確認しましょう。",
+              "apps": [
+                "dayone",
+                "diarly",
+                "diaro"
+              ]
+            }
+          ]
+        },
+        "pill": {
+          "label": "クイックメニュー",
+          "top": "トップへ",
+          "quiz": "1分好み診断",
+          "share": "共有する",
+          "matrix": "比較表",
+          "cards": "詳細カード"
+        },
+        "eyebrows": {
+          "quiz": "01 — FIND YOUR APP",
+          "timeline": "02 — A DAY IN ENTRIES",
+          "matrix": "03 — AT A GLANCE",
+          "cards": "04 — IN DEPTH",
+          "faq": "05 — FAQ",
+          "notes": "06 — HOW WE CHECKED"
+        },
+        "nav": [
+          {
+            "href": "#quiz",
+            "label": "好み診断"
+          },
+          {
+            "href": "#timeline",
+            "label": "タイムライン"
+          },
+          {
+            "href": "#matrix",
+            "label": "比較表"
+          },
+          {
+            "href": "#cards",
+            "label": "詳細カード"
+          },
+          {
+            "href": "#faq",
+            "label": "FAQ"
+          },
+          {
+            "href": "#notes",
+            "label": "確認基準"
+          }
+        ]
       }
     }
   },

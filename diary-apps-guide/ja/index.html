@@ -19,6 +19,7 @@
       <span class="mast-left" id="mast-left">DIARY GUIDE</span>
       <nav class="mast-nav" aria-label="ページ内セクション">
         <a href="#quiz">好み診断</a>
+        <a href="#timeline">タイムライン</a>
         <a href="#matrix">比較表</a>
         <a href="#cards">詳細カード</a>
         <a href="#faq">FAQ</a>
@@ -47,15 +48,22 @@
         </div>
 
         <div class="hero-art" aria-hidden="true">
-          <div class="sheet sheet-back"></div>
-          <div class="sheet sheet-front">
-            <div class="sheet-top"><span>2026. 12. 20.</span><span>SUN</span></div>
+          <div class="hero-card">
+            <div class="hc-head">
+              <div class="hc-date"><b id="hero-card-title">2026. 12. 20.</b><span id="hero-card-day">SUN</span></div>
+              <span class="hc-avatar"></span>
+            </div>
+            <div class="week-strip" id="hero-week"></div>
+            <div class="hc-metrics" id="hero-metrics"></div>
             <div class="sheet-mood">
               <span class="mood-dot"></span><span class="mood-dot"></span><span class="mood-dot is-on"></span><span class="mood-dot"></span><span class="mood-dot"></span>
               <em id="hero-art-mood">今日の気分</em>
             </div>
             <p class="sheet-quote" id="hero-art-quote">毎日を残すのに<br>文章は必須じゃない。</p>
-            <div class="sheet-lines"><span></span><span></span><span></span></div>
+            <div class="hc-timeline" id="hero-timeline"></div>
+            <div class="hc-pill">
+              <span></span><span class="is-on"></span><span class="is-center"></span><span></span><span></span>
+            </div>
             <div class="sheet-foot"><span id="hero-art-foot-l">FIG. 1</span><span id="hero-art-foot-r">8 APPS · 2026</span></div>
           </div>
         </div>
@@ -99,11 +107,23 @@
       </div>
     </section>
 
-    <!-- 02 Matrix -->
+    <!-- 02 Timeline -->
+    <section class="section" id="timeline" aria-labelledby="timeline-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow" id="timeline-eyebrow">02 — A DAY IN ENTRIES</p>
+          <h2 id="timeline-title">一日の記録タイムライン</h2>
+          <p id="timeline-desc">朝から夜まで — その時間に合う日記アプリを順番にまとめました。アプリ名を押すと詳細カードへ移動します。</p>
+        </div>
+        <ol class="day-timeline" id="day-timeline"></ol>
+      </div>
+    </section>
+
+    <!-- 03 Matrix -->
     <section class="section" id="matrix" aria-labelledby="matrix-title">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow" id="matrix-eyebrow">02 — AT A GLANCE</p>
+          <p class="eyebrow" id="matrix-eyebrow">03 — AT A GLANCE</p>
           <h2 id="matrix-title">8アプリをひと目で比較</h2>
           <p id="matrix-desc">端末と記録スタイルで絞り込めます。表は左右にスクロールできます。</p>
         </div>
@@ -156,11 +176,11 @@
       </div>
     </section>
 
-    <!-- 03 Cards -->
+    <!-- 04 Cards -->
     <section class="section" id="cards" aria-labelledby="cards-title">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow" id="cards-eyebrow">03 — IN DEPTH</p>
+          <p class="eyebrow" id="cards-eyebrow">04 — IN DEPTH</p>
           <h2 id="cards-title">アプリ別 詳細カード</h2>
           <p id="cards-desc">無料と有料の境目、長所と短所、2026年に変わった点をアプリごとにまとめました。</p>
         </div>
@@ -173,11 +193,11 @@
       </div>
     </section>
 
-    <!-- 04 FAQ -->
+    <!-- 05 FAQ -->
     <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow" id="faq-eyebrow">04 — FAQ</p>
+          <p class="eyebrow" id="faq-eyebrow">05 — FAQ</p>
           <h2 id="faq-title">よくある質問</h2>
           <p id="faq-desc">日記アプリを選ぶときによく聞かれる5つのポイント — PC・Web、広告、無料の範囲、バックアップ・同期、エクスポート — を先に整理しました。</p>
         </div>
@@ -185,11 +205,11 @@
       </div>
     </section>
 
-    <!-- 05 Notes -->
+    <!-- 06 Notes -->
     <section class="section" id="notes" aria-labelledby="notes-title">
       <div class="wrap notes-grid">
         <div>
-          <p class="eyebrow" id="notes-eyebrow">05 — HOW WE CHECKED</p>
+          <p class="eyebrow" id="notes-eyebrow">06 — HOW WE CHECKED</p>
           <h2 id="notes-title">確認基準と出典</h2>
           <div class="rule-terra" aria-hidden="true"></div>
           <p class="notes-body" id="notes-body">価格・機能・対応端末は、各アプリの公式サイト、ヘルプページ、Apple App Store、Google Playの掲載内容を2026年12月20日に直接開いて確認しました。名前が同じアプリやサービスが変わった場合（My Diary、Across）は、ストアの開発者情報と公式ドメインで照合しました。このガイドはアフィリエイトリンク・広告・有料販売がなく、特定のアプリの有料課金を勧めるものでもありません。</p>
@@ -209,10 +229,23 @@
     </div>
   </footer>
 
-  <div class="bottom-bar" id="bottom-bar" role="group" aria-label="クイック共有">
-    <button type="button" class="bottom-btn bottom-btn-primary" id="btn-share-page" data-action="share-page"><span aria-hidden="true">↗</span><span>共有する</span></button>
-    <button type="button" class="bottom-btn" id="btn-scroll-top" data-action="scroll-top"><span aria-hidden="true">↑</span><span>トップへ</span></button>
-  </div>
+  <nav class="pill-nav" id="bottom-bar" aria-label="クイックメニュー">
+    <button type="button" class="pill-btn" id="btn-scroll-top" data-action="scroll-top" aria-label="トップへ" title="トップへ">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5"/><path d="M6 10v9.5h12V10"/></svg>
+    </button>
+    <button type="button" class="pill-btn" data-nav="quiz" aria-label="1分好み診断" title="1分好み診断">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>
+    </button>
+    <button type="button" class="pill-btn pill-center" id="btn-share-page" data-action="share-page" aria-label="共有する" title="共有する">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <button type="button" class="pill-btn" data-nav="matrix" aria-label="比較表" title="比較表">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4.5v15"/></svg>
+    </button>
+    <button type="button" class="pill-btn" data-nav="cards" aria-label="詳細カード" title="詳細カード">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+    </button>
+  </nav>
 
   <script src="apps-data.js"></script>
   <script src="app.js"></script>

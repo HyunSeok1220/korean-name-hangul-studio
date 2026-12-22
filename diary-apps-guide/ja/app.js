@@ -724,6 +724,7 @@
     var action = btn.getAttribute("data-action");
     if (action === "share-page") { sharePage(); }
     else if (action === "scroll-top") { window.scrollTo({ top: 0, behavior: "smooth" }); }
+    else if (action === "view-card") { if (!btn.closest("#quiz-panel")) { viewCard(btn.getAttribute("data-id")); } }
     else if (action === "download-result") { var rt = resultLines(); if (rt) { downloadText("diary-guide-result-" + LOCALE + ".md", rt, "text/markdown"); } }
     else if (action === "share-result") { var rt2 = resultLines(); if (rt2) { shareTextFile("diary-guide-result-" + LOCALE + ".md", rt2, SH.resultTitle || document.title); } }
     else if (action === "download-compare") { downloadText("diary-guide-comparison-" + LOCALE + ".md", compareLines(), "text/markdown"); }
@@ -732,7 +733,143 @@
     else if (action === "share-card") { shareCard(); }
   });
 
+  /* ---------------- v6: 히어로 카드 · 하루 타임라인 · 다크 플로팅 필바 ---------------- */
+  var V6 = L.v6 || {};
+
+  function countByKind(kind) {
+    if (kind === "noAds") { return APPS.filter(function (a) { return !!(a.flags && a.flags.noAds); }).length; }
+    if (kind === "autoSync") { return APPS.filter(function (a) { return !!(a.flags && a.flags.autoSync); }).length; }
+    if (kind === "pcweb") { return APPS.filter(hasPcWeb).length; }
+    return 0;
+  }
+
+  function renderHeroCard() {
+    var hc = V6.heroCard || {};
+    var week = document.getElementById("hero-week");
+    if (week && hc.week) {
+      clear(week);
+      hc.week.forEach(function (label, i) {
+        var active = i === hc.week.length - 1;
+        week.appendChild(el("div", { className: "week-day" + (active ? " is-active" : "") }, [
+          el("span", { className: "week-date", text: String(14 + i) }),
+          el("span", { className: "week-label", text: label })
+        ]));
+      });
+    }
+    var metrics = document.getElementById("hero-metrics");
+    if (metrics && hc.metrics) {
+      clear(metrics);
+      var total = APPS.length || 8;
+      hc.metrics.forEach(function (m) {
+        var n = countByKind(m.kind);
+        var pct = Math.round((n / total) * 100);
+        var cell = el("div", { className: "hc-metric tone-" + (m.tone || "purple") }, [
+          el("div", { className: "hc-metric-top" }, [
+            el("span", { className: "hc-metric-label", text: m.label }),
+            el("span", { className: "hc-metric-val", text: n + "/" + total })
+          ]),
+          el("span", { className: "hc-bar" }, [el("i")])
+        ]);
+        var bar = cell.querySelector(".hc-bar i");
+        if (bar) { bar.style.width = pct + "%"; }
+        metrics.appendChild(cell);
+      });
+    }
+    var tl = document.getElementById("hero-timeline");
+    if (tl && hc.timeline) {
+      clear(tl);
+      hc.timeline.forEach(function (row) {
+        tl.appendChild(el("div", { className: "hc-tl" }, [
+          el("span", { className: "hc-tl-time", text: row.time }),
+          el("span", { className: "hc-tl-dot" }),
+          el("span", { className: "hc-tl-text", text: row.text }),
+          el("span", { className: "hc-tl-plus", text: "+" })
+        ]));
+      });
+    }
+  }
+
+  var TL_ICONS = {
+    mood: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2"/><path d="M9 9.6h.01M15 9.6h.01"/></svg>',
+    photo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4.5 17l4.6-4.3 3.4 3 2.6-2.3 4.4 4"/></svg>',
+    pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4.2-1 10.4-10.4a2.2 2.2 0 0 0-3.1-3.1L5.1 15.9z"/><path d="M14 6.5l3.5 3.5"/></svg>',
+    sync: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-3.5"/><path d="M4.5 4v4h4"/><path d="M4 13a8 8 0 0 0 14.6 3.5"/><path d="M19.5 20v-4h-4"/></svg>'
+  };
+
+  function renderTimeline() {
+    var list = document.getElementById("day-timeline");
+    var tl = V6.timeline;
+    if (!list || !tl || !tl.entries) { return; }
+    clear(list);
+    var byId = {};
+    APPS.forEach(function (a) { byId[a.id] = a; });
+    tl.entries.forEach(function (row) {
+      var card = el("div", { className: "tl-card" }, [
+        el("span", { className: "tl-icon", "aria-hidden": "true" }),
+        el("div", { className: "tl-body" }, [
+          el("h3", { className: "tl-title", text: row.title }),
+          el("p", { className: "tl-desc", text: row.desc })
+        ])
+      ]);
+      card.firstChild.innerHTML = TL_ICONS[row.icon] || TL_ICONS.pen;
+      var apps = el("div", { className: "tl-apps" });
+      (row.apps || []).forEach(function (id) {
+        if (!byId[id]) { return; }
+        apps.appendChild(el("button", {
+          type: "button",
+          className: "tl-app",
+          "data-action": "view-card",
+          "data-id": id,
+          "aria-label": appName(byId[id])
+        }, [
+          document.createTextNode(appName(byId[id])),
+          el("span", { "aria-hidden": "true", text: "↗" })
+        ]));
+      });
+      card.lastChild.appendChild(apps);
+      list.appendChild(el("li", { className: "tl-item tone-" + (row.tone || "purple") }, [
+        el("span", { className: "tl-time", text: row.time }),
+        el("span", { className: "tl-rail", "aria-hidden": "true" }, [el("i", { className: "tl-dot" })]),
+        card
+      ]));
+    });
+  }
+
+  function initPillNav() {
+    var nav = document.getElementById("bottom-bar");
+    if (!nav) { return; }
+    var buttons = Array.prototype.slice.call(nav.querySelectorAll("[data-nav]"));
+    function goTo(id) {
+      var sec = document.getElementById(id);
+      if (!sec) { return; }
+      sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      var heading = sec.querySelector("h2, h3");
+      if (heading) {
+        heading.setAttribute("tabindex", "-1");
+        window.setTimeout(function () { heading.focus({ preventScroll: true }); }, 380);
+      }
+    }
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () { goTo(btn.getAttribute("data-nav")); });
+    });
+    var sections = buttons.map(function (b) { return document.getElementById(b.getAttribute("data-nav")); }).filter(Boolean);
+    function setCurrent(id) {
+      buttons.forEach(function (b) { b.classList.toggle("is-current", b.getAttribute("data-nav") === id); });
+    }
+    if ("IntersectionObserver" in window && sections.length) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { setCurrent(entry.target.id); }
+        });
+      }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
+      sections.forEach(function (sec) { io.observe(sec); });
+    }
+  }
+
   /* ---------------- 시작 ---------------- */
+  renderHeroCard();
+  renderTimeline();
+  initPillNav();
   buildFilters();
   buildMatrix();
   buildCards();
@@ -752,6 +889,7 @@
     },
     resultText: function () { return resultLines(); },
     compareText: function () { return compareLines(); },
+    timelineCount: function () { return (V6.timeline && V6.timeline.entries) ? V6.timeline.entries.length : 0; },
     total: APPS.length
   };
 })();
