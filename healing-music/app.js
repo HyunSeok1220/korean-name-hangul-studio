@@ -67,102 +67,102 @@
   /* ───────── 타로 아트 (오리지널 SVG) ───────── */
   var TAROT_ART = {
     lantern:
-      '<circle cx="150" cy="176" r="78" fill="none" stroke="#7A2A24" stroke-opacity=".3" stroke-dasharray="2 6"/>' +
-      '<line x1="150" y1="68" x2="150" y2="112" stroke="#1B1612" stroke-width="2"/>' +
-      '<path d="M120 116h60" stroke="#1B1612" stroke-width="2"/>' +
-      '<rect x="118" y="116" width="64" height="88" rx="14" fill="#F1DFDA" stroke="#1B1612" stroke-width="2"/>' +
-      '<rect x="133" y="130" width="34" height="60" rx="8" fill="none" stroke="#7A2A24" stroke-width="1.5"/>' +
-      '<circle cx="150" cy="160" r="9" fill="#7A2A24"/>' +
-      '<path d="M150 186v18M138 204h24" stroke="#1B1612" stroke-width="2"/>' +
-      '<path d="M106 140l-8-6M194 140l8-6M104 176h-10M196 176h10M112 212l-8 6M188 212l8 6" stroke="#7A2A24" stroke-width="1.5" stroke-linecap="round"/>' +
-      '<path d="M70 296h160" stroke="#D3C8B5" stroke-width="1.5"/>',
+      '<circle cx="150" cy="176" r="78" fill="none" stroke="#B4552E" stroke-opacity=".3" stroke-dasharray="2 6"/>' +
+      '<line x1="150" y1="68" x2="150" y2="112" stroke="#1B3A31" stroke-width="2"/>' +
+      '<path d="M120 116h60" stroke="#1B3A31" stroke-width="2"/>' +
+      '<rect x="118" y="116" width="64" height="88" rx="14" fill="#F8EADF" stroke="#1B3A31" stroke-width="2"/>' +
+      '<rect x="133" y="130" width="34" height="60" rx="8" fill="none" stroke="#B4552E" stroke-width="1.5"/>' +
+      '<circle cx="150" cy="160" r="9" fill="#B4552E"/>' +
+      '<path d="M150 186v18M138 204h24" stroke="#1B3A31" stroke-width="2"/>' +
+      '<path d="M106 140l-8-6M194 140l8-6M104 176h-10M196 176h10M112 212l-8 6M188 212l8 6" stroke="#B4552E" stroke-width="1.5" stroke-linecap="round"/>' +
+      '<path d="M70 296h160" stroke="#DCD3C1" stroke-width="1.5"/>',
     seed:
-      '<path d="M54 286Q150 248 246 286" fill="none" stroke="#1B1612" stroke-width="2"/>' +
-      '<path d="M70 286Q150 264 230 286" fill="none" stroke="#D3C8B5" stroke-width="1.5"/>' +
-      '<path d="M150 264Q144 208 150 158" fill="none" stroke="#1B1612" stroke-width="2.5" stroke-linecap="round"/>' +
-      '<path d="M150 204Q118 196 104 168Q138 164 150 194Z" fill="#F1DFDA" stroke="#1B1612" stroke-width="2"/>' +
-      '<path d="M150 180Q182 172 196 144Q162 140 150 170Z" fill="#F1DFDA" stroke="#1B1612" stroke-width="2"/>' +
-      '<circle cx="150" cy="264" r="7" fill="#7A2A24"/>' +
-      '<circle cx="104" cy="112" r="2" fill="#7A2A24"/><circle cx="200" cy="104" r="2" fill="#7A2A24"/>' +
-      '<circle cx="122" cy="94" r="1.5" fill="#D3C8B5"/><circle cx="186" cy="124" r="1.5" fill="#D3C8B5"/>',
+      '<path d="M54 286Q150 248 246 286" fill="none" stroke="#1B3A31" stroke-width="2"/>' +
+      '<path d="M70 286Q150 264 230 286" fill="none" stroke="#DCD3C1" stroke-width="1.5"/>' +
+      '<path d="M150 264Q144 208 150 158" fill="none" stroke="#1B3A31" stroke-width="2.5" stroke-linecap="round"/>' +
+      '<path d="M150 204Q118 196 104 168Q138 164 150 194Z" fill="#F8EADF" stroke="#1B3A31" stroke-width="2"/>' +
+      '<path d="M150 180Q182 172 196 144Q162 140 150 170Z" fill="#F8EADF" stroke="#1B3A31" stroke-width="2"/>' +
+      '<circle cx="150" cy="264" r="7" fill="#B4552E"/>' +
+      '<circle cx="104" cy="112" r="2" fill="#B4552E"/><circle cx="200" cy="104" r="2" fill="#B4552E"/>' +
+      '<circle cx="122" cy="94" r="1.5" fill="#DCD3C1"/><circle cx="186" cy="124" r="1.5" fill="#DCD3C1"/>',
     river:
-      '<circle cx="150" cy="108" r="22" fill="none" stroke="#7A2A24" stroke-width="2"/>' +
-      '<path d="M40 170Q90 150 140 170T260 170" fill="none" stroke="#1B1612" stroke-width="2"/>' +
-      '<path d="M40 208Q90 188 140 208T260 208" fill="none" stroke="#1B1612" stroke-width="2"/>' +
-      '<path d="M40 246Q90 226 140 246T260 246" fill="none" stroke="#7A2A24" stroke-width="1.5" stroke-opacity=".75"/>' +
-      '<path d="M40 284Q90 264 140 284T260 284" fill="none" stroke="#D3C8B5" stroke-width="1.5"/>' +
-      '<path d="M66 302q10-8 20 0M196 302q10-8 20 0" stroke="#D3C8B5" stroke-width="1.5" fill="none"/>',
+      '<circle cx="150" cy="108" r="22" fill="none" stroke="#B4552E" stroke-width="2"/>' +
+      '<path d="M40 170Q90 150 140 170T260 170" fill="none" stroke="#1B3A31" stroke-width="2"/>' +
+      '<path d="M40 208Q90 188 140 208T260 208" fill="none" stroke="#1B3A31" stroke-width="2"/>' +
+      '<path d="M40 246Q90 226 140 246T260 246" fill="none" stroke="#B4552E" stroke-width="1.5" stroke-opacity=".75"/>' +
+      '<path d="M40 284Q90 264 140 284T260 284" fill="none" stroke="#DCD3C1" stroke-width="1.5"/>' +
+      '<path d="M66 302q10-8 20 0M196 302q10-8 20 0" stroke="#DCD3C1" stroke-width="1.5" fill="none"/>',
     window:
-      '<rect x="94" y="96" width="112" height="152" fill="#F4EFE5" stroke="#1B1612" stroke-width="2.5"/>' +
-      '<line x1="150" y1="96" x2="150" y2="248" stroke="#1B1612" stroke-width="2"/>' +
-      '<line x1="94" y1="172" x2="206" y2="172" stroke="#1B1612" stroke-width="2"/>' +
-      '<circle cx="176" cy="132" r="14" fill="none" stroke="#7A2A24" stroke-width="2"/>' +
-      '<path d="M94 248Q120 214 150 232T206 220V248" fill="none" stroke="#A58A62" stroke-width="1.5"/>' +
-      '<path d="M78 96q-8 30 0 60M222 96q8 30 0 60" fill="none" stroke="#D3C8B5" stroke-width="1.5"/>' +
-      '<path d="M150 248v46M132 294h36" stroke="#1B1612" stroke-width="2"/>' +
-      '<path d="M118 86l-16-18M150 82V60M182 86l16-18" stroke="#7A2A24" stroke-width="1.5" stroke-linecap="round"/>',
+      '<rect x="94" y="96" width="112" height="152" fill="#FAF7F0" stroke="#1B3A31" stroke-width="2.5"/>' +
+      '<line x1="150" y1="96" x2="150" y2="248" stroke="#1B3A31" stroke-width="2"/>' +
+      '<line x1="94" y1="172" x2="206" y2="172" stroke="#1B3A31" stroke-width="2"/>' +
+      '<circle cx="176" cy="132" r="14" fill="none" stroke="#B4552E" stroke-width="2"/>' +
+      '<path d="M94 248Q120 214 150 232T206 220V248" fill="none" stroke="#A98A4B" stroke-width="1.5"/>' +
+      '<path d="M78 96q-8 30 0 60M222 96q8 30 0 60" fill="none" stroke="#DCD3C1" stroke-width="1.5"/>' +
+      '<path d="M150 248v46M132 294h36" stroke="#1B3A31" stroke-width="2"/>' +
+      '<path d="M118 86l-16-18M150 82V60M182 86l16-18" stroke="#B4552E" stroke-width="1.5" stroke-linecap="round"/>',
     stone:
-      '<ellipse cx="150" cy="274" rx="76" ry="24" fill="#EBE4D6" stroke="#1B1612" stroke-width="2"/>' +
-      '<ellipse cx="144" cy="226" rx="54" ry="20" fill="#EBE4D6" stroke="#1B1612" stroke-width="2"/>' +
-      '<ellipse cx="156" cy="184" rx="34" ry="15" fill="#F1DFDA" stroke="#1B1612" stroke-width="2"/>' +
-      '<path d="M80 302q70 18 140 0" fill="none" stroke="#D3C8B5" stroke-width="1.5"/>' +
-      '<circle cx="198" cy="168" r="10" fill="none" stroke="#7A2A24" stroke-width="1.5"/>' +
-      '<path d="M96 140q8-8 16 0M180 124q8-8 16 0" fill="none" stroke="#D3C8B5" stroke-width="1.5"/>',
+      '<ellipse cx="150" cy="274" rx="76" ry="24" fill="#F3EDE1" stroke="#1B3A31" stroke-width="2"/>' +
+      '<ellipse cx="144" cy="226" rx="54" ry="20" fill="#F3EDE1" stroke="#1B3A31" stroke-width="2"/>' +
+      '<ellipse cx="156" cy="184" rx="34" ry="15" fill="#F8EADF" stroke="#1B3A31" stroke-width="2"/>' +
+      '<path d="M80 302q70 18 140 0" fill="none" stroke="#DCD3C1" stroke-width="1.5"/>' +
+      '<circle cx="198" cy="168" r="10" fill="none" stroke="#B4552E" stroke-width="1.5"/>' +
+      '<path d="M96 140q8-8 16 0M180 124q8-8 16 0" fill="none" stroke="#DCD3C1" stroke-width="1.5"/>',
     bridge:
-      '<circle cx="150" cy="104" r="20" fill="none" stroke="#7A2A24" stroke-width="2"/>' +
-      '<path d="M52 246Q150 130 248 246" fill="none" stroke="#1B1612" stroke-width="2.5"/>' +
-      '<path d="M52 262H248" stroke="#1B1612" stroke-width="2.5"/>' +
-      '<path d="M84 246v16M116 206v56M150 178v84M184 206v56M216 246v16" stroke="#1B1612" stroke-width="1.5"/>' +
-      '<path d="M40 296Q80 282 120 296T200 296T260 296" fill="none" stroke="#D3C8B5" stroke-width="2"/>' +
-      '<path d="M60 316q12-8 24 0M186 316q12-8 24 0" fill="none" stroke="#D3C8B5" stroke-width="1.5"/>',
+      '<circle cx="150" cy="104" r="20" fill="none" stroke="#B4552E" stroke-width="2"/>' +
+      '<path d="M52 246Q150 130 248 246" fill="none" stroke="#1B3A31" stroke-width="2.5"/>' +
+      '<path d="M52 262H248" stroke="#1B3A31" stroke-width="2.5"/>' +
+      '<path d="M84 246v16M116 206v56M150 178v84M184 206v56M216 246v16" stroke="#1B3A31" stroke-width="1.5"/>' +
+      '<path d="M40 296Q80 282 120 296T200 296T260 296" fill="none" stroke="#DCD3C1" stroke-width="2"/>' +
+      '<path d="M60 316q12-8 24 0M186 316q12-8 24 0" fill="none" stroke="#DCD3C1" stroke-width="1.5"/>',
     sunset:
-      '<path d="M44 252H256" stroke="#1B1612" stroke-width="2"/>' +
-      '<path d="M92 252A58 58 0 0 1 208 252Z" fill="#F1DFDA" stroke="#7A2A24" stroke-width="2.5"/>' +
-      '<path d="M150 176v-20M106 190l-14-14M194 190l14-14M72 252H52M248 252H228" stroke="#7A2A24" stroke-width="1.5" stroke-linecap="round"/>' +
-      '<path d="M46 276Q90 262 134 276T222 276T256 272" fill="none" stroke="#1B1612" stroke-width="1.5"/>' +
-      '<path d="M46 298Q90 286 134 298T222 298" fill="none" stroke="#D3C8B5" stroke-width="1.5"/>' +
-      '<path d="M118 130q8-8 16 0q8-8 16 0" fill="none" stroke="#1B1612" stroke-width="1.5"/>',
+      '<path d="M44 252H256" stroke="#1B3A31" stroke-width="2"/>' +
+      '<path d="M92 252A58 58 0 0 1 208 252Z" fill="#F8EADF" stroke="#B4552E" stroke-width="2.5"/>' +
+      '<path d="M150 176v-20M106 190l-14-14M194 190l14-14M72 252H52M248 252H228" stroke="#B4552E" stroke-width="1.5" stroke-linecap="round"/>' +
+      '<path d="M46 276Q90 262 134 276T222 276T256 272" fill="none" stroke="#1B3A31" stroke-width="1.5"/>' +
+      '<path d="M46 298Q90 286 134 298T222 298" fill="none" stroke="#DCD3C1" stroke-width="1.5"/>' +
+      '<path d="M118 130q8-8 16 0q8-8 16 0" fill="none" stroke="#1B3A31" stroke-width="1.5"/>',
     flame:
-      '<path d="M150 300c-40 0-58-28-54-56 4-30 26-40 30-72 20 16 26 34 26 52 12-8 18-22 18-40 24 22 40 48 34 76-5 26-26 40-54 40Z" fill="#F1DFDA" stroke="#7A2A24" stroke-width="2.5"/>' +
-      '<path d="M150 286c-16 0-24-12-22-24 2-12 12-18 16-32 10 12 18 22 18 34 6-4 8-10 8-16 8 10 12 20 8 30-3 8-14 8-28 8Z" fill="none" stroke="#7A2A24" stroke-width="1.5"/>' +
-      '<path d="M96 304l30 12M204 304l-30 12" stroke="#1B1612" stroke-width="2.5" stroke-linecap="round"/>' +
-      '<circle cx="104" cy="124" r="2" fill="#7A2A24"/><circle cx="198" cy="112" r="2" fill="#7A2A24"/>' +
-      '<circle cx="128" cy="94" r="1.5" fill="#D3C8B5"/><circle cx="184" cy="88" r="1.5" fill="#D3C8B5"/>',
+      '<path d="M150 300c-40 0-58-28-54-56 4-30 26-40 30-72 20 16 26 34 26 52 12-8 18-22 18-40 24 22 40 48 34 76-5 26-26 40-54 40Z" fill="#F8EADF" stroke="#B4552E" stroke-width="2.5"/>' +
+      '<path d="M150 286c-16 0-24-12-22-24 2-12 12-18 16-32 10 12 18 22 18 34 6-4 8-10 8-16 8 10 12 20 8 30-3 8-14 8-28 8Z" fill="none" stroke="#B4552E" stroke-width="1.5"/>' +
+      '<path d="M96 304l30 12M204 304l-30 12" stroke="#1B3A31" stroke-width="2.5" stroke-linecap="round"/>' +
+      '<circle cx="104" cy="124" r="2" fill="#B4552E"/><circle cx="198" cy="112" r="2" fill="#B4552E"/>' +
+      '<circle cx="128" cy="94" r="1.5" fill="#DCD3C1"/><circle cx="184" cy="88" r="1.5" fill="#DCD3C1"/>',
     stars:
-      '<path d="M150 118a46 46 0 1 0 30 80 38 38 0 1 1-30-80Z" fill="#F1DFDA" stroke="#7A2A24" stroke-width="2"/>' +
-      '<path d="M196 116l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z" fill="#7A2A24"/>' +
-      '<path d="M92 108l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#1B1612"/>' +
-      '<path d="M120 176l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#1B1612"/>' +
-      '<path d="M206 196l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#7A2A24"/>' +
-      '<path d="M56 286Q120 250 180 272T250 268" fill="none" stroke="#1B1612" stroke-width="1.5"/>' +
-      '<circle cx="86" cy="148" r="1.5" fill="#6E6355"/><circle cx="206" cy="150" r="1.5" fill="#6E6355"/>',
+      '<path d="M150 118a46 46 0 1 0 30 80 38 38 0 1 1-30-80Z" fill="#F8EADF" stroke="#B4552E" stroke-width="2"/>' +
+      '<path d="M196 116l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z" fill="#B4552E"/>' +
+      '<path d="M92 108l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#1B3A31"/>' +
+      '<path d="M120 176l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#1B3A31"/>' +
+      '<path d="M206 196l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#B4552E"/>' +
+      '<path d="M56 286Q120 250 180 272T250 268" fill="none" stroke="#1B3A31" stroke-width="1.5"/>' +
+      '<circle cx="86" cy="148" r="1.5" fill="#736B5E"/><circle cx="206" cy="150" r="1.5" fill="#736B5E"/>',
     chair:
-      '<circle cx="150" cy="152" r="62" fill="none" stroke="#7A2A24" stroke-opacity=".32" stroke-dasharray="2 6"/>' +
-      '<path d="M118 292v-92M118 200h64M182 200v92M182 292h24M118 292h-24" fill="none" stroke="#1B1612" stroke-width="2.5" stroke-linecap="round"/>' +
-      '<path d="M118 200v-58q0-10 10-10h44q10 0 10 10v58" fill="none" stroke="#1B1612" stroke-width="2.5"/>' +
-      '<path d="M124 260h52" stroke="#1B1612" stroke-width="2"/>' +
-      '<path d="M70 312H230" stroke="#D3C8B5" stroke-width="1.5"/>' +
-      '<circle cx="206" cy="112" r="8" fill="none" stroke="#7A2A24" stroke-width="1.5"/>'
+      '<circle cx="150" cy="152" r="62" fill="none" stroke="#B4552E" stroke-opacity=".32" stroke-dasharray="2 6"/>' +
+      '<path d="M118 292v-92M118 200h64M182 200v92M182 292h24M118 292h-24" fill="none" stroke="#1B3A31" stroke-width="2.5" stroke-linecap="round"/>' +
+      '<path d="M118 200v-58q0-10 10-10h44q10 0 10 10v58" fill="none" stroke="#1B3A31" stroke-width="2.5"/>' +
+      '<path d="M124 260h52" stroke="#1B3A31" stroke-width="2"/>' +
+      '<path d="M70 312H230" stroke="#DCD3C1" stroke-width="1.5"/>' +
+      '<circle cx="206" cy="112" r="8" fill="none" stroke="#B4552E" stroke-width="1.5"/>'
   };
 
   function tarotSvg(card) {
     return '<svg viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(card.title + ' 카드') + '">' +
-      '<rect width="300" height="420" fill="#FBF8F1"/>' +
-      '<rect x="10.5" y="10.5" width="279" height="399" rx="6" fill="none" stroke="#D3C8B5"/>' +
-      '<text x="150" y="48" text-anchor="middle" font-family="\'Hahmlet\',serif" font-weight="700" font-size="20" fill="#7A2A24" letter-spacing="4">' + esc(card.num) + '</text>' +
-      '<line x1="132" y1="60" x2="168" y2="60" stroke="#D3C8B5"/>' +
+      '<rect width="300" height="420" fill="#FFFDF8"/>' +
+      '<rect x="10.5" y="10.5" width="279" height="399" rx="6" fill="none" stroke="#DCD3C1"/>' +
+      '<text x="150" y="48" text-anchor="middle" font-family="\'Noto Serif KR\',serif" font-weight="700" font-size="20" fill="#B4552E" letter-spacing="4">' + esc(card.num) + '</text>' +
+      '<line x1="132" y1="60" x2="168" y2="60" stroke="#DCD3C1"/>' +
       (TAROT_ART[card.id] || '') +
-      '<line x1="46" y1="336" x2="254" y2="336" stroke="#D3C8B5"/>' +
-      '<text x="150" y="366" text-anchor="middle" font-family="\'Hahmlet\',serif" font-weight="700" font-size="21" fill="#1B1612">' + esc(card.title) + '</text>' +
-      '<text x="150" y="390" text-anchor="middle" font-family="\'Pretendard\',sans-serif" font-weight="500" font-size="12" fill="#6E6355" letter-spacing="2">' + esc(card.keyword) + '</text>' +
+      '<line x1="46" y1="336" x2="254" y2="336" stroke="#DCD3C1"/>' +
+      '<text x="150" y="366" text-anchor="middle" font-family="\'Noto Serif KR\',serif" font-weight="700" font-size="21" fill="#1B3A31">' + esc(card.title) + '</text>' +
+      '<text x="150" y="390" text-anchor="middle" font-family="\'Pretendard\',sans-serif" font-weight="500" font-size="12" fill="#736B5E" letter-spacing="2">' + esc(card.keyword) + '</text>' +
       '</svg>';
   }
   function tarotBackSvg() {
     return '<svg viewBox="0 0 60 84" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-      '<circle cx="30" cy="34" r="15" fill="none" stroke="#F4EFE5" stroke-opacity=".85" stroke-width="1.4"/>' +
-      '<path d="M30 12v-8M30 56v8M8 34H0M52 34h8" stroke="#F4EFE5" stroke-opacity=".7" stroke-width="1.4"/>' +
-      '<path d="M30 25l9 9-9 9-9-9Z" fill="#7A2A24"/>' +
-      '<circle cx="30" cy="70" r="1.6" fill="#F4EFE5" fill-opacity=".8"/></svg>';
+      '<circle cx="30" cy="34" r="15" fill="none" stroke="#FAF7F0" stroke-opacity=".85" stroke-width="1.4"/>' +
+      '<path d="M30 12v-8M30 56v8M8 34H0M52 34h8" stroke="#FAF7F0" stroke-opacity=".7" stroke-width="1.4"/>' +
+      '<path d="M30 25l9 9-9 9-9-9Z" fill="#B4552E"/>' +
+      '<circle cx="30" cy="70" r="1.6" fill="#FAF7F0" fill-opacity=".8"/></svg>';
   }
 
   /* ───────── 사주 간이 오행 계산 ───────── */
@@ -472,7 +472,7 @@
 
     /* 1. 추천 치유곡 */
     html += '<article class="rx-card" id="rxMusic">' +
-      '<p class="rx-kicker">01 — HEALING MUSIC</p><h3 class="rx-h">추천 치유곡</h3>' +
+      '<p class="rx-kicker">01 — HEALING MUSIC</p><h3 class="rx-h">🎵 추천 치유곡</h3>' +
       '<p class="track-kicker">' + esc(rx.track.kicker) + ' · ' + esc(rx.track.bpm) + '</p>' +
       '<p class="track-name" id="trackName">' + esc(rx.track.id) + ' · ' + esc(rx.track.title) + '</p>' +
       '<p class="track-desc" id="trackDesc">' + esc(rx.track.desc) + '</p>' +
@@ -490,7 +490,7 @@
 
     /* 2. 루틴 */
     html += '<article class="rx-card" id="rxRoutine">' +
-      '<p class="rx-kicker">02 — ROUTINE</p><h3 class="rx-h">성향별 스트레스 해소 루틴</h3>';
+      '<p class="rx-kicker">02 — ROUTINE</p><h3 class="rx-h">🌿 성향별 스트레스 해소 루틴</h3>';
     if (rx.group) {
       html += '<p class="rx-p"><strong>' + esc(rx.group.label) + '</strong> · ' + esc(rx.group.headline) + ' ' + evChips(rx.group.ev) + '</p>';
     } else {
@@ -514,7 +514,7 @@
 
     /* 3. 음식·차 */
     html += '<article class="rx-card" id="rxFood">' +
-      '<p class="rx-kicker">03 — FOOD &amp; TEA</p><h3 class="rx-h">지금 먹으면 좋은 음식 &amp; 따뜻한 차</h3>' +
+      '<p class="rx-kicker">03 — FOOD &amp; TEA</p><h3 class="rx-h">🍵 지금 먹으면 좋은 음식 &amp; 따뜻한 차</h3>' +
       '<div class="food-block"><p class="food-sub">음식</p><ul class="food-list">' + c.foods.map(function (f) {
         return '<li class="food-item"><p class="food-n">' + esc(f.n) + '</p><p class="food-why">' + esc(f.why) + '</p>' + evChips(f.ev) + '</li>';
       }).join('') + '</ul></div>' +
@@ -530,7 +530,7 @@
 
     /* 4. 오행 & 타로 */
     html += '<article class="rx-card" id="rxGuide">' +
-      '<p class="rx-kicker">04 — ELEMENT &amp; TAROT</p><h3 class="rx-h">사주 오행 &amp; 오늘의 타로</h3>';
+      '<p class="rx-kicker">04 — ELEMENT &amp; TAROT</p><h3 class="rx-h">🔮 사주 오행 &amp; 오늘의 타로</h3>';
     if (rx.saju) {
       html += '<div class="el-bars" aria-label="오행 균형">' + D.elementOrder.map(function (k) {
         var e = D.elements[k], n = rx.saju.counts[k];
@@ -795,7 +795,7 @@
     root.innerHTML = '<div class="sheet" role="dialog" aria-modal="true" aria-label="처방전 텍스트">' +
       '<div class="sheet-inner" style="width:min(92vw,520px)">' +
       '<p class="sheet-cap">아래 글을 길게 눌러 전체를 선택한 뒤 복사해 주세요.</p>' +
-      '<textarea id="sheetText" readonly style="width:100%;height:46vh;padding:14px;border-radius:12px;border:1px solid #D3C8B5;background:#FBF8F1;color:#2A231D;font:14px Pretendard,system-ui,sans-serif;line-height:1.6;user-select:text;-webkit-user-select:text">' + esc(text) + '</textarea>' +
+      '<textarea id="sheetText" readonly style="width:100%;height:46vh;padding:14px;border-radius:12px;border:1px solid #DCD3C1;background:#FFFDF8;color:#2A2925;font:14px Pretendard,system-ui,sans-serif;line-height:1.6;user-select:text;-webkit-user-select:text">' + esc(text) + '</textarea>' +
       '<div class="sheet-btns"><button class="sheet-btn is-solid" id="sheetSelectAll" type="button">전체 선택</button>' +
       '<button class="sheet-btn" id="sheetClose" type="button">닫기</button></div></div></div>';
     var ta = $('#sheetText');
@@ -842,7 +842,7 @@
     return lines;
   }
   function drawParagraph(ctx, text, x, y, maxWidth, lineHeight, maxLines, color) {
-    ctx.fillStyle = color || '#2A231D';
+    ctx.fillStyle = color || '#2A2925';
     var lines = wrapLines(ctx, text, maxWidth);
     if (maxLines && lines.length > maxLines) { lines = lines.slice(0, maxLines); lines[maxLines - 1] = lines[maxLines - 1].replace(/.{2}$/, '…'); }
     for (var i = 0; i < lines.length; i++) { ctx.fillText(lines[i], x, y + i * lineHeight); }
@@ -856,129 +856,105 @@
     cv.width = W; cv.height = H;
     var ctx = cv.getContext('2d');
     var fontLoad = (doc.fonts && doc.fonts.load) ? Promise.resolve().then(function () { return Promise.all([
-      doc.fonts.load('800 56px "Bodoni Moda"'), doc.fonts.load('600 20px "Bodoni Moda"'),
-      doc.fonts.load('900 56px "Hahmlet"'), doc.fonts.load('700 30px "Hahmlet"'),
-      doc.fonts.load('600 18px "Barlow Condensed"'), doc.fonts.load('500 20px "Barlow Condensed"'),
-      doc.fonts.load('500 22px "Pretendard"'), doc.fonts.load('400 22px "Pretendard"'), doc.fonts.load('600 20px "Pretendard"')
+      doc.fonts.load('900 76px "Noto Serif KR"'), doc.fonts.load('700 36px "Noto Serif KR"'),
+      doc.fonts.load('700 19px "Pretendard"'), doc.fonts.load('600 24px "Pretendard"'),
+      doc.fonts.load('500 24px "Pretendard"'), doc.fonts.load('400 23px "Pretendard"')
     ]).catch(function () { /* 폰트 로드 실패해도 진행 */ }); }) : Promise.resolve();
 
     return fontLoad.then(function () {
-      var INK = '#1B1612', PAPER = '#F4EFE5', CARD = '#FBF8F1', MUTED = '#6E6355', BURG = '#7A2A24', ROSE = '#E29E7F', SAND = '#D7BC9C', HAIR = '#D3C8B5';
-      var F_DID = '"Bodoni Moda", Georgia, serif';
-      var F_DIS = '"Hahmlet", "Noto Serif KR", Georgia, serif';
-      var F_LAB = '"Barlow Condensed", "Pretendard", sans-serif';
-      var F_SANS = '"Pretendard", sans-serif';
-      var x = 84, maxW = W - 168;
-
-      // 아이보리 종이 + 세로 결
-      ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = 'rgba(27,22,18,0.022)';
-      for (var gx = 3; gx < W; gx += 4) ctx.fillRect(gx, 0, 1, H);
+      // 종이 바탕 + 얇은 프레임
+      ctx.fillStyle = '#FAF7F0'; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = '#DCD3C1'; ctx.lineWidth = 2;
+      ctx.strokeRect(28, 28, W - 56, H - 56);
+      var x = 84, maxW = W - 168, y = 112;
       ctx.textBaseline = 'alphabetic';
 
-      // ── 마스트헤드 (보그 커버 문법) ──
-      ctx.fillStyle = BURG; ctx.font = '600 21px ' + F_DID; ctx.textAlign = 'left';
-      ctx.fillText('N\u00B001', x, 92);
-      ctx.fillStyle = MUTED; ctx.font = '500 20px ' + F_LAB; ctx.textAlign = 'center';
-      ctx.fillText('VOL. 01  \u00B7  MAEUM SHELTER  \u00B7  SEOUL', W / 2, 92);
-      ctx.textAlign = 'right';
-      ctx.fillText(dotDate(todayKey()), W - x, 92);
-      ctx.fillStyle = INK; ctx.fillRect(x, 106, maxW, 1);
-      ctx.textAlign = 'center'; ctx.fillStyle = INK; ctx.font = '800 60px ' + F_DID;
-      ctx.fillText('MAEUM SHELTER', W / 2, 176);
-      ctx.fillStyle = INK; ctx.fillRect(x, 192, maxW, 1); ctx.fillRect(x, 197, maxW, 3);
-      ctx.fillStyle = BURG; ctx.font = '600 19px ' + F_LAB;
-      ctx.fillText('SOUND \u00B7 TEMPERAMENT \u00B7 TAROT \u00B7 SAJU', W / 2, 232);
+      // eyebrow + title
+      ctx.fillStyle = '#B4552E'; ctx.font = '700 21px "Pretendard", sans-serif';
+      ctx.fillText('SOUND · TEMPERAMENT · TAROT · SAJU', x, y); y += 78;
+      ctx.fillStyle = '#1B3A31'; ctx.font = '900 76px "Noto Serif KR", serif';
+      ctx.fillText('마음쉼 처방전', x, y); y += 38;
+      ctx.fillStyle = '#B4552E'; ctx.fillRect(x, y, 82, 6); y += 44;
 
-      // 제목 (좌측 정렬 피처)
-      ctx.textAlign = 'left'; ctx.fillStyle = INK; ctx.font = '900 58px ' + F_DIS;
-      ctx.fillText('마음쉼 처방전', x, 310);
-      var meta = dotDate(todayKey()) + '  \u00B7  ' + rx.cond.label;
-      if (state.mbti) meta += '  \u00B7  ' + state.mbti + ' ' + rx.mbtiName;
-      if (state.blood) meta += '  \u00B7  ' + state.blood + '형';
-      if (rx.saju) meta += '  \u00B7  ' + rx.lackEl.full + ' 부족';
-      ctx.fillStyle = MUTED; ctx.font = '500 22px ' + F_SANS;
-      ctx.fillText(meta, x, 344);
-      ctx.fillStyle = INK; ctx.fillRect(x, 362, maxW, 1);
+      // meta line
+      ctx.fillStyle = '#736B5E'; ctx.font = '500 24px "Pretendard", sans-serif';
+      var meta = dotDate(todayKey()) + '  ·  ' + rx.cond.label;
+      if (state.mbti) meta += '  ·  ' + state.mbti + ' ' + rx.mbtiName;
+      if (state.blood) meta += '  ·  ' + state.blood + '형';
+      if (rx.saju) meta += '  ·  ' + rx.lackEl.full + ' 부족';
+      ctx.fillText(meta, x, y); y += 34;
+      ctx.strokeStyle = '#DCD3C1'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(W - x, y); ctx.stroke(); y += 44;
 
-      // ── 01 MUSIC — 에스프레소 패널 ──
-      ctx.fillStyle = INK; ctx.fillRect(x - 20, 382, maxW + 40, 188);
-      ctx.fillStyle = ROSE; ctx.font = '600 19px ' + F_LAB;
-      ctx.fillText('01 \u2014 HEALING MUSIC', x + 8, 416);
-      ctx.fillStyle = PAPER; ctx.font = '900 34px ' + F_DIS;
-      ctx.fillText(rx.track.id + ' \u00B7 ' + rx.track.title, x + 8, 460);
-      var first = String(rx.track.desc).split('. ')[0];
-      if (first.indexOf('.') < 0) first += '.';
-      ctx.fillStyle = 'rgba(244,239,229,0.84)'; ctx.font = '400 22px ' + F_SANS;
-      drawParagraph(ctx, first, x + 8, 492, maxW - 16, 30, 2, 'rgba(244,239,229,0.84)');
-      ctx.fillStyle = SAND; ctx.font = '500 18px ' + F_LAB;
-      ctx.fillText((rx.track.kicker + '  \u00B7  ' + rx.track.bpm).toUpperCase(), x + 8, 554);
-
-      // ── 02 ROUTINE ──
-      var y = 610;
-      ctx.fillStyle = BURG; ctx.font = '600 19px ' + F_LAB;
-      ctx.fillText('02 \u2014 ROUTINE', x, y);
-      ctx.fillStyle = INK; ctx.font = '900 30px ' + F_DIS;
-      ctx.fillText('오늘의 작은 루틴', x, y + 38);
-      var items = [rx.cond.routine[0].t];
-      if (rx.group) items.push(rx.group.routine[0].t); else items.push(rx.cond.routine[1].t);
-      var ry = y + 78;
-      items.forEach(function (t, i) {
-        ctx.fillStyle = BURG; ctx.font = '600 24px ' + F_DID;
-        ctx.fillText((i + 1) + '.', x, ry);
-        ctx.fillStyle = INK; ctx.font = '500 23px ' + F_SANS;
-        ry = drawParagraph(ctx, t, x + 34, ry, maxW - 34, 31, 1, INK) + 12;
-      });
-
-      // ── 03 FOOD & TEA ──
-      var fy = 790;
-      ctx.fillStyle = INK; ctx.fillRect(x, fy - 20, maxW, 1);
-      ctx.fillStyle = BURG; ctx.font = '600 19px ' + F_LAB;
-      ctx.fillText('03 \u2014 FOOD & TEA', x, fy + 16);
-      ctx.fillStyle = INK; ctx.font = '900 30px ' + F_DIS;
-      ctx.fillText('음식과 차', x, fy + 54);
-      ctx.fillStyle = INK; ctx.font = '400 22px ' + F_SANS;
-      drawParagraph(ctx, rx.cond.foods[0].n + ' \u00B7 ' + rx.cond.teas[0].n, x, fy + 90, maxW, 30, 1, INK);
-      if (rx.lackEl) drawParagraph(ctx, '오행 힌트: ' + rx.lackEl.food, x, fy + 120, maxW, 28, 1, MUTED);
-
-      // ── 04 TAROT ──
-      var ty = 960;
-      if (rx.tarot) {
-        ctx.fillStyle = INK; ctx.fillRect(x, ty - 20, maxW, 1);
-        ctx.fillStyle = BURG; ctx.font = '600 19px ' + F_LAB;
-        ctx.fillText('04 \u2014 TODAY\'S TAROT', x, ty + 16);
-        ctx.fillStyle = INK; ctx.font = '900 29px ' + F_DIS;
-        ctx.fillText(rx.tarot.num + ' \u00B7 ' + rx.tarot.title + ' \u2014 ' + rx.tarot.keyword, x, ty + 54);
-        ctx.fillStyle = INK; ctx.font = '400 22px ' + F_SANS;
-        ty = drawParagraph(ctx, rx.tarot.message, x, ty + 88, maxW, 30, 2, INK);
-        drawParagraph(ctx, '작은 행동 \u2014 ' + rx.tarot.action, x, ty + 4, maxW, 28, 1, BURG);
+      function block(kicker, title, drawBody) {
+        ctx.fillStyle = '#B4552E'; ctx.font = '700 19px "Pretendard", sans-serif';
+        ctx.fillText(kicker, x, y); y += 36;
+        ctx.fillStyle = '#1B3A31'; ctx.font = '700 36px "Noto Serif KR", serif';
+        ctx.fillText(title, x, y); y += 30;
+        drawBody(); y += 16;
       }
 
-      // ── 오행 밴드 (앵커: 푸터 위) ──
-      if (rx.saju) {
-        var by = 1140;
-        ctx.fillStyle = INK; ctx.fillRect(x, by - 22, maxW, 1);
-        ctx.fillStyle = MUTED; ctx.font = '600 17px ' + F_LAB;
-        ctx.fillText('ELEMENT BALANCE  \u00B7  ' + rx.saju.pillars, x, by + 2);
-        var colW = maxW / 5;
-        D.elementOrder.forEach(function (k, i) {
-          var e = D.elements[k], n = rx.saju.counts[k];
-          var cx = x + colW * i;
-          ctx.fillStyle = e.color; ctx.font = '700 21px ' + F_DIS;
-          ctx.fillText(e.full, cx, by + 38);
-          ctx.fillStyle = BURG; ctx.font = '600 20px ' + F_DID; ctx.textAlign = 'right';
-          ctx.fillText(n + '개', cx + colW - 20, by + 38); ctx.textAlign = 'left';
-          ctx.fillStyle = '#E3DACA'; ctx.fillRect(cx, by + 50, colW - 20, 9);
-          ctx.fillStyle = e.color; ctx.fillRect(cx, by + 50, (colW - 20) * (n / 5), 9);
+      // 01 music
+      block('01 — HEALING MUSIC', rx.track.id + ' · ' + rx.track.title, function () {
+        var first = String(rx.track.desc).split('. ')[0];
+        if (first.indexOf('.') < 0) first += '.';
+        ctx.font = '400 23px "Pretendard", sans-serif';
+        y = drawParagraph(ctx, rx.track.kicker + ' · ' + rx.track.bpm + ' — ' + first, x, y, maxW, 33, 2, '#2A2925');
+      });
+
+      // 02 routine
+      block('02 — ROUTINE', '오늘의 작은 루틴', function () {
+        var items = [rx.cond.routine[0].t];
+        if (rx.group) items.push(rx.group.routine[0].t);
+        else items.push(rx.cond.routine[1].t);
+        items.forEach(function (t, i) {
+          ctx.fillStyle = '#B4552E'; ctx.font = '700 24px "Pretendard", sans-serif';
+          ctx.fillText((i + 1) + '.', x, y);
+          ctx.font = '500 24px "Pretendard", sans-serif';
+          y = drawParagraph(ctx, t, x + 32, y, maxW - 32, 33, 1, '#2A2925') + 4;
+        });
+      });
+
+      // 03 food
+      block('03 — FOOD & TEA', '음식과 차', function () {
+        ctx.font = '400 23px "Pretendard", sans-serif';
+        y = drawParagraph(ctx, rx.cond.foods[0].n + ' · ' + rx.cond.teas[0].n, x, y, maxW, 33, 1, '#2A2925');
+        if (rx.lackEl) y = drawParagraph(ctx, '오행 힌트: ' + rx.lackEl.food, x, y + 2, maxW, 31, 1, '#736B5E');
+      });
+
+      // 04 tarot
+      if (rx.tarot) {
+        block('04 — TODAY\'S TAROT', rx.tarot.num + ' · ' + rx.tarot.title + ' — ' + rx.tarot.keyword, function () {
+          ctx.font = '400 23px "Pretendard", sans-serif';
+          y = drawParagraph(ctx, rx.tarot.message, x, y, maxW, 33, 2, '#2A2925');
+          y = drawParagraph(ctx, '작은 행동 — ' + rx.tarot.action, x, y + 1, maxW, 31, 1, '#1B3A31');
         });
       }
 
-      // ── 푸터 ──
-      ctx.fillStyle = HAIR; ctx.fillRect(x, 1252, maxW, 1);
-      ctx.fillStyle = MUTED; ctx.font = '500 19px ' + F_SANS;
-      ctx.fillText('hyunseok1220.github.io/korean-name-hangul-studio/healing-music', x, 1290);
-      ctx.fillStyle = BURG; ctx.font = '600 18px ' + F_LAB;
-      ctx.fillText('FREE EDITION  \u00B7  무료 \u00B7 광고 없음 \u00B7 의학적 진단 아님', x, 1320);
+      // 오행 막대 — 남은 공간에 맞춰 아래쪽에 배치
+      if (rx.saju) {
+        var rowsH = 5 * 26, blockH = 22 + rowsH;
+        var by = Math.min(H - 150 - blockH, Math.max(y + 4, H - 150 - blockH));
+        var bw = maxW - 90;
+        ctx.fillStyle = '#736B5E'; ctx.font = '600 18px "Pretendard", sans-serif';
+        ctx.fillText('간이 오행 균형 · ' + rx.saju.pillars, x, by); by += 22;
+        D.elementOrder.forEach(function (k, i) {
+          var e = D.elements[k], n = rx.saju.counts[k];
+          var ry = by + i * 26;
+          ctx.fillStyle = e.color; ctx.font = '700 18px "Pretendard", sans-serif';
+          ctx.fillText(e.full, x, ry + 15);
+          ctx.fillStyle = '#ECE5D7'; ctx.fillRect(x + 86, ry + 3, bw - 62, 12);
+          ctx.fillStyle = e.color; ctx.fillRect(x + 86, ry + 3, (bw - 62) * (n / 5), 12);
+          ctx.fillStyle = '#736B5E'; ctx.font = '500 17px "Pretendard", sans-serif';
+          ctx.fillText(n + '개', x + maxW - 34, ry + 15);
+        });
+      }
+
+      // footer
+      ctx.strokeStyle = '#DCD3C1'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, H - 106); ctx.lineTo(W - x, H - 106); ctx.stroke();
+      ctx.fillStyle = '#736B5E'; ctx.font = '500 20px "Pretendard", sans-serif';
+      ctx.fillText('hyunseok1220.github.io/korean-name-hangul-studio/healing-music', x, H - 68);
+      ctx.fillStyle = '#B4552E'; ctx.font = '700 19px "Pretendard", sans-serif';
+      ctx.fillText('무료 · 광고 없음 · 의학적 진단 아님', x, H - 40);
       return cv;
     });
   }
@@ -1101,7 +1077,7 @@
       if (st) parts.push('<span class="h-state">' + esc(st.label) + '</span>');
       if (r.mbti) parts.push(esc(r.mbti));
       if (r.blood) parts.push(esc(r.blood) + '형');
-      if (tc) parts.push(esc(tc.title));
+      if (tc) parts.push('🃏 ' + esc(tc.title));
       return '<div class="history-item"><span class="h-date">' + esc(dotDate(r.date)) + '</span>' + parts.join(' · ') +
         (r.date === todayKey() ? ' <span class="meta-chip">오늘</span>' : '') + '</div>';
     }).join('') + '</div>';
