@@ -30,6 +30,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -38,6 +39,8 @@ UA = (
     "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
 )
 DAUM = "https://finance.daum.net/api"
+# finance.daum.net 와 동일한 응답을 주는 모바일 API 호스트. 한쪽이 막히거나 실패하면 예비 경로로 쓴다.
+DAUM_HOSTS = [DAUM, "https://m.finance.daum.net/api"]
 NAVER = "https://m.stock.naver.com/api"
 
 MARKETS = {"KOSPI": "코스피", "KOSDAQ": "코스닥"}
@@ -97,6 +100,34 @@ def _get_json(url: str, referer: str, tries: int = 3, timeout: int = 20):
     raise RuntimeError(f"request failed: {url} ({last_err})")
 
 
+def _daum_json(path_query: str, referer: str, tries: int = 3, timeout: int = 20):
+    """Daum API 호출. 기본 호스트가 실패하면 모바일 API 호스트로 한 번 더 시도한다."""
+    last_err = None
+    for base in DAUM_HOSTS:
+        try:
+            return _get_json(base + path_query, referer, tries=tries, timeout=timeout)
+        except RuntimeError as exc:
+            last_err = exc
+    raise RuntimeError(f"request failed: {path_query} ({last_err})")
+
+
+def norm_date(value):
+    """'2026-12-21 00:00:00' / '2026-12-21' / '20261221' → '2026-12-21' (형식이 아니면 None)"""
+    s = str(value or "").strip()
+    if len(s) >= 10 and s[4] == "-" and s[7] == "-":
+        s = s[:10]
+        try:
+            return dt.date.fromisoformat(s).isoformat()
+        except ValueError:
+            return None
+    if len(s) == 8 and s.isdigit():
+        try:
+            return dt.datetime.strptime(s, "%Y%m%d").date().isoformat()
+        except ValueError:
+            return None
+    return None
+
+
 def to_num(value):
     if value is None:
         return None
@@ -128,8 +159,8 @@ def daum_rank(market: str, investor: str, flow: str, per_page: int):
         "perPage": per_page,
         "pagination": "true",
     }
-    url = f"{DAUM}/trend/investor_purchase?" + urllib.parse.urlencode(params)
-    data = _get_json(url, "https://m.finance.daum.net/domestic/flow")
+    query = "/trend/investor_purchase?" + urllib.parse.urlencode(params)
+    data = _daum_json(query, "https://m.finance.daum.net/domestic/flow")
     rows = data.get("data") or []
     out = []
     for row in rows:
@@ -146,15 +177,15 @@ def daum_rank(market: str, investor: str, flow: str, per_page: int):
                 "changeRate": to_num(row.get("changeRate")),
                 "volume": int(to_num(row.get("straightPurchaseVolume")) or 0),
                 "amountWon": to_num(row.get("straightPurchasePrice")) or 0.0,
-                "baseDate": row.get("baseDate"),
+                # API 버전에 따라 baseDate 가 없을 수 있다(없으면 일별 매매동향에서 기준일을 확인).
+                "baseDate": norm_date(row.get("baseDate")),
             }
         )
     return out
 
 
 def daum_quote(symbol_code: str):
-    url = f"{DAUM}/quotes/{urllib.parse.quote(symbol_code)}"
-    q = _get_json(url, "https://m.finance.daum.net/")
+    q = _daum_json(f"/quotes/{urllib.parse.quote(symbol_code)}", "https://m.finance.daum.net/")
     return {
         "securityGroup": q.get("securityGroup"),
         "market": q.get("market"),
@@ -174,14 +205,14 @@ def daum_quote(symbol_code: str):
 
 
 def daum_investor_days(symbol_code: str, per_page: int = 40):
-    url = f"{DAUM}/investor/days?" + urllib.parse.urlencode(
+    query = "/investor/days?" + urllib.parse.urlencode(
         {"symbolCode": symbol_code, "perPage": per_page, "page": 1, "pagination": "true"}
     )
-    data = _get_json(url, "https://m.finance.daum.net/domestic/flow")
+    data = _daum_json(query, "https://m.finance.daum.net/domestic/flow")
     rows = data.get("data") or []
     days = []
     for row in rows:
-        date = str(row.get("date") or "")[:10]
+        date = norm_date(row.get("date"))
         if not date:
             continue
         days.append(
@@ -201,28 +232,81 @@ def daum_investor_days(symbol_code: str, per_page: int = 40):
     return days
 
 
-def naver_index(market: str):
+def naver_index(market: str, base_date: str | None = None):
+    """코스피·코스닥 지수 시세와 시장 전체 투자자별 순매수.
+
+    base_date 가 주어지면 그 날짜의 시세·수급을 맞춘다.
+    (장 마감 직후에는 네이버 지수 시세가 당일로 먼저 넘어가고 다움 종목별 수급은
+     전일까지만 갱신된 경우가 있어, 기준일과 다른 날짜의 값이 섞이지 않게 한다.)
+    """
     basic = _get_json(f"{NAVER}/index/{market}/basic", "https://m.stock.naver.com/")
-    trend = _get_json(f"{NAVER}/index/{market}/trend", "https://m.stock.naver.com/")
+    trend_url = f"{NAVER}/index/{market}/trend"
+    trend = None
+    if base_date:
+        # 네이버 투자자별 매매동향은 bizdate 파라미터로 해당 거래일 값을 조회할 수 있다.
+        compact = base_date.replace("-", "")
+        try:
+            cand = _get_json(f"{trend_url}?bizdate={compact}", "https://m.stock.naver.com/")
+            if norm_date(cand.get("bizdate")) == base_date:
+                trend = cand
+        except RuntimeError:
+            trend = None
+    if trend is None:
+        trend = _get_json(trend_url, "https://m.stock.naver.com/")
+
     close = to_num(basic.get("closePrice"))
     change = to_num(basic.get("compareToPreviousClosePrice"))
     ratio = to_num(basic.get("fluctuationsRatio"))
     direction = (basic.get("compareToPreviousPrice") or {}).get("text")
+    traded_at = basic.get("localTradedAt")
+    market_status = basic.get("marketStatus")
+
+    basic_date = norm_date(str(traded_at or "")[:10])
+    if base_date and basic_date and basic_date != base_date:
+        # 기준일과 시세 날짜가 다르면 네이버 지수 일별 시세에서 기준일 행을 찾아 사용한다.
+        try:
+            prices = _get_json(
+                f"{NAVER}/index/{market}/price?page=1&pageSize=30", "https://m.stock.naver.com/"
+            )
+        except RuntimeError:
+            prices = []
+        row = next(
+            (p for p in prices if norm_date(p.get("localTradedAt")) == base_date), None
+        )
+        if row:
+            close = to_num(row.get("closePrice"))
+            change = to_num(row.get("compareToPreviousClosePrice"))
+            ratio = to_num(row.get("fluctuationsRatio"))
+            direction = (row.get("compareToPreviousPrice") or {}).get("text")
+            traded_at = base_date
+            market_status = "CLOSE"
+
     if direction == "하락":
         change = -abs(change) if change is not None else None
         ratio = -abs(ratio) if ratio is not None else None
+
+    foreign_net = to_num(trend.get("foreignValue"))
+    inst_net = to_num(trend.get("institutionalValue"))
+    personal_net = to_num(trend.get("personalValue"))
+    bizdate = trend.get("bizdate")
+    trend_date = norm_date(bizdate)
+    if base_date and trend_date and trend_date != base_date:
+        # 기준일과 다른 날짜의 수급 값은 섞지 않는다.
+        foreign_net = inst_net = personal_net = None
+        bizdate = None
+
     return {
         "name": basic.get("stockName") or MARKET_NAME(market),
         "close": close,
         "change": change,
         "changePct": ratio,
         "direction": "up" if (change or 0) > 0 else ("down" if (change or 0) < 0 else "flat"),
-        "foreignNet": to_num(trend.get("foreignValue")),
-        "institutionNet": to_num(trend.get("institutionalValue")),
-        "personalNet": to_num(trend.get("personalValue")),
-        "bizdate": trend.get("bizdate"),
-        "tradedAt": basic.get("localTradedAt"),
-        "marketStatus": basic.get("marketStatus"),
+        "foreignNet": foreign_net,
+        "institutionNet": inst_net,
+        "personalNet": personal_net,
+        "bizdate": bizdate,
+        "tradedAt": traded_at,
+        "marketStatus": market_status,
     }
 
 
@@ -249,17 +333,14 @@ def build_dataset(per_page: int = 50, sell_per_page: int = 15, history_days: int
             raw[(market, investor, "BUY")] = daum_rank(market, investor, "BUY", per_page)
             raw[(market, investor, "SELL")] = daum_rank(market, investor, "SELL", sell_per_page)
 
-    # 기준일 확인 (모든 순매수 목록의 baseDate)
-    base_date = None
+    # 순매수 목록 행에 baseDate 가 포함된 경우(과거/일부 API 버전)를 우선 후보로 모아 둔다.
+    # 2026-12-22 확인 시 finance.daum.net/api/trend/investor_purchase 응답에는 baseDate 필드가 없다.
+    ranking_base_date = None
     for key, rows in raw.items():
         for row in rows:
-            if row.get("baseDate"):
-                if base_date is None or row["baseDate"] > base_date:
-                    base_date = row["baseDate"]
-    if not base_date:
-        raise RuntimeError("기준일(baseDate)을 확인하지 못했습니다.")
-    biz = dt.date.fromisoformat(base_date)
-    base_label = f"{base_date} ({WEEKDAYS_KO[biz.weekday()]})"
+            bd = row.get("baseDate")
+            if bd and (ranking_base_date is None or bd > ranking_base_date):
+                ranking_base_date = bd
 
     # 2) 종목별 수집 대상 정리 (ETP 제외 판별용 quote 조회)
     symbols = {}
@@ -323,6 +404,46 @@ def build_dataset(per_page: int = 50, sell_per_page: int = 15, history_days: int
         for sym, d in pool.map(fetch_days, keep):
             days_map[sym] = d
 
+    # 기준일 확인
+    # 종목별 일별 투자자 매매동향(/api/investor/days)은 각 행에 거래일(date)을 포함한다.
+    # 수집한 종목들의 최신 거래일 중 가장 많은 종목이 공유하는 날짜를 기준일로 삼는다.
+    # (기준일과 days[0].date 가 항상 일치하므로 아래 종목 필터가 성립한다.)
+    date_counts = Counter()
+    for sym, days in days_map.items():
+        if isinstance(days, list) and days and days[0].get("date"):
+            date_counts[days[0]["date"]] += 1
+
+    days_base_date = None
+    if date_counts:
+        # 최다 공유 날짜, 동률이면 더 최신 날짜
+        days_base_date = sorted(date_counts.items(), key=lambda kv: (kv[1], kv[0]), reverse=True)[0][0]
+
+    if days_base_date:
+        base_date = days_base_date
+        if ranking_base_date and ranking_base_date != days_base_date:
+            print(
+                f"[warn] 순매수 목록 기준일({ranking_base_date})과 일별 매매동향 기준일({days_base_date})이 달라 "
+                f"일별 매매동향 기준일로 진행합니다.",
+                file=sys.stderr,
+            )
+    elif ranking_base_date:
+        base_date = ranking_base_date
+    else:
+        # 실패 시 GitHub Actions 로그에서 원인을 알 수 있도록 수집 현황을 남긴다.
+        row_counts = {f"{m}/{i}/{f}": len(rows) for (m, i, f), rows in raw.items()}
+        sample_row = next((r for rows in raw.values() if rows for r in rows), None)
+        print(f"[diag] ranking rows per endpoint: {row_counts}", file=sys.stderr)
+        print(f"[diag] ranking sample row: {sample_row}", file=sys.stderr)
+        print(
+            f"[diag] quotes={len(quotes)} kept={len(keep)} days={len(days_map)} "
+            f"day_dates={dict(date_counts)}",
+            file=sys.stderr,
+        )
+        raise RuntimeError("기준일(baseDate)을 확인하지 못했습니다. (investor_purchase 응답에 baseDate 없음, investor/days 응답에도 거래일 없음)")
+
+    biz = dt.date.fromisoformat(base_date)
+    base_label = f"{base_date} ({WEEKDAYS_KO[biz.weekday()]})"
+
     # 4) 지표 계산
     stocks = []
     # 시장·주체별 주권 기준 순위(순매수·순매도)
@@ -368,13 +489,24 @@ def build_dataset(per_page: int = 50, sell_per_page: int = 15, history_days: int
 
         foreign_vol = latest["foreignVol"]
         inst_vol = latest["instVol"]
-        # 정규장(15:30) 종가 기준. 없으면 일별 데이터 종가 사용.
-        close = q.get("regularTradePrice") or q.get("tradePrice") or latest["close"] or 0.0
-        prev_close = q.get("prevClosingPrice") or 0.0
-        if close and prev_close:
-            change_pct = (close / prev_close - 1.0) * 100.0
+        # 기준일 종가: 시세 응답의 거래일이 기준일과 같으면 정규장(15:30) 종가를 쓰고,
+        # 장 마감 직후처럼 시세만 먼저 다음 거래일로 넘어간 경우에는 기준일 일별 데이터의
+        # 종가·등락폭을 사용한다.
+        quote_date = norm_date(q.get("tradeDate"))
+        if quote_date and quote_date != base_date and latest.get("close"):
+            close = latest["close"]
+            change_px = latest.get("changePrice")
+            if change_px is not None and (close - change_px):
+                change_pct = (close / (close - change_px) - 1.0) * 100.0
+            else:
+                change_pct = 0.0
         else:
-            change_pct = (q.get("changeRate") or 0.0) * 100.0
+            close = q.get("regularTradePrice") or q.get("tradePrice") or latest["close"] or 0.0
+            prev_close = q.get("prevClosingPrice") or 0.0
+            if close and prev_close:
+                change_pct = (close / prev_close - 1.0) * 100.0
+            else:
+                change_pct = (q.get("changeRate") or 0.0) * 100.0
 
         def day_close(idx, d):
             return close if idx == 0 else (d["close"] or 0.0)
@@ -474,7 +606,7 @@ def build_dataset(per_page: int = 50, sell_per_page: int = 15, history_days: int
     market_block = {}
     for market in MARKETS:
         try:
-            market_block[market] = naver_index(market)
+            market_block[market] = naver_index(market, base_date)
         except Exception as exc:  # noqa: BLE001
             print(f"[warn] index fetch failed {market}: {exc}", file=sys.stderr)
             market_block[market] = {"name": MARKET_NAME(market), "error": str(exc)}
@@ -614,11 +746,15 @@ def build_brief(stocks, market, base_date, base_label):
             return None
         pct = m.get("changePct") or 0
         sign = "+" if pct > 0 else ""
-        return (
-            f"{name} {m['close']:,.2f}({sign}{pct:.2f}%) 마감 · "
-            f"기관 순매수 {fmt_won_eok(m.get('institutionNet'))} · "
-            f"외국인 순매수 {fmt_won_eok(m.get('foreignNet'))}"
-        )
+        line = f"{name} {m['close']:,.2f}({sign}{pct:.2f}%) 마감"
+        flows = []
+        if m.get("institutionNet") is not None:
+            flows.append(f"기관 순매수 {fmt_won_eok(m.get('institutionNet'))}")
+        if m.get("foreignNet") is not None:
+            flows.append(f"외국인 순매수 {fmt_won_eok(m.get('foreignNet'))}")
+        if flows:
+            line += " · " + " · ".join(flows)
+        return line
 
     k = market_line("코스피", kospi)
     if k:
