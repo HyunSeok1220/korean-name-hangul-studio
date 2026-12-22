@@ -194,12 +194,20 @@ def normalize(raw: dict, category: str) -> dict | None:
     return rec
 
 
-def filter_and_dedupe(records: list[dict], now: datetime) -> list[dict]:
-    seen = set()
-    out = []
+def filter_and_dedupe(records: list[dict], now: datetime, cancelled_notice_nos: set[str] | None = None) -> list[dict]:
+    """취소된 공고번호 제외 → 같은 공고번호는 가장 최근 차수만 → 마감 지난 공고 제외 → 마감순 정렬."""
+    cancelled_notice_nos = cancelled_notice_nos or set()
+    latest: dict[str, dict] = {}
     for rec in records:
-        if rec["id"] in seen:
-            continue
+        if rec["noticeNo"] in cancelled_notice_nos:
+            continue  # 같은 공고번호의 취소공고가 있으면 원 공고도 싣지 않음
+        key = rec["noticeNo"]
+        cur = latest.get(key)
+        rank = (rec.get("postedAt") or "", rec.get("order") or "")
+        if cur is None or rank > (cur.get("postedAt") or "", cur.get("order") or ""):
+            latest[key] = rec  # 변경·재공고 등 같은 공고번호의 최신 차수만 남김
+    out = []
+    for rec in latest.values():
         if rec["closeAt"]:
             try:
                 close = datetime.fromisoformat(rec["closeAt"])
@@ -207,7 +215,6 @@ def filter_and_dedupe(records: list[dict], now: datetime) -> list[dict]:
                     continue  # 이미 마감
             except ValueError:
                 pass
-        seen.add(rec["id"])
         out.append(rec)
     out.sort(key=lambda r: (r["closeAt"] or "9999", -(r["budget"] or 0)))
     return out
@@ -255,7 +262,13 @@ def run_live(args) -> int:
         rec = normalize(raw, category)
         if rec:
             records.append(rec)
-    live = filter_and_dedupe(records, now)
+    cancelled = set()
+    for category, raw in raw_all:
+        if str(raw.get("ntceKindNm") or "").strip() == "취소공고":
+            no = str(raw.get("bidNtceNo") or "").strip()
+            if no:
+                cancelled.add(no)
+    live = filter_and_dedupe(records, now, cancelled)
     matched = [r for r in live if r["matchedKeywords"]]
     if args.include_all:
         selected = live

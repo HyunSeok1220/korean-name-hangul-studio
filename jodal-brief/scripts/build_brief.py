@@ -254,9 +254,9 @@ h1 em{{font-style:normal;color:var(--accent)}}
 .r-title{{font-family:var(--serif);font-weight:700;font-size:16px;line-height:1.4;color:var(--ink);word-break:keep-all}}
 .kind{{font-family:var(--sans);font-size:10.5px;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:6px;padding:1px 5px;margin-right:2px;vertical-align:2px;white-space:nowrap}}
 .search{{display:flex;gap:8px;margin-top:12px}}
-.search input{{flex:1;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font-family:var(--sans);font-size:14px}}
+.search input{{flex:1;min-width:0;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font-family:var(--sans);font-size:14px}}
 .search input::placeholder{{color:var(--muted)}}
-.search button{{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font-weight:600;font-size:13px}}
+.search button{{flex:0 0 auto;white-space:nowrap;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font-weight:600;font-size:13px}}
 .more{{display:flex;justify-content:center;margin-top:12px}}
 .more button{{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-weight:600;font-size:13px}}
 .r-sub{{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.5}} .r-kw{{font-size:11.5px;color:var(--muted);margin-top:3px;word-break:break-all}}
