@@ -1,0 +1,40 @@
+name: Refresh Gov Benefits (보조금24) data
+
+on:
+  schedule:
+    # 매주 월요일 05:40 KST = 일요일 20:40 UTC
+    - cron: "40 20 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-gov-benefits:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Refresh gov24 benefits data
+        env:
+          # 저장소 Settings → Secrets and variables → Actions 에 DATA_GO_KR_API_KEY 를 등록하세요.
+          DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
+        run: python3 gov-benefits/tools/refresh_gov_benefits.py
+
+      - name: Commit and push data if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gov-benefits/data.b64.js gov-benefits/data-meta.json
+          if git diff --cached --quiet; then
+            echo "No data changes."
+          else
+            git commit -m "chore(gov-benefits): refresh 보조금24 data"
+            git push
+          fi

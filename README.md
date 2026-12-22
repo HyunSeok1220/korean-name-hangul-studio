@@ -58,6 +58,7 @@ korean-name-hangul-studio/
 │   ├── index.html · styles.css · app.js
 │   ├── data/latest.json  # 일별 수급 데이터 (scripts/fetch_sugup.py)
 │   └── scripts/fetch_sugup.py
+├── gov-benefits/     # 🍼 신혼·육아 정부혜택 — 위치기반 전국 보조금24·지자체 혜택·월별 이슈 (무료)
 ├── meeting-ttukttak/ # 회의뚝딱 v2.0.1 — 기존 버전 복원 (결정·약속 To-Do·타임스케줄·요약 카드·녹음 받아쓰기)
 │   ├── index.html · styles.css · app.js · logo.png
 │   └── fonts/        # Pretendard Regular/SemiBold/Bold (OFL, woff)
@@ -103,3 +104,13 @@ korean-name-hangul-studio/
 
 MIT License © 2026 HyunSeok1220. See [LICENSE](LICENSE) for details.
 You are free to use, copy, modify, and redistribute this project, including commercially, with attribution.
+
+---
+
+### 🍼 신혼·육아 정부혜택 (gov-benefits)
+
+- Live: https://hyunseok1220.github.io/korean-name-hangul-studio/gov-benefits/
+- 내 위치(GPS) 기준으로 **내 지역(시·도·시·군·구) 혜택 + 전국 공통 혜택**만 먼저 보여주고, 「타지역 정보 보기」 토글로 전국 16개 시·도·227개 시·군·구를 비교할 수 있는 무료 정보 앱입니다.
+- 행정안전부 보조금24 오픈API 실데이터 **10,859건**(2026-12-22 스냅샷)으로 정부 정책자금·지자체 주민 혜택을 검색하고, 지원대상·구비서류·신청기한·공식 신청 링크까지 연결합니다.
+- **신혼·육아 월별 캘린더(1~12월)**: 연말정산·근로장려금·부모급여·아동수당·예방접종·유치원·초등 취학통지서·재산세 등 매월 챙길 일정을 공식 출처와 함께 정리. 광고·결제·외부 요청 없음.
+
