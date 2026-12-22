@@ -185,6 +185,25 @@
   </div>
 </div>
 
+<!-- ═════════════ 선택 & 복사 대체 창 (자동 복사가 막힌 기기용) ═════════════ -->
+<div id="copySheet" class="sheet sheet-top" hidden role="dialog" aria-modal="true" aria-labelledby="copyTitle">
+  <div class="sheet-backdrop" data-copy-close="1"></div>
+  <div class="sheet-panel" role="document" tabindex="-1">
+    <header class="sheet-head">
+      <div>
+        <span class="eyebrow">SELECT &amp; COPY</span>
+        <h2 id="copyTitle">길게 눌러 복사하세요</h2>
+      </div>
+      <button type="button" class="sheet-close" data-copy-close="1" aria-label="복사 창 닫기">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+    <p class="sheet-lead">이 화면에서는 자동 복사가 막혀 있을 수 있어요. 아래 글을 길게 눌러 전체 선택한 뒤 ‘복사’를 누르고, 원하는 곳에 붙여넣으세요.</p>
+    <textarea id="copyArea" class="copy-area" readonly rows="12" aria-label="복사할 텍스트"></textarea>
+    <button type="button" class="btn-outline copy-select" id="btnCopySelectAll">전체 선택</button>
+  </div>
+</div>
+
 <div id="stampOverlay" class="stamp-overlay" aria-hidden="true">뚝딱!</div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 

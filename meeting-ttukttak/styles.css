@@ -540,6 +540,17 @@ body[data-view="result"] .view { padding-top: 16px; }
   .sheet-panel { border: 1px solid var(--ink); border-top-width: 3px; padding: 22px 24px 24px; }
 }
 
+/* ───────────── 선택 & 복사 대체 창 ───────────── */
+.sheet.sheet-top { z-index: 70; }
+.copy-area {
+  display: block; width: 100%; min-height: 220px; max-height: 46vh; margin-top: 14px;
+  border: 1px solid var(--hair); border-radius: 0; background: var(--input); padding: 12px;
+  font-family: var(--sans); font-size: 13.5px; line-height: 1.62; color: var(--text);
+  resize: vertical; user-select: text; -webkit-user-select: text;
+}
+.copy-area:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.copy-select { width: 100%; min-height: 48px; margin-top: 10px; }
+
 /* ───────────── 토스트 ───────────── */
 .toast {
   position: fixed; left: 50%; bottom: calc(var(--hand-h) + 16px); z-index: 80;

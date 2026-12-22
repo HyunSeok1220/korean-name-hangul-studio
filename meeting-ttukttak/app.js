@@ -1628,7 +1628,9 @@
   }
   function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopy(text); });
+      try {
+        return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopy(text); });
+      } catch (e) { /* 아래 legacy 경로로 */ }
     }
     try { return Promise.resolve(legacyCopy(text)); } catch (e) { return Promise.resolve(false); }
   }
@@ -1650,10 +1652,32 @@
           'text/html': new Blob([html], { type: 'text/html' }),
           'text/plain': new Blob([text], { type: 'text/plain' })
         });
-        return navigator.clipboard.write([item]).then(function () { return true; }).catch(function () { return copyText(html); });
+        return navigator.clipboard.write([item]).then(function () { return true; }).catch(function () { return copyText(text); });
       } catch (e) { }
     }
-    return copyText(html);
+    return copyText(text);
+  }
+  /* 자동 복사가 막힌 화면(피클 미니앱 등)에서는 글을 길게 눌러 복사할 수 있는 창을 보여 줌 */
+  function openCopyFallback(text) {
+    var sheet = $('#copySheet'), area = $('#copyArea');
+    if (!sheet || !area) { toast('복사에 실패했어요'); return; }
+    area.value = text || '';
+    sheet.hidden = false;
+    document.body.classList.add('sheet-open');
+    try { area.focus(); area.select(); area.setSelectionRange(0, area.value.length); } catch (e) { }
+  }
+  function closeCopyFallback() {
+    var sheet = $('#copySheet');
+    if (sheet) sheet.hidden = true;
+    if ($('#shareSheet') && $('#shareSheet').hidden) document.body.classList.remove('sheet-open');
+  }
+  function copyWithFallback(text, okMsg) {
+    return copyText(text).then(function (ok) {
+      if (ok) { toast(okMsg); return true; }
+      openCopyFallback(text);
+      toast('자동 복사가 안 돼요 — 아래 글을 길게 눌러 복사하세요');
+      return false;
+    });
   }
   function nativeShare(r) {
     var text = buildMarkdown(r);
@@ -1709,16 +1733,21 @@
     }
     if (kind === 'native') return nativeShare(r);
     if (kind === 'clip') {
-      return copyText(buildMarkdown(r)).then(function (ok) { toast(ok ? '마크다운 원문을 복사했어요' : '복사에 실패했어요'); });
+      return copyWithFallback(buildMarkdown(r), '마크다운 원문을 복사했어요');
     }
     if (kind === 'mail') {
-      return copyText(buildText(r)).then(function (ok) { toast(ok ? '메일 본문을 복사했어요 — 메일에 붙여넣으세요' : '복사에 실패했어요'); });
+      return copyWithFallback(buildText(r), '메일 본문을 복사했어요 — 메일에 붙여넣으세요');
     }
     if (kind === 'tsv') {
-      return copyText(buildTsv(r)).then(function (ok) { toast(ok ? '표를 복사했어요 — Google Sheets에서 붙여넣으세요' : '복사에 실패했어요'); });
+      return copyWithFallback(buildTsv(r), '표를 복사했어요 — Google Sheets에서 붙여넣으세요');
     }
     if (kind === 'gdocs') {
-      return copyRich(buildDocsHtml(r), buildText(r)).then(function (ok) { toast(ok ? '복사했어요 — Google Docs에서 붙여넣으세요' : '복사에 실패했어요'); });
+      return copyRich(buildDocsHtml(r), buildText(r)).then(function (ok) {
+        if (ok) { toast('복사했어요 — Google Docs에서 붙여넣으세요'); return true; }
+        openCopyFallback(buildText(r));
+        toast('자동 복사가 안 돼요 — 아래 글을 길게 눌러 복사하세요');
+        return false;
+      });
     }
     return Promise.resolve();
   }
@@ -1785,8 +1814,18 @@
         handleShare(sb.getAttribute('data-share')).catch(function () { toast('처리에 실패했어요. 다시 시도해 주세요'); });
       }
     });
+    $('#copySheet').addEventListener('click', function (e) {
+      if (e.target.closest('[data-copy-close]')) { closeCopyFallback(); return; }
+      if (e.target.closest('#btnCopySelectAll')) {
+        var area = $('#copyArea');
+        if (area) { try { area.focus(); area.select(); area.setSelectionRange(0, area.value.length); toast('전체 선택했어요 — 길게 눌러 복사하세요'); } catch (err) { } }
+      }
+    });
     document.addEventListener('keydown', function (e) {
-      if ((e.key === 'Escape' || e.key === 'Esc') && !$('#shareSheet').hidden) closeShare();
+      if (e.key !== 'Escape' && e.key !== 'Esc') return;
+      var cs = $('#copySheet');
+      if (cs && !cs.hidden) { closeCopyFallback(); return; }
+      if ($('#shareSheet') && !$('#shareSheet').hidden) closeShare();
     });
   }
 
