@@ -726,33 +726,32 @@
     return lines.join('\n');
   }
   function copyText(text, okMsg) {
-    function fallback() {
-      try {
-        var ta = document.createElement('textarea');
-        ta.value = text; ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
-        document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
-        var ok = document.execCommand('copy');
-        document.body.removeChild(ta);
-        if (ok) toast(okMsg || '복사했어요'); else showCopySheet(text);
-      } catch (e) { showCopySheet(text); }
-    }
+    // 클립보드 API가 없는 화면(피클 미니앱 안드로이드/아이폰)에서는 바로 선택 가능한 시트로 보여 줍니다.
+    function fallback() { showCopySheet(text); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { toast(okMsg || '복사했어요'); }, fallback);
+      try {
+        navigator.clipboard.writeText(text).then(function () { toast(okMsg || '복사했어요'); }, fallback);
+      } catch (e) { fallback(); }
     } else fallback();
   }
   function showCopySheet(text) {
     openSheet('복사할 내용', function (body) {
-      body.appendChild(el('p', 'rp-msg', '아래 내용을 길게 눌러 선택해 복사하세요.'));
+      body.appendChild(el('p', 'rp-msg', '아래 내용을 길게 눌러 전체 선택한 뒤 복사하세요.'));
       var ta = el('textarea');
       ta.value = text; ta.readOnly = true;
-      ta.style.width = '100%'; ta.style.minHeight = '180px'; ta.style.borderRadius = '16px'; ta.style.border = '1.5px solid var(--line)'; ta.style.padding = '12px';
-      ta.style.fontFamily = 'inherit'; ta.style.fontSize = '13.5px';
+      ta.style.width = '100%'; ta.style.minHeight = '200px'; ta.style.borderRadius = '16px'; ta.style.border = '1.5px solid var(--line)'; ta.style.padding = '12px';
+      ta.style.fontFamily = 'inherit'; ta.style.fontSize = '14px'; ta.style.lineHeight = '1.6'; ta.style.color = 'var(--ink)'; ta.style.background = '#fff';
+      ta.style.userSelect = 'text'; ta.style.webkitUserSelect = 'text';
       body.appendChild(ta);
-      var b = el('button', 'btn btn-primary btn-wide', '전체 선택');
-      b.type = 'button';
-      b.addEventListener('click', function () { ta.focus(); ta.select(); });
-      body.appendChild(b);
+      var row = el('div', 'rp-go');
+      var b = el('button', 'btn btn-primary'); b.type = 'button'; b.textContent = '전체 선택';
+      b.addEventListener('click', function () { ta.focus(); ta.select(); ta.setSelectionRange(0, text.length); });
+      row.appendChild(b);
+      var sh = el('button', 'btn btn-soft'); sh.type = 'button';
+      sh.appendChild(svgIcon('i-share')); sh.appendChild(document.createTextNode('공유하기'));
+      sh.addEventListener('click', function () { if (navigator.share) { navigator.share({ title: '신혼·육아 정부혜택', text: text }).catch(function () {}); } else toast('이 화면에서는 공유 창이 열리지 않아요'); });
+      row.appendChild(sh);
+      body.appendChild(row);
     });
   }
   function exportTxt(filename, text) {
