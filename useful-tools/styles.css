@@ -1014,3 +1014,88 @@ body.menu-clay-theme .sheet-actions .btn { border-radius: 999px; }
   .menu-clay .mc-ico { width: 40px; height: 40px; flex-basis: 40px; border-radius: 14px; }
   .menu-clay .mc-title { font-size: 15px; }
 }
+
+/* ───────────── 오늘 뭐 먹지 — 동선 개편 (추천→위치→조건→가게 비교·👍 오이 추천) 2026-12-22b ───────────── */
+.menu-clay .mc-step { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 4px; border-radius: 50%; background: var(--mc-oat); color: var(--mc-soft); font-size: 11px; font-weight: 800; vertical-align: 2px; }
+.menu-clay .menu-hero .qp-wrap { margin-top: 12px; }
+.menu-clay .qp-label { display: block; margin-bottom: 6px; color: #8B6B33; }
+.menu-clay .qp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 7px; }
+.menu-clay .qp-card { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 2px; min-height: 64px; padding: 8px 9px 9px; border: 0; border-radius: 16px; background: rgba(255, 253, 248, .9); color: var(--mc-ink); text-align: left; box-shadow: inset 0 2px 0 rgba(255,255,255,.9), 0 6px 10px -8px rgba(150,105,30,.55); }
+.menu-clay .qp-card:active { transform: scale(.98); }
+.menu-clay .qp-card.on { background: linear-gradient(180deg, #F49A73, #E88252); color: #fff; box-shadow: 0 8px 14px -8px rgba(220,110,60,.65), inset 0 2px 0 rgba(255,255,255,.35); }
+.menu-clay .qp-cat { font-size: 10px; font-weight: 700; letter-spacing: .02em; color: var(--mc-muted); }
+.menu-clay .qp-card.on .qp-cat, .menu-clay .qp-card.on .qp-tags { color: rgba(255,255,255,.88); }
+.menu-clay .qp-name { font-size: 12.5px; font-weight: 700; line-height: 1.28; letter-spacing: -.01em; word-break: keep-all; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.menu-clay .qp-tags { font-size: 10px; color: #98836F; font-weight: 500; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+
+.menu-clay .geo-row { margin-top: 12px; display: block; }
+.menu-clay #menu-geo { width: 100%; min-height: 54px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; background: linear-gradient(160deg, #E5F2ED, #CFE3DC); color: var(--mc-mint-d); font-size: 15.5px; font-weight: 700; }
+.menu-clay #menu-geo .geo-ico { display: inline-flex; }
+.menu-clay #menu-geo .geo-ico svg { width: 19px; height: 19px; display: block; }
+.menu-clay #menu-geo:disabled { opacity: .65; }
+.menu-clay .loc-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
+.menu-clay .loc-chip-label { flex: 0 0 100%; font-size: 11.5px; font-weight: 700; color: var(--mc-muted); letter-spacing: .03em; }
+.menu-clay .loc-chip { min-height: 44px; padding: 0 13px; border: 0; border-radius: 999px; background: #FBF4E8; color: var(--mc-soft); font-size: 12.5px; font-weight: 600; box-shadow: inset 0 -2px 0 rgba(160,125,95,.08); }
+.menu-clay .loc-chip:active { transform: scale(.98); }
+.menu-clay .loc-chip.on { background: linear-gradient(160deg, #E5F2ED, #CFE3DC); color: var(--mc-mint-d); box-shadow: inset 0 0 0 2px rgba(63,107,95,.35); }
+.menu-clay .menu-card .block + .block { margin-top: 14px; }
+@keyframes mcAttention {
+  0% { box-shadow: 0 0 0 0 rgba(232,130,82,.5), var(--mc-shadow); }
+  100% { box-shadow: 0 0 0 16px rgba(232,130,82,0), var(--mc-shadow); }
+}
+.menu-clay .menu-card.attention { animation: mcAttention 1.2s ease-out 1; }
+
+.menu-clay #store-search { width: 100%; min-height: 58px; margin-top: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; background: linear-gradient(180deg, #F49A73, #E88252); color: #fff; font-size: 16px; font-weight: 700; box-shadow: 0 10px 18px -10px rgba(220,110,60,.75), inset 0 2px 0 rgba(255,255,255,.4), inset 0 -3px 0 rgba(170,75,35,.22); }
+.menu-clay #store-search:active { transform: scale(.99); }
+.menu-clay #store-search svg { width: 20px; height: 20px; }
+.menu-clay .menu-map-btns { grid-template-columns: 1fr 1fr; }
+.menu-clay #menu-google { background: linear-gradient(160deg, #E4EFF8, #D4E4F2); color: var(--mc-sky-d); }
+.menu-clay #menu-route { grid-column: auto; }
+.menu-clay .menu-map-btns #menu-route { grid-column: auto; }
+
+.menu-clay .store-compare { margin-top: 14px; }
+.menu-clay .sample-note { margin: 0 0 2px; padding: 9px 12px; border-radius: 14px; background: #FBF4E8; color: #8A6420; font-weight: 600; }
+.menu-clay .cmp-result-lead { margin: 0; color: var(--mc-soft); font-weight: 600; }
+.menu-clay .oi-badge { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 8px; padding: 6px 13px; border-radius: 999px; background: linear-gradient(180deg, #F49A73, #E88252); color: #fff; font-size: 13px; font-weight: 800; letter-spacing: -.01em; box-shadow: 0 8px 14px -8px rgba(220,110,60,.65), inset 0 2px 0 rgba(255,255,255,.35); }
+.menu-clay .oi-badge .oi-thumb { font-size: 16px; line-height: 1; }
+.menu-clay .oi-badge .oi-sub { font-style: normal; font-weight: 700; opacity: .94; }
+.menu-clay .oi-reason { margin: 8px 0 0; padding: 10px 12px; border-radius: 14px; background: rgba(255,255,255,.66); color: #7A421F; font-size: 12.5px; line-height: 1.55; font-weight: 600; word-break: keep-all; }
+.menu-clay .rc-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.menu-clay .rc-tag { padding: 3px 9px; border-radius: 999px; background: #fff; color: var(--mc-soft); font-size: 11.5px; font-weight: 700; box-shadow: inset 0 0 0 1px rgba(160,125,95,.18); }
+.menu-clay .rank-card.top .rc-tag { background: rgba(255,255,255,.72); color: #7A421F; }
+.menu-clay .rc-ratings { line-height: 1.45; }
+.menu-clay .cmp-table-details { margin-top: 4px; border-radius: 18px; background: #FBF4E8; padding: 8px 12px 10px; }
+.menu-clay .cmp-table-details > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: 13px; font-weight: 700; color: var(--mc-soft); }
+.menu-clay .cmp-table-wrap { overflow-x: auto; margin-top: 4px; }
+.menu-clay .cmp-table { width: 100%; min-width: 440px; border-collapse: collapse; font-size: 12px; }
+.menu-clay .cmp-table th, .menu-clay .cmp-table td { padding: 7px 8px; border-top: 1px solid #EADDC8; text-align: left; vertical-align: top; }
+.menu-clay .cmp-table thead th { border-top: 0; color: var(--mc-ink); font-weight: 700; font-size: 12px; }
+.menu-clay .cmp-table tbody th { color: var(--mc-muted); font-weight: 700; white-space: nowrap; }
+.menu-clay .cmp-table td { color: var(--mc-soft); }
+
+.menu-clay .store-editor-details { margin-top: 12px; border-radius: 20px; background: #FBF4E8; padding: 4px 12px 12px; }
+.menu-clay .store-editor-details > summary { min-height: 48px; display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; font-weight: 700; color: var(--mc-soft); list-style: none; }
+.menu-clay .store-editor-details > summary::-webkit-details-marker { display: none; }
+.menu-clay .store-editor-details > summary::after { content: "▾"; margin-left: auto; color: var(--mc-muted); }
+.menu-clay .store-editor-details[open] > summary::after { transform: rotate(180deg); }
+.menu-clay .store-editor-details .store-editor { margin-top: 6px; }
+.menu-clay .store-editor-details .store-edit { background: var(--mc-card); }
+.menu-clay .store-moods { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+.menu-clay .chip.sm { min-height: 44px; padding: 0 12px; font-size: 12.5px; }
+.menu-clay .store-edit .inp.sel { height: 46px; background-color: var(--mc-card); }
+
+@media (min-width: 760px) {
+  .menu-clay .qp-grid { grid-template-columns: repeat(6, 1fr); }
+  .menu-clay .store-editor-details .store-editor { grid-template-columns: 1fr 1fr; }
+  .menu-clay .menu-map-btns { grid-template-columns: repeat(4, 1fr); }
+  .menu-clay .cmp-table { min-width: 0; }
+}
+
+/* 데스크톱 가게 비교 그리드 — 안내 문구·표는 전체 폭, 카드는 2열 */
+.menu-clay .store-compare > .sample-note,
+.menu-clay .store-compare > .cmp-result-lead,
+.menu-clay .store-compare > .empty-note,
+.menu-clay .store-compare > .cmp-table-details { grid-column: 1 / -1; }
+@media (min-width: 760px) {
+  .menu-clay .store-compare { grid-template-columns: 1fr 1fr; align-items: start; }
+}
