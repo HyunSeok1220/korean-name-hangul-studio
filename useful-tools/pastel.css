@@ -380,6 +380,18 @@ body:not(.menu-clay-theme) .tool-body > .chips:first-child { margin-top: 0; }
 .r-row dd { color: var(--ink); font-weight: 700; }
 .r-table th { color: #8B99A7; border-bottom: 1px solid #DFEAF3; }
 .r-table td { border-bottom: 1px solid #EEF5FA; color: #35424F; }
+/* 결과 표 → 좁은 화면(≤540px) 카드 목록 (클린 파스텔) */
+.sch-card { border: 1px solid #E3EEF7; border-radius: 20px; background: #F6FAFE; padding: 12px 14px; }
+.sch-head { border-bottom: 1px solid #E1EDF6; }
+.sch-title { font-family: var(--sans); color: var(--ink); }
+.sch-sub { color: #8B99A7; }
+.sch-k { color: #8B99A7; }
+.sch-v { color: #22303D; }
+@media (max-width: 360px) {
+  .sch-card { padding: 11px 12px; border-radius: 18px; }
+  .sch-grid { gap: 8px 10px; }
+  .sch-v { font-size: 13px; }
+}
 .r-note { color: #8B99A7; border-top: 1px solid #EDF4FA; }
 .result-placeholder {
   margin-top: 18px; border: 2px dashed #CFE3F1; border-radius: 24px; background: rgba(255, 255, 255, .78);

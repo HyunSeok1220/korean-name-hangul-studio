@@ -689,10 +689,34 @@
       });
       table.appendChild(tb);
       card.appendChild(h("div", { class: "r-table-wrap" }, table));
+      card.appendChild(tableCards(r.table));
       if (r.table.rows.length > 12) card.appendChild(h("p", { class: "mini-note", text: "표는 앞 12행까지 보여요. 전체 표는 '파일 저장'으로 받을 수 있어요." }));
     }
     if (r.note) card.appendChild(h("p", { class: "r-note", text: r.note }));
     wrap.appendChild(card);
+  }
+  // 좁은 화면(≤540px)에서는 가로 스크롤 표 대신 연도별 카드 목록으로 보여 준다.
+  // 값은 표(r.table)와 완전히 같은 문자열을 그대로 쓴다(CSV·텍스트·PNG 데이터는 그대로 r.table·r.csv 사용).
+  function tableCards(tbl) {
+    const box = h("div", { class: "sch-cards", id: "resultCards" });
+    const head = tbl.head || [];
+    tbl.rows.slice(0, 12).forEach(function (row) {
+      const title = String(row[0] == null ? "" : row[0]);
+      const m = title.match(/^(.+?)\s*\((.+)\)$/);
+      const hd = h("div", { class: "sch-head" },
+        h("span", { class: "sch-title", text: m ? m[1] : title }),
+        m ? h("span", { class: "sch-sub", text: m[2] }) : null
+      );
+      const grid = h("div", { class: "sch-grid" });
+      for (let i = 1; i < row.length; i++) {
+        grid.appendChild(h("div", { class: "sch-item" },
+          h("span", { class: "sch-k", text: String(head[i] == null ? "" : head[i]) }),
+          h("span", { class: "sch-v", text: String(row[i]) })
+        ));
+      }
+      box.appendChild(h("div", { class: "sch-card" }, hd, grid));
+    });
+    return box;
   }
   function setActionState(enabled) {
     document.querySelectorAll(".action-btn").forEach(function (b) {
