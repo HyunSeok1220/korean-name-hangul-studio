@@ -1,5 +1,5 @@
 /* 헷갈리는 분리수거 1초 판별기 — 오프라인 지원 서비스 워커 (정적 자산만 캐시) */
-const VERSION = "recycle-guide-v1.0.0";
+const VERSION = "recycle-guide-v1.0.1";
 const ASSETS = [
   "./",
   "./index.html",
