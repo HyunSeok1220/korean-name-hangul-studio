@@ -545,6 +545,11 @@ input[type="range"].range::-moz-range-thumb {
 }
 .tools-index small { display: block; margin-top: 4px; font-size: 13px; line-height: 1.55; color: var(--muted); }
 
+/* light theme: slightly deeper accent inside this block so small accent text & CTA meet AA contrast */
+html[data-theme="light"] .tools .eyebrow,
+html[data-theme="light"] .tools-no { color: #a85a18; }
+html[data-theme="light"] .tools-cta { background: #a85a18; }
+
 /* ---------- Footer ---------- */
 .footer { padding: 34px 0 calc(var(--dock-space) + 30px); border-top: 1px solid var(--line); }
 .foot { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
