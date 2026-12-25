@@ -526,6 +526,12 @@ input[type="range"].range::-moz-range-thumb {
 .tools-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 24px; }
 .tools-cta { min-height: 50px; padding: 0 22px; font-size: 14.5px; }
 .tools-cta span { font-size: 15px; line-height: 1; }
+.tools-cta-alt {
+  min-height: 50px; padding: 0 22px; font-size: 14.5px;
+  background: transparent; color: var(--ink); border-color: var(--line-2);
+}
+.tools-cta-alt span { font-size: 15px; line-height: 1; }
+.tools-cta-alt:hover { background: var(--surface-2); }
 .tools-meta { font-size: 12.5px; color: var(--muted); }
 
 .tools-index { list-style: none; margin: 0; padding: 0; min-width: 0; }
@@ -708,7 +714,7 @@ html[data-theme="light"] .tools-cta { background: #a85a18; }
   .tools-card { border-radius: 20px; padding: 24px 18px 26px; gap: 22px; }
   .tools-lead { margin-top: 14px; font-size: 14.5px; line-height: 1.76; }
   .tools-actions { margin-top: 20px; gap: 10px; }
-  .tools-cta { width: 100%; }
+  .tools-cta, .tools-cta-alt { width: 100%; }
   .tools-meta { width: 100%; text-align: center; }
   .tools-index li { grid-template-columns: 46px minmax(0, 1fr); gap: 10px; padding: 13px 0; }
   .tools-no { font-size: 1.8rem; }
