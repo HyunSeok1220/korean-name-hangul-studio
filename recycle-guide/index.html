@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" id="metaTheme" content="#FAF7F0">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="헷갈리는 분리수거 1초 판별기 — 달걀 껍데기·치킨 뼈·영수증·아이스팩·깨진 유리·고무장갑·양파망·컵라면 용기·보조배터리까지 138개 품목을 초성·키워드로 검색해 배출 구분, 이유, 실수 방지 체크 팁을 바로 확인하세요. 무료·광고 없음·로그인 없음.">
+<title>헷갈리는 분리수거 1초 판별기 — 138품목 초성 검색</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="분리수거 판별기">
+<link rel="stylesheet" href="styles.css">
+<script>
+/* 첫 렌더 전에 테마 적용 (깜빡임 방지) */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem("recycle-guide-theme"); } catch (e) {}
+  if (t !== "light" && t !== "dark") {
+    try { t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; } catch (e) { t = "light"; }
+  }
+  document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#results">본문 바로가기</a>
+
+<div class="page">
+  <header class="mast">
+    <div class="mast-rule" aria-hidden="true"></div>
+    <div class="mast-top">
+      <p class="eyebrow">RECYCLE GUIDE · 헷갈리는 분리수거 1초 판별기</p>
+      <div class="mast-actions">
+        <span class="mast-chip" id="mastTotal">138품목</span>
+        <button type="button" class="theme-toggle" id="themeBtnTop" aria-label="다크 모드로 전환" aria-pressed="false">
+          <span class="tt-ic" aria-hidden="true"></span><span class="tt-label">다크</span>
+        </button>
+      </div>
+    </div>
+    <h1 class="mast-title">헷갈리는 분리수거,<br><em>1초</em>면 끝.</h1>
+    <p class="mast-lede">달걀 껍데기부터 보조배터리까지. 집에서 가장 자주 헷갈리는 <b>138개 품목</b>을 초성·키워드로 찾아 <b>배출 구분 · 이유 · 실수 방지 팁</b>까지 한 번에 알려드려요.</p>
+    <div class="mast-stats" aria-label="앱 요약">
+      <div class="mstat"><strong id="statTotal">138</strong><span>수록 품목</span></div>
+      <div class="mstat"><strong>5</strong><span>배출 구분</span></div>
+      <div class="mstat"><strong>10</strong><span>헷갈리는 TOP 10</span></div>
+      <div class="mstat"><strong>0</strong><span>광고 · 로그인</span></div>
+    </div>
+    <p class="mast-note">환경부 재활용품 분리배출 가이드라인 · 서울시 60여 품목 표준 배출기준(2025) 기준. 지자체 조례에 따라 다를 수 있어요.</p>
+  </header>
+
+  <div class="layout">
+    <aside class="left" aria-label="검색과 필터">
+      <div class="search-card">
+        <label class="field-label" for="q">품목 검색</label>
+        <div class="search-box" id="searchBox">
+          <svg class="sb-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.8"/><path d="M16 16l4.6 4.6"/></svg>
+          <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="달걀, 영수증, ㄷㄱ …" aria-label="품목 이름 또는 초성으로 검색">
+          <button type="button" class="clear-btn" id="clearQ" aria-label="검색어 지우기" hidden>×</button>
+        </div>
+        <p class="search-hint">초성으로도 돼요 — <b>ㄷㄱ</b> → 달걀, <b>ㅇㅅㅈ</b> → 영수증. Enter를 누르면 첫 결과가 열려요.</p>
+      </div>
+
+      <section class="filter-block" aria-labelledby="catTitle">
+        <h2 class="block-title" id="catTitle">배출 구분</h2>
+        <div class="cat-chips" id="catChips" role="group" aria-label="배출 구분 필터"></div>
+      </section>
+
+      <section class="filter-block" aria-labelledby="hotTitle">
+        <div class="block-head">
+          <h2 class="block-title" id="hotTitle">자주 헷갈리는 TOP 10</h2>
+          <span class="block-meta">탭하면 바로 열려요</span>
+        </div>
+        <div class="hot-chips" id="hotChips"></div>
+      </section>
+
+      <section class="filter-block recent-block" id="recentBlock" hidden aria-labelledby="recentTitle">
+        <div class="block-head">
+          <h2 class="block-title" id="recentTitle">최근 찾은 품목</h2>
+          <button type="button" class="text-btn" id="clearRecent">지우기</button>
+        </div>
+        <div class="recent-chips" id="recentChips"></div>
+      </section>
+
+      <section class="principles-card" aria-labelledby="pTitle">
+        <h2 class="block-title" id="pTitle">분리배출 4원칙</h2>
+        <ol class="principles">
+          <li><b>비운다</b><span>용기 안 내용물을 깨끗이 비워요</span></li>
+          <li><b>헹군다</b><span>이물질·음식물은 닦거나 헹궈요</span></li>
+          <li><b>분리한다</b><span>라벨·뚜껑 등 다른 재질은 떼어요</span></li>
+          <li><b>섞지 않는다</b><span>종류별·재질별로 구분해요</span></li>
+        </ol>
+      </section>
+    </aside>
+
+    <main class="results" id="results">
+      <div class="results-head">
+        <div class="results-title-wrap">
+          <h2 id="resultTitle">전체 품목</h2>
+          <p class="results-sub" id="resultSub">가나다순 · 카드를 탭하면 이유와 체크 팁이 열려요</p>
+        </div>
+        <span class="count-pill" id="resultCount" aria-live="polite">0개</span>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden>
+        <p class="empty-kicker">NOT FOUND</p>
+        <h3>찾는 품목이 없나요?</h3>
+        <p>다른 키워드나 초성으로 검색해 보세요. 그래도 애매하면 <b>동 주민센터·구청 청소행정과</b> 또는 환경부 <b>내 손안의 분리배출</b> 앱에서 확인할 수 있어요.</p>
+        <button type="button" class="btn" id="emptyReset">검색·필터 초기화</button>
+      </div>
+      <p class="results-note">같은 품목도 지자체 조례에 따라 배출 방식이 다를 수 있어요. 애매하면 관할 구청 청소행정과에 확인하는 게 가장 정확해요.</p>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="foot-rule" aria-hidden="true"></div>
+    <p class="foot-brand">RECYCLE GUIDE · 헷갈리는 분리수거 1초 판별기</p>
+    <p class="foot-copy">무료 · 광고 없음 · 로그인 없음 · 결제 없음. 검색 기록은 이 기기 브라우저에만 저장돼요.</p>
+    <p class="foot-copy">근거: 환경부 재활용품 분리배출 가이드라인, 서울시 분리배출 표준 배출기준(2025) 등 공개 자료를 정리한 참고용 안내예요.</p>
+  </footer>
+</div>
+
+<nav class="dock" id="dock" aria-label="한 손 빠른 도구">
+  <button type="button" class="dock-btn" data-act="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.8"/><path d="M16 16l4.6 4.6"/></svg>
+    <span>검색</span>
+  </button>
+  <button type="button" class="dock-btn" data-act="hot" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.5l6-.8z"/></svg>
+    <span>TOP 10</span>
+  </button>
+  <button type="button" class="dock-btn" data-act="random">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3.5h4.5V8"/><path d="M20.5 3.5L4 20"/><path d="M20.5 16v4.5H16"/><path d="M14.5 14.5l6 6"/><path d="M4 4l4.5 4.5"/></svg>
+    <span>랜덤</span>
+  </button>
+  <button type="button" class="dock-btn" data-act="theme" aria-pressed="false">
+    <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.2A8.6 8.6 0 1 1 10.8 3.5a6.8 6.8 0 0 0 9.7 9.7z"/></svg>
+    <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg>
+    <span class="dock-theme-label">테마</span>
+  </button>
+  <button type="button" class="dock-btn" data-act="share">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5V19a1.6 1.6 0 0 0 1.6 1.6h12.8A1.6 1.6 0 0 0 20 19v-6.5"/><path d="M16 6.5l-4-4-4 4"/><path d="M12 2.5v13"/></svg>
+    <span>공유</span>
+  </button>
+</nav>
+
+<div class="sheet-root" id="sheetRoot" hidden>
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+  <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetName">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <button type="button" class="sheet-close" id="sheetClose" aria-label="닫기">×</button>
+    <div class="sheet-scroll" id="sheetScroll">
+      <div class="sheet-top">
+        <span class="pill" id="sheetBadge">종량제</span>
+        <span class="sheet-cat" id="sheetCat">일반쓰레기 · 종량제 봉투</span>
+      </div>
+      <h2 class="sheet-name" id="sheetName">달걀 껍데기</h2>
+      <p class="sheet-verdict" id="sheetVerdict">→ 일반쓰레기 · 종량제 봉투</p>
+
+      <div class="sheet-block">
+        <h3><span class="snum">01</span> 왜 이렇게 버려요?</h3>
+        <p id="sheetReason"></p>
+      </div>
+      <div class="sheet-block tip-block">
+        <h3><span class="snum">02</span> 실수 방지 체크</h3>
+        <p id="sheetTip"></p>
+      </div>
+
+      <div class="sheet-actions">
+        <button type="button" class="btn primary" id="sheetShare">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5V19a1.6 1.6 0 0 0 1.6 1.6h12.8A1.6 1.6 0 0 0 20 19v-6.5"/><path d="M16 6.5l-4-4-4 4"/><path d="M12 2.5v13"/></svg>
+          <span>공유하기</span>
+        </button>
+        <button type="button" class="btn" id="sheetCopy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="12.5" rx="2"/><path d="M15.5 5.5A2 2 0 0 0 13.5 3h-8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2"/></svg>
+          <span>문구 복사</span>
+        </button>
+      </div>
+
+      <div class="sheet-related" id="sheetRelated">
+        <h3 class="rel-title">같은 구분의 다른 품목</h3>
+        <div class="rel-chips" id="sheetRelChips"></div>
+      </div>
+
+      <p class="sheet-foot">같은 품목도 지자체 조례에 따라 다를 수 있어요. 애매하면 동 주민센터·구청 청소행정과에 확인하세요.</p>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <p style="max-width:640px;margin:40px auto;padding:0 20px;font-family:sans-serif">이 앱은 JavaScript로 동작해요. 브라우저에서 JavaScript를 켜 주세요. 광고·로그인·결제는 없어요.</p>
+</noscript>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

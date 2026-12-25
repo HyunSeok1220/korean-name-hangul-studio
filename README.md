@@ -62,6 +62,10 @@ korean-name-hangul-studio/
 ├── meeting-ttukttak/ # 회의뚝딱 v2.0.1 — 기존 버전 복원 (결정·약속 To-Do·타임스케줄·요약 카드·녹음 받아쓰기)
 │   ├── index.html · styles.css · app.js · logo.png
 │   └── fonts/        # Pretendard Regular/SemiBold/Bold (OFL, woff)
+├── recycle-guide/    # ♻️ 헷갈리는 분리수거 1초 판별기 — 138품목 초성·키워드 검색 PWA (무료)
+│   ├── index.html · styles.css · app.js · data.js
+│   ├── manifest.webmanifest · sw.js · icons/ · assets/fonts/
+│   └── tools/make_icons.py
 ├── README.md
 └── LICENSE
 ```
@@ -120,4 +124,12 @@ You are free to use, copy, modify, and redistribute this project, including comm
 - 2027 AI 6대 수익모델 中 모델 4(AI 광고·상품사진 제작) + 모델 6(B2B AI 유틸리티: 공인중개사 빈방 가상 인테리어)을 결합한 **무료 B2B 쇼케이스 데모**입니다.
 - Before/After 슬라이더 3종: ① 소상공인 상품사진 업그레이드(수제 마카롱) ② 공인중개사 빈방 가상 홈스테이징(모던 우드) ③ 운동화 25초 숏폼 시네마틱 광고 키 비주얼. Case 03에는 4장면 25초 스토리보드 재생 플레이어와 카페 음료 확장 콘셉트가 있습니다.
 - 모든 이미지는 **AI로 제작된 데모 샘플**이며, 결제·유료 견적·사업자번호·계좌·광고 코드·로그인 0건. 다크/라이트 에디토리얼 테마 · 하단 원핸드 독 · 공유/링크 복사 · 자체 호스팅 폰트(OFL).
+
+### ♻️ 헷갈리는 분리수거 1초 판별기 (recycle-guide)
+
+- Live: https://hyunseok1220.github.io/korean-name-hangul-studio/recycle-guide/
+- 달걀 껍데기·치킨 뼈·영수증(감열지)·아이스팩(젤/물)·깨진 유리·고무장갑·양파망·컵라면 용기·택배 보냉백·폐의약품·건전지·보조배터리까지 — 자주 헷갈리는 **138개 품목**을 초성(ㄷㄱ → 달걀)·키워드 실시간 검색과 5개 배출 구분 필터로 1초 판별합니다.
+- 품목마다 배출 구분 배지(종량제/음식물/재활용/특수배출/대형폐기물) · 세부 배출처 · 이유 한 줄 · 실수 방지 체크 팁 · 같은 구분의 다른 품목. 자주 헷갈리는 TOP 10 빠른 탭 · 최근 찾은 품목 · 랜덤 판별.
+- 한 손 조작 하단 독(검색·TOP 10·랜덤·테마·공유) · 퀵쉐어/문구 복사 · 품목 딥링크(`#i=id`) · 다크/라이트 테마 · PWA(매니페스트·서비스 워커·아이콘 5종).
+- 기준: 환경부 분리배출 가이드라인 · 서울시 60여 품목 표준 배출기준(2025). 지자체 조례에 따라 다를 수 있어요. 무료 · 광고·제휴·결제·로그인 0건 · 외부 CDN 없음.
 
