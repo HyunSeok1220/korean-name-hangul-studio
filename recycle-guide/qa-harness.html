@@ -22,7 +22,7 @@
 <pre id="out">running…</pre>
 <script>
 (function () {
-  var Q = (window.QA_RESULTS = { done: false, php: "n/a", started: Date.now() });
+  var Q = (window.QA_RESULTS = { done: false, frames: [], started: Date.now() });
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 
   function mount(parent, name, w, h) {
