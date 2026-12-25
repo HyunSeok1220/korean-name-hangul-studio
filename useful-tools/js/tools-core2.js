@@ -586,6 +586,13 @@
       for (let smi = 0; smi < 5; smi++) {
         STATIC_MAP_IDS.push("menu-store-" + smi + "-kakao", "menu-store-" + smi + "-naver", "menu-store-" + smi + "-google");
       }
+      /* 지도별 검색 결과 탭 · 선택한 가게 보기/길찾기 정적 앵커 (index.html #menu-map-links에 적어 둔 것) */
+      ["menu-tab-kakao", "menu-tab-naver", "menu-tab-google",
+        "menu-pick-kakao", "menu-pick-naver", "menu-pick-google",
+        "menu-dir-kakao", "menu-dir-naver", "menu-dir-google"].forEach(function (id) { STATIC_MAP_IDS.push(id); });
+      /* 피클 미니앱 빌드(window.UT_MINI)에서만 백엔드(api/menu-search · api/menu-directions)를 부릅니다.
+         웹 정적 페이지(GitHub Pages)에는 백엔드가 없으므로 부르지 않고 지도 링크·검색어 복사로 안내해요. */
+      const HAS_API = !!window.UT_MINI;
       const BANKS = ["국민", "신한", "우리", "하나", "농협", "카카오뱅크", "토스뱅크", "케이뱅크"];
       const QUICK_LOCS = ["창동역", "쌍문역", "도봉산역", "노원역", "강남역", "홍대입구역", "잠실역", "서울역"];
 
@@ -695,6 +702,21 @@
       let people = 4;
       let searched = false;
       const unitState = { v: 1 };
+      /* 지도별 실제 가게 검색 결과 · 선택한 가게 · 길찾기 상태 */
+      const PLACE_TABS = [{ k: "kakao", t: "카카오맵" }, { k: "naver", t: "네이버지도" }, { k: "google", t: "구글맵" }];
+      let placesState = null;    // { loading, error, data, active, query }
+      let placesSeq = 0;
+      let selectedPlace = null;  // { tab, place, key }
+      let dirState = null;       // { loading, data, error, key }
+      let dirSeq = 0;
+      function placeKey(tab, p) { return tab + ":" + (p && (p.id || p.name)); }
+      function apiGet(path) {
+        if (!HAS_API || typeof fetch !== "function") return Promise.resolve(null);
+        return fetch(path, { headers: { Accept: "application/json" } }).then(function (res) {
+          if (!res || !res.ok) return null;
+          return res.json().then(function (j) { return j; }, function () { return null; });
+        }).catch(function () { return null; });
+      }
 
       function blankStore() { return { name: "", kakao: "", naver: "", menu: "", way: "", cat: "", moods: [], feat: "", demo: false }; }
       /* HTML에 적어 둔 정적 지도 링크 앵커 보관함 — 도구를 닫을 때는 #menu-map-links로 돌려놓아요. */
@@ -892,6 +914,7 @@
         locInput.value = name;
         U.storage.set(LOC_KEY, name);
         if (saveRecent) addRecentLoc(name);
+        resetPlaces();
         renderLocChips(); renderMap(); renderCompare(); syncResult();
       }
       function renderLocChips() {
@@ -942,7 +965,7 @@
           // 일반 브라우저에서만: 휴대폰 기본 지도 앱으로 바로 여는 geo: 링크(피클 미니앱은 https/tel만 열어 geo:는 넣지 않아요)
           if (!IS_APP_WEBVIEW) btns.appendChild(extLink("menu-geo-app", "기본 지도 앱으로 열기", "geo:0,0?q=" + encodeURIComponent(kw), "btn", { "data-map": "geo" }));
           mapBox.appendChild(btns);
-          mapBox.appendChild(h("p", { class: "mini-note", id: "menu-map-note", text: IS_APP_WEBVIEW ? "버튼을 누르면 확인 창이 뜬 뒤 지도 앱/웹으로 연결돼요. 안 열리면 ‘지도 검색어 복사’로 복사해 지도 앱에 붙여넣어 주세요. 평점·메뉴판은 지도에서 확인해 아래 비교표에 적어 주세요." : "버튼을 누르면 지도가 열려요. 평점·메뉴판·찾아가는 방법을 확인한 뒤 아래 비교표에 적어 주세요." }));
+          mapBox.appendChild(h("p", { class: "mini-note", id: "menu-map-note", text: IS_APP_WEBVIEW ? "버튼을 누르면 확인 창이 뜬 뒤 지도 앱/웹으로 연결돼요. 안 열리면 ‘지도 검색어 복사’로 복사해 지도 앱에 붙여넣어 주세요. ‘주변 가게 찾기 · 비교하기’를 누르면 지도별 실제 가게·평점·길찾기도 이 화면에 바로 나타나요." : "버튼을 누르면 지도가 열려요. 평점·메뉴판·찾아가는 방법을 확인한 뒤 아래 비교표에 적어 주세요." }));
         }
         const top = storeRanked()[0];
         const from = normLoc() || (geo ? (geoNear ? geoNear.name + " (내 위치)" : "내 위치 (" + geo.lat + ", " + geo.lng + ")") : "현재 위치 (또는 동네·역명 입력)");
@@ -957,6 +980,7 @@
       }
       locInput.addEventListener("input", function () {
         U.storage.set(LOC_KEY, normLoc());
+        resetPlaces();
         renderLocChips();
         renderMap();
         renderCompare();
@@ -1041,6 +1065,345 @@
         editorBox,
         h("div", { class: "btn-row store-add-row" }, addStoreBtn, demoStoreBtn)
       );
+
+      /* ── ④-a 지도별 실제 가게 검색 결과(카카오맵·네이버지도·구글맵) + 선택한 가게 길찾기 ── */
+      const placesBox = h("div", { class: "menu-places", id: "menu-places", hidden: true });
+
+      function placeRatingText(p) {
+        const r = (typeof p.rating === "number" && isFinite(p.rating)) ? p.rating : null;
+        const c = typeof p.rating_count === "number" ? p.rating_count : null;
+        if (r !== null) return "★ " + r.toFixed(1) + (c !== null ? " · 리뷰 " + U.num(c) : "");
+        if (c !== null) return "리뷰 " + U.num(c) + " · 평점 없음";
+        return "평점 정보 없음";
+      }
+      function placeOpenText(p) {
+        if (p.open_text) return p.open_text + (p.open_detail ? " · " + p.open_detail : "");
+        if (p.hours_today) return "오늘 " + p.hours_today;
+        return "";
+      }
+      function placeDistText(p) {
+        const bits = [];
+        if (typeof p.distance_m === "number" && p.distance_m >= 0) {
+          bits.push(distShort(p.distance_m));
+          if (p.distance_m > 60) bits.push("도보 " + Math.max(1, Math.round(p.distance_m / 80)) + "분");
+        }
+        if (p.way_hint) bits.push(p.way_hint);
+        return bits.join(" · ");
+      }
+      function resetPlaces() {
+        if (!placesState && !selectedPlace) return;
+        placesSeq++; dirSeq++;
+        placesState = null; selectedPlace = null; dirState = null;
+        renderPlaces();
+      }
+      function pickDefaultTab(data) {
+        const t = (data && data.tabs) || {};
+        const order = ["kakao", "naver", "google"];
+        for (let i = 0; i < order.length; i++) if (t[order[i]] && t[order[i]].count > 0) return order[i];
+        return "kakao";
+      }
+      function dirSummaryText(d) {
+        if (!d || !d.ok) return "";
+        const bits = [];
+        if (d.walking && d.walking.status === "ok" && typeof d.walking.minutes === "number") bits.push("도보 " + d.walking.minutes + "분");
+        if (d.transit && d.transit.status === "ok" && typeof d.transit.minutes === "number") bits.push("대중교통 " + d.transit.minutes + "분");
+        return bits.join(" · ");
+      }
+      function dirCard(iconTitle, r, mode) {
+        const wrap = h("div", { class: "mp-dir-card" + (r && r.status === "ok" ? "" : " off"), id: "mp-dir-" + mode });
+        wrap.appendChild(h("div", { class: "mp-dir-head" },
+          h("b", { class: "mp-dir-title", text: iconTitle }),
+          h("span", { class: "mp-dir-main", text: (r && r.status === "ok") ? (r.minutes + "분" + (r.km ? " · " + r.km + "km" : "")) : "" })
+        ));
+        if (!r || r.status !== "ok") {
+          wrap.appendChild(h("p", { class: "mini-note", text: (r && r.note) || "경로를 찾지 못했어요." }));
+          return wrap;
+        }
+        const bits = [];
+        if (mode === "transit" && r.departure && r.arrival) bits.push(String(r.departure).slice(-5) + " 출발 → " + String(r.arrival).slice(-5) + " 도착");
+        if (r.source) bits.push(r.source + (r.time_basis === "duration_estimate" ? " 경로 길이 기준 예상" : ""));
+        if (bits.length) wrap.appendChild(h("p", { class: "mini-note mp-dir-meta", text: bits.join(" · ") }));
+        const steps = (r.steps || []).filter(function (s) { return s.kind !== "walk" || s.text || (s.m && s.m > 60); }).slice(0, 4);
+        if (steps.length) {
+          const ol = h("ol", { class: "mp-dir-steps" });
+          steps.forEach(function (s) {
+            let t;
+            if (s.kind === "walk") {
+              t = "🚶 " + (s.text || (((s.m || 0) + "m") + (s.minutes ? " · " + s.minutes + "분" : "") + " 이동"));
+            } else {
+              t = (s.vehicle === "bus" ? "🚌 " : "🚇 ") + (s.line || s.line_name || "") + (s.headsign ? " (" + s.headsign + " 방면)" : "") +
+                (s.departure && s.arrival ? " " + s.departure + " → " + s.arrival : "") + (typeof s.minutes === "number" ? " · " + s.minutes + "분" : "") +
+                (s.from_stop ? " · " + s.from_stop + " 승차 → " + (s.to_stop || "하차") + " 하차" : "");
+            }
+            ol.appendChild(h("li", { text: t }));
+          });
+          wrap.appendChild(ol);
+        }
+        if (r.live && r.live.length) {
+          wrap.appendChild(h("p", { class: "mini-note mp-dir-live", text: "실시간 · " + r.live.map(function (x) { return x.line + " " + x.message + " (" + x.stop + ")"; }).join(" / ") }));
+        }
+        return wrap;
+      }
+      function fillDirBox() {
+        const box = document.getElementById("mp-dir");
+        if (!box) return;
+        box.innerHTML = "";
+        if (!dirState) return;
+        if (dirState.loading) {
+          box.appendChild(h("p", { class: "mini-note mp-dir-loading", id: "mp-dir-loading", text: "이 가게까지 도보·대중교통 경로를 계산하는 중이에요…" }));
+          return;
+        }
+        if (dirState.error) {
+          box.appendChild(h("p", { class: "mini-note mp-dir-err", text: dirState.error }));
+          return;
+        }
+        const d = dirState.data;
+        if (!d || !d.ok) {
+          box.appendChild(h("p", { class: "mini-note mp-dir-err", text: "길찾기 정보를 불러오지 못했어요. 아래 지도 앱 길찾기 버튼을 눌러 주세요." }));
+          return;
+        }
+        box.appendChild(dirCard("🚶 도보", d.walking, "walking"));
+        box.appendChild(dirCard("🚌 대중교통", d.transit, "transit"));
+      }
+      function fetchDirections(sel, center) {
+        const p = sel.place;
+        const seq = ++dirSeq;
+        const qs = [];
+        let fromTxt = "";
+        if (center && typeof center.lat === "number" && typeof center.lng === "number") fromTxt = Number(center.lat).toFixed(6) + "," + Number(center.lng).toFixed(6);
+        else if (geo) fromTxt = geo.lat + "," + geo.lng;
+        if (fromTxt) qs.push("from=" + encodeURIComponent(fromTxt));
+        else if (effectiveLoc()) qs.push("from=" + encodeURIComponent(effectiveLoc()));
+        qs.push("to=" + encodeURIComponent(Number(p.lat).toFixed(6) + "," + Number(p.lng).toFixed(6)));
+        if (effectiveLoc()) qs.push("from_name=" + encodeURIComponent(effectiveLoc()));
+        if (p.name) qs.push("to_name=" + encodeURIComponent(p.name));
+        apiGet("api/menu-directions?" + qs.join("&")).then(function (j) {
+          if (seq !== dirSeq || !selectedPlace || selectedPlace.key !== sel.key) return;
+          if (!j || !j.ok) {
+            dirState = { loading: false, data: null, error: (j && j.message) || "길찾기 정보를 불러오지 못했어요. 아래 지도 앱 길찾기 버튼을 눌러 주세요.", key: sel.key };
+          } else {
+            dirState = { loading: false, data: j, error: null, key: sel.key };
+          }
+          fillDirBox();
+          syncResult();
+        });
+      }
+      function selectPlace(tab, p) {
+        if (!p) return;
+        if (typeof p.lat !== "number" || typeof p.lng !== "number") {
+          api.toast("이 가게는 좌표가 없어 길찾기를 계산할 수 없어요 — 지도 앱 길찾기 버튼을 눌러 주세요");
+          return;
+        }
+        selectedPlace = { tab: tab, place: p, key: placeKey(tab, p) };
+        const data = placesState && placesState.data;
+        dirState = { loading: true, data: null, error: null, key: selectedPlace.key };
+        renderPlaces();
+        fetchDirections(selectedPlace, data && data.center);
+      }
+      function catFromPlace(p) {
+        const t = String((p.category || "") + " " + (p.name || ""));
+        if (/카페|커피|디저트|베이커리|제과|빵|크루아상|와플/.test(t)) return "카페";
+        if (/중식|중국|짜장|짬뽕|마라|딤섬/.test(t)) return "중식";
+        if (/일식|초밥|라멘|우동|돈가스|돈카츠|일본|사시미/.test(t)) return "일식";
+        if (/양식|피자|파스타|버거|스테이크|이탈리|리조또|샐러드/.test(t)) return "양식";
+        if (/분식|김밥|떡볶이|순대|튀김/.test(t)) return "분식";
+        if (/한식|국밥|백반|찌개|고기|갈비|냉면|칼국수|보쌈|족발|삼겹/.test(t)) return "한식";
+        return "";
+      }
+      function addPlaceToCompare(tab, p) {
+        if (!p) return;
+        const nm = String(p.name || "").trim();
+        if (!nm) return;
+        const existing = stores.map(function (s) { return String(s.name || "").trim(); });
+        if (existing.indexOf(nm) >= 0) { api.toast("‘" + nm + "’은(는) 이미 비교표에 담겨 있어요."); return; }
+        const hasAny = stores.some(function (s) { return String(s.name || "").trim() !== ""; });
+        if (hasAny && stores.length >= MAX_STORES) { api.toast("비교표는 최대 " + MAX_STORES + "곳까지 담을 수 있어요."); return; }
+        const distTxt = typeof p.distance_m === "number" ? "약 " + distShort(p.distance_m) + " · 도보 " + Math.max(1, Math.round(p.distance_m / 80)) + "분" : "";
+        const openTxt = placeOpenText(p);
+        const featBits = [];
+        if (openTxt) featBits.push(openTxt);
+        if (typeof p.rating === "number") featBits.push((tab === "kakao" ? "카카오맵" : tab === "naver" ? "네이버지도" : "구글맵") + " ★" + p.rating.toFixed(1) + (p.rating_count ? " (" + U.num(p.rating_count) + ")" : ""));
+        if (p.category) featBits.push(p.category);
+        if (p.way_hint) featBits.push(p.way_hint);
+        const st = {
+          name: nm,
+          kakao: tab === "kakao" && typeof p.rating === "number" ? String(p.rating) : "",
+          naver: tab === "naver" && typeof p.rating === "number" ? String(p.rating) : "",
+          menu: p.menu_text || "",
+          way: distTxt || p.way_hint || "",
+          cat: catFromPlace(p),
+          moods: [],
+          feat: featBits.join(" · ").slice(0, 90),
+          demo: false,
+        };
+        if (!hasAny) stores[0] = st; else stores.push(st);
+        saveStores();
+        renderEditor(); renderCompare(); syncResult(); updateAddLabel();
+        api.toast("‘" + nm + "’을(를) 비교표에 담았어요 — 아래 비교표에서 👍 오이 추천을 확인해 보세요");
+      }
+      function buildPickPanel() {
+        const p = selectedPlace.place;
+        const loc = (placesState && placesState.data && placesState.data.loc) || effectiveLoc() || "";
+        const tabLabel = selectedPlace.tab === "kakao" ? "카카오맵" : selectedPlace.tab === "naver" ? "네이버지도" : "구글맵";
+        const closeBtn = h("button", { type: "button", class: "mp-x", id: "mp-close", "aria-label": "선택한 가게 닫기", text: "✕" });
+        closeBtn.addEventListener("click", function () { selectedPlace = null; dirState = null; dirSeq++; renderPlaces(); syncResult(); });
+        const addBtn = h("button", { type: "button", class: "btn small mp-detail-add", id: "mp-detail-add", text: "＋ 비교표에 담기" });
+        addBtn.addEventListener("click", function () { if (selectedPlace) addPlaceToCompare(selectedPlace.tab, selectedPlace.place); });
+        const copyBtn = h("button", { type: "button", class: "btn small", id: "mp-copy-place", text: "가게 검색어 복사" });
+        copyBtn.addEventListener("click", function () {
+          const kw = [loc, p.name].filter(Boolean).join(" ");
+          copyOut(kw, "‘" + p.name + "’ 검색어를 복사했어요 — 지도 앱에 붙여넣어 주세요.", menuFallback);
+        });
+        const panel = h("section", { class: "mp-detail", id: "mp-detail", "aria-label": "선택한 가게 정보와 길찾기" },
+          h("div", { class: "mp-detail-head" },
+            h("span", { class: "mp-detail-badge", text: "선택한 가게 · " + tabLabel }),
+            closeBtn
+          ),
+          h("h3", { class: "mp-detail-name", id: "mp-detail-name", text: p.name }),
+          h("p", { class: "mp-detail-sub", id: "mp-detail-sub", text: [placeRatingText(p), placeOpenText(p), p.category].filter(Boolean).join(" · ") }),
+          p.address ? h("p", { class: "mp-detail-addr", text: "📍 " + p.address }) : null,
+          (placeDistText(p) || p.phone) ? h("p", { class: "mp-detail-addr", text: [placeDistText(p), p.phone ? "☎ " + p.phone : ""].filter(Boolean).join(" · ") }) : null,
+          p.menu_text ? h("p", { class: "mp-detail-menu", text: "메뉴 · " + p.menu_text }) : null
+        );
+        if (typeof p.lat === "number" && typeof p.lng === "number") {
+          if (window.UT_MINI) {
+            const src = "embed/googlemap/" + Number(p.lat).toFixed(6) + "," + Number(p.lng).toFixed(6) + ",15";
+            panel.appendChild(h("iframe", { class: "mp-map-frame", title: p.name + " 위치 지도", src: src, loading: "lazy" }));
+          } else {
+            panel.appendChild(h("p", { class: "mini-note mp-pin-note", text: "지도 핀은 피클 앱에서만 보여요 — 아래 지도 버튼으로 위치를 확인해 주세요." }));
+          }
+        }
+        panel.appendChild(h("div", { class: "mp-dir", id: "mp-dir", "aria-live": "polite" }));
+        panel.appendChild(h("div", { class: "mp-detail-actions" }, addBtn, copyBtn));
+        if (!IS_TOSS) {
+          const pickKw = (p.name + " " + loc).trim();
+          const links = p.links || {};
+          const dl = p.dir || {};
+          panel.appendChild(h("span", { class: "f-label mp-links-label", text: "이 가게로 길찾기 — 지도 앱에서 열기" }));
+          panel.appendChild(h("div", { class: "mp-links mp-links-dir", id: "mp-dir-links" },
+            extLink("menu-dir-kakao", "카카오맵 길찾기", dl.kakao || kakaoSearchUrl(pickKw), "btn small mp-dir-btn", { "data-map": "kakao" }),
+            extLink("menu-dir-naver", "네이버지도 길찾기", dl.naver_walk || naverSearchUrl(pickKw), "btn small mp-dir-btn", { "data-map": "naver" }),
+            extLink("menu-dir-google", "구글맵 길찾기", dl.google_walk || googleSearchUrl(pickKw), "btn small mp-dir-btn", { "data-map": "google" })
+          ));
+          panel.appendChild(h("span", { class: "f-label mp-links-label", text: "이 가게를 지도에서 보기" }));
+          panel.appendChild(h("div", { class: "mp-links mp-links-view", id: "mp-view-links" },
+            extLink("menu-pick-kakao", "카카오맵에서 보기", links.kakao || kakaoSearchUrl(pickKw), "btn small", { "data-map": "kakao" }),
+            extLink("menu-pick-naver", "네이버지도에서 보기", links.naver || naverSearchUrl(pickKw), "btn small", { "data-map": "naver" }),
+            extLink("menu-pick-google", "구글지도에서 보기", links.google || googleSearchUrl(pickKw), "btn small", { "data-map": "google" })
+          ));
+        }
+        return panel;
+      }
+      function renderPlaces() {
+        placesBox.innerHTML = "";
+        if (!placesState) { placesBox.hidden = true; return; }
+        placesBox.hidden = false;
+        const data = placesState.data;
+        const tabBar = h("div", { class: "mp-tabs", role: "tablist", "aria-label": "지도별 주변 가게 검색 결과" });
+        PLACE_TABS.forEach(function (tb) {
+          const td = data && data.tabs ? data.tabs[tb.k] : null;
+          const cnt = td && typeof td.count === "number" ? td.count : 0;
+          const b = h("button", { type: "button", class: "mp-tab" + (placesState.active === tb.k ? " on" : ""), role: "tab", "data-tab": tb.k, "aria-selected": placesState.active === tb.k ? "true" : "false" }, tb.t, data ? h("span", { class: "mp-tab-n", text: String(cnt) }) : null);
+          b.addEventListener("click", function () {
+            if (!placesState || !placesState.data) return;
+            if (placesState.active === tb.k) return;
+            placesState.active = tb.k;
+            renderPlaces();
+          });
+          tabBar.appendChild(b);
+        });
+        placesBox.appendChild(tabBar);
+        if (placesState.loading) {
+          placesBox.appendChild(h("p", { class: "mini-note mp-status", id: "mp-status", text: "지도에서 ‘" + placesState.query + "’ 주변 가게를 찾는 중이에요… (카카오맵 · 네이버지도 · 구글맵)" }));
+          return;
+        }
+        if (placesState.error) {
+          placesBox.appendChild(h("p", { class: "mini-note mp-status mp-error", id: "mp-status", text: placesState.error }));
+          const retry = h("button", { type: "button", class: "btn small", id: "mp-retry", text: "다시 검색" });
+          retry.addEventListener("click", function () { runPlaceSearch(); });
+          placesBox.appendChild(h("div", { class: "mp-foot-actions" }, retry));
+          return;
+        }
+        const tab = (data.tabs && data.tabs[placesState.active]) || { label: "", count: 0, places: [], note: "", status: "empty" };
+        const base = data.center && data.center.label ? " · " + data.center.label + " 기준" : "";
+        placesBox.appendChild(h("div", { class: "mp-status" },
+          h("strong", { id: "mp-status-query", text: "‘" + data.query + "’" }),
+          h("span", { id: "mp-status-count", text: " · " + tab.label + " " + tab.count + "곳" + base })
+        ));
+        placesBox.appendChild(h("p", { class: "mini-note mp-note", id: "mp-status", text: tab.note }));
+        const list = h("div", { class: "mp-list", id: "mp-list", role: "tabpanel" });
+        if (!tab.places || !tab.places.length) {
+          list.appendChild(h("p", { class: "empty-note mp-empty", id: "mp-empty", text: tab.note || "이 지도에서는 이 검색어의 결과를 찾지 못했어요." }));
+        } else {
+          tab.places.forEach(function (p, i) {
+            const k = placeKey(placesState.active, p);
+            const on = !!(selectedPlace && selectedPlace.key === k);
+            const rTxt = placeRatingText(p);
+            const subBits = [placeOpenText(p), p.category].filter(Boolean);
+            const metaBits = [placeDistText(p), p.phone ? "☎ " + p.phone : ""].filter(Boolean);
+            const main = h("button", { type: "button", class: "mp-card-main", "data-act": "select", "aria-pressed": on ? "true" : "false" },
+              h("span", { class: "mp-card-top" },
+                h("span", { class: "mp-rank", text: (i + 1) + "위" }),
+                h("b", { class: "mp-name", text: p.name }),
+                h("span", { class: "mp-rating", text: rTxt })
+              ),
+              h("span", { class: "mp-sub", text: subBits.join(" · ") }),
+              p.address ? h("span", { class: "mp-addr", text: p.address }) : null,
+              metaBits.length ? h("span", { class: "mp-meta", text: metaBits.join(" · ") }) : null,
+              p.menu_text ? h("span", { class: "mp-menu", text: "메뉴 · " + p.menu_text }) : null
+            );
+            main.addEventListener("click", function () { selectPlace(placesState.active, p); });
+            const addBtn = h("button", { type: "button", class: "mp-add", "data-act": "add", text: "＋ 비교표에 담기" });
+            addBtn.addEventListener("click", function () { addPlaceToCompare(placesState.active, p); });
+            list.appendChild(h("article", { class: "mp-card" + (on ? " on" : ""), "data-tab": placesState.active, "data-idx": i, "data-name": p.name },
+              main,
+              h("div", { class: "mp-card-actions" }, addBtn, on ? h("span", { class: "mp-sel-hint", text: "선택됨 · 아래에 길찾기" }) : null)
+            ));
+          });
+        }
+        placesBox.appendChild(list);
+        const tabK = placesState.active;
+        const tabUrl = tabK === "kakao" ? kakaoSearchUrl(data.query) : tabK === "naver" ? naverSearchUrl(data.query) : googleSearchUrl(data.query);
+        const tabLabel = tabK === "kakao" ? "카카오맵에서 검색" : tabK === "naver" ? "네이버지도에서 검색" : "구글맵에서 검색";
+        const foot = h("div", { class: "mp-foot" });
+        if (!IS_TOSS) foot.appendChild(extLink("menu-tab-" + tabK, tabLabel, tabUrl, "btn small mp-tab-link", { "data-map": tabK }));
+        const kwBtn = h("button", { type: "button", class: "btn small mp-kw-copy", id: "mp-copy-kw", text: "검색어 복사" });
+        kwBtn.addEventListener("click", function () { copyOut(data.query, "지도 검색어 \"" + data.query + "\"를 복사했어요 — 지도 앱에 붙여넣어 주세요.", menuFallback); });
+        foot.appendChild(kwBtn);
+        placesBox.appendChild(foot);
+        if (selectedPlace) {
+          placesBox.appendChild(buildPickPanel());
+          fillDirBox();
+        }
+      }
+      function runPlaceSearch() {
+        if (!picked || !effectiveLoc()) return Promise.resolve(false);
+        if (!HAS_API) { renderPlaces(); return Promise.resolve(false); }
+        const q = searchKeyword();
+        const active = placesState && placesState.active ? placesState.active : "kakao";
+        placesState = { loading: true, error: null, data: null, active: active, query: q };
+        selectedPlace = null; dirState = null; dirSeq++;
+        renderPlaces();
+        const params = ["q=" + encodeURIComponent(q), "loc=" + encodeURIComponent(effectiveLoc()), "menu=" + encodeURIComponent(picked ? picked.n : "")];
+        if (geo) params.push("lat=" + geo.lat, "lng=" + geo.lng);
+        const seq = ++placesSeq;
+        return apiGet("api/menu-search?" + params.join("&")).then(function (j) {
+          if (seq !== placesSeq) return false;
+          if (!j || !j.ok) {
+            placesState.loading = false;
+            placesState.error = (j && j.message) || "지도 검색 서버에 연결하지 못했어요 — 잠시 뒤 ‘다시 검색’을 눌러 주세요.";
+            renderPlaces();
+            api.toast("지도 검색에 실패했어요 — 아래 지도 앱 링크로도 확인할 수 있어요");
+            return false;
+          }
+          placesState = { loading: false, error: null, data: j, active: pickDefaultTab(j), query: j.query || q };
+          renderPlaces();
+          syncResult();
+          const t = j.tabs;
+          api.toast("지도에서 찾았어요 — 카카오맵 " + t.kakao.count + " · 네이버지도 " + t.naver.count + " · 구글맵 " + t.google.count + "곳");
+          return true;
+        });
+      }
 
       function ratingVal(v) {
         if (v === null || v === undefined) return null;
@@ -1318,7 +1681,7 @@
         compareBox.innerHTML = "";
         const ranked = storeRanked();
         if (!ranked.length) {
-          compareBox.appendChild(h("p", { class: "empty-note", id: "store-empty", text: picked ? "‘주변 가게 찾기 · 비교하기’를 누르면 조건에 잘 맞는 가게를 비교해 ‘👍 오이 추천’ 1곳을 골라 드려요." : "먼저 위에서 추천 메뉴를 고르고 ‘주변 가게 찾기 · 비교하기’를 눌러 주세요." }));
+          compareBox.appendChild(h("p", { class: "empty-note", id: "store-empty", text: picked ? (HAS_API ? "‘주변 가게 찾기 · 비교하기’를 누르면 지도별 실제 가게가 위에 나타나요. 마음에 드는 가게를 탭해 길찾기하거나 ‘비교표에 담기’를 누르면 여기에 비교표와 👍 오이 추천이 만들어져요." : "‘주변 가게 찾기 · 비교하기’를 누르면 조건에 잘 맞는 가게를 비교해 ‘👍 오이 추천’ 1곳을 골라 드려요.") : "먼저 위에서 추천 메뉴를 고르고 ‘주변 가게 찾기 · 비교하기’를 눌러 주세요." }));
           return;
         }
         if (ranked.some(function (s) { return s.demo; })) {
@@ -1499,6 +1862,13 @@
           return;
         }
         searched = true;
+        if (HAS_API) {
+          // 피클 미니앱: 백엔드로 카카오맵·네이버지도·구글맵 실제 가게 검색 → 지도별 탭 목록
+          renderCompare(); syncResult();
+          setTimeout(function () { goToSec("menu-places"); }, 60);
+          runPlaceSearch();
+          return;
+        }
         let madeSample = false;
         if (!stores.some(function (s) { return String(s.name || "").trim() !== ""; })) {
           madeSample = fillSamples(true);
@@ -1691,6 +2061,14 @@
         if (priceChips.get() !== "any") cond.push("가격대 " + (PRICES.filter(function (p) { return p.v === priceChips.get(); })[0] || {}).t);
         if (moodChips.get().length) cond.push("분위기 " + moodChips.get().map(function (m) { return MOODNAME[m] || m; }).join("·"));
         rows.push({ label: "가게 조건", value: cond.length ? cond.join(" · ") : "기본" });
+        if (placesState && placesState.data && placesState.data.tabs) {
+          const pt = placesState.data.tabs;
+          rows.push({ label: "지도별 검색 결과", value: "카카오맵 " + pt.kakao.count + " · 네이버지도 " + pt.naver.count + " · 구글맵 " + pt.google.count + "곳" });
+        }
+        if (selectedPlace) {
+          const dsum = (dirState && dirState.data) ? dirSummaryText(dirState.data) : "";
+          rows.push({ label: "선택한 가게", value: selectedPlace.place.name + (dsum ? " · " + dsum : "") });
+        }
         if (ranked.length) rows.push({ label: "👍 오이 추천", value: ranked[0].name + (ranked[0].avg !== null ? " · 평균 ★ " + ranked[0].avg.toFixed(1) : " · 평점 없음") });
         if (total > 0) rows.push({ label: "1인당 정산 (" + people + "명)", value: U.num(per) + "원" });
         const lines = [
@@ -1702,6 +2080,14 @@
           "지도 검색어: " + searchKeyword(),
         ];
         if (cond.length) lines.push("가게 조건: " + cond.join(" · "));
+        if (placesState && placesState.data && placesState.data.tabs) {
+          const pt = placesState.data.tabs;
+          lines.push("지도별 검색 결과: 카카오맵 " + pt.kakao.count + " · 네이버지도 " + pt.naver.count + " · 구글맵 " + pt.google.count + "곳");
+        }
+        if (selectedPlace) {
+          const dsum = (dirState && dirState.data) ? dirSummaryText(dirState.data) : "";
+          lines.push("선택한 가게: " + selectedPlace.place.name + (dsum ? " (" + dsum + ")" : ""));
+        }
         if (ranked.length) lines.push("", compareText());
         if (total > 0) lines.push("", settleMessage());
         api.setResult({
@@ -1723,6 +2109,7 @@
       }
       function pick(m) {
         picked = m;
+        resetPlaces();
         display.innerHTML = "";
         display.appendChild(h("span", { class: "rp-name", text: m.n }));
         display.appendChild(h("span", { class: "rp-cat", text: m.c + " · " + tagsText(m) }));
@@ -1863,7 +2250,8 @@
 
       /* ④ 주변 가게 비교 — ②의 ‘주변 가게 찾기’를 누르면 여기로 이어져요: 지도 링크 + 가게 비교 + 👍 오이 추천 */
       root.appendChild(h("section", { class: "menu-card menu-sec", id: "menu-stores", "aria-label": "주변 가게 찾기와 가게 비교" },
-        sectionHead("peach", ICO.shop, "④", "주변 가게 비교", "‘어디서 먹을까요?’의 ‘주변 가게 찾기’를 누르면 여기에 가게 비교와 👍 오이 추천이 나타나요. 카카오맵·네이버지도·구글지도로 더 찾아볼 수도 있어요"),
+        sectionHead("peach", ICO.shop, "④", "주변 가게 비교", "‘주변 가게 찾기’를 누르면 카카오맵·네이버지도·구글맵에서 찾은 실제 가게와 평점이 여기에 나타나요. 가게를 탭하면 길찾기, ‘비교표에 담기’를 누르면 👍 오이 추천 비교표가 만들어져요"),
+        placesBox,
         compareBox,
         mapBox,
         editorDetails,
