@@ -15,9 +15,11 @@
   function buildUtm(u) {
     var raw = (u.url || '').trim();
     if (!raw) return '';
+    if (/\s/.test(raw)) return '';
     if (!/^https?:\/\//i.test(raw)) raw = 'https://' + raw;
     try {
       var url = new URL(raw);
+      if (!url.hostname || (url.hostname.indexOf('.') < 0 && url.hostname !== 'localhost')) return '';
       var params = [['utm_source', u.source], ['utm_medium', u.medium], ['utm_campaign', u.campaign], ['utm_term', u.term], ['utm_content', u.content]];
       params.forEach(function (p) { if (p[1] && String(p[1]).trim()) url.searchParams.set(p[0], String(p[1]).trim()); });
       return url.toString();

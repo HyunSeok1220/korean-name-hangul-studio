@@ -128,8 +128,8 @@
             '<div class="field-label mt-14 mb-10">해결안</div>' +
             '<div class="chips mb-14">' + fixChips + '</div>' +
             '<div class="seg mb-10" id="clChannelSeg">' +
-              '<button type="button" data-ch="kakao" class="' + (c.channel === 'kakao' ? 'active' : '') + '">💬 카톡용 (3단 메시지)</button>' +
-              '<button type="button" data-ch="mail" class="' + (c.channel === 'mail' ? 'active' : '') + '">✉️ 이메일용 (정중)</button>' +
+              '<button type="button" data-act="c-channel" data-ch="kakao" class="' + (c.channel === 'kakao' ? 'active' : '') + '">💬 카톡용 (3단 메시지)</button>' +
+              '<button type="button" data-act="c-channel" data-ch="mail" class="' + (c.channel === 'mail' ? 'active' : '') + '">✉️ 이메일용 (정중)</button>' +
             '</div>' +
             '<div class="parse-preview" style="margin-top:0">' +
               '<div class="parse-head"><strong>💬 보낼 응대 문구</strong><span class="pill-note">' + U.esc(t.period) + ' 처리 기준</span></div>' +
@@ -240,6 +240,7 @@
 
         if (act === 'c-type') { state.claim.type = btn.getAttribute('data-k'); renderClaim(); return; }
         if (act === 'c-fix') { state.claim.fix = btn.getAttribute('data-k'); renderClaim(); return; }
+        if (act === 'c-channel') { state.claim.channel = btn.getAttribute('data-ch'); renderClaim(); return; }
         if (act === 'cl-copy') { ui.copyText(claimReply(state.claim, state.claim.channel)); return; }
         if (act === 'cl-log') {
           var c = state.claim;
