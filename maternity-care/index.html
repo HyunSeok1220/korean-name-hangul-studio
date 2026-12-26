@@ -1,0 +1,1806 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBF5EA">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#15130F">
+<title>산모 수첩 · 임신·출산 준비함</title>
+<meta name="description" content="임신 주수·출산 예정일 계산, 시기별 산전 검진과 공공 지원금·행정 체크리스트, 출산 가방 3종, 엄마 컨디션과 병원 질문 메모를 한 곳에 담은 무료 참고 수첩. 의학적 진단·처방 아님, 광고 0원, 외부 전송 0건.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="산모 수첩">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<script>
+(function(){try{var t=localStorage.getItem('mt:theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<style>
+/* ============================================================
+   산모 수첩 — 크림·오트 바탕, 세이지 그린, 더스티 테라코타 포인트.
+   제목은 책 같은 활자(Hahmlet), 본문은 또렷한 고딕(Pretendard).
+   ============================================================ */
+:root{
+  color-scheme: light;
+  --bg:#FBF5EA; --dot:rgba(156,124,72,.10);
+  --card:#FFFDF7; --fill:#F4EBDC; --fill2:#EADDC8;
+  --text:#2C2A22; --quiet:#5B5648; --faint:#6C6556; --line:rgba(44,42,34,.12);
+  --sage:#47654C; --on-sage:#FFFDF7; --sage-ink:#35513C; --sage-soft:#E5EDE0;
+  --sage-line:rgba(71,101,76,.22); --sage-track:rgba(71,101,76,.18);
+  --terra:#A8583F; --on-terra:#FFFDF7; --terra-ink:#8A4530; --terra-soft:#F7E5DC; --terra-line:rgba(168,88,63,.25);
+  --gold-ink:#7A5B14; --gold-soft:#F6EDD4;
+  --danger:#9C3A2C; --on-danger:#FFFDF7; --danger-soft:#F8E3DE;
+  --box:#7A725E; --focus:#2E5C8A;
+  --shadow:0 10px 26px rgba(80,62,30,.08);
+  --tab-shadow:0 -8px 24px rgba(80,62,30,.10);
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#15130F; --dot:rgba(255,255,255,.045);
+  --card:#211E18; --fill:#2B2720; --fill2:#37322A;
+  --text:#F3EEE2; --quiet:#C3BBA9; --faint:#A69D8B; --line:rgba(243,238,226,.14);
+  --sage:#A9C8A1; --on-sage:#14200F; --sage-ink:#BBD6B3; --sage-soft:#233020;
+  --sage-line:rgba(169,200,161,.26); --sage-track:rgba(169,200,161,.20);
+  --terra:#E8A487; --on-terra:#2A140B; --terra-ink:#F2B49A; --terra-soft:#3A261D; --terra-line:rgba(232,164,135,.28);
+  --gold-ink:#E4C57C; --gold-soft:#332A16;
+  --danger:#F1A898; --on-danger:#2A0F0B; --danger-soft:#3B211C;
+  --box:#7D7668; --focus:#8FBEFF;
+  --shadow:0 10px 26px rgba(0,0,0,.35);
+  --tab-shadow:0 -8px 24px rgba(0,0,0,.35);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#15130F; --dot:rgba(255,255,255,.045);
+    --card:#211E18; --fill:#2B2720; --fill2:#37322A;
+    --text:#F3EEE2; --quiet:#C3BBA9; --faint:#A69D8B; --line:rgba(243,238,226,.14);
+    --sage:#A9C8A1; --on-sage:#14200F; --sage-ink:#BBD6B3; --sage-soft:#233020;
+    --sage-line:rgba(169,200,161,.26); --sage-track:rgba(169,200,161,.20);
+    --terra:#E8A487; --on-terra:#2A140B; --terra-ink:#F2B49A; --terra-soft:#3A261D; --terra-line:rgba(232,164,135,.28);
+    --gold-ink:#E4C57C; --gold-soft:#332A16;
+    --danger:#F1A898; --on-danger:#2A0F0B; --danger-soft:#3B211C;
+    --box:#7D7668; --focus:#8FBEFF;
+    --shadow:0 10px 26px rgba(0,0,0,.35);
+    --tab-shadow:0 -8px 24px rgba(0,0,0,.35);
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
+body{
+  margin:0;min-height:100vh;background-color:var(--bg);
+  background-image:radial-gradient(var(--dot) 1.1px, transparent 1.5px);
+  background-size:22px 22px;
+  color:var(--text);
+  font-family:Pretendard,system-ui,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  font-size:16px;line-height:1.55;word-break:keep-all;overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;transition:transform .12s ease-out,background-color .12s ease-out,color .12s ease-out,border-color .12s ease-out}
+button:active{transform:scale(.975)}
+input,select,textarea{font:inherit;color:inherit;font-family:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+.app{max-width:680px;margin:0 auto;padding:0 16px calc(104px + env(safe-area-inset-bottom))}
+
+/* ── 머리말 ── */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{width:44px;height:44px;border-radius:15px;background:var(--sage);color:var(--on-sage);display:flex;align-items:center;justify-content:center;font-family:Hahmlet,serif;font-weight:800;font-size:20px;flex:none;line-height:1}
+.brand-text{min-width:0}
+.brand-title{font-family:Hahmlet,serif;font-size:18px;font-weight:800;letter-spacing:-.01em;line-height:1.2;white-space:nowrap}
+.brand-sub{font-size:12.5px;color:var(--quiet);font-weight:600;line-height:1.3;white-space:nowrap}
+.theme-btn{min-height:44px;padding:0 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:700;white-space:nowrap;flex:none}
+
+/* ── 히어로(대시보드) ── */
+.hero{background:var(--sage-soft);border:1px solid var(--sage-line);border-radius:26px;padding:20px 18px 18px;position:relative;overflow:hidden}
+.hero-eyebrow{font-size:12.5px;font-weight:800;color:var(--sage-ink);letter-spacing:.02em}
+.hero-h1{font-family:Hahmlet,serif;font-size:27px;font-weight:800;line-height:1.32;letter-spacing:-.015em;margin-top:8px;color:var(--text)}
+.hero-p{font-size:14px;color:var(--quiet);line-height:1.6;margin-top:8px}
+.due-form{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px}
+.seg{display:flex;gap:4px;padding:4px;background:var(--fill);border-radius:999px}
+.seg-btn{flex:1;min-width:0;min-height:44px;border-radius:999px;font-size:13.5px;font-weight:700;color:var(--quiet);padding:0 6px}
+.seg-btn.on{background:var(--card);color:var(--text);box-shadow:0 2px 8px rgba(50,40,20,.10)}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0;margin-top:10px}
+.field-label{font-size:13px;font-weight:700;color:var(--quiet)}
+input[type="date"],input[type="text"],textarea{
+  width:100%;min-height:46px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);
+  background:var(--fill);color:var(--text);font-size:15px;line-height:1.4;
+}
+input::placeholder,textarea::placeholder{color:var(--quiet);opacity:1}
+.hint{font-size:12.5px;color:var(--quiet);line-height:1.55;margin-top:8px}
+.form-msg{margin-top:8px;font-size:13.5px;font-weight:700;color:var(--danger);line-height:1.5}
+.btn-main{min-height:48px;padding:0 20px;border-radius:16px;background:var(--sage);color:var(--on-sage);font-size:15.5px;font-weight:800;width:100%}
+.btn-soft{min-height:44px;padding:0 16px;border-radius:999px;background:var(--fill);border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--text)}
+.btn-soft.btn-danger{color:var(--danger)}
+.btn-danger-solid{min-height:44px;padding:0 16px;border-radius:999px;background:var(--danger);color:var(--on-danger);font-size:14px;font-weight:800}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.link-btn{min-height:44px;padding:0 4px;font-size:13.5px;font-weight:800;color:var(--sage-ink);text-align:left}
+.ghost-btn{min-height:44px;padding:0 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--text);white-space:nowrap;flex:none}
+
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pill{display:inline-block;font-size:12.5px;font-weight:800;padding:5px 11px;border-radius:999px;background:var(--terra-soft);color:var(--terra-ink);white-space:nowrap}
+.hero-weeks{font-size:14px;font-weight:700;color:var(--sage-ink);margin-top:10px}
+.hero-main{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-top:2px}
+.dday{font-family:Hahmlet,serif;font-size:48px;font-weight:800;line-height:1.15;color:var(--text);letter-spacing:-.02em}
+.hero-due{font-size:13.5px;font-weight:700;color:var(--quiet)}
+.bar{position:relative;height:10px;border-radius:999px;background:var(--fill2);overflow:hidden;margin-top:12px}
+.bar>span{display:block;height:100%;width:0;border-radius:999px;background:var(--sage);transition:width .35s ease}
+.hero .bar{background:var(--sage-track)}
+.hero .bar>span{background:var(--sage)}
+.bar .mk{position:absolute;top:0;bottom:0;width:2px;background:var(--sage-soft)}
+.bar-legend{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--quiet);margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.stats>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 8px 7px;min-width:0}
+.stats dt{font-size:11.5px;font-weight:700;color:var(--quiet);line-height:1.3}
+.stats dd{font-size:13.5px;font-weight:800;line-height:1.35;margin-top:2px;color:var(--text)}
+
+/* ── 카드 공통 ── */
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px 16px;box-shadow:var(--shadow);margin-top:14px;min-width:0}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.card-title{font-family:Hahmlet,serif;font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+.card-hint{font-size:12.5px;color:var(--quiet);font-weight:700;white-space:nowrap}
+.sub-title{font-size:14.5px;font-weight:800;margin-top:12px}
+.divider{height:1px;background:var(--line);margin:14px 0 2px}
+.tag{display:inline-block;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--fill);color:var(--quiet);white-space:nowrap}
+.week-tag{font-size:14px;font-weight:700;color:var(--quiet);margin-top:2px;line-height:1.6}
+
+/* ── 빠른 상태 타일 ── */
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.quick-tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 10px;text-align:left;min-height:88px;display:flex;flex-direction:column;gap:1px;box-shadow:var(--shadow);min-width:0}
+.qt-label{font-size:12px;font-weight:700;color:var(--quiet);line-height:1.35}
+.qt-val{font-family:Hahmlet,serif;font-size:19px;font-weight:800;line-height:1.25;color:var(--text)}
+.qt-sub{font-size:11.5px;color:var(--quiet);font-weight:600;line-height:1.35}
+
+.notice{margin-top:14px;padding:14px 16px;border-radius:18px;background:var(--fill);border:1px solid var(--line);font-size:13px;color:var(--quiet);line-height:1.65}
+.notice b{color:var(--text);font-weight:800}
+
+/* ── 글머리 ── */
+.lead{padding:8px 4px 4px}
+.page-title{font-family:Hahmlet,serif;font-size:24px;font-weight:800;line-height:1.3;letter-spacing:-.015em}
+.page-sub{margin-top:6px;font-size:14px;color:var(--quiet);line-height:1.6}
+.sec-title{font-family:Hahmlet,serif;font-size:20px;font-weight:800;line-height:1.3;margin:22px 4px 0;letter-spacing:-.01em}
+.sec-sub{font-size:13px;color:var(--quiet);line-height:1.6;margin:6px 4px 10px}
+
+/* ── 체크리스트 ── */
+.chk-overall{display:flex;align-items:center;gap:10px;margin-bottom:2px}
+.chk-overall .bar{flex:1;margin-top:0}
+.chk-pct{font-size:13px;font-weight:800;color:var(--sage-ink);min-width:40px;text-align:right}
+.chk-group{margin-top:16px}
+.chk-gh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 2px 2px}
+.chk-gh-l{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;min-width:0}
+.chk-gh h3{font-size:15.5px;font-weight:800;line-height:1.35}
+.chk-gh .range{font-size:12px;color:var(--quiet);font-weight:600;margin-left:3px}
+.chk-gc{font-size:12.5px;color:var(--quiet);font-weight:800;white-space:nowrap}
+.now-badge{display:inline-block;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--terra-soft);color:var(--terra-ink);white-space:nowrap}
+.chk-row{width:100%;display:flex;align-items:flex-start;gap:10px;text-align:left;padding:10px 11px;margin-top:6px;border-radius:16px;background:var(--card);border:1px solid var(--line);min-height:54px}
+.chk-row.on{background:var(--sage-soft);border-color:var(--sage-line)}
+.box{width:24px;height:24px;border-radius:8px;border:2px solid var(--box);flex:none;margin-top:1px;position:relative;background:var(--card)}
+.on>.box,.tick.on .box{background:var(--sage);border-color:var(--sage)}
+.on>.box::after,.tick.on .box::after{content:"";position:absolute;left:6px;top:2px;width:7px;height:12px;border:solid var(--on-sage);border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+.chk-body{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.chk-title{font-size:15px;font-weight:700;line-height:1.42}
+.chk-row.on .chk-title{color:var(--sage-ink)}
+.chk-desc{font-size:12.5px;color:var(--quiet);line-height:1.52}
+.chk-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.chk-wk{font-size:11.5px;font-weight:700;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 8px}
+.chk-row.on .chk-wk{background:var(--card)}
+.week-badge{font-size:11.5px;font-weight:800;color:var(--terra-ink);background:var(--terra-soft);border-radius:999px;padding:2px 8px}
+
+/* ── 다가올 검진 목록 ── */
+.up-list{margin-top:4px}
+.up-item{width:100%;display:flex;align-items:center;gap:8px;text-align:left;min-height:48px;padding:6px 2px;border-top:1px solid var(--line)}
+.up-item:first-child{border-top:0}
+.up-wk{font-size:11.5px;font-weight:800;color:var(--sage-ink);background:var(--sage-soft);border-radius:999px;padding:2px 8px;white-space:nowrap;flex:none}
+.up-t{font-size:14px;font-weight:700;flex:1;min-width:0;line-height:1.4}
+.up-when{font-size:11.5px;font-weight:800;color:var(--terra-ink);white-space:nowrap;flex:none}
+.up-when.soon{color:var(--terra-ink)}
+.up-when.later{color:var(--quiet)}
+
+/* ── 지원금 아코디언 ── */
+.sup{margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.sup summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px;padding:10px 14px;cursor:pointer}
+.sup summary::-webkit-details-marker{display:none}
+.sup-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sup-name{font-size:14.5px;font-weight:800;line-height:1.4}
+.sup-amt{font-size:12.5px;font-weight:800;color:var(--sage-ink)}
+.sup summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--quiet);border-bottom:2px solid var(--quiet);transform:rotate(45deg);margin-left:4px;flex:none;transition:transform .2s}
+.sup[open] summary::after{transform:rotate(-135deg)}
+.sup-body{padding:0 14px 14px;font-size:13.5px;color:var(--quiet);line-height:1.68}
+.sup-body b{color:var(--text);font-weight:700}
+.sup-body li{margin-top:5px;padding-left:12px;position:relative}
+.sup-body li::before{content:"";position:absolute;left:2px;top:10px;width:4px;height:4px;border-radius:50%;background:var(--sage)}
+
+/* ── 출산 징후 ── */
+.signs{background:var(--terra-soft);border-color:var(--terra-line)}
+.signs .card-title{color:var(--terra-ink)}
+.sign-list{margin-top:6px}
+.sign-list li{padding:10px 0;border-top:1px solid var(--terra-line);font-size:13.5px;line-height:1.6;color:var(--text)}
+.sign-list li:first-child{border-top:0;padding-top:4px}
+.sign-list b{display:block;font-size:14px;font-weight:800;color:var(--terra-ink);line-height:1.45}
+
+/* ── 출산 가방 ── */
+.btabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;background:var(--fill);border-radius:20px;margin-top:4px}
+.bgroup-tab{min-height:54px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:13.5px;font-weight:700;color:var(--quiet);padding:4px 2px;min-width:0}
+.bgroup-tab .cnt{font-size:11.5px;font-weight:700}
+.bgroup-tab.on{background:var(--card);color:var(--text);box-shadow:0 2px 8px rgba(50,40,20,.10)}
+.bag-total{margin-top:12px}
+.bag-total-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.bag-total-num{font-size:13.5px;font-weight:800;color:var(--text)}
+.bag-total-pct{font-size:12.5px;font-weight:800;color:var(--sage-ink)}
+.bag-total .bar{margin-top:6px}
+.item-row{display:flex;align-items:stretch;gap:6px;margin-top:8px}
+.tick{flex:1;min-width:0;display:flex;align-items:flex-start;gap:10px;text-align:left;padding:10px 10px;min-height:50px;border-radius:16px;border:1px solid var(--line);background:var(--card)}
+.tick.on{background:var(--sage-soft);border-color:var(--sage-line)}
+.tick .row-text{font-size:15px;line-height:1.45;flex:1;min-width:0;padding-top:1px}
+.tick.on .row-text{color:var(--sage-ink);text-decoration:line-through;text-decoration-color:var(--sage)}
+.g-tag{display:inline-block;font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:1px 7px;margin-right:4px;vertical-align:1px}
+.del-btn{flex:none;min-width:48px;min-height:48px;padding:0 10px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--danger);font-size:12.5px;font-weight:800}
+.confirm{margin-top:8px;padding:12px;border-radius:14px;background:var(--danger-soft);border:1px solid var(--line)}
+.confirm-msg{font-size:13.5px;color:var(--text);font-weight:700;line-height:1.5}
+.confirm .btn-row{margin-top:8px}
+.empty{padding:18px 8px;text-align:center;font-size:13.5px;color:var(--quiet);line-height:1.6}
+
+/* ── 기록·질문 ── */
+.add-row{display:flex;gap:8px;align-items:stretch}
+.add-row input{flex:1;min-width:0}
+.add-row .btn-main{width:auto;flex:none;padding:0 16px;border-radius:14px;font-size:14.5px;min-height:46px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{min-height:44px;padding:0 12px;border-radius:999px;background:var(--fill);border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--text)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bp-row{display:flex;align-items:center;gap:4px}
+.bp-row input{text-align:center;padding:10px 4px;min-width:0}
+.bp-row span{font-weight:800;color:var(--quiet)}
+.pre-summary{margin-top:10px}
+.pre-line{font-size:13px;color:var(--quiet);font-weight:600;line-height:1.55;margin-top:3px}
+.pre-qs{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.pre-qs li{background:var(--fill);border-radius:14px;padding:10px 12px;font-size:15.5px;font-weight:700;line-height:1.45}
+.pre-qs li::before{content:"Q";font-family:Hahmlet,serif;color:var(--sage-ink);margin-right:6px}
+.q-row{margin-top:8px}
+.log-item{margin-top:10px;padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--card)}
+.log-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.log-date{font-size:14.5px;font-weight:800}
+.log-facts{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.fact{font-size:12.5px;font-weight:700;color:var(--text);background:var(--fill);border-radius:999px;padding:3px 9px}
+.fact em{font-style:normal;font-weight:800;color:var(--sage-ink)}
+.fact.warn{background:var(--terra-soft);color:var(--terra-ink);font-weight:800}
+.log-cond{font-size:14px;font-weight:700;margin-top:7px;line-height:1.5}
+.log-memo{font-size:13px;color:var(--quiet);margin-top:3px;line-height:1.55}
+.latest-weight{font-size:12.5px;color:var(--quiet);font-weight:600}
+
+/* ── 하단 탭바 ── */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);box-shadow:var(--tab-shadow);max-width:680px;margin:0 auto;border-radius:24px 24px 0 0}
+.tab-btn{min-height:56px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:700;color:var(--quiet);padding:4px 2px;min-width:0}
+.tab-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tab-btn.active{background:var(--sage-soft);color:var(--sage-ink)}
+
+.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(8px);background:var(--text);color:var(--bg);font-size:14px;font-weight:700;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s ease-out, transform .2s ease-out;z-index:40;max-width:86vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.foot{padding:18px 6px 4px;text-align:center;font-size:12px;color:var(--quiet);line-height:1.6}
+
+@media (min-width:900px){
+  .app{padding-left:20px;padding-right:20px}
+  .page-title{font-size:26px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">산</span>
+      <div class="brand-text">
+        <div class="brand-title">산모 수첩</div>
+        <div class="brand-sub">임신·출산 준비함</div>
+      </div>
+    </div>
+    <button id="themeBtn" class="theme-btn" type="button" aria-label="야간 모드로 전환">야간 모드</button>
+  </header>
+
+  <main>
+    <!-- ================= 홈 ================= -->
+    <section id="page-home" class="page" aria-label="임신 주수와 이번 주 준비">
+      <div class="hero">
+        <!-- 빈 상태 / 날짜 입력 폼 -->
+        <div id="dueEmpty">
+          <p class="hero-eyebrow">임신 주수 · 출산 준비 대시보드</p>
+          <h1 class="hero-h1">임신 주수부터<br>출산 준비까지, 한 수첩에</h1>
+          <p class="hero-p">마지막 생리 시작일이나 출산 예정일을 넣으면 지금 주수와 이번 주에 챙길 일, 다가올 검진을 바로 알려 드려요.</p>
+        </div>
+
+        <div id="dueForm" hidden>
+          <div class="seg" role="group" aria-label="기준 날짜 선택">
+            <button type="button" class="seg-btn on" id="modeLmp" aria-pressed="true">마지막 생리 시작일</button>
+            <button type="button" class="seg-btn" id="modeEdd" aria-pressed="false">출산 예정일</button>
+          </div>
+          <label class="field" for="dueDate">
+            <span class="field-label" id="dueDateLabel">마지막 생리 시작일</span>
+            <input id="dueDate" type="date">
+          </label>
+          <p class="hint" id="dueHint">출산 예정일 = 마지막 생리 시작일 + 280일로 계산해요.</p>
+          <div class="btn-row">
+            <button type="button" id="dueSave" class="btn-main">주수 계산하기</button>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="dueDemo" class="btn-soft">예시로 채워 보기 (20주)</button>
+            <button type="button" id="dueCancel" class="btn-soft" hidden>닫기</button>
+            <button type="button" id="dueClear" class="btn-soft btn-danger" hidden>날짜 지우기</button>
+          </div>
+          <p class="form-msg" id="dueMsg" role="alert" hidden></p>
+        </div>
+
+        <!-- 계산 결과 -->
+        <div id="heroData" hidden>
+          <div class="hero-top">
+            <span class="pill" id="heroTriPill">중기 · 14~27주</span>
+            <button type="button" id="editDue" class="ghost-btn">날짜 바꾸기</button>
+          </div>
+          <p class="hero-weeks" id="heroWeeks">임신 24주 3일</p>
+          <div class="hero-main">
+            <div class="dday" id="heroDday">D-109</div>
+            <div class="hero-due" id="heroDue">출산 예정일</div>
+          </div>
+          <div class="bar" id="heroBar" role="progressbar" aria-label="임신 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span id="heroFill"></span>
+            <i class="mk" style="left:32.5%"></i>
+            <i class="mk" style="left:67.5%"></i>
+          </div>
+          <div class="bar-legend"><span>0주</span><span>13주 초기</span><span>27주 중기</span><span>40주</span></div>
+          <dl class="stats">
+            <div><dt>삼분기</dt><dd id="heroTriStat">중기</dd></div>
+            <div><dt>남은 날</dt><dd id="heroLeftStat">109일</dd></div>
+            <div><dt>다음 진료일</dt><dd id="heroNextStat">미정</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <section class="card" id="weekCard" aria-labelledby="weekCardTitle" hidden>
+        <div class="card-head">
+          <h2 class="card-title" id="weekCardTitle">이번 주 체크포인트</h2>
+          <span class="tag" id="weekTag">24주차</span>
+        </div>
+        <h3 class="sub-title" id="weekTitle" style="margin-top:0;font-size:16px">—</h3>
+        <p class="week-tag" id="weekText">—</p>
+        <div class="divider"></div>
+        <h3 class="sub-title" style="margin-top:8px">다가올 검진·준비</h3>
+        <ul class="up-list" id="upcomingList"></ul>
+        <button type="button" class="link-btn" data-go="plan">전체 일정 체크리스트 보기 →</button>
+      </section>
+
+      <div class="quick" id="quickRow">
+        <button type="button" class="quick-tile" data-go="plan">
+          <span class="qt-label">산전·행정 체크</span>
+          <span class="qt-val" id="qCheckVal">0 / 33</span>
+          <span class="qt-sub" id="qCheckSub">시기별 체크리스트</span>
+        </button>
+        <button type="button" class="quick-tile" data-go="bag">
+          <span class="qt-label">출산 가방</span>
+          <span class="qt-val" id="qBagVal">0 / 34</span>
+          <span class="qt-sub" id="qBagSub">3종 체크리스트</span>
+        </button>
+        <button type="button" class="quick-tile" data-go="note">
+          <span class="qt-label">병원 질문</span>
+          <span class="qt-val" id="qNoteVal">0개</span>
+          <span class="qt-sub" id="qNoteSub">안 물어본 질문</span>
+        </button>
+      </div>
+
+      <div class="notice">
+        <b>꼭 알아 두세요.</b> 이 수첩은 질병관리청·보건복지부·정부24·아이사랑 등 공공기관 공개 자료를 바탕으로 2026년 12월에 정리한 일반 참고 정보예요. 의학적 진단·처방이 아니며, 지원금액·일정은 제도 변경과 지자체 여건에 따라 달라질 수 있어요. 몸 상태가 걱정되면 진료받는 병원이나 119에 상담하세요.
+      </div>
+    </section>
+
+    <!-- ================= 검진·지원 ================= -->
+    <section id="page-plan" class="page" hidden aria-label="시기별 산전 검진과 공공 지원">
+      <div class="lead">
+        <h1 class="page-title">시기별 검진·행정 체크리스트</h1>
+        <p class="page-sub">임신 확인부터 출산 후까지, 공공기관 기준(2026년 12월 확인)으로 정리했어요. 지금 시기부터 하나씩 눌러 보세요.</p>
+      </div>
+
+      <section class="card" aria-labelledby="chkCardTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="chkCardTitle">산전 검진·행정 체크리스트</h2>
+          <span class="card-hint" id="chkOverall">0 / 33 완료</span>
+        </div>
+        <div class="chk-overall">
+          <div class="bar" id="chkBar" role="progressbar" aria-label="체크리스트 완료율" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="chkFill"></span></div>
+          <span class="chk-pct" id="chkPct">0%</span>
+        </div>
+        <div id="chkGroups"></div>
+      </section>
+
+      <h2 class="sec-title">2026 공공 지원 한눈에</h2>
+      <p class="sec-sub">금액은 2026년 12월 공공기관 공개 자료 기준이에요. 지원금액·조건은 바뀔 수 있으니 신청 전 보건소·정부24·복지로에서 꼭 확인하세요.</p>
+
+      <details class="sup">
+        <summary><span class="sup-text"><span class="sup-name">국민행복카드 · 임신·출산 진료비</span><span class="sup-amt">일태아 100만원 · 다태아 140만원</span></span></summary>
+        <div class="sup-body">
+          <ul>
+            <li>임신 1회당 <b>일태아 100만원, 다태아 140만원</b> 기본 지급. 다태아는 태아당 100만원이 되도록 추가(2태아 +60만원, 3태아 +160만원).</li>
+            <li>분만취약지에 주민등록을 두고 30일 이상 거주하면 20만원 추가.</li>
+            <li>사용기간: 카드 발급일 ~ <b>분만예정일(출산일)부터 2년</b>. 발급 전 진료비는 소급되지 않아요.</li>
+            <li>사용처: 임산부 진료·약제 본인부담금(급여·비급여), 2세 미만 영유아 진료비.</li>
+            <li>신청: 산부인과에서 임신 확인 → 국민건강보험공단·국민행복카드 카드사·정부24·보건소.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="sup">
+        <summary><span class="sup-text"><span class="sup-name">첫만남이용권 (2026년 출생아)</span><span class="sup-amt">첫째 200만원 · 둘째 이상 300만원</span></span></summary>
+        <div class="sup-body">
+          <ul>
+            <li>2024년 1월 1일 이후 출생아부터 <b>첫째 200만원, 둘째 이상 300만원</b>(국민행복카드 바우처). 출생일부터 2년 안에 사용.</li>
+            <li>신청: 출생신고 때 행정복지센터에서 함께, 또는 복지로·정부24.</li>
+            <li><b>2027년 출생아부터는 '아이맞이지원금'으로 바뀌어요</b>(2026년 12월 예산 확정): 첫째 1,000만원·둘째 1,200만원·셋째 이상 1,500만원(우대지역 +500만원), 출생 후 1년간 분기별 현금 지급. 2027년 1~6월 출생아도 소급 적용돼요.</li>
+            <li>2027년부터 아동수당은 '아동기본수당'으로 바뀌어 월 20만원(우대지역 30만원), 대상은 10세 미만부터 해마다 넓어져요.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="sup">
+        <summary><span class="sup-text"><span class="sup-name">부모급여 (2026년)</span><span class="sup-amt">0세 월 100만원 · 1세 월 50만원</span></span></summary>
+        <div class="sup-body">
+          <ul>
+            <li>만 2세 미만 모든 아동. 0세(0~11개월) 월 100만원, 1세(12~23개월) 월 50만원.</li>
+            <li>어린이집을 이용하면 보육료를 뺀 차액을 현금으로 지급해요.</li>
+            <li><b>출생일부터 60일 안에 신청하면 출생월부터 소급 지원</b>. 가정양육은 매월 25일 지급.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="sup">
+        <summary><span class="sup-text"><span class="sup-name">아동수당 (2026년)</span><span class="sup-amt">월 10만원 · 만 9세 미만</span></span></summary>
+        <div class="sup-body">
+          <ul>
+            <li>2026년 기준 <b>만 9세 미만</b> 모든 아동에게 월 10만원(수도권). 비수도권·인구감소지역은 0.5만~2만원 더 받아요.</li>
+            <li>출생신고와 함께 행정복지센터에서 원스톱 신청하거나 복지로·정부24에서 신청.</li>
+            <li>대상 연령은 2030년까지 매년 1세씩 늘어나요.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="sup">
+        <summary><span class="sup-text"><span class="sup-name">산모·신생아 건강관리 지원</span><span class="sup-amt">표준(10일) 정부지원 100.2만원~</span></span></summary>
+        <div class="sup-body">
+          <ul>
+            <li>기준중위소득 150% 이하 출산가정(기초생활수급·차상위, 둘째 이상 등 예외지원 있음)에 건강관리사가 가정을 방문해 산모·신생아를 돌봐요.</li>
+            <li>2026년 예시: <b>단태아·첫째·표준(10일) 기준 정부지원 100만 2,000원, 본인부담 46만 2,000원</b>(중위 150% 이하). 소득구간·태아 수·출산 순위·기간(단축/표준/연장)에 따라 달라요.</li>
+            <li>신청: <b>출산예정일 40일 전부터 출산일 후 30일까지</b> — 보건소·복지로·정부24.</li>
+            <li>소득이 150%를 넘어도 둘째 이상 등 예외지원 대상이 될 수 있어요 — 보건소에 확인하세요.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="sup">
+        <summary><span class="sup-text"><span class="sup-name">서울시 임산부 교통비 (서울 거주)</span><span class="sup-amt">첫째 70만 · 둘째 80만 · 셋째 이상 100만원</span></span></summary>
+        <div class="sup-body">
+          <ul>
+            <li>신청일 기준 서울시에 3개월 이상 거주한 임산부. 신청은 <b>임신 확인 후 ~ 출산 후 6개월</b>.</li>
+            <li>사용기한: 분만예정일(출생일)부터 12개월이 되는 달의 말일. 버스·지하철·택시·철도·서울 주유소에서 사용.</li>
+            <li>본인 명의 협약 카드(신한 국민행복카드, 삼성, KB국민, 우리, 하나, BC 등)가 필요해요. '탄생육아 몽땅정보통'에서 신청.</li>
+            <li>다른 지자체는 교통비·임신축하금·주차증 등 지원이 달라요 — 주소지 보건소·정부24에서 확인하세요.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="sup">
+        <summary><span class="sup-text"><span class="sup-name">서울형 산후조리경비 (서울 출생신고)</span><span class="sup-amt">첫째 100만 · 둘째 120만 · 셋째 이상 150만원</span></span></summary>
+        <div class="sup-body">
+          <ul>
+            <li>신청일 기준 서울시에 90일 이상 거주한 산모 + 서울시 출생신고 출생아. <b>출산일부터 180일 안에 신청</b>.</li>
+            <li>사용기한: 출산일부터 1년 되는 달의 말일. 2026년 7월부터 서울 지역에서 사용.</li>
+            <li>'탄생육아 몽땅정보통'에서 산모 본인이 신청(본인 명의 휴대폰 인증).</li>
+            <li>임신 16주 이상 유·사산 산모도 신청할 수 있어요(단태아 기준 100만원).</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="sup">
+        <summary><span class="sup-text"><span class="sup-name">고위험 임산부 의료비</span><span class="sup-amt">입원치료비 90% · 최대 300만원</span></span></summary>
+        <div class="sup-body">
+          <ul>
+            <li>조기진통·전치태반·중증 임신중독증·양막 조기파열·다태임신 등 <b>19종 고위험 임신질환</b>으로 입원 치료받은 임산부. 2024년부터 소득기준 없음.</li>
+            <li>급여 중 전액본인부담금과 비급여 진료비의 90%(최대 300만원). 병실료·식대 등은 제외.</li>
+            <li><b>분만일부터 6개월 안에</b> 보건소·e보건소·아이마중 앱으로 신청.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="sup">
+        <summary><span class="sup-text"><span class="sup-name">미숙아·선천성이상아 의료비</span><span class="sup-amt">미숙아 최대 2,000만원</span></span></summary>
+        <div class="sup-body">
+          <ul>
+            <li>소득기준 없음. 미숙아(출생 24시간 안에 신생아중환자실 입원)는 출생체중·재태기간에 따라 <b>최대 400만~2,000만원</b>.</li>
+            <li>선천성이상아(출생 2년 안에 진단·수술)는 최대 700만원.</li>
+            <li>100만원 이하 100%, 100만원 초과분 90% 지원 — 보건소 문의.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="sup">
+        <summary><span class="sup-text"><span class="sup-name">출산전후휴가 · 배우자 출산전후휴가</span><span class="sup-amt">90일 · 배우자 20일</span></span></summary>
+        <div class="sup-body">
+          <ul>
+            <li>출산전후휴가 90일(다태아 120일, 미숙아 100일). 출산 후 45일(다태아 60일) 이상 배정.</li>
+            <li>2026년 고용보험 급여 상한: <b>90일 660만원</b>, 다태아 120일 880만원, 미숙아 100일 733만 3,330원.</li>
+            <li>배우자 출산전후휴가 <b>20일</b>(유급, 3회 분할). 2026년 9월 18일부터 출산예정일 50일 전부터 사용할 수 있어요. 우선지원대상기업 급여 상한 168만 4,210원.</li>
+            <li>배우자 유산·사산휴가 5일(최초 3일 유급)도 2026년 9월 18일부터 시행.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="sup">
+        <summary><span class="sup-text"><span class="sup-name">육아휴직 급여</span><span class="sup-amt">월 최대 250만원</span></span></summary>
+        <div class="sup-body">
+          <ul>
+            <li><b>1~3개월</b> 통상임금 100%(월 최대 250만원) / <b>4~6개월</b> 100%(월 200만원) / <b>7개월 이후</b> 80%(월 160만원). 하한 월 70만원.</li>
+            <li>부모가 함께 쓰면 6+6 부모육아휴직제로 첫 6개월 상한이 월 250만~450만원까지 올라가요(자녀 생후 18개월 이내).</li>
+            <li>육아휴직은 자녀 1명당 부모 각각 1년, 부모 모두 3개월 이상 쓰면 각각 1년 6개월까지.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="sup">
+        <summary><span class="sup-text"><span class="sup-name">지역별 지원은 달라요</span><span class="sup-amt">보건소 · 정부24 확인</span></span></summary>
+        <div class="sup-body">
+          <ul>
+            <li>출산지원금·임신축하금·임산부 주차증·임산부 배려 배지·유축기 대여 등은 지자체마다 달라요.</li>
+            <li>확인처: 주소지 보건소, 정부24 '맘편한 임신' 통합신청, 복지로, 거주 지자체 탄생·육아 정보 사이트.</li>
+            <li>'맘편한 임신'에서는 엽산·철분제·표준모자보건수첩·진료비·지자체 서비스 등을 한 번에 신청할 수 있어요.</li>
+          </ul>
+        </div>
+      </details>
+
+      <section class="card signs" aria-labelledby="signsTitle">
+        <h2 class="card-title" id="signsTitle">이럴 땐 바로 병원 · 119</h2>
+        <p class="hint">아래 신호가 있으면 기다리지 말고 분만 병원 산부인과나 119에 상담하세요. 판단이 어려워도 먼저 연락하는 것이 안전해요.</p>
+        <ul class="sign-list">
+          <li><b>양수가 터졌을 때</b> 물이 비치는 느낌이 들면 시간을 적고 즉시 병원으로 — 눕고 이동하세요.</li>
+          <li><b>선홍색 질출혈이 있을 때</b> 생리량처럼 많은 출혈은 바로 병원·119.</li>
+          <li><b>규칙적인 진통이 올 때</b> 병원에서 안내받은 간격보다 자주 아프면 출발하세요. 37주 전이라면 바로 연락.</li>
+          <li><b>태동이 평소보다 확 줄거나 없을 때</b> 당일 병원에서 확인받으세요.</li>
+          <li><b>심한 두통·시야 흐림·상복부 통증·갑자기 손발이나 얼굴이 붓고 혈압이 140/90 이상일 때</b> 임신중독증을 의심할 수 있어 바로 상담하세요.</li>
+          <li><b>고열(38℃ 이상)·심한 복통·물 같은 분비물이 계속될 때</b></li>
+          <li><b>이슬(끈적한 분비물)이 비칠 때</b> 출산이 가까워졌다는 신호예요. 진통이 함께 오면 병원에 연락하세요.</li>
+        </ul>
+      </section>
+    </section>
+
+    <!-- ================= 출산 가방 ================= -->
+    <section id="page-bag" class="page" hidden aria-label="출산 가방 3종 체크리스트">
+      <div class="lead">
+        <h1 class="page-title">출산 가방 3종 체크리스트</h1>
+        <p class="page-sub">산모용 · 아기용 · 보호자·서류용을 나눠 담았어요. 병원마다 준비물이 다르니 먼저 확인하고, 필요한 물품은 더해 보세요.</p>
+      </div>
+
+      <section class="card" aria-labelledby="bagCardTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="bagCardTitle">무엇을 챙길까요?</h2>
+          <span class="card-hint" id="bagCountHint">34개 물품</span>
+        </div>
+
+        <div class="bag-total">
+          <div class="bag-total-row">
+            <span class="bag-total-num" id="bagTotal">0 / 34</span>
+            <span class="bag-total-pct" id="bagPct">0%</span>
+          </div>
+          <div class="bar" id="bagBar" role="progressbar" aria-label="출산 가방 준비율" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bagFill"></span></div>
+        </div>
+
+        <div class="btabs" role="tablist" aria-label="가방 구분" id="bagTabs"></div>
+
+        <label class="field" for="bagSearch">
+          <span class="field-label">물품 검색 (모든 가방에서 찾기)</span>
+          <input id="bagSearch" type="text" maxlength="30" autocomplete="off" placeholder="예: 기저귀, 수건, 서류">
+        </label>
+
+        <p class="hint" id="bagGroupHint"></p>
+        <div id="bagList"></div>
+
+        <div class="add-row" id="bagAddRow" style="margin-top:12px">
+          <input id="bagInput" type="text" maxlength="40" autocomplete="off" placeholder="새 물품 이름" aria-label="새 물품 이름">
+          <button id="bagAdd" class="btn-main" type="button">추가</button>
+        </div>
+        <p class="form-msg" id="bagMsg" role="alert" hidden></p>
+
+        <div class="btn-row">
+          <button id="bagReset" class="btn-soft" type="button">기본 목록 되돌리기</button>
+        </div>
+        <div id="bagResetConfirm" class="confirm" hidden>
+          <p class="confirm-msg">삭제한 기본 물품을 되돌리고 체크를 모두 풀어요. 직접 추가한 물품은 그대로 남아요.</p>
+          <div class="btn-row">
+            <button id="bagResetCancel" class="btn-soft" type="button">취소</button>
+            <button id="bagResetOk" class="btn-danger-solid" type="button">되돌리기</button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ================= 기록·질문 ================= -->
+    <section id="page-note" class="page" hidden aria-label="엄마 컨디션과 병원 질문 메모">
+      <div class="lead">
+        <h1 class="page-title">엄마 컨디션 &amp; 병원 질문</h1>
+        <p class="page-sub">진료 전에 물어볼 것을 모아 두고, 체중·혈압·컨디션을 날짜별로 남겨요. 진료실에서 '진료 전 한눈에'만 보여 주세요.</p>
+      </div>
+
+      <section class="card" id="preCard" aria-labelledby="preTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="preTitle">진료 전 한눈에</h2>
+          <span class="tag" id="preNextTag">다음 진료일 미정</span>
+        </div>
+        <div class="add-row">
+          <label class="field" for="nextDate" style="flex:1;margin-top:0">
+            <span class="field-label">다음 진료일</span>
+            <input id="nextDate" type="date">
+          </label>
+          <button id="nextSave" class="btn-soft" type="button" style="align-self:flex-end;min-height:46px">저장</button>
+        </div>
+        <p class="form-msg" id="nextMsg" role="alert" hidden></p>
+        <div class="pre-summary" id="preSummary"></div>
+      </section>
+
+      <section class="card" id="qCard" aria-labelledby="qTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="qTitle">병원에 물을 질문</h2>
+          <span class="card-hint" id="qCount">0개 · 안 물어봄 0개</span>
+        </div>
+        <div class="add-row">
+          <input id="qInput" type="text" maxlength="80" autocomplete="off" placeholder="예: 무통분만은 언제 신청하나요?" aria-label="병원에 물을 질문">
+          <button id="qAdd" class="btn-main" type="button">추가</button>
+        </div>
+        <p class="form-msg" id="qMsg" role="alert" hidden></p>
+        <div class="chips" id="qExamples" aria-label="질문 예시"></div>
+        <div id="qList"></div>
+      </section>
+
+      <section class="card" id="logCard" aria-labelledby="logTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="logTitle">오늘의 컨디션 기록</h2>
+          <span class="card-hint" id="logCount">기록 0개</span>
+        </div>
+        <form id="logForm" novalidate>
+          <label class="field" for="logDate">
+            <span class="field-label">날짜</span>
+            <input id="logDate" type="date">
+          </label>
+          <div class="grid2">
+            <label class="field" for="logWeight">
+              <span class="field-label">체중 (kg)</span>
+              <input id="logWeight" type="text" inputmode="decimal" maxlength="5" autocomplete="off" placeholder="예: 62.4">
+            </label>
+            <div class="field">
+              <span class="field-label">혈압 (mmHg)</span>
+              <div class="bp-row">
+                <input id="logSys" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="수축기" aria-label="수축기 혈압">
+                <span aria-hidden="true">/</span>
+                <input id="logDia" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="이완기" aria-label="이완기 혈압">
+              </div>
+            </div>
+          </div>
+          <label class="field" for="logCond">
+            <span class="field-label">컨디션 한 줄</span>
+            <input id="logCond" type="text" maxlength="40" autocomplete="off" placeholder="예: 잘 잤고 몸이 가벼워요">
+          </label>
+          <label class="field" for="logMemo">
+            <span class="field-label">메모 (선택)</span>
+            <input id="logMemo" type="text" maxlength="80" autocomplete="off" placeholder="예: 손발이 조금 붓고 태동이 활발해요">
+          </label>
+          <div class="btn-row">
+            <button id="logAdd" class="btn-main" type="submit">기록 저장</button>
+          </div>
+          <p class="form-msg" id="logMsg" role="alert" hidden></p>
+        </form>
+        <div id="logList"></div>
+      </section>
+
+      <div class="foot">진료 진단·처방을 대신하지 않는 참고 수첩 · 광고 0원 · 외부로 보내는 정보 0건</div>
+    </section>
+  </main>
+</div>
+
+<nav class="tabbar" role="tablist" aria-label="메뉴">
+  <button class="tab-btn active" data-tab="home" role="tab" type="button" aria-selected="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5"/><path d="M6.5 9.5V20h11V9.5"/><path d="M10 20v-5h4v5"/></svg>
+    <span>홈</span>
+  </button>
+  <button class="tab-btn" data-tab="plan" role="tab" type="button" aria-selected="false" tabindex="-1">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M8 3.5v4M16 3.5v4M4 10h16"/><path d="m9 15 2 2 4-4"/></svg>
+    <span>검진·지원</span>
+  </button>
+  <button class="tab-btn" data-tab="bag" role="tab" type="button" aria-selected="false" tabindex="-1">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l-1 11.5h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg>
+    <span>출산 가방</span>
+  </button>
+  <button class="tab-btn" data-tab="note" role="tab" type="button" aria-selected="false" tabindex="-1">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h9l3.5 3.5v11.5H6z"/><path d="M9 9.5h6M9 13h6M9 16.5h4"/></svg>
+    <span>기록·질문</span>
+  </button>
+</nav>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ───────── 기본 도우미 ───────── */
+var LS = window.localStorage;
+var SS = window.sessionStorage;
+function get(k){ try{ return LS.getItem(k); }catch(e){ return null; } }
+function set(k,v){ try{ LS.setItem(k, v); }catch(e){} }
+function del(k){ try{ LS.removeItem(k); }catch(e){} }
+function $(s, root){ return (root||document).querySelector(s); }
+function $all(s, root){ return Array.prototype.slice.call((root||document).querySelectorAll(s)); }
+function esc(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function pad2(n){ return (n<10?'0':'')+n; }
+var DAY = 86400000;
+var WD = ['일','월','화','수','목','금','토'];
+
+function parseISO(str){
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str||'');
+  if(!m) return null;
+  var y = +m[1], mo = +m[2], d = +m[3];
+  var dt = new Date(y, mo-1, d);
+  if(dt.getFullYear()!==y || dt.getMonth()!==mo-1 || dt.getDate()!==d) return null;
+  return dt;
+}
+function toISO(d){ return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }
+function today0(){ var d = new Date(); d.setHours(0,0,0,0); return d; }
+function addDays(d, n){ var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate()+n); return x; }
+function diffDays(a, b){ return Math.round((b.getTime()-a.getTime())/DAY); }
+function fmtKo(d){ return d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+WD[d.getDay()]+')'; }
+function fmtShort(d){ return (d.getMonth()+1)+'월 '+d.getDate()+'일 ('+WD[d.getDay()]+')'; }
+function uid(prefix){
+  var r = Math.floor(Math.random()*46656).toString(36);
+  return prefix + Date.now().toString(36) + r;
+}
+
+var toastTimer = null;
+function toast(msg){
+  var el = $('#toast');
+  if(!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2200);
+}
+
+/* ───────── 주수 계산 데이터 ───────── */
+var TRI = {
+  early: {name:'초기', range:'0~13주'},
+  mid:   {name:'중기', range:'14~27주'},
+  late:  {name:'후기', range:'28~40주'}
+};
+var WEEK_POINTERS = [
+  {from:0,  to:4,  t:'임신을 확인하기 전 시기', d:'엽산을 챙기고, 생리 예정일이 지나면 산부인과에서 임신을 확인하세요.'},
+  {from:5,  to:7,  t:'첫 산부인과 방문', d:'초음파로 심박동과 주수를 확인하고, 산모수첩과 국민행복카드 안내를 받으세요.'},
+  {from:8,  to:10, t:'보건소 임산부 등록', d:'신분증과 임신확인서를 가지고 보건소에서 등록하면 표준모자보건수첩과 엽산제를 받을 수 있어요.'},
+  {from:11, to:13, t:'1차 기형아 선별검사 시기', d:'11~14주 목덜미투명대 초음파 검사 시기예요. NIPT 등 추가 검사는 의사와 상담하세요.'},
+  {from:14, to:16, t:'중기 시작 — 2차 검사와 철분제', d:'15~20주 쿼드 검사를 예약하고, 16주부터는 보건소 철분제를 받을 수 있어요.'},
+  {from:17, to:19, t:'2차 기형아 검사 확인', d:'15~20주 검사를 아직 받지 않았다면 이번 주에 꼭 챙기세요.'},
+  {from:20, to:23, t:'중기 정밀 초음파', d:'20~24주 정밀 초음파로 아기 구조와 성장을 확인하는 시기예요.'},
+  {from:24, to:27, t:'임신성 당뇨 검사와 백일해 접종', d:'24~28주 임신성 당뇨·빈혈 검사, 27~36주 백일해 백신(Tdap)을 챙기세요.'},
+  {from:28, to:31, t:'후기 시작 — 2주마다 진료', d:'28주부터 2주 간격으로 진료받아요. Rh 음성이면 28주 면역글로불린 주사를 확인하세요.'},
+  {from:32, to:35, t:'태동 세기와 출산 준비', d:'32주 이후 태아 안녕 평가를 받고, 출산 가방을 싸고 분만 방법을 상담하세요.'},
+  {from:36, to:37, t:'매주 진료 — 출산 징후 익히기', d:'36주부터 매주 진료받아요. 35~37주 GBS 검사와 출산 징후를 확인하세요.'},
+  {from:38, to:40, t:'예정일 임박', d:'진통·양수 터짐·이슬 등 출산 징후를 살피고, 가방과 서류를 문 가까이에 두세요.'},
+  {from:41, to:60, t:'예정일이 지났어요', d:'병원과 입원·유도분만 일정을 상담하세요. 태동이 줄면 바로 병원에 가세요.'}
+];
+function pointerFor(w){
+  var ww = Math.max(0, w);
+  for(var i=0;i<WEEK_POINTERS.length;i++){
+    var p = WEEK_POINTERS[i];
+    if(ww >= p.from && ww <= p.to) return p;
+  }
+  return WEEK_POINTERS[WEEK_POINTERS.length-1];
+}
+
+/* ───────── 검진·행정 체크리스트 데이터 ───────── */
+var GROUPS = [
+  {id:'e', name:'임신 확인~초기', range:'0~13주'},
+  {id:'m', name:'중기', range:'14~27주'},
+  {id:'l', name:'후기', range:'28~40주'},
+  {id:'a', name:'출산 후', range:'출산~6개월'}
+];
+var CHECK = [
+  {id:'e1', g:'e', ws:5,  we:8,  wk:'5~8주',      t:'산부인과에서 임신 확인', d:'초음파로 심박동·주수 확인, 산모수첩 받기'},
+  {id:'e2', g:'e', ws:6,  we:12, wk:'6~12주',     t:'보건소 임산부 등록', d:'신분증·임신확인서(또는 산모수첩) 지참 — 표준모자보건수첩 발급'},
+  {id:'e3', g:'e', ws:0,  we:12, wk:'~12주',      t:'엽산제 받기', d:'임신 전후 3개월(임신 초~12주) 지원 — 보건소 등록, 지급량은 보건소마다 달라요'},
+  {id:'e4', g:'e', ws:5,  we:13, wk:'임신 확인 후', t:'국민행복카드(임신·출산 진료비) 신청', d:'산부인과 확인 후 공단·카드사·정부24 — 일태아 100만원, 다태아 140만원'},
+  {id:'e5', g:'e', ws:5,  we:13, wk:'임신 확인 후', t:'맘편한 임신 통합신청 (정부24)', d:'엽산·철분제, 수첩, 진료비, 지자체 서비스 등을 한 번에 신청'},
+  {id:'e6', g:'e', ws:5,  we:12, wk:'첫 방문',     t:'첫 산전 검사', d:'혈액·소변·혈액형·풍진·B형간염·매독 등 — 첫 방문 때 확인'},
+  {id:'e7', g:'e', ws:11, we:14, wk:'11~14주',    t:'1차 기형아 선별검사', d:'목덜미투명대 초음파 + 혈액검사, NIPT는 10주 이후 상담'},
+  {id:'e8', g:'e', ws:0,  we:40, wk:'전 기간',     t:'임신부 인플루엔자 무료 접종', d:'주수 관계없이 보건소·지정 의료기관 — 2026-27절기 9.21~2027.4.30'},
+  {id:'e9', g:'e',                wk:'지역별',     t:'거주 지자체 지원 확인', d:'교통비·임신축하금·주차증 등은 지자체마다 달라요 — 보건소·정부24에서 확인'},
+
+  {id:'m1', g:'m', ws:15, we:20, wk:'15~20주',    t:'2차 기형아 검사(쿼드·통합 2차)', d:'산모 혈액검사'},
+  {id:'m2', g:'m', ws:16, we:27, wk:'16주~',      t:'철분제 받기', d:'임신 16주~분만 전, 보건소 등록 — 보건소별 최대 5개월분'},
+  {id:'m3', g:'m', ws:20, we:24, wk:'20~24주',    t:'중기 정밀 초음파', d:'아기 구조·장기 확인'},
+  {id:'m4', g:'m', ws:24, we:28, wk:'24~28주',    t:'임신성 당뇨 검사', d:'50g 포도당 검사 — 모든 임산부가 받아요'},
+  {id:'m5', g:'m', ws:24, we:28, wk:'24~28주',    t:'빈혈 검사', d:'혈색소 확인'},
+  {id:'m6', g:'m', ws:27, we:36, wk:'27~36주',    t:'백일해 백신(Tdap) 접종', d:'매 임신마다 1회 — 함께 사는 가족도 출산 2주 전까지'},
+  {id:'m7', g:'m', ws:34, we:40, wk:'출산 40일 전~', t:'산모·신생아 건강관리 신청', d:'출산예정일 40일 전부터 출산일 후 30일까지 — 보건소·복지로'},
+  {id:'m8', g:'m', ws:20, we:27, wk:'중기~후기',  t:'분만 병원·분만 방법 상담', d:'진통 시 연락처, 입원 기준, 출산 계획 미리 확인'},
+
+  {id:'l1', g:'l', ws:28, we:40, wk:'28주~',      t:'2주→1주 간격 산전 진료', d:'28~36주는 2주마다, 36주 이후는 매주 — 병원 안내가 우선'},
+  {id:'l2', g:'l', ws:28, we:28, wk:'28주',       t:'Rh 음성 확인', d:'Rh 음성이면 28주에 면역글로불린 주사'},
+  {id:'l3', g:'l', ws:32, we:40, wk:'32주~',      t:'태동 세기·태아 안녕 평가', d:'32주 이후 비수축검사(NST)·초음파 — 태동이 평소보다 줄면 바로 병원'},
+  {id:'l4', g:'l', ws:32, we:37, wk:'32~36주',    t:'출산 가방 싸기', d:'산모·아기·보호자 3종 — 출산 가방 탭에서 하나씩 체크'},
+  {id:'l5', g:'l', ws:35, we:37, wk:'35~37주',    t:'GBS(B군 연쇄상구균) 검사', d:'질 분비물 검사'},
+  {id:'l6', g:'l', ws:36, we:40, wk:'36주~',      t:'출산 징후·병원 갈 때 정리', d:'진통·양수·이슬·출혈 기준은 이 탭 아래 출산 징후 카드 참고'},
+  {id:'l7', g:'l', ws:36, we:40, wk:'36주~',      t:'출생신고·급여 준비', d:'출생증명서·신분증 챙기기 — 출생신고는 출생 후 1개월 안에'},
+  {id:'l8', g:'l', ws:34, we:40, wk:'36주~',      t:'산후조리·도움 계획', d:'건강관리사 신청, 가족 도움, 지자체 산후조리 지원 확인'},
+
+  {id:'a1', g:'a', wk:'출생~1개월', t:'출생신고 하기', d:'출생 후 1개월 이내 — 출생증명서·신분증, 온라인 신고 가능한 병원도 있어요'},
+  {id:'a2', g:'a', wk:'출생신고 때', t:'첫만남이용권 신청', d:'첫째 200만원, 둘째 이상 300만원(2024년 이후 출생) — 출생일부터 2년'},
+  {id:'a3', g:'a', wk:'출생~60일',  t:'부모급여 신청', d:'생후 60일 이내 신청 시 출생월부터 소급 — 0세 월 100만원, 1세 월 50만원'},
+  {id:'a4', g:'a', wk:'출생 후',    t:'아동수당 신청', d:'만 9세 미만 월 10만원(2026년, 수도권 기준) — 출생신고와 함께 원스톱 가능'},
+  {id:'a5', g:'a', wk:'출산 후',    t:'산모·신생아 건강관리 바우처 사용', d:'선정 후 서비스 기관과 계약 — 유형·본인부담금 확인'},
+  {id:'a6', g:'a', wk:'출산~180일', t:'서울형 산후조리경비 신청', d:'서울 출생신고 가정 — 첫째 100·둘째 120·셋째 이상 150만원, 출산 후 180일 내'},
+  {id:'a7', g:'a', wk:'출생~28일',  t:'신생아 대사이상·난청 검사', d:'출생 후 28일 이내 — 건강보험 적용, 검사비 지원(소득기준 없음)'},
+  {id:'a8', g:'a', wk:'해당 시 6개월', t:'고위험 임산부 의료비 신청', d:'19종 고위험 질환 입원치료 — 분만일부터 6개월 내, 최대 300만원'}
+];
+
+/* ───────── 출산 가방 데이터 ───────── */
+var BAG_GROUPS = [
+  {id:'mom',  name:'산모용',      hint:'엄마가 입원 동안 쓸 물품'},
+  {id:'baby', name:'아기용',      hint:'퇴원할 때까지 아기에게 필요한 물품'},
+  {id:'care', name:'보호자·서류', hint:'함께 가는 보호자와 꼭 챙길 서류'}
+];
+var BAG_DEFAULTS = [
+  {id:'def-mom-1',  g:'mom',  t:'산모수첩·임신확인서'},
+  {id:'def-mom-2',  g:'mom',  t:'신분증·국민행복카드'},
+  {id:'def-mom-3',  g:'mom',  t:'앞트임 잠옷 2~3벌'},
+  {id:'def-mom-4',  g:'mom',  t:'수유브라·수유패드'},
+  {id:'def-mom-5',  g:'mom',  t:'산모용 패드(대형)·산후 생리대'},
+  {id:'def-mom-6',  g:'mom',  t:'세면도구·수건·칫솔'},
+  {id:'def-mom-7',  g:'mom',  t:'미끄럼 방지 슬리퍼'},
+  {id:'def-mom-8',  g:'mom',  t:'물병·빨대·간식'},
+  {id:'def-mom-9',  g:'mom',  t:'편한 양말·속옷'},
+  {id:'def-mom-10', g:'mom',  t:'안경·휴대폰 충전기'},
+  {id:'def-mom-11', g:'mom',  t:'복용 중인 약 (병원에 먼저 확인)'},
+  {id:'def-mom-12', g:'mom',  t:'립밤·핸드크림·마스크'},
+  {id:'def-mom-13', g:'mom',  t:'퇴원할 때 입을 편한 옷'},
+
+  {id:'def-baby-1',  g:'baby', t:'배냇저고리 2~3벌'},
+  {id:'def-baby-2',  g:'baby', t:'속싸개·겉싸개'},
+  {id:'def-baby-3',  g:'baby', t:'신생아 기저귀'},
+  {id:'def-baby-4',  g:'baby', t:'물티슈·손수건'},
+  {id:'def-baby-5',  g:'baby', t:'손발싸개·턱받이'},
+  {id:'def-baby-6',  g:'baby', t:'젖병·분유 (필요한 경우)'},
+  {id:'def-baby-7',  g:'baby', t:'신생아 모자·양말'},
+  {id:'def-baby-8',  g:'baby', t:'아기 세면도구·로션'},
+  {id:'def-baby-9',  g:'baby', t:'퇴원할 때 입힐 옷'},
+  {id:'def-baby-10', g:'baby', t:'아기 손톱깎이·면봉'},
+  {id:'def-baby-11', g:'baby', t:'카시트 (퇴원 때 필수)'},
+
+  {id:'def-care-1',  g:'care', t:'보호자 신분증·건강보험증'},
+  {id:'def-care-2',  g:'care', t:'출생신고에 필요한 서류'},
+  {id:'def-care-3',  g:'care', t:'보호자 옷·세면도구·슬리퍼'},
+  {id:'def-care-4',  g:'care', t:'보조배터리·충전기'},
+  {id:'def-care-5',  g:'care', t:'간식·음료·현금/카드'},
+  {id:'def-care-6',  g:'care', t:'병원 연락처·진통 기록 메모'},
+  {id:'def-care-7',  g:'care', t:'아기 퇴원용 옷·담요'},
+  {id:'def-care-8',  g:'care', t:'귀가 차량·교통편 미리 확인'},
+  {id:'def-care-9',  g:'care', t:'집에 기저귀·물티슈·수유용품 준비'},
+  {id:'def-care-10', g:'care', t:'진료 때 물을 질문 메모'}
+];
+
+var QUEST_EXAMPLES = [
+  {k:'체중',      t:'체중이 얼마나 늘어나는 게 적당한가요?'},
+  {k:'운동',      t:'이 시기에 해도 되는 운동은 무엇인가요?'},
+  {k:'분만 방법', t:'분만 방법은 언제, 어떻게 정하나요?'},
+  {k:'약·영양제', t:'먹고 있는 약이나 영양제는 계속 먹어도 되나요?'}
+];
+
+/* ───────── 임신 주수 상태 ───────── */
+function preg(){
+  var lmp = parseISO(get('mt:lmp'));
+  var edd = parseISO(get('mt:edd'));
+  if(!lmp && edd) lmp = addDays(edd, -280);
+  if(lmp && !edd) edd = addDays(lmp, 280);
+  if(!lmp || !edd) return null;
+  var t = today0();
+  var days = diffDays(lmp, t);
+  var w = Math.floor(days/7);
+  var d = days - w*7;
+  var left = diffDays(t, edd);
+  var pct = Math.max(0, Math.min(100, Math.round(days/280*100)));
+  var tri = w <= 13 ? 'early' : (w <= 27 ? 'mid' : 'late');
+  return {lmp:lmp, edd:edd, days:days, w:w, d:d, left:left, pct:pct, tri:tri};
+}
+
+/* ───────── 홈: 주수 폼 ───────── */
+var dueMode = 'lmp';
+var dueEditing = false;
+
+function setDueMode(mode){
+  dueMode = (mode === 'edd') ? 'edd' : 'lmp';
+  var lmpBtn = $('#modeLmp'), eddBtn = $('#modeEdd');
+  var on = dueMode === 'lmp' ? lmpBtn : eddBtn;
+  var off = dueMode === 'lmp' ? eddBtn : lmpBtn;
+  on.classList.add('on'); on.setAttribute('aria-pressed','true');
+  off.classList.remove('on'); off.setAttribute('aria-pressed','false');
+  $('#dueDateLabel').textContent = dueMode === 'lmp' ? '마지막 생리 시작일' : '출산 예정일';
+  $('#dueHint').textContent = dueMode === 'lmp'
+    ? '출산 예정일 = 마지막 생리 시작일 + 280일로 계산해요.'
+    : '출산 예정일에서 280일을 빼 마지막 생리 시작일을 구해요.';
+}
+function showDueMsg(m){ var el = $('#dueMsg'); el.textContent = m; el.hidden = false; }
+function hideDueMsg(){ var el = $('#dueMsg'); el.textContent = ''; el.hidden = true; }
+
+function fillDueForm(){
+  var p = preg();
+  if(p){
+    var mode = get('mt:due:mode') === 'edd' ? 'edd' : 'lmp';
+    setDueMode(mode);
+    $('#dueDate').value = toISO(mode === 'edd' ? p.edd : p.lmp);
+  }else{
+    setDueMode(dueMode);
+    if(!$('#dueDate').value) $('#dueDate').value = '';
+  }
+  hideDueMsg();
+}
+
+function renderHero(){
+  var p = preg();
+  var formOpen = !p || dueEditing;
+  $('#dueEmpty').hidden = !!p || dueEditing;
+  $('#dueForm').hidden = !formOpen;
+  $('#heroData').hidden = !(p && !dueEditing);
+  $('#dueClear').hidden = !(p && formOpen);
+  $('#dueCancel').hidden = !(p && dueEditing);
+  $('#dueDemo').hidden = !!(p && !dueEditing);
+
+  if(p && !dueEditing){
+    $('#heroTriPill').textContent = TRI[p.tri].name + ' · ' + TRI[p.tri].range;
+    $('#heroWeeks').textContent = '임신 ' + p.w + '주 ' + p.d + '일' + (p.w >= 0 ? ' (' + p.w + '주차)' : '');
+    $('#heroDday').textContent = p.left > 0 ? ('D-' + p.left) : (p.left === 0 ? 'D-DAY' : 'D+' + (-p.left));
+    $('#heroDue').textContent = '출산 예정일 ' + fmtKo(p.edd);
+    $('#heroFill').style.width = p.pct + '%';
+    $('#heroBar').setAttribute('aria-valuenow', String(p.pct));
+    $('#heroTriStat').textContent = TRI[p.tri].name;
+    $('#heroLeftStat').textContent = p.left > 0 ? (p.left + '일') : (p.left === 0 ? '오늘' : (-p.left) + '일 지남');
+
+    var nx = parseISO(get('mt:next'));
+    if(nx){
+      var dl = diffDays(today0(), nx);
+      $('#heroNextStat').textContent = dl > 0 ? ('D-' + dl) : (dl === 0 ? '오늘' : 'D+' + (-dl));
+    }else{
+      $('#heroNextStat').textContent = '미정';
+    }
+
+    $('#weekCard').hidden = false;
+    var wp = pointerFor(p.w);
+    $('#weekTag').textContent = p.w + '주차';
+    $('#weekTitle').textContent = wp.t;
+    $('#weekText').textContent = wp.d;
+    renderUpcoming(p);
+  }else{
+    $('#weekCard').hidden = true;
+  }
+}
+
+function renderUpcoming(p){
+  var list = [];
+  CHECK.forEach(function(c){
+    if(c.g === 'a' || c.ws == null) return;
+    if(get('mt:chk:' + c.id) === '1') return;
+    if(c.we < p.w) return;
+    var inRange = (p.w >= c.ws && p.w <= c.we);
+    list.push({c:c, inRange:inRange});
+  });
+  list.sort(function(a, b){
+    if(a.inRange !== b.inRange) return a.inRange ? -1 : 1;
+    if(a.inRange) return (a.c.we - b.c.we) || (a.c.ws - b.c.ws) || (a.c.id < b.c.id ? -1 : 1);
+    return (a.c.ws - b.c.ws) || (a.c.we - b.c.we) || (a.c.id < b.c.id ? -1 : 1);
+  });
+  var top = list.slice(0, 3);
+  var host = $('#upcomingList');
+  if(!top.length){
+    host.innerHTML = '<li class="empty">예정된 검진 항목이 없어요. 체크리스트를 확인해 보세요.</li>';
+    return;
+  }
+  host.innerHTML = top.map(function(x){
+    var label, cls;
+    if(x.inRange){
+      label = (x.c.we === p.w) ? '이번 주까지' : (x.c.we + '주까지');
+      cls = 'soon';
+    }else{
+      var wait = x.c.ws - p.w;
+      label = (wait <= 1) ? '곧 시작' : (wait + '주 후');
+      cls = 'later';
+    }
+    return '<li><button type="button" class="up-item" data-go="plan">'
+      + '<span class="up-wk">' + esc(x.c.wk || '') + '</span>'
+      + '<span class="up-t">' + esc(x.c.t) + '</span>'
+      + '<span class="up-when ' + cls + '">' + esc(label) + '</span>'
+      + '</button></li>';
+  }).join('');
+}
+
+function renderQuick(){
+  var done = 0;
+  CHECK.forEach(function(c){ if(get('mt:chk:' + c.id) === '1') done++; });
+  $('#qCheckVal').textContent = done + ' / ' + CHECK.length;
+  $('#qCheckSub').textContent = '완료 ' + Math.round(done / CHECK.length * 100) + '%';
+
+  var bag = bagItems();
+  var bdone = bag.filter(function(i){ return i.c; }).length;
+  $('#qBagVal').textContent = bdone + ' / ' + bag.length;
+  $('#qBagSub').textContent = '준비 ' + (bag.length ? Math.round(bdone / bag.length * 100) : 0) + '%';
+
+  var qs = qList();
+  var open = qs.filter(function(q){ return !q.a; }).length;
+  $('#qNoteVal').textContent = open + '개';
+  $('#qNoteSub').textContent = '질문 ' + qs.length + '개 중 안 물어봄';
+}
+
+/* ───────── 체크리스트 ───────── */
+function chkState(id){ return get('mt:chk:' + id) === '1'; }
+
+function renderChecklist(){
+  var p = preg();
+  var curTri = p ? p.tri : null;
+  var html = '';
+  var total = 0, done = 0;
+
+  GROUPS.forEach(function(g){
+    var items = CHECK.filter(function(c){ return c.g === g.id; });
+    var gd = items.filter(function(c){ return chkState(c.id); }).length;
+    total += items.length; done += gd;
+    var isNow = !!p && ((curTri === 'early' && g.id === 'e') || (curTri === 'mid' && g.id === 'm') || (curTri === 'late' && g.id === 'l'));
+    html += '<section class="chk-group" aria-label="' + esc(g.name) + '">';
+    html += '<div class="chk-gh"><div class="chk-gh-l"><h3>' + esc(g.name) + '<span class="range">' + esc(g.range) + '</span></h3>'
+      + (isNow ? '<span class="now-badge">지금 시기</span>' : '') + '</div>'
+      + '<span class="chk-gc">' + gd + ' / ' + items.length + '</span></div>';
+    items.forEach(function(c){
+      var on = chkState(c.id);
+      var inWeek = !!p && c.ws != null && p.w >= c.ws && p.w <= c.we && (c.we - c.ws) <= 12;
+      html += '<button class="chk-row' + (on ? ' on' : '') + '" type="button" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '" data-chk="' + c.id + '">'
+        + '<span class="box" aria-hidden="true"></span>'
+        + '<span class="chk-body"><span class="chk-title">' + esc(c.t) + '</span>'
+        + '<span class="chk-desc">' + esc(c.d) + '</span>'
+        + '<span class="chk-tags">' + (inWeek ? '<span class="week-badge">이번 주</span>' : '')
+        + (c.wk ? '<span class="chk-wk">' + esc(c.wk) + '</span>' : '') + '</span></span>'
+        + '</button>';
+    });
+    html += '</section>';
+  });
+
+  $('#chkGroups').innerHTML = html;
+  var pct = total ? Math.round(done / total * 100) : 0;
+  $('#chkOverall').textContent = done + ' / ' + total + ' 완료';
+  $('#chkPct').textContent = pct + '%';
+  $('#chkFill').style.width = pct + '%';
+  $('#chkBar').setAttribute('aria-valuenow', String(pct));
+}
+
+function toggleChk(id){
+  if(chkState(id)){ del('mt:chk:' + id); }
+  else{ set('mt:chk:' + id, '1'); }
+  renderChecklist();
+  renderHero();
+  renderQuick();
+  var btn = $('#chkGroups [data-chk="' + id + '"]');
+  if(btn && btn.focus){ try{ btn.focus({preventScroll:true}); }catch(e){ btn.focus(); } }
+}
+
+/* ───────── 출산 가방 ───────── */
+var bagGroup = 'mom';
+var bagQuery = '';
+var bagPending = null;
+
+function bagReadMap(){
+  var map = {};
+  try{
+    for(var i=0;i<LS.length;i++){
+      var k = LS.key(i);
+      if(k && k.indexOf('mt:bag:') === 0){
+        var id = k.slice(7);
+        var raw = get(k), o = null;
+        try{ o = JSON.parse(raw); }catch(e){ o = null; }
+        if(o && typeof o === 'object') map[id] = o;
+      }
+    }
+  }catch(e){}
+  return map;
+}
+function bagItems(){
+  var map = bagReadMap();
+  var out = [];
+  BAG_DEFAULTS.forEach(function(d){
+    var st = map[d.id];
+    if(st && st.d === 1) return;
+    out.push({id:d.id, g:d.g, t:(st && st.t) ? st.t : d.t, c: !!(st && st.c === 1), custom:false});
+  });
+  Object.keys(map).forEach(function(id){
+    if(id.indexOf('c-') !== 0) return;
+    var st = map[id];
+    if(!st || st.d === 1 || !st.t) return;
+    out.push({id:id, g:(st.g || 'mom'), t:String(st.t), c: st.c === 1, custom:true});
+  });
+  return out;
+}
+function bagSet(id, obj){ set('mt:bag:' + id, JSON.stringify(obj)); }
+
+function renderBag(){
+  var items = bagItems();
+  var total = items.length, done = items.filter(function(i){ return i.c; }).length;
+  var pct = total ? Math.round(done / total * 100) : 0;
+  $('#bagCountHint').textContent = total + '개 물품';
+  $('#bagTotal').textContent = done + ' / ' + total;
+  $('#bagPct').textContent = pct + '%';
+  $('#bagFill').style.width = pct + '%';
+  $('#bagBar').setAttribute('aria-valuenow', String(pct));
+
+  // 가방 탭
+  var tabsHtml = '';
+  BAG_GROUPS.forEach(function(g){
+    var gi = items.filter(function(i){ return i.g === g.id; });
+    var gd = gi.filter(function(i){ return i.c; }).length;
+    var on = (bagGroup === g.id && !bagQuery);
+    tabsHtml += '<button type="button" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" class="bgroup-tab' + (on ? ' on' : '') + '" data-bgroup="' + g.id + '">'
+      + '<span>' + esc(g.name) + '</span><span class="cnt">' + gd + ' / ' + gi.length + '</span></button>';
+  });
+  $('#bagTabs').innerHTML = tabsHtml;
+
+  var gInfo = BAG_GROUPS.filter(function(g){ return g.id === bagGroup; })[0] || BAG_GROUPS[0];
+  var q = bagQuery.trim().toLowerCase();
+  var show, hintText;
+  if(q){
+    show = items.filter(function(i){ return i.t.toLowerCase().indexOf(q) >= 0; });
+    hintText = '검색 결과 ' + show.length + '개 — 모든 가방에서 찾았어요.';
+    $('#bagAddRow').hidden = true;
+  }else{
+    show = items.filter(function(i){ return i.g === bagGroup; });
+    hintText = gInfo.hint + ' · ' + show.length + '개';
+    $('#bagAddRow').hidden = false;
+    $('#bagInput').placeholder = '‘' + gInfo.name + '’에 새 물품 추가';
+  }
+  $('#bagGroupHint').textContent = hintText;
+
+  var host = $('#bagList');
+  if(!show.length){
+    host.innerHTML = '<p class="empty">' + (q ? '검색 결과가 없어요. 다른 낱말로 찾아보세요.' : '이 묶음에 물품이 없어요. 아래에서 추가해 보세요.') + '</p>';
+    return;
+  }
+  var html = '';
+  show.forEach(function(it){
+    var gn = '';
+    if(q){
+      var gg = BAG_GROUPS.filter(function(x){ return x.id === it.g; })[0];
+      gn = '<span class="g-tag">' + esc(gg ? gg.name : '') + '</span>';
+    }
+    html += '<div class="q-row">'
+      + '<div class="item-row">'
+      + '<button type="button" class="tick' + (it.c ? ' on' : '') + '" role="checkbox" aria-checked="' + (it.c ? 'true' : 'false') + '" data-bag-toggle="' + esc(it.id) + '">'
+      + '<span class="box" aria-hidden="true"></span>'
+      + '<span class="row-text">' + gn + esc(it.t) + '</span>'
+      + '</button>'
+      + '<button type="button" class="del-btn" data-bag-del="' + esc(it.id) + '" aria-label="' + esc(it.t) + ' 삭제">삭제</button>'
+      + '</div>';
+    if(bagPending === it.id){
+      html += '<div class="confirm"><p class="confirm-msg">‘' + esc(it.t) + '’ 항목을 가방에서 뺄까요?</p>'
+        + '<div class="btn-row"><button type="button" class="btn-soft" data-bag-cancel>취소</button>'
+        + '<button type="button" class="btn-danger-solid" data-bag-del-ok="' + esc(it.id) + '">빼기</button></div></div>';
+    }
+    html += '</div>';
+  });
+  host.innerHTML = html;
+}
+
+function bagToggle(id){
+  var items = bagItems();
+  var it = items.filter(function(x){ return x.id === id; })[0];
+  if(!it) return;
+  if(it.custom){
+    var map = bagReadMap();
+    var st = map[id] || {t:it.t, g:it.g};
+    st.c = it.c ? 0 : 1;
+    bagSet(id, st);
+  }else{
+    bagSet(id, {c: it.c ? 0 : 1});
+  }
+  renderBag(); renderQuick(); renderHero();
+}
+function bagDelete(id){
+  var it = bagItems().filter(function(x){ return x.id === id; })[0];
+  if(!it) return;
+  if(it.custom){ del('mt:bag:' + id); }
+  else{ bagSet(id, {d:1}); }
+  bagPending = null;
+  renderBag(); renderQuick(); renderHero();
+  toast('가방에서 뺐어요');
+}
+function bagAdd(){
+  var msg = $('#bagMsg'); msg.hidden = true;
+  var input = $('#bagInput');
+  var text = input.value.trim();
+  if(!text){ msg.textContent = '물품 이름을 적어 주세요.'; msg.hidden = false; input.focus(); return; }
+  var items = bagItems();
+  var dup = items.some(function(i){ return i.g === bagGroup && i.t.trim().toLowerCase() === text.toLowerCase(); });
+  if(dup){ msg.textContent = '이미 이 가방에 같은 물품이 있어요.'; msg.hidden = false; return; }
+  var id = uid('c-');
+  bagSet(id, {t:text, g:bagGroup, c:0});
+  input.value = '';
+  renderBag(); renderQuick(); renderHero();
+  toast('‘' + text + '’를 추가했어요');
+  var btn = $('#bagList [data-bag-toggle="' + id + '"]');
+  if(btn && btn.focus){ try{ btn.focus({preventScroll:true}); }catch(e){} }
+}
+function bagResetDefaults(){
+  try{
+    var keys = [];
+    for(var i=0;i<LS.length;i++){ var k = LS.key(i); if(k && k.indexOf('mt:bag:def-') === 0) keys.push(k); }
+    keys.forEach(function(k){ del(k); });
+  }catch(e){}
+  bagPending = null;
+  renderBag(); renderQuick(); renderHero();
+  toast('기본 목록을 되돌렸어요');
+}
+
+/* ───────── 병원 질문 ───────── */
+var qPending = null;
+
+function qList(){
+  var out = [];
+  try{
+    for(var i=0;i<LS.length;i++){
+      var k = LS.key(i);
+      if(k && k.indexOf('mt:q:') === 0){
+        var id = k.slice(5);
+        var raw = get(k), o = null;
+        try{ o = JSON.parse(raw); }catch(e){ o = null; }
+        if(o && o.t) out.push({id:id, t:String(o.t), a: o.a === 1, ts: o.ts || 0});
+      }
+    }
+  }catch(e){}
+  out.sort(function(x, y){ return (y.ts - x.ts) || (x.id < y.id ? 1 : -1); });
+  return out;
+}
+function qAddText(text, quietDup){
+  var msg = $('#qMsg'); msg.hidden = true;
+  var t = String(text || '').trim();
+  if(!t){ msg.textContent = '질문을 적어 주세요.'; msg.hidden = false; return false; }
+  var list = qList();
+  var dup = list.some(function(q){ return q.t.trim().toLowerCase() === t.toLowerCase(); });
+  if(dup){
+    if(quietDup){ toast('이미 질문에 있어요'); }
+    else{ msg.textContent = '이미 질문 목록에 있어요.'; msg.hidden = false; }
+    return false;
+  }
+  var id = uid('c-');
+  set('mt:q:' + id, JSON.stringify({t:t, a:0, ts:Date.now()}));
+  return id;
+}
+function renderQuestions(){
+  var list = qList();
+  var open = list.filter(function(q){ return !q.a; }).length;
+  $('#qCount').textContent = list.length + '개 · 안 물어봄 ' + open + '개';
+
+  // 예시 칩
+  var ex = $('#qExamples');
+  if(!ex.getAttribute('data-built')){
+    ex.innerHTML = QUEST_EXAMPLES.map(function(e, i){
+      return '<button type="button" class="chip" data-qex="' + i + '">+ ' + esc(e.k) + '</button>';
+    }).join('');
+    ex.setAttribute('data-built', '1');
+  }
+
+  var host = $('#qList');
+  if(!list.length){
+    host.innerHTML = '<p class="empty">아직 질문이 없어요. 진료 전에 떠오른 것을 적어 두면 잊지 않아요.</p>';
+  }else{
+    var html = '';
+    list.forEach(function(q){
+      html += '<div class="q-row">'
+        + '<div class="item-row">'
+        + '<button type="button" class="tick' + (q.a ? ' on' : '') + '" role="checkbox" aria-checked="' + (q.a ? 'true' : 'false') + '" data-q-toggle="' + esc(q.id) + '">'
+        + '<span class="box" aria-hidden="true"></span>'
+        + '<span class="row-text">' + esc(q.t) + '</span>'
+        + '</button>'
+        + '<button type="button" class="del-btn" data-q-del="' + esc(q.id) + '" aria-label="질문 삭제">삭제</button>'
+        + '</div>';
+      if(qPending === q.id){
+        html += '<div class="confirm"><p class="confirm-msg">이 질문을 지울까요?</p>'
+          + '<div class="btn-row"><button type="button" class="btn-soft" data-q-cancel>취소</button>'
+          + '<button type="button" class="btn-danger-solid" data-q-del-ok="' + esc(q.id) + '">지우기</button></div></div>';
+      }
+      html += '</div>';
+    });
+    host.innerHTML = html;
+  }
+  renderPre();
+}
+function qToggle(id){
+  var list = qList();
+  var q = list.filter(function(x){ return x.id === id; })[0];
+  if(!q) return;
+  set('mt:q:' + id, JSON.stringify({t:q.t, a: q.a ? 0 : 1, ts:q.ts}));
+  renderQuestions(); renderQuick(); renderHero();
+}
+function qDelete(id){
+  del('mt:q:' + id);
+  qPending = null;
+  renderQuestions(); renderQuick(); renderHero();
+  toast('질문을 지웠어요');
+}
+
+/* ───────── 진료 전 한눈에 ───────── */
+function renderPre(){
+  var nx = parseISO(get('mt:next'));
+  var tag = $('#preNextTag');
+  if(nx){
+    var dl = diffDays(today0(), nx);
+    tag.textContent = (dl > 0 ? 'D-' + dl : (dl === 0 ? '오늘 진료' : 'D+' + (-dl)));
+    $('#nextSave').textContent = '변경';
+  }else{
+    tag.textContent = '다음 진료일 미정';
+    $('#nextSave').textContent = '저장';
+  }
+
+  var html = '';
+  if(nx){
+    html += '<p class="pre-line">다음 진료일 <b>' + esc(fmtKo(nx)) + '</b></p>';
+  }else{
+    html += '<p class="pre-line">다음 진료일을 넣어 두면 D-day를 보여 드려요.</p>';
+  }
+  var logs = logList();
+  if(logs.length){
+    var l = logs[0];
+    var parts = [];
+    if(l.w != null) parts.push('체중 ' + l.w + 'kg');
+    if(l.s != null && l.di != null) parts.push('혈압 ' + l.s + '/' + l.di);
+    if(l.c) parts.push(l.c);
+    html += '<p class="pre-line">최근 기록 ' + esc(fmtShort(parseISO(l.d))) + (parts.length ? ' · ' + esc(parts.join(' · ')) : '') + '</p>';
+  }else{
+    html += '<p class="pre-line">최근 컨디션 기록이 없어요.</p>';
+  }
+  var openQ = qList().filter(function(q){ return !q.a; });
+  if(openQ.length){
+    html += '<p class="pre-line" style="margin-top:8px">아직 안 물어본 질문 ' + openQ.length + '개</p>';
+    html += '<ol class="pre-qs">' + openQ.map(function(q){ return '<li>' + esc(q.t) + '</li>'; }).join('') + '</ol>';
+  }else{
+    html += '<p class="pre-line" style="margin-top:8px">물어볼 질문을 아래에 적어 두면 여기에 모여요.</p>';
+  }
+  $('#preSummary').innerHTML = html;
+}
+
+/* ───────── 컨디션 기록 ───────── */
+var logPending = null;
+
+function logList(){
+  var out = [];
+  try{
+    for(var i=0;i<LS.length;i++){
+      var k = LS.key(i);
+      if(k && k.indexOf('mt:log:') === 0){
+        var id = k.slice(7);
+        var raw = get(k), o = null;
+        try{ o = JSON.parse(raw); }catch(e){ o = null; }
+        if(o && o.d) out.push({id:id, d:o.d, w:(typeof o.w === 'number' ? o.w : null), s:(typeof o.s === 'number' ? o.s : null), di:(typeof o.di === 'number' ? o.di : null), c:(o.c || ''), m:(o.m || ''), ts:(o.ts || 0)});
+      }
+    }
+  }catch(e){}
+  out.sort(function(x, y){
+    if(x.d !== y.d) return x.d < y.d ? 1 : -1;
+    return (y.ts - x.ts) || (x.id < y.id ? 1 : -1);
+  });
+  return out;
+}
+
+function renderLogs(){
+  var list = logList();
+  $('#logCount').textContent = '기록 ' + list.length + '개';
+  var host = $('#logList');
+  if(!list.length){
+    host.innerHTML = '<p class="empty">첫 기록을 남겨 보세요. 체중·혈압·컨디션을 날짜별로 모아 둘게요.</p>';
+    return;
+  }
+  var html = '';
+  list.forEach(function(l, idx){
+    var older = list[idx+1] || null;
+    var d = parseISO(l.d);
+    var facts = '';
+    if(l.w != null){
+      var delta = '';
+      if(older && older.w != null){
+        var diff = Math.round((l.w - older.w) * 10) / 10;
+        if(diff !== 0) delta = ' <em>' + (diff > 0 ? '+' : '') + diff + 'kg</em>';
+      }
+      facts += '<span class="fact">체중 ' + l.w + 'kg' + delta + '</span>';
+    }
+    if(l.s != null && l.di != null){
+      facts += '<span class="fact">혈압 ' + l.s + '/' + l.di + '</span>';
+      if(l.s >= 140 || l.di >= 90){
+        facts += '<span class="fact warn">혈압 높음 · 병원에 알리세요</span>';
+      }
+    }
+    html += '<div class="log-item">'
+      + '<div class="log-top"><b class="log-date">' + esc(fmtKo(d)) + '</b>'
+      + '<button type="button" class="del-btn" data-log-del="' + esc(l.id) + '" aria-label="기록 삭제" style="min-height:44px">삭제</button></div>'
+      + (facts ? '<div class="log-facts">' + facts + '</div>' : '')
+      + (l.c ? '<p class="log-cond">' + esc(l.c) + '</p>' : '')
+      + (l.m ? '<p class="log-memo">' + esc(l.m) + '</p>' : '');
+    if(logPending === l.id){
+      html += '<div class="confirm"><p class="confirm-msg">이 기록을 지울까요?</p>'
+        + '<div class="btn-row"><button type="button" class="btn-soft" data-log-cancel>취소</button>'
+        + '<button type="button" class="btn-danger-solid" data-log-del-ok="' + esc(l.id) + '">지우기</button></div></div>';
+    }
+    html += '</div>';
+  });
+  host.innerHTML = html;
+}
+
+function parseNum(v){
+  var s = String(v || '').trim().replace(',', '.');
+  if(!s) return null;
+  if(!/^\d+(\.\d+)?$/.test(s)) return NaN;
+  return parseFloat(s);
+}
+function parseIntStrict(v){
+  var s = String(v || '').trim();
+  if(!s) return null;
+  if(!/^\d+$/.test(s)) return NaN;
+  return parseInt(s, 10);
+}
+function showLogMsg(m){ var el = $('#logMsg'); el.textContent = m; el.hidden = false; }
+function hideLogMsg(){ var el = $('#logMsg'); el.textContent = ''; el.hidden = true; }
+
+function saveLog(){
+  hideLogMsg();
+  var t = today0();
+  var rawDate = $('#logDate').value;
+  var d = parseISO(rawDate);
+  if(!d){ showLogMsg('날짜를 골라 주세요.'); return; }
+  if(diffDays(t, d) > 0){ showLogMsg('오늘 이후 날짜는 기록할 수 없어요.'); return; }
+
+  var w = parseNum($('#logWeight').value);
+  if(w !== null && (isNaN(w) || w < 30 || w > 200)){ showLogMsg('체중은 30~200kg 사이로 넣어 주세요.'); return; }
+
+  var s = parseIntStrict($('#logSys').value);
+  var di = parseIntStrict($('#logDia').value);
+  if((s === null) !== (di === null)){ showLogMsg('혈압은 수축기·이완기 둘 다 넣어 주세요.'); return; }
+  if(s !== null){
+    if(isNaN(s) || isNaN(di) || s < 60 || s > 250 || di < 30 || di > 150){
+      showLogMsg('혈압은 수축기 60~250, 이완기 30~150 사이로 넣어 주세요.'); return;
+    }
+    if(s <= di){ showLogMsg('수축기 혈압은 이완기 혈압보다 커야 해요.'); return; }
+  }
+
+  var c = $('#logCond').value.trim();
+  var m = $('#logMemo').value.trim();
+  if(w === null && s === null && !c && !m){
+    showLogMsg('체중·혈압·컨디션 중 하나는 적어 주세요.'); return;
+  }
+
+  var id = uid('l-');
+  set('mt:log:' + id, JSON.stringify({d:toISO(d), w:w, s:s, di:di, c:c, m:m, ts:Date.now()}));
+  $('#logWeight').value = '';
+  $('#logSys').value = '';
+  $('#logDia').value = '';
+  $('#logCond').value = '';
+  $('#logMemo').value = '';
+  renderLogs(); renderPre();
+  toast('컨디션을 기록했어요');
+}
+function logDelete(id){
+  del('mt:log:' + id);
+  logPending = null;
+  renderLogs(); renderPre();
+  toast('기록을 지웠어요');
+}
+
+/* ───────── 탭 이동 ───────── */
+var TABS = ['home', 'plan', 'bag', 'note'];
+var currentTab = 'home';
+
+function showTab(name, opts){
+  if(TABS.indexOf(name) < 0) name = 'home';
+  TABS.forEach(function(t){
+    var sec = $('#page-' + t);
+    if(sec) sec.hidden = (t !== name);
+  });
+  $all('.tab-btn').forEach(function(b){
+    var on = b.getAttribute('data-tab') === name;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+    b.tabIndex = on ? 0 : -1;
+  });
+  currentTab = name;
+  try{ SS.setItem('mt:tab', name); }catch(e){}
+  if(!opts || !opts.noScroll){
+    try{ window.scrollTo(0, 0); }catch(e){}
+  }
+}
+
+/* ───────── 테마 ───────── */
+function isDark(){
+  var t = document.documentElement.getAttribute('data-theme');
+  if(t === 'dark') return true;
+  if(t === 'light') return false;
+  return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+}
+function applyThemeLabel(){
+  var b = $('#themeBtn');
+  if(!b) return;
+  b.textContent = isDark() ? '낮 모드' : '야간 모드';
+  b.setAttribute('aria-label', isDark() ? '낮 모드로 전환' : '야간 모드로 전환');
+}
+
+/* ───────── 한 번에 그리기 ───────── */
+function renderAll(){
+  renderHero();
+  renderChecklist();
+  renderBag();
+  renderQuestions();
+  renderLogs();
+  renderQuick();
+  renderPre();
+}
+
+/* ───────── 이벤트 연결 ───────── */
+function wire(){
+  // 탭바
+  $all('.tab-btn').forEach(function(b){
+    b.addEventListener('click', function(){ showTab(b.getAttribute('data-tab')); });
+    b.addEventListener('keydown', function(e){
+      var idx = TABS.indexOf(currentTab);
+      var next = null;
+      if(e.key === 'ArrowRight') next = TABS[(idx + 1) % TABS.length];
+      else if(e.key === 'ArrowLeft') next = TABS[(idx - 1 + TABS.length) % TABS.length];
+      else if(e.key === 'Home') next = TABS[0];
+      else if(e.key === 'End') next = TABS[TABS.length - 1];
+      if(next){
+        e.preventDefault();
+        showTab(next);
+        var nb = document.querySelector('.tab-btn[data-tab="' + next + '"]');
+        if(nb) nb.focus();
+      }
+    });
+  });
+
+  // data-go 이동
+  document.addEventListener('click', function(e){
+    var el = e.target && e.target.closest ? e.target.closest('[data-go]') : null;
+    if(el){ showTab(el.getAttribute('data-go')); }
+  });
+
+  // 테마
+  $('#themeBtn').addEventListener('click', function(){
+    var next = isDark() ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    set('mt:theme', next);
+    applyThemeLabel();
+    toast(next === 'dark' ? '야간 모드로 바꿨어요' : '낮 모드로 바꿨어요');
+  });
+
+  // 주수 폼
+  $('#modeLmp').addEventListener('click', function(){ setDueMode('lmp'); });
+  $('#modeEdd').addEventListener('click', function(){ setDueMode('edd'); });
+  $('#dueSave').addEventListener('click', function(){
+    hideDueMsg();
+    var d = parseISO($('#dueDate').value);
+    if(!d){ showDueMsg('날짜를 골라 주세요.'); return; }
+    var t = today0();
+    var lmp, edd;
+    if(dueMode === 'lmp'){
+      var days = diffDays(d, t);
+      if(days < 0){ showDueMsg('마지막 생리 시작일이 오늘보다 뒤예요. 날짜를 확인해 주세요.'); return; }
+      if(days > 294){ showDueMsg('마지막 생리 시작일이 42주 넘게 지났어요. 날짜를 확인해 주세요.'); return; }
+      lmp = d; edd = addDays(lmp, 280);
+    }else{
+      var left = diffDays(t, d);
+      if(left > 300){ showDueMsg('출산 예정일은 오늘부터 300일 뒤까지만 넣을 수 있어요.'); return; }
+      if(left < -42){ showDueMsg('출산 예정일이 42일 넘게 지났어요. 날짜를 확인해 주세요.'); return; }
+      edd = d; lmp = addDays(edd, -280);
+    }
+    set('mt:lmp', toISO(lmp));
+    set('mt:edd', toISO(edd));
+    set('mt:due:mode', dueMode);
+    dueEditing = false;
+    renderHero(); renderChecklist(); renderQuick(); renderUpcomingSafe();
+    toast('임신 주수를 계산했어요');
+  });
+  $('#dueDemo').addEventListener('click', function(){
+    setDueMode('lmp');
+    $('#dueDate').value = toISO(addDays(today0(), -140));
+    hideDueMsg();
+    toast('예시 날짜를 넣었어요 — 주수 계산하기를 눌러 보세요');
+  });
+  $('#dueCancel').addEventListener('click', function(){
+    dueEditing = false;
+    hideDueMsg();
+    renderHero();
+  });
+  $('#dueClear').addEventListener('click', function(){
+    del('mt:lmp'); del('mt:edd'); del('mt:due:mode');
+    dueEditing = false;
+    $('#dueDate').value = '';
+    hideDueMsg();
+    renderHero(); renderChecklist(); renderQuick();
+    toast('날짜를 지웠어요');
+  });
+  $('#editDue').addEventListener('click', function(){
+    dueEditing = true;
+    fillDueForm();
+    renderHero();
+    var inp = $('#dueDate');
+    if(inp && inp.focus){ try{ inp.focus({preventScroll:true}); }catch(e){} }
+  });
+
+  // 체크리스트
+  $('#chkGroups').addEventListener('click', function(e){
+    var el = e.target && e.target.closest ? e.target.closest('[data-chk]') : null;
+    if(el) toggleChk(el.getAttribute('data-chk'));
+  });
+
+  // 출산 가방
+  $('#bagTabs').addEventListener('click', function(e){
+    var el = e.target && e.target.closest ? e.target.closest('[data-bgroup]') : null;
+    if(!el) return;
+    bagGroup = el.getAttribute('data-bgroup');
+    bagQuery = '';
+    $('#bagSearch').value = '';
+    bagPending = null;
+    var m = $('#bagMsg'); m.hidden = true;
+    renderBag();
+  });
+  $('#bagSearch').addEventListener('input', function(){
+    bagQuery = $('#bagSearch').value;
+    bagPending = null;
+    renderBag();
+  });
+  $('#bagList').addEventListener('click', function(e){
+    var t = e.target && e.target.closest ? e.target : null;
+    if(!t) return;
+    var tg = t.closest('[data-bag-toggle]');
+    if(tg){ bagToggle(tg.getAttribute('data-bag-toggle')); return; }
+    var db = t.closest('[data-bag-del]');
+    if(db){ bagPending = db.getAttribute('data-bag-del'); renderBag(); return; }
+    if(t.closest('[data-bag-cancel]')){ bagPending = null; renderBag(); return; }
+    var ok = t.closest('[data-bag-del-ok]');
+    if(ok){ bagDelete(ok.getAttribute('data-bag-del-ok')); return; }
+  });
+  $('#bagAdd').addEventListener('click', bagAdd);
+  $('#bagInput').addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); bagAdd(); }
+  });
+  $('#bagReset').addEventListener('click', function(){ $('#bagResetConfirm').hidden = false; });
+  $('#bagResetCancel').addEventListener('click', function(){ $('#bagResetConfirm').hidden = true; });
+  $('#bagResetOk').addEventListener('click', function(){
+    $('#bagResetConfirm').hidden = true;
+    bagResetDefaults();
+  });
+
+  // 질문
+  $('#qAdd').addEventListener('click', function(){
+    var input = $('#qInput');
+    if(qAddText(input.value, false)){
+      input.value = '';
+      renderQuestions(); renderQuick(); renderHero();
+      toast('질문을 추가했어요');
+    }
+  });
+  $('#qInput').addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      $('#qAdd').click();
+    }
+  });
+  $('#qExamples').addEventListener('click', function(e){
+    var el = e.target && e.target.closest ? e.target.closest('[data-qex]') : null;
+    if(!el) return;
+    var ex = QUEST_EXAMPLES[+el.getAttribute('data-qex')];
+    if(!ex) return;
+    var id = qAddText(ex.t, true);
+    if(id){ renderQuestions(); renderQuick(); renderHero(); toast('질문에 추가했어요'); }
+  });
+  $('#qList').addEventListener('click', function(e){
+    var t = e.target && e.target.closest ? e.target : null;
+    if(!t) return;
+    var tg = t.closest('[data-q-toggle]');
+    if(tg){ qToggle(tg.getAttribute('data-q-toggle')); return; }
+    var db = t.closest('[data-q-del]');
+    if(db){ qPending = db.getAttribute('data-q-del'); renderQuestions(); return; }
+    if(t.closest('[data-q-cancel]')){ qPending = null; renderQuestions(); return; }
+    var ok = t.closest('[data-q-del-ok]');
+    if(ok){ qDelete(ok.getAttribute('data-q-del-ok')); return; }
+  });
+
+  // 다음 진료일
+  $('#nextSave').addEventListener('click', function(){
+    var msg = $('#nextMsg'); msg.hidden = true;
+    var v = $('#nextDate').value;
+    if(!v){
+      del('mt:next');
+      renderPre(); renderHero();
+      toast('다음 진료일을 비웠어요');
+      return;
+    }
+    var d = parseISO(v);
+    if(!d){ msg.textContent = '날짜를 골라 주세요.'; msg.hidden = false; return; }
+    set('mt:next', toISO(d));
+    renderPre(); renderHero();
+    toast('다음 진료일을 저장했어요');
+  });
+
+  // 컨디션 기록
+  $('#logForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    saveLog();
+  });
+  $('#logList').addEventListener('click', function(e){
+    var t = e.target && e.target.closest ? e.target : null;
+    if(!t) return;
+    var db = t.closest('[data-log-del]');
+    if(db){ logPending = db.getAttribute('data-log-del'); renderLogs(); return; }
+    if(t.closest('[data-log-cancel]')){ logPending = null; renderLogs(); return; }
+    var ok = t.closest('[data-log-del-ok]');
+    if(ok){ logDelete(ok.getAttribute('data-log-del-ok')); return; }
+  });
+
+  // 다른 기기(또는 mini-app state)에서 값이 바뀌면 다시 읽기
+  window.addEventListener('storage', function(){ renderAll(); });
+}
+
+function renderUpcomingSafe(){
+  var p = preg();
+  if(p) renderUpcoming(p);
+}
+
+/* ───────── 시작 ───────── */
+function init(){
+  var t = today0();
+  $('#logDate').value = toISO(t);
+  var nx = get('mt:next');
+  if(nx) $('#nextDate').value = nx;
+
+  wire();
+
+  // 시작할 때: 저장된 날짜가 없으면 입력 폼을 펼쳐 둔다
+  var p = preg();
+  dueEditing = false;
+  if(p){
+    $('#dueDate').value = toISO((get('mt:due:mode') === 'edd') ? p.edd : p.lmp);
+    setDueMode(get('mt:due:mode') === 'edd' ? 'edd' : 'lmp');
+  }else{
+    setDueMode('lmp');
+  }
+  renderAll();
+  applyThemeLabel();
+
+  var savedTab = null;
+  try{ savedTab = SS.getItem('mt:tab'); }catch(e){}
+  showTab(TABS.indexOf(savedTab) >= 0 ? savedTab : 'home', {noScroll:true});
+}
+
+if(document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', init);
+}else{
+  init();
+}
+
+})();
+</script>
+<script>
+/* PWA: 홈 화면 설치·오프라인 지원 (정적 자산만 캐시, 외부 요청 없음) */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>

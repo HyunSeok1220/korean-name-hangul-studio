@@ -1,0 +1,1693 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5EEE2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15120E" media="(prefers-color-scheme: dark)">
+<title>육아 수첩 · 영유아 엄마 도우미</title>
+<meta name="description" content="육아 수첩 · 영유아 엄마 도우미 — 월령 계산, 수유·기저귀·수면·체온 원탭 기록, 국가예방접종 29항목과 영유아 건강검진 7항목, 2026 양육 지원금, 엄마 회복 체크와 EPDS 자가 돌아보기. 서버 없이 브라우저 안에서만 동작하며 홈 화면에 추가해 오프라인에서도 쓸 수 있습니다.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="육아 수첩">
+<script>
+(function(){try{var t=localStorage.getItem('im:theme'); if(t==='dark'||t==='light') document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<style>
+/* 육아 수첩 · 영유아 엄마 도우미 — 피클 미니앱 (단일 HTML · 외부 요청 0 · 광고/결제/로그인 0)
+   이 화면이 무엇일 수 있는지 셋:
+   ① 밤중 수유등 아래 펼친 웜밀크색 육아 노트 — 둥근 종이 모서리, 올리브 세이지 천 책갈피, 소프트 코랄 탭
+   ② 새벽 3시의 수유등 — 웜차콜 방에 남은 주황빛 한 점
+   ③ 병원의 흰 기록지와 파란 격자
+   고른 것: ①+② — 낮에는 웜밀크 노트(#F5EEE2), 밤에는 같은 노트를 수유등 아래에서 본 웜차콜(#15120E).
+   글은 노트 위에 단정하게 쌓고, 색은 의미가 있을 때만(세이지=완료·주요 행동, 코랄=기록·주의, 레드=응급) 쓴다.
+   본문 15px · 터치 44px+ · 대비 4.5:1+ · 가로 넘침 0 */
+:root{
+  --bg:#F5EEE2; --glow1:rgba(248,221,211,.75); --glow2:rgba(228,233,213,.7);
+  --card:#FFFBF3; --fill:#F2E9DA; --fill-2:#EAE0CF;
+  --ink:#2A2823; --ink-2:#47433A; --sub:#625C50; --faint:#6B6457;
+  --line:#E6DBC9;
+  --sage:#4E5D3A; --sage-bg:#55643F; --sage-on:#FFFAF0; --sage-soft:#E4E9D5;
+  --coral:#A8402B; --coral-bg:#A8402B; --coral-on:#FFFAF0; --coral-soft:#F8DDD3;
+  --red:#A33024; --red-soft:#F9DAD5; --red-on:#FFFBF3;
+  --amber:#7C4E0C; --amber-soft:#F6E5C6;
+  --shadow:0 1px 0 rgba(255,255,255,.75) inset, 0 16px 30px -24px rgba(90,62,28,.5);
+  --shadow-soft:0 10px 26px -22px rgba(90,62,28,.45);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15120E; --glow1:rgba(96,58,40,.35); --glow2:rgba(58,70,44,.32);
+    --card:#201C17; --fill:#2B261F; --fill-2:#353026;
+    --ink:#F3EBDD; --ink-2:#D8CFBE; --sub:#B8AD9A; --faint:#A69C8A;
+    --line:#37312A;
+    --sage:#B5C897; --sage-bg:#46553A; --sage-on:#F5EFE3; --sage-soft:#2C3623;
+    --coral:#F5A28C; --coral-bg:#A3452F; --coral-on:#FFF6EE; --coral-soft:#3A2620;
+    --red:#FFA79B; --red-soft:#3D201C; --red-on:#231413;
+    --amber:#EFC17D; --amber-soft:#382C1A;
+    --shadow:0 1px 0 rgba(255,240,215,.05) inset, 0 16px 30px -22px rgba(0,0,0,.8);
+    --shadow-soft:0 10px 26px -20px rgba(0,0,0,.75);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15120E; --glow1:rgba(96,58,40,.35); --glow2:rgba(58,70,44,.32);
+  --card:#201C17; --fill:#2B261F; --fill-2:#353026;
+  --ink:#F3EBDD; --ink-2:#D8CFBE; --sub:#B8AD9A; --faint:#A69C8A;
+  --line:#37312A;
+  --sage:#B5C897; --sage-bg:#46553A; --sage-on:#F5EFE3; --sage-soft:#2C3623;
+  --coral:#F5A28C; --coral-bg:#A3452F; --coral-on:#FFF6EE; --coral-soft:#3A2620;
+  --red:#FFA79B; --red-soft:#3D201C; --red-on:#231413;
+  --amber:#EFC17D; --amber-soft:#382C1A;
+  --shadow:0 1px 0 rgba(255,240,215,.05) inset, 0 16px 30px -22px rgba(0,0,0,.8);
+  --shadow-soft:0 10px 26px -20px rgba(0,0,0,.75);
+  color-scheme:dark;
+}
+:root[data-theme="light"]{color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100%}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:Pretendard,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;
+  font-size:15px; line-height:1.55; letter-spacing:-0.01em;
+  font-variant-numeric:tabular-nums; word-break:keep-all; overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent; -webkit-text-size-adjust:100%; text-size-adjust:100%;
+}
+body::before{
+  content:''; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(60% 42% at 88% -6%, var(--glow1), transparent 70%),
+    radial-gradient(52% 36% at -12% 28%, var(--glow2), transparent 72%);
+}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer}
+input,textarea{font:inherit}
+a{color:inherit; text-decoration:none}
+svg{display:block; flex:none}
+:focus-visible{outline:2.5px solid var(--sage); outline-offset:2px; border-radius:12px}
+[hidden]{display:none !important}
+
+/* ── 틀 ─────────────────────────────── */
+.app{max-width:1120px; margin:0 auto; min-height:100vh; display:flex; flex-direction:column}
+.topbar{
+  position:sticky; top:0; z-index:30; display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:calc(10px + env(safe-area-inset-top)) 14px 8px; background:var(--bg);
+}
+.brand{display:flex; align-items:center; gap:8px; min-width:0}
+.brand-mark{width:30px; height:30px; color:var(--sage)}
+.brand-name{font-family:Hahmlet,Pretendard,serif; font-size:20px; font-weight:800; letter-spacing:-0.02em; white-space:nowrap}
+.top-right{display:flex; align-items:center; gap:6px; flex:none}
+.top-date{font-size:12px; color:var(--sub); font-weight:600; white-space:nowrap}
+.theme-btn{
+  min-height:44px; padding:0 12px 0 10px; border-radius:999px; background:var(--fill); display:inline-flex; align-items:center; gap:5px;
+  font-size:12.5px; font-weight:700; color:var(--ink-2); transition:transform .12s ease-out;
+}
+.theme-btn svg{width:18px; height:18px}
+.theme-btn:active{transform:scale(.96)}
+.main{flex:1; width:100%; padding:6px 14px 0; min-width:0}
+.page{min-width:0}
+.foot{padding:22px 8px 8px; text-align:center; font-size:12px; color:var(--sub); line-height:1.7}
+.foot b{color:var(--ink-2); font-weight:700}
+
+/* ── 탭바 ───────────────────────────── */
+.tabbar{
+  position:fixed; left:0; right:0; bottom:0; z-index:40; display:flex; justify-content:space-around; gap:2px;
+  background:var(--card); border-radius:24px 24px 0 0; padding:6px 6px calc(6px + env(safe-area-inset-bottom));
+  box-shadow:var(--shadow); transition:transform .12s ease-out;
+}
+.tab{
+  flex:1; min-width:44px; min-height:58px; border-radius:18px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+  font-size:11.5px; font-weight:700; color:var(--sub); transition:transform .12s ease-out;
+}
+.tab svg{width:22px; height:22px}
+.tab.is-on{color:var(--sage); background:var(--sage-soft)}
+.tab:active{transform:scale(.95)}
+
+/* ── 카드·공통 ───────────────────────── */
+.card{background:var(--card); border-radius:26px; padding:20px; box-shadow:var(--shadow); min-width:0}
+.card-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; min-height:24px}
+.card-title{font-family:Hahmlet,Pretendard,serif; font-size:19px; font-weight:700; letter-spacing:-0.02em; line-height:1.3}
+.card-sub{font-size:12.5px; color:var(--sub); line-height:1.55; margin:-6px 0 10px}
+.link-btn{min-height:44px; padding:0 8px; margin-right:-8px; color:var(--sage); font-size:13px; font-weight:700; display:inline-flex; align-items:center; gap:2px; border-radius:12px; white-space:nowrap; transition:transform .12s ease-out}
+.link-btn:active{transform:scale(.96)}
+.tag{display:inline-flex; align-items:center; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:700; line-height:1.5; white-space:nowrap}
+.tag-sage{background:var(--sage-soft); color:var(--sage)}
+.tag-coral{background:var(--coral-soft); color:var(--coral)}
+.tag-amber{background:var(--amber-soft); color:var(--amber)}
+.tag-red{background:var(--red-soft); color:var(--red)}
+.note{font-size:12.5px; color:var(--sub); line-height:1.6; margin:10px 2px 0}
+.info-box{background:var(--fill); border-radius:16px; padding:12px 14px; font-size:13px; color:var(--ink-2); line-height:1.65}
+.info-box b{color:var(--ink); font-weight:800}
+.alert-box{background:var(--red-soft); color:var(--red); border-radius:16px; padding:12px 14px; font-size:13.5px; font-weight:700; line-height:1.55; margin-top:10px}
+.warn-box{background:var(--amber-soft); color:var(--amber); border-radius:16px; padding:12px 14px; font-size:13.5px; font-weight:700; line-height:1.55; margin-top:12px}
+.tips{margin:4px 0 0; padding-left:18px; font-size:13.5px; color:var(--ink-2); line-height:1.65}
+.tips li + li{margin-top:4px}
+.tips b{color:var(--ink); font-weight:800}
+
+/* 버튼 */
+.btn{
+  min-height:52px; padding:0 20px; border-radius:18px; font-weight:800; font-size:15px; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  transition:transform .12s ease-out; line-height:1.3; text-align:center;
+}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--sage-bg); color:var(--sage-on)}
+.btn-coral{background:var(--coral-bg); color:var(--coral-on)}
+.btn-soft{background:var(--fill); color:var(--ink)}
+.btn-ghost{background:var(--fill); color:var(--ink-2)}
+.btn-block{width:100%; margin-top:16px}
+.btn-sm{min-height:44px; padding:0 14px; border-radius:14px; font-weight:800; font-size:13px; display:inline-flex; align-items:center}
+.btn-cancel{background:var(--card); color:var(--ink)}
+.btn-danger{background:var(--red); color:var(--red-on)}
+
+.icon-btn{
+  width:44px; height:44px; min-width:44px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center;
+  background:var(--fill); color:var(--ink-2); flex:none; transition:transform .12s ease-out;
+}
+.icon-btn svg{width:20px; height:20px}
+.icon-btn:active{transform:scale(.93)}
+
+/* 입력 */
+.f-label{display:block; font-size:13px; font-weight:700; color:var(--ink-2); margin:14px 2px 6px}
+.f-input{
+  width:100%; min-width:0; min-height:52px; border-radius:16px; border:0; background:var(--fill); color:var(--ink);
+  padding:0 14px; font-size:16px; appearance:none; -webkit-appearance:none; outline:none; display:block;
+}
+.f-input::placeholder{color:var(--faint); opacity:1}
+.f-input:focus{box-shadow:0 0 0 2px var(--sage) inset}
+textarea.f-input{padding:12px 14px; min-height:112px; resize:vertical; line-height:1.55}
+input[type=number].f-input{min-height:52px; line-height:52px}
+input[type=date].f-input, input[type=time].f-input{line-height:normal}
+.form-err{color:var(--red); font-size:13px; font-weight:700; margin:8px 2px 0}
+
+/* ── 홈: 히어로 ──────────────────────── */
+.home-grid{display:grid; grid-template-columns:minmax(0,1fr); gap:14px}
+.col{display:flex; flex-direction:column; gap:14px; min-width:0}
+.hero{padding:18px 20px 16px; position:relative; overflow:hidden}
+.hero::after{content:''; position:absolute; right:-44px; top:-44px; width:168px; height:168px; border-radius:50%; background:var(--coral-soft); pointer-events:none}
+.hero-top{display:flex; justify-content:space-between; align-items:flex-start; gap:8px; position:relative; z-index:1}
+.eyebrow{font-size:12.5px; color:var(--sub); font-weight:700; margin:2px 0 4px}
+.age{display:flex; align-items:baseline; gap:4px; line-height:1.02; min-height:56px; flex-wrap:wrap}
+.age-n{font-family:Hahmlet,serif; font-size:54px; font-weight:800; letter-spacing:-0.045em; color:var(--ink)}
+.age-u{font-family:Hahmlet,serif; font-size:22px; font-weight:700; color:var(--ink); margin-right:2px}
+.age-d{font-size:20px; font-weight:800; color:var(--coral)}
+.hero-meta{font-size:13px; color:var(--sub); margin:2px 0 10px; position:relative; z-index:1}
+.hero-stage{display:flex; gap:10px; align-items:flex-start; background:var(--sage-soft); border-radius:16px; padding:10px 14px; position:relative; z-index:1}
+.stage-dot{width:8px; height:8px; border-radius:50%; background:var(--sage); margin-top:7px; flex:none}
+.stage-name{font-weight:800; font-size:14.5px; color:var(--sage)}
+.stage-line{font-size:13px; color:var(--ink-2); line-height:1.5}
+.hero-foot{display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; margin-top:10px; font-size:12.5px; color:var(--sub); position:relative; z-index:1}
+.hero-foot b{color:var(--ink-2); font-weight:700}
+.hero-empty{padding:24px 20px 22px}
+.hero-empty::after{display:none}
+.hero-h{font-family:Hahmlet,serif; font-size:23px; font-weight:800; letter-spacing:-0.02em; line-height:1.35; text-wrap:balance}
+.hero-p{font-size:13.5px; color:var(--sub); line-height:1.6; margin-top:8px}
+.intro-list{list-style:none; padding:0; margin:0}
+.intro-list li{display:flex; gap:10px; align-items:flex-start; padding:8px 0; font-size:13.5px; color:var(--ink-2); line-height:1.55}
+.intro-list .rec-ico{margin-top:0}
+
+/* ── 홈: 오늘 기록 ───────────────────── */
+.stats{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; margin-bottom:12px}
+.stat{background:var(--fill); border-radius:18px; padding:10px 14px; display:flex; flex-direction:column; gap:1px; min-width:0}
+.stat-k{font-size:12.5px; color:var(--sub); font-weight:700}
+.stat-v{font-size:20px; font-weight:800; line-height:1.25; letter-spacing:-0.02em; color:var(--ink)}
+.stat-v small{font-size:13px; font-weight:700; margin-left:1px; color:var(--sub)}
+.stat-s{font-size:12px; color:var(--sub); line-height:1.45}
+.stat.is-alert{background:var(--red-soft)}
+.stat.is-alert .stat-v, .stat.is-alert .stat-k{color:var(--red)}
+
+.quick{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px}
+.q{
+  min-height:80px; border-radius:18px; background:var(--fill); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  font-size:13.5px; font-weight:800; color:var(--ink); transition:transform .12s ease-out; padding:6px 4px; line-height:1.25;
+}
+.q svg{width:22px; height:22px; color:var(--sage)}
+.q:active{transform:scale(.95)}
+.q-feed{background:var(--sage-soft)}
+.q em{font-style:normal; font-size:11px; font-weight:700; color:var(--ink-2); line-height:1.2}
+.q-sleep-on{background:var(--coral-soft); color:var(--coral)}
+.q-sleep-on svg{color:var(--coral)}
+.q-sleep-on em{color:var(--coral)}
+.q-note{font-size:11.5px; color:var(--sub); margin:10px 2px 0; line-height:1.5}
+
+/* ── 홈: 성장 단계 ───────────────────── */
+.tips-list{list-style:none; padding:0; margin:6px 0 0}
+.tips-list li{position:relative; padding-left:16px; font-size:13.5px; color:var(--ink-2); line-height:1.6; margin-top:6px}
+.tips-list li::before{content:''; position:absolute; left:2px; top:9px; width:6px; height:6px; border-radius:50%; background:var(--sage)}
+.sub-h{font-size:13px; font-weight:800; color:var(--ink); margin:14px 0 2px; letter-spacing:0}
+.kv-grid{display:grid; gap:8px; margin-top:12px}
+.kv{background:var(--fill); border-radius:16px; padding:10px 14px}
+.kv-k{display:block; font-size:12px; font-weight:800; color:var(--sage); margin-bottom:2px}
+.kv-v{display:block; font-size:13px; color:var(--ink-2); line-height:1.55}
+
+/* ── 다가오는 일정 ───────────────────── */
+.up-list{list-style:none; padding:0; margin:0}
+.up{display:flex; align-items:center; gap:10px; padding:8px 0; min-height:52px}
+.up-date{width:52px; flex:none; font-size:13px; font-weight:800; color:var(--sub)}
+.up-main{flex:1; min-width:0; display:flex; flex-direction:column}
+.up-title{font-size:14px; font-weight:700; line-height:1.35}
+.up-kind{font-size:12px; color:var(--sub)}
+.pill{flex:none; font-size:12px; font-weight:800; padding:4px 10px; border-radius:999px; white-space:nowrap; background:var(--fill); color:var(--sub)}
+.pill-now{background:var(--coral-soft); color:var(--coral)}
+.pill-soon{background:var(--amber-soft); color:var(--amber)}
+.pill-past{background:var(--red-soft); color:var(--red)}
+.pill-done{background:var(--sage-soft); color:var(--sage)}
+.empty-p{font-size:13.5px; color:var(--sub); line-height:1.6; text-align:center; padding:8px 0}
+
+/* ── 발열·응급 ───────────────────────── */
+.fever-grp{margin-top:14px}
+.fever-grp ul{margin:6px 0 0; padding-left:18px; font-size:13px; color:var(--ink-2); line-height:1.6}
+.fever-grp li + li{margin-top:2px}
+.fever-grp b{color:var(--ink); font-weight:800}
+.fever-hint{font-size:12.5px; color:var(--sub); margin-top:6px}
+.fever .tel-btn{margin-top:14px}
+
+/* ── 전화 버튼 ───────────────────────── */
+.tel-list{display:grid; gap:8px; margin-top:10px}
+.tel-btn{
+  display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:54px; padding:6px 16px; border-radius:16px;
+  background:var(--fill); font-weight:700; font-size:14px; color:var(--ink); transition:transform .12s ease-out;
+}
+.tel-btn:active{transform:scale(.98)}
+.tel-btn small{color:var(--sub); font-weight:600; font-size:12px; margin-left:4px}
+.tel-btn .num{color:var(--coral); font-weight:800; white-space:nowrap}
+.tel-119{background:var(--red-soft); color:var(--red)}
+.tel-119 .num{color:var(--red)}
+.tel-119 small{color:var(--red)}
+
+/* ── 기록장 ──────────────────────────── */
+.page-head{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:8px; margin:2px 2px 12px}
+.page-h{font-family:Hahmlet,serif; font-size:25px; font-weight:800; letter-spacing:-0.02em; line-height:1.25}
+.page-sub{font-size:13px; color:var(--sub); flex-basis:100%; line-height:1.55; margin-top:-2px}
+.date-nav{display:flex; align-items:center; gap:6px; margin-left:auto}
+.date-input{
+  min-height:44px; border:0; border-radius:14px; background:var(--fill); color:var(--ink); padding:0 10px; font:inherit; font-size:14px; font-weight:700;
+  width:140px; min-width:0; text-align:center; appearance:none; -webkit-appearance:none; outline:none;
+}
+.date-input:focus{box-shadow:0 0 0 2px var(--sage) inset}
+.recs{list-style:none; margin:0; padding:0}
+.rec{display:flex; gap:6px; align-items:flex-start; padding:8px 0; min-height:58px}
+.rec-time{width:42px; flex:none; font-size:12.5px; font-weight:800; color:var(--sub); padding-top:11px}
+.rec-ico{width:36px; height:36px; border-radius:12px; background:var(--fill); display:flex; align-items:center; justify-content:center; flex:none; color:var(--sage); margin-top:1px}
+.rec-ico svg{width:18px; height:18px}
+.rec-ico.ico-coral{color:var(--coral)}
+.rec-main{flex:1; min-width:0; padding-top:1px}
+.rec-title{font-size:14.5px; font-weight:700; line-height:1.45}
+.rec-sub{font-size:12.5px; color:var(--sub); line-height:1.45}
+.rec-btns{display:flex; flex:none; margin-top:0}
+.rec-btns .icon-btn{background:transparent; color:var(--sub); width:44px; height:44px}
+.rec-confirm{
+  list-style:none; background:var(--red-soft); border-radius:16px; padding:6px 8px 6px 14px; display:flex; align-items:center; justify-content:space-between; gap:8px;
+  margin:0 0 6px 48px; font-size:13px; color:var(--red); font-weight:800;
+}
+.rec-confirm .acts{display:flex; gap:6px; flex:none}
+.recs-empty{padding:14px 4px 8px; text-align:center}
+.recs-empty p{font-size:13.5px; color:var(--sub); line-height:1.6}
+.rec-day-note{font-size:12.5px; color:var(--sub); margin:0 2px 10px; line-height:1.55}
+
+/* ── 일정: 세그먼트·체크리스트 ─────────── */
+.seg{display:flex; gap:4px; background:var(--fill); padding:4px; border-radius:999px; margin-bottom:14px}
+.seg-btn{
+  flex:1; min-width:0; min-height:46px; border-radius:999px; font-size:14px; font-weight:700; color:var(--sub); display:flex; align-items:center; justify-content:center; gap:5px;
+  transition:transform .12s ease-out; white-space:nowrap;
+}
+.seg-btn small{font-weight:700; font-size:12px}
+.seg-btn.is-on{background:var(--card); color:var(--ink); box-shadow:0 3px 10px -6px rgba(60,40,10,.5)}
+.seg-btn:active{transform:scale(.97)}
+.prog{display:flex; align-items:center; gap:10px; margin:2px 0 4px}
+.prog .bar{flex:1; height:8px; border-radius:99px; background:var(--fill); overflow:hidden}
+.prog .bar i{display:block; height:100%; background:var(--sage-bg); border-radius:99px; transition:width .25s ease-out}
+.prog span{font-size:12.5px; color:var(--sub); font-weight:700; white-space:nowrap}
+.vax-groups{display:grid; grid-template-columns:minmax(0,1fr); gap:0}
+.vax-group{min-width:0}
+.group-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:18px 6px 6px}
+.group-head h3{font-size:15px; font-weight:800; letter-spacing:-0.01em}
+.group-head span{font-size:12.5px; color:var(--sub); font-weight:600; white-space:nowrap}
+.tick-list{list-style:none; margin:0; padding:4px 6px; background:var(--card); border-radius:22px; box-shadow:var(--shadow-soft)}
+.tick-row{display:flex; align-items:flex-start; gap:4px; padding:4px 0; min-height:52px}
+.tick{
+  width:44px; height:44px; flex:none; display:flex; align-items:center; justify-content:center; border-radius:50%; transition:transform .12s ease-out;
+}
+.tick:active{transform:scale(.92)}
+.tick i{width:26px; height:26px; border-radius:50%; border:1.6px solid var(--sub); display:flex; align-items:center; justify-content:center; color:transparent; background:transparent}
+.tick svg{width:15px; height:15px}
+.tick[aria-checked="true"] i{background:var(--sage-bg); border-color:var(--sage-bg); color:var(--sage-on)}
+.tick-main{flex:1; min-width:0; padding-top:4px}
+.tick-title{display:block; font-size:14.5px; font-weight:700; line-height:1.4}
+.tick-sub{display:block; font-size:12.5px; color:var(--sub); line-height:1.45}
+.tick-side{font-size:12px; font-weight:800; color:var(--sub); white-space:nowrap; padding:9px 6px 0 4px; text-align:right; flex:none}
+.tick-side.side-now{color:var(--coral)}
+.tick-side.side-past{color:var(--red)}
+.tick-side.side-done{color:var(--sage)}
+.tick-row.is-done .tick-title{color:var(--sub)}
+.tick-info .tick-main{padding:6px 8px 6px 2px}
+.tick-info .tick-title{color:var(--ink-2)}
+
+/* ── 지원금 ──────────────────────────── */
+.aid-grid{display:grid; grid-template-columns:minmax(0,1fr); gap:14px}
+.aid-head{display:flex; align-items:flex-start; justify-content:space-between; gap:8px}
+.aid-name{font-family:Hahmlet,serif; font-size:20px; font-weight:800; letter-spacing:-0.02em; line-height:1.3}
+.aid-tag{display:inline-block; margin-top:4px}
+.aid-amount{font-size:27px; font-weight:800; letter-spacing:-0.03em; line-height:1.25; margin:10px 0 4px; color:var(--ink)}
+.aid-amount small{font-size:14px; font-weight:700; color:var(--sub); letter-spacing:-0.01em}
+.aid-rows{display:grid; gap:8px; margin-top:10px}
+.aid-row{display:grid; grid-template-columns:74px minmax(0,1fr); gap:8px; font-size:13.5px; line-height:1.55}
+.aid-k{font-weight:800; color:var(--sage); font-size:12.5px; padding-top:1px}
+.aid-v{color:var(--ink-2)}
+.check-pill{
+  flex:none; min-height:44px; padding:0 14px; border-radius:999px; background:var(--fill); color:var(--ink-2); font-size:12.5px; font-weight:800;
+  display:inline-flex; align-items:center; gap:5px; white-space:nowrap; transition:transform .12s ease-out;
+}
+.check-pill svg{width:16px; height:16px}
+.check-pill[aria-checked="true"]{background:var(--sage-soft); color:var(--sage)}
+.check-pill:active{transform:scale(.96)}
+
+/* ── 엄마 ────────────────────────────── */
+.mom-grid{display:grid; grid-template-columns:minmax(0,1fr); gap:14px}
+.mom-row{display:flex; align-items:center; gap:6px; min-height:58px; padding:2px 0}
+.mom-text{flex:1; min-width:0}
+.mom-t{display:block; font-size:14.5px; font-weight:700; line-height:1.4}
+.mom-s{display:block; font-size:12.5px; color:var(--sub); line-height:1.45}
+.mom-row.is-done .mom-t{color:var(--sub)}
+.mom-count{font-size:13px; font-weight:800; color:var(--sage)}
+.quiz-bar{display:flex; align-items:center; gap:10px; margin-bottom:14px}
+.quiz-bar span{font-size:12.5px; font-weight:800; color:var(--sub); white-space:nowrap}
+.quiz-bar .bar{flex:1; height:8px; border-radius:99px; background:var(--fill); overflow:hidden}
+.quiz-bar .bar i{display:block; height:100%; background:var(--coral-bg); border-radius:99px; transition:width .25s ease-out}
+.quiz-q{font-family:Hahmlet,Pretendard,serif; font-size:19px; font-weight:700; line-height:1.45; letter-spacing:-0.02em; min-height:56px}
+.opt{
+  display:block; width:100%; text-align:left; min-height:54px; padding:10px 16px; border-radius:16px; background:var(--fill); font-size:14.5px; font-weight:600; color:var(--ink);
+  margin-top:8px; transition:transform .12s ease-out; line-height:1.4;
+}
+.opt.is-on{background:var(--sage-soft); color:var(--sage); box-shadow:0 0 0 2px var(--sage) inset; font-weight:800}
+.opt:active{transform:scale(.985)}
+.quiz-nav{display:flex; gap:8px; margin-top:16px}
+.quiz-nav .btn{flex:1; min-width:0}
+.quiz-hint{font-size:12px; color:var(--sub); margin-top:12px; line-height:1.5}
+.epds-score{display:flex; align-items:baseline; gap:6px; margin:2px 0 2px}
+.epds-num{font-family:Hahmlet,serif; font-size:52px; font-weight:800; letter-spacing:-0.04em; line-height:1.05}
+.epds-unit{font-size:15px; font-weight:700; color:var(--sub)}
+.epds-title{font-size:16.5px; font-weight:800; margin-top:4px}
+.epds-p{font-size:13.5px; color:var(--ink-2); line-height:1.6; margin-top:4px}
+#epdsResult{scroll-margin-top:76px}
+.epds-scale{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px}
+.epds-scale span{font-size:11.5px; font-weight:700; color:var(--sub); background:var(--fill); padding:4px 9px; border-radius:999px}
+.epds-acts{display:flex; gap:8px; margin-top:14px}
+.epds-acts .btn{flex:1}
+
+/* ── 시트 ────────────────────────────── */
+.sheet-layer{position:fixed; inset:0; z-index:50; display:flex; align-items:flex-end; justify-content:center}
+.sheet-backdrop{position:absolute; inset:0; background:rgba(18,12,6,.5)}
+.sheet{
+  position:relative; width:100%; max-width:560px; background:var(--card); border-radius:28px 28px 0 0;
+  padding:10px 20px calc(22px + env(safe-area-inset-bottom)); max-height:90vh; overflow-y:auto; box-shadow:0 -12px 40px rgba(0,0,0,.28);
+}
+.sheet-grip{width:40px; height:4px; border-radius:9px; background:var(--fill-2); margin:0 auto 8px}
+.sheet-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:4px}
+.sheet-title{font-family:Hahmlet,serif; font-size:21px; font-weight:800; letter-spacing:-0.02em}
+.sheet-close{width:44px; height:44px; border-radius:50%; background:var(--fill); display:flex; align-items:center; justify-content:center; flex:none; color:var(--ink-2)}
+.sheet-close svg{width:18px; height:18px}
+.stepper{display:flex; align-items:center; gap:8px; margin-top:4px}
+.stepper > button{width:52px; height:58px; border-radius:18px; background:var(--fill); font-size:24px; font-weight:700; color:var(--ink); display:flex; align-items:center; justify-content:center; flex:none; transition:transform .12s ease-out}
+.stepper > button:active{transform:scale(.94)}
+.stepper-val{flex:1; min-width:0; display:flex; align-items:center; justify-content:center; gap:4px; background:var(--fill); border-radius:18px; min-height:58px; padding:0 12px}
+.stepper-val input{
+  flex:1 1 auto; width:60px; min-width:0; min-height:48px; height:48px; border:0; background:transparent; text-align:right; font:inherit; font-size:28px; font-weight:800; color:var(--ink); outline:none; padding:0; appearance:textfield; -moz-appearance:textfield;
+}
+.stepper-val input::-webkit-outer-spin-button, .stepper-val input::-webkit-inner-spin-button{-webkit-appearance:none; margin:0}
+.stepper-val span{font-size:15px; font-weight:700; color:var(--sub); flex:none; min-width:22px; text-align:left}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px}
+.chip{
+  min-height:44px; padding:0 15px; border-radius:999px; background:var(--fill); font-size:14px; font-weight:700; color:var(--ink-2);
+  display:inline-flex; align-items:center; justify-content:center; transition:transform .12s ease-out;
+}
+.chip.is-on{background:var(--sage-soft); color:var(--sage); box-shadow:0 0 0 1.5px var(--sage) inset}
+.chip:active{transform:scale(.96)}
+.sheet-foot{display:flex; gap:8px; margin-top:20px}
+.sheet-foot .btn{flex:1; min-width:0}
+.f-label.first{margin-top:8px}
+
+/* ── 토스트 ──────────────────────────── */
+.toast{
+  position:fixed; left:50%; bottom:calc(96px + env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:70;
+  background:var(--ink); color:var(--bg); font-size:13.5px; font-weight:700; padding:4px 6px 4px 16px; border-radius:999px;
+  display:flex; align-items:center; gap:8px; box-shadow:0 12px 30px -12px rgba(0,0,0,.5); max-width:calc(100% - 24px); white-space:nowrap;
+}
+.toast button{min-height:44px; padding:0 14px; border-radius:999px; background:var(--bg); color:var(--ink); font-weight:800; font-size:13px; flex:none}
+
+/* ── 넓은 화면(태블릿·PC) ─────────────── */
+@media (min-width:980px){
+  .main{padding:8px 28px 0}
+  .topbar{padding:calc(14px + env(safe-area-inset-top)) 28px 10px}
+  .home-grid, .grid2{display:grid; grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr); gap:18px; align-items:start}
+  .home-grid .col{gap:18px}
+  .log-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+  .aid-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px; align-items:start}
+  .mom-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px; align-items:start}
+  .vax-groups{grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:24px; align-items:start}
+  .tabbar{
+    left:50%; right:auto; bottom:14px; transform:translateX(-50%); width:min(620px, calc(100% - 32px)); border-radius:26px;
+    box-shadow:0 0 0 1px var(--line), 0 18px 44px -22px rgba(40,25,5,.55); padding:6px;
+  }
+  .sheet{border-radius:28px; margin-bottom:24px; width:min(540px, calc(100% - 32px)); padding-bottom:22px}
+  .toast{bottom:110px}
+  .foot{padding-bottom:96px}
+  .main{padding-bottom:96px}
+}
+@media (max-width:979px){
+  .main{padding-bottom:110px}
+  .foot{padding-bottom:8px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" id="brandMark" aria-hidden="true"></span>
+      <span class="brand-name">육아 수첩</span>
+    </div>
+    <div class="top-right">
+      <span class="top-date" id="topDate"></span>
+      <button class="theme-btn" id="themeBtn" data-act="theme" aria-label="화면 모드 바꾸기"></button>
+    </div>
+  </header>
+  <main class="main" id="main">
+    <section class="page" id="page-home"></section>
+    <section class="page" id="page-log" hidden></section>
+    <section class="page" id="page-plan" hidden></section>
+    <section class="page" id="page-aid" hidden></section>
+    <section class="page" id="page-mom" hidden></section>
+    <p class="foot">
+      <b>육아 수첩</b>은 참고용 정보예요 · 진단·처방을 하지 않아요 · 이상 증상은 소아청소년과 또는 119에 상담하세요.<br>
+      기준: 2026년 12월 질병관리청 · 국민건강보험공단 · 보건복지부 공개 안내
+    </p>
+  </main>
+  <nav class="tabbar" aria-label="화면 이동">
+    <button class="tab" id="tab-home" data-act="tab" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4z"/></svg><span>홈</span></button>
+    <button class="tab" id="tab-log" data-act="tab" data-v="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="3"/><path d="M9 9h6M9 13h6M9 17h4"/></svg><span>기록</span></button>
+    <button class="tab" id="tab-plan" data-act="tab" data-v="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8 3.5v4M16 3.5v4"/><path d="m9 15 2 2 4-4"/></svg><span>접종·검진</span></button>
+    <button class="tab" id="tab-aid" data-act="tab" data-v="aid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m8.5 9 3.5 4 3.5-4M12 13v4M9 13.5h6M9 16h6"/></svg><span>지원금</span></button>
+    <button class="tab" id="tab-mom" data-act="tab" data-v="mom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>엄마</span></button>
+  </nav>
+</div>
+
+<div class="sheet-layer" id="sheetLayer" hidden>
+  <div class="sheet-backdrop" data-act="sh-close"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-grip"></div>
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="sheetTitle"></h2>
+      <button class="sheet-close" data-act="sh-close" aria-label="닫기"></button>
+    </div>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+'use strict';
+/* ═══════════════ 기본 도우미 ═══════════════ */
+const PRE='im:', DAY=86400000;
+const $=s=>document.querySelector(s);
+const $$=s=>Array.from(document.querySelectorAll(s));
+const pad=n=>String(n).padStart(2,'0');
+function todayISO(d){ d=d||new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function isoOf(ts){ const d=new Date(ts); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function parseISO(iso){ const a=iso.split('-').map(Number); return new Date(a[0],a[1]-1,a[2],0,0,0,0); }
+function startOfDay(ts){ const d=new Date(ts); return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime(); }
+function addDays(d,n){ const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()); x.setDate(x.getDate()+n); return x; }
+function addMonthsDate(d,n){ const x=new Date(d.getFullYear(), d.getMonth()+n, 1); const last=new Date(x.getFullYear(), x.getMonth()+1, 0).getDate(); x.setDate(Math.min(d.getDate(), last)); return x; }
+function fmtHM(ts){ const d=new Date(ts); return pad(d.getHours())+':'+pad(d.getMinutes()); }
+function fmtMD(ts){ const d=new Date(ts); return (d.getMonth()+1)+'.'+d.getDate(); }
+function fmtDate(ts){ const d=new Date(ts); return d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate()+'.'; }
+function fmtDateSlash(ts){ const d=new Date(ts); return d.getFullYear()+'.'+pad(d.getMonth()+1)+'.'+pad(d.getDate()); }
+const WEEK=['일','월','화','수','목','금','토'];
+function fmtDateKR(ts){ const d=new Date(ts); return (d.getMonth()+1)+'월 '+d.getDate()+'일 '+WEEK[d.getDay()]+'요일'; }
+function esc(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function fmtDur(ms){
+  const m=Math.max(0, Math.round(ms/60000));
+  if(m<1) return '1분 미만';
+  const h=Math.floor(m/60), r=m%60;
+  return h ? (h+'시간'+(r? ' '+r+'분':'')) : (r+'분');
+}
+function newId(){ return 'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,5); }
+
+/* ═══════════════ 저장 ═══════════════ */
+const LS={
+  raw(k){ try{ return localStorage.getItem(PRE+k); }catch(e){ return null; } },
+  get(k,d){ const s=this.raw(k); if(s===null) return d===undefined?null:d; try{ return JSON.parse(s); }catch(e){ return s; } },
+  set(k,v){ try{ localStorage.setItem(PRE+k, typeof v==='string'? v : JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(PRE+k); }catch(e){} },
+  keys(){ const out=[]; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k && k.indexOf(PRE)===0) out.push(k.slice(PRE.length)); } }catch(e){} return out; }
+};
+
+const S={
+  baby:null, recs:{}, vax:{}, chk:{}, sup:{}, mom:{}, epds:null,
+  theme:'auto', tab:'home', logDate:todayISO(), planSeg:'vax',
+  deleteConfirm:null, sheet:null, sheetErr:'', epdsDraft:null
+};
+
+function loadAll(){
+  const b=LS.get('baby'); if(b && b.birth) S.baby={birth:b.birth, name:b.name||'', weeks:b.weeks||null};
+  const t=LS.get('theme','auto'); S.theme=(t==='light'||t==='dark')?t:'auto';
+  const e=LS.get('epds'); if(e && Array.isArray(e.answers)) S.epds=e;
+  LS.keys().forEach(k=>{
+    if(k.indexOf('rec:')===0){ const r=LS.get('rec:'+k.slice(4)); if(r && r.id) S.recs[r.id]=r; }
+    else if(k.indexOf('vax:')===0){ if(LS.raw(k)==='1') S.vax[k.slice(4)]=true; }
+    else if(k.indexOf('chk:')===0){ if(LS.raw(k)==='1') S.chk[k.slice(4)]=true; }
+    else if(k.indexOf('sup:')===0){ if(LS.raw(k)==='1') S.sup[k.slice(4)]=true; }
+    else if(k.indexOf('mom:')===0){ if(LS.raw(k)==='1'){ const p=k.split(':'); S.mom[p[1]+'|'+p.slice(2).join(':')]=true; } }
+  });
+}
+function saveRec(r){ S.recs[r.id]=r; LS.set('rec:'+r.id, r); }
+function removeRec(id){ delete S.recs[id]; LS.del('rec:'+id); }
+function setTick(kind,id,on){
+  const map = kind==='vax'? S.vax : S.chk; const key = kind+':'+id;
+  if(on){ map[id]=true; LS.set(key,'1'); } else { delete map[id]; LS.del(key); }
+}
+function setAid(id,on){ if(on){ S.sup[id]=true; LS.set('sup:'+id,'1'); } else { delete S.sup[id]; LS.del('sup:'+id); } }
+function setMom(date,id,on){ const k=date+'|'+id; if(on){ S.mom[k]=true; LS.set('mom:'+date+':'+id,'1'); } else { delete S.mom[k]; LS.del('mom:'+date+':'+id); } }
+
+/* ═══════════════ 아이콘 ═══════════════ */
+function svg(inner,w){
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(w||1.7)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+inner+'</svg>';
+}
+const ICON={
+  sprout: svg('<path d="M12 20v-7"/><path d="M12 13c0-4 3-6.5 7-6.5 0 4-3 6.5-7 6.5z"/><path d="M12 15c0-3-2.4-5-5.5-5 0 3 2.4 5 5.5 5z"/>'),
+  more: svg('<circle cx="6" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="18" cy="12" r="1.3" fill="currentColor" stroke="none"/>'),
+  check: svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>',2.6),
+  circle: svg('<circle cx="12" cy="12" r="7.5"/>'),
+  close: svg('<path d="M6 6l12 12M18 6 6 18"/>',2),
+  edit: svg('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>'),
+  trash: svg('<path d="M5 7h14M10 7V5h4v2M8 7l1 13h6l1-13M10.5 11v5M13.5 11v5"/>'),
+  prev: svg('<path d="m14.5 6-6 6 6 6"/>',2),
+  next: svg('<path d="m9.5 6 6 6-6 6"/>',2),
+  feed: svg('<path d="M10 3h4v3h-4z"/><rect x="8" y="6" width="8" height="15" rx="3"/><path d="M8 11h8M8 16h8"/>'),
+  pee: svg('<path d="M12 3.5c3.2 4 5.5 6.6 5.5 9.6a5.5 5.5 0 0 1-11 0c0-3 2.3-5.6 5.5-9.6z"/>'),
+  poo: svg('<path d="M7 18h10a3 3 0 0 0-1.4-5.6A4 4 0 0 0 8 11a3.6 3.6 0 0 0-1 7z"/><path d="M9 14h6"/>'),
+  sleep: svg('<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>'),
+  temp: svg('<path d="M14 14.8V5a2 2 0 1 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 9v6"/>'),
+  memo: svg('<path d="M5 19.5h14"/><path d="M7 15.5l8.5-8.5 2.5 2.5L9.5 18H7z"/>'),
+  sun: svg('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/>'),
+  moon: svg('<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>'),
+  auto: svg('<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/>'),
+  book: svg('<path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5z"/><path d="M5 18a2.5 2.5 0 0 1 2.5-2.5H19"/>'),
+  plan: svg('<rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8 3.5v4M16 3.5v4"/><path d="m9 15 2 2 4-4"/>'),
+  coin: svg('<circle cx="12" cy="12" r="8"/><path d="m8.5 9 3.5 4 3.5-4M12 13v4M9 13.5h6M9 16h6"/>')
+};
+
+/* ═══════════════ 자료: 성장 단계 ═══════════════ */
+const STAGES=[
+ {min:0,max:2,title:'신생아 · 0~1개월',line:'먹고 자고, 엄마 품에 붙어 지내는 첫 달',
+  points:[
+   '수유 신호(입 오물거림, 손 빨기)를 보이면 울기 전에 먹여요 — 모유는 하루 8~12회',
+   '배꼽은 깨끗하고 건조하게 두고, 빨갛게 붓거나 냄새가 나면 진료를 받아요',
+   '잘 때는 등을 대고, 얼굴을 가리는 담요·베개·범퍼 없이 단단한 매트리스에 재워요',
+   '얼굴과 눈 흰자가 노랗게 보이는 황달이 점점 짙어지면 소아청소년과 진료를 받아요'
+  ],
+  food:'모유 또는 분유만. 생후 6개월 전에는 물·주스·꿀을 주지 않아요(꿀은 1세 미만 금지).',
+  sleep:'하루 14~17시간. 깨어 있는 시간은 40~60분 남짓이에요.',
+  dev:['엎드리면 고개를 잠깐 들고 돌린다','큰 소리와 목소리에 반응한다','손은 대개 주먹을 쥐고 있다']},
+ {min:2,max:4,title:'2~3개월',line:'사회적 미소가 시작되고 밤잠이 조금씩 길어져요',
+  points:[
+   '수유는 하루 6~8회. 낮에는 밝고 밤에는 어둡고 조용하게 해 밤낮을 익혀요',
+   '깨어 있을 때 엎드려 머리·가슴을 드는 연습을 짧게 — 잠들면 바로 등을 대고 눕혀요',
+   '표정과 옹알이(\'아\', \'우\')에 말로 대답해 주면 언어가 자라요',
+   '2개월부터 국가예방접종이 시작돼요 — 접종 후 15~30분은 그 자리에서 관찰해요'
+  ],
+  food:'모유 또는 분유만. 4~6개월이 되면 이유식 준비(숟가락, 앉은 자세)를 시작해요.',
+  sleep:'하루 14~16시간. 낮잠 3~4번, 밤에는 4~6시간 이어 자기도 해요.',
+  dev:['사람을 보고 크게 웃는다','소리가 나는 쪽으로 고개를 돌린다','두 손을 몸 가운데로 모은다']},
+ {min:4,max:7,title:'4~6개월',line:'뒤집기와 손 뻗기, 이유식을 준비하는 때',
+  points:[
+   '뒤집기가 시작돼요. 바닥 공간을 비우고, 아이를 혼자 두지 않아요',
+   '이유식은 생후 6개월 무렵(분유는 4~6개월)부터 — 한 가지씩 3~7일 살피며 숟가락으로',
+   '첫 이유식은 묽은 쌀미음부터. 철분이 필요한 때라 쇠고기·철분 강화식도 차차 넣어요',
+   '뒤집은 자세로 잠들면 다시 등을 대고 눕히고, 침대 안 가운·베개는 치워요'
+  ],
+  food:'이유식 준비기~초기. 한 끼 1~2숟가락부터 천천히. 간은 하지 않고 꿀·생우유는 금지.',
+  sleep:'하루 12~16시간. 낮잠 2~3번, 밤잠이 길어져요.',
+  dev:['손을 뻗어 물건을 잡고 입으로 가져간다','크게 소리를 내어 웃는다','뒤집기를 한다(대략 4~6개월)']},
+ {min:7,max:10,title:'7~9개월',line:'앉고 기고, 낯가림이 시작돼요',
+  points:[
+   '혼자 앉고 배밀이·기기를 시작해요. 모서리와 작은 물건을 치우고 곁에서 지켜봐요',
+   '이유식은 하루 2~3회로 늘리고, 으깬 부드러운 질감을 곡류·채소·과일·단백질로',
+   '낯가림은 정상 발달이에요. 새 사람은 안기기 전에 시간을 주세요',
+   '새 음식 뒤 발진·구토·설사가 보이면 그 음식을 멈추고 소아청소년과에 상담해요'
+  ],
+  food:'이유식 중기(하루 2~3회). 처음 보는 음식을 거부해도 8~10번 시도해 봐요.',
+  sleep:'하루 12~14시간. 낮잠 2번이 흔해요.',
+  dev:['혼자 앉아 있는다','배밀이나 네발로 기어간다','이름을 부르면 반응한다']},
+ {min:10,max:13,title:'10~12개월',line:'서고 걷기 시작하고 첫 말이 나오는 해',
+  points:[
+   '가구를 잡고 서기, 잡고 걷기, 빠른 아기는 혼자 걷기도 해요. 계단·창가를 막아요',
+   '엄지·검지로 작은 것을 집어요. 열매·땅콩·동전 같은 삼킬 수 있는 것은 치워요',
+   '\'마마\', \'아빠\' 같은 첫 말과 손 흔들기·머리 젓기가 나와요. 짧고 다정하게 말을 걸어요',
+   '이유식 하루 3~4회, 컵 마시기 연습. 1세 전까지 꿀과 생우유는 먹이지 않아요',
+   '10개월이 지나도 기지 않거나, 12개월까지 도와줘도 서지 못하거나 반복 소리·몸짓이 없으면 진료 상담을 받아요'
+  ],
+  food:'이유식 후기·완료기. 하루 3끼와 1~2회 간식, 가족 밥에 점차 가까워져요(간은 약하게).',
+  sleep:'하루 11~14시간. 낮잠 1~2번, 밤잠 10시간 남짓.',
+  dev:['붙잡고 서거나 잡고 걷는다','손을 흔들어 바이바이 한다','엄마·아빠 외에 몇 마디 말을 한다']},
+ {min:13,max:19,title:'13~18개월',line:'걷고, 말하고, 고집이 생겨나는 걸음마 시기',
+  points:[
+   '혼자 걷기가 안정되고 계단·서랍을 탐색해요. 가구 고정과 문 단속을 확인해요',
+   '18개월까지 걷지 못하거나 15개 단어가 나오지 않으면 발달 상담을 받아 봐요',
+   '원하는 것을 가리키고 \'내 거\'라고 말해요. 고집은 자기표현의 시작이에요',
+   '숟가락·컵으로 스스로 먹는 연습을 도와주고, 쏟아도 같이 치워요'
+  ],
+  food:'하루 3끼와 1~2회 간식. 짜고 단 가공식품·작은 과자·단 음료는 줄여요.',
+  sleep:'하루 11~14시간. 낮잠 1번으로 정리돼 가요.',
+  dev:['혼자 걷고 공을 발로 차려 한다','2~4개 블록을 쌓는다','물어보면 몸의 부위를 가리킨다']},
+ {min:19,max:25,title:'19~24개월',line:'뛰고, 두 단어로 말하고, 변기를 처음 만나요',
+  points:[
+   '뛰고 계단을 오르며 부딪힘이 늘어요. 침대·소파에서 뛰지 않게 해요',
+   '두 단어를 이어 말하기 시작해요. 아이가 한 말을 짧은 문장으로 넓혀 대답해요',
+   '대소변 가리기는 준비된 아이(기저귀가 2시간 이상 마름, 변기 신호)부터 변기 소개',
+   '손 씻기·이 닦기를 놀이처럼 함께 해요. 훈육은 짧고 일관되게'
+  ],
+  food:'하루 3끼와 간식 1~2회. 생우유를 마셔도 돼요(하루 2잔 정도).',
+  sleep:'하루 11~13시간. 낮잠 1번, 밤잠 10~12시간.',
+  dev:['두 단어를 붙여 말한다','블록 6~7개를 쌓는다','다른 사람의 기분을 알아차린다']},
+ {min:25,max:37,title:'25~36개월',line:'문장으로 말하고 친구에 관심을 보여요',
+  points:[
+   '3~4개 단어 문장으로 말하고 질문이 많아져요. 끊지 말고 대답해 줘요',
+   '스스로 옷 벗기, 양치, 화장실에 가고 싶다고 말하기를 연습해요',
+   '규칙과 차례를 조금씩 이해해요. 친구와 옆에서 같이 노는 시간이 길어져요',
+   '3세가 되어도 두 단어 문장이 나오지 않거나 하던 기술을 잃으면 발달 상담을 받아 봐요'
+  ],
+  food:'하루 3끼와 간식 1~2회. 가족과 같은 식단, 짠 음식·단 음료는 줄여요.',
+  sleep:'하루 11~13시간. 낮잠 1번 또는 안 자도 돼요.',
+  dev:['3~4개 단어로 문장을 만든다','공을 위로 던지고 발로 찬다','스스로 옷을 벗으려 한다']}
+];
+const STAGE_37={min:37,max:999,title:'36개월 이후',line:'이 수첩의 0~36개월 기준을 지나 더 넓은 세상으로',
+  points:[
+   '이 수첩의 월령·접종·검진 일정은 0~36개월 기준이에요',
+   '4~6세가 되면 DTaP·폴리오 4차, MMR·수두 2차 추가 접종이 이어져요',
+   '영유아 검진은 6차(42~48개월), 7차(54~60개월), 8차(66~71개월)까지 이어져요'
+  ],
+  food:'가족 식단 그대로 — 균형 있게, 짜지 않게.', sleep:'하루 10~13시간, 낮잠 1번 또는 안 잠.', dev:['문장으로 대화한다','친구와 함께 노는 시간이 길어져요']};
+function stageFor(months){ return STAGES.find(function(s){ return months>=s.min && months<s.max; }) || STAGE_37; }
+
+/* ═══════════════ 자료: 국가예방접종 (질병관리청 표준접종시기 2026) ═══════════════ */
+const VAX=[
+ {id:'bcg', group:'출생 직후', title:'BCG (결핵)', win:'생후 1개월 이내 · 1회', note:'피내용 백신 기준', from:0, to:1},
+ {id:'hepb1', group:'출생 직후', title:'B형간염 1차', win:'출생 직후 · 엄마가 양성이면 12시간 이내', from:0, to:1},
+ {id:'hepb2', group:'생후 1개월', title:'B형간염 2차', win:'생후 1개월', from:1, to:2},
+ {id:'dtap1', group:'생후 2개월', title:'DTaP 1차', win:'디프테리아·파상풍·백일해 · 생후 2개월', from:2, to:4},
+ {id:'ipv1', group:'생후 2개월', title:'폴리오 1차', win:'소아마비 · 생후 2개월', from:2, to:4},
+ {id:'hib1', group:'생후 2개월', title:'Hib 1차', win:'b형헤모필루스인플루엔자 · 생후 2개월', from:2, to:4},
+ {id:'pcv1', group:'생후 2개월', title:'폐렴구균 1차', win:'생후 2개월', from:2, to:4},
+ {id:'rota1', group:'생후 2개월', title:'로타바이러스 1차', win:'생후 2개월 · 8개월 0일 이하', note:'백신 종류에 따라 2회 또는 3회', from:2, to:4},
+ {id:'dtap2', group:'생후 4개월', title:'DTaP 2차', win:'생후 4개월', from:4, to:6},
+ {id:'ipv2', group:'생후 4개월', title:'폴리오 2차', win:'생후 4개월', from:4, to:6},
+ {id:'hib2', group:'생후 4개월', title:'Hib 2차', win:'생후 4개월', from:4, to:6},
+ {id:'pcv2', group:'생후 4개월', title:'폐렴구균 2차', win:'생후 4개월', from:4, to:6},
+ {id:'rota2', group:'생후 4개월', title:'로타바이러스 2차', win:'생후 4개월', from:4, to:6},
+ {id:'hepb3', group:'생후 6개월', title:'B형간염 3차', win:'생후 6개월', from:6, to:12},
+ {id:'dtap3', group:'생후 6개월', title:'DTaP 3차', win:'생후 6개월 · 늦어도 18개월까지', from:6, to:18},
+ {id:'ipv3', group:'생후 6개월', title:'폴리오 3차', win:'생후 6개월 · 늦어도 18개월까지', from:6, to:18},
+ {id:'hib3', group:'생후 6개월', title:'Hib 3차', win:'생후 6개월', from:6, to:12},
+ {id:'pcv3', group:'생후 6개월', title:'폐렴구균 3차', win:'생후 6개월', from:6, to:12},
+ {id:'rota3', group:'생후 6개월', title:'로타바이러스 3차', win:'생후 6개월 · 사람-소 재배열 백신', note:'사람 로타바이러스 백신은 2회로 완료', from:6, to:9},
+ {id:'flu', group:'생후 6개월', info:true, title:'인플루엔자 (매년)', win:'생후 6개월~13세 · 매년 1회, 첫 해에는 1개월 간격으로 2회'},
+ {id:'mmr1', group:'생후 12개월', title:'MMR 1차', win:'홍역·유행성이하선염·풍진 · 생후 12~15개월', from:12, to:15},
+ {id:'var1', group:'생후 12개월', title:'수두 1차', win:'생후 12~15개월', from:12, to:15},
+ {id:'hepa1', group:'생후 12개월', title:'A형간염 1차', win:'생후 12~23개월', from:12, to:24},
+ {id:'hib4', group:'생후 12개월', title:'Hib 4차(추가)', win:'생후 12~15개월', from:12, to:16},
+ {id:'pcv4', group:'생후 12개월', title:'폐렴구균 4차(추가)', win:'생후 12~15개월', from:12, to:16},
+ {id:'je1', group:'생후 12개월', title:'일본뇌염 1차', win:'불활성화 백신 · 생후 12~23개월', from:12, to:24},
+ {id:'je2', group:'일본뇌염 2차', title:'일본뇌염 2차', win:'1차 접종 후 1개월 간격 · 생후 12~23개월', from:13, to:24},
+ {id:'dtap4', group:'생후 15~18개월', title:'DTaP 4차', win:'생후 15~18개월', from:15, to:19},
+ {id:'hepa2', group:'생후 18개월', title:'A형간염 2차', win:'1차 후 6~18개월 · 생후 18~24개월', from:18, to:25},
+ {id:'je3', group:'생후 24개월', title:'일본뇌염 3차', win:'생후 24~35개월', from:24, to:36}
+];
+const VAX_TOTAL=VAX.filter(v=>!v.info).length;
+
+/* ═══════════════ 자료: 영유아 건강검진 (국민건강보험 2026) ═══════════════ */
+const CHK=[
+ {id:'c1', title:'1차 검진', win:'생후 14~35일', items:'문진·진찰, 신체계측(키·몸무게·머리둘레), 시각·청각 문진, 건강교육', startD:14, endD:36},
+ {id:'c2', title:'2차 검진', win:'생후 4~6개월', items:'문진·진찰, 신체계측, 시각·청각 문진, 건강교육(영양·수면·안전·전자미디어)', startM:4, endM:7},
+ {id:'c3', title:'3차 검진', win:'생후 9~12개월', items:'문진·진찰, 신체계측, 발달선별검사(K-DST) 및 상담, 건강교육', startM:9, endM:13},
+ {id:'c4', title:'4차 검진', win:'생후 18~24개월', items:'문진·진찰, 신체계측, 발달선별검사(K-DST) 및 상담, 건강교육(대소변 가리기·개인위생)', startM:18, endM:25},
+ {id:'o4', title:'4차 구강검진', win:'생후 18~29개월', items:'구강문진 및 진찰, 구강보건교육', startM:18, endM:30},
+ {id:'c5', title:'5차 검진', win:'생후 30~36개월', items:'문진·진찰, 신체계측(키·몸무게·머리둘레·체질량지수), 발달선별검사 및 상담, 건강교육', startM:30, endM:37},
+ {id:'o5', title:'5차 구강검진', win:'생후 30~41개월', items:'구강문진 및 진찰, 구강보건교육', startM:30, endM:42}
+];
+
+/* ═══════════════ 자료: 2026 양육 지원금 ═══════════════ */
+const AIDS=[
+ {id:'first', name:'첫만남이용권', tag:'출생아 · 생후 2년 내',
+  amount:'첫째 200만원', amountSub:' · 둘째 이상 300만원',
+  rows:[
+   ['대상','출생신고된 출생아 (주민등록상 생년월일로부터 2년이 지나지 않은 아동)'],
+   ['모양','국민행복카드 포인트로 지급 · 유흥·사행·레저·면세점 등 일부 업종 제외'],
+   ['신청','출생신고와 함께 읍·면·동 행정복지센터(행복출산 원스톱) · 복지로 · 정부24'],
+   ['기한','출생일로부터 2년 안에 써야 해요 — 남은 포인트는 기한이 지나면 사라져요']
+  ], note:''},
+ {id:'parental', name:'부모급여', tag:'0~23개월',
+  amount:'0세 월 100만원', amountSub:' · 1세 월 50만원',
+  rows:[
+   ['대상','만 2세 미만(0~23개월) 모든 아동 — 소득 기준 없음'],
+   ['어린이집','이용하면 보육료를 뺀 차액만 현금 — 0세 월 41만 6천원, 1세는 차액 없음'],
+   ['신청','출생일부터 60일 안에 신청하면 출생한 달부터 소급 · 읍·면·동 · 복지로 · 정부24'],
+   ['지급','가정양육은 매월 25일 · 어린이집 차액은 다음 달 20일']
+  ], note:'어린이집·종일제 아이돌봄을 이용하면 영유아보육료·종일제 아이돌봄 신청을 따로 해야 해요.'},
+ {id:'child', name:'아동수당', tag:'만 9세 미만',
+  amount:'월 10만원', amountSub:' (수도권 기준)',
+  rows:[
+   ['대상','만 9세 미만 모든 아동 (2026년 기준 · 2030년까지 매년 1세씩 13세 미만까지 확대)'],
+   ['지역별','비수도권 10만 5천원 · 인구감소지역 우대 11만원, 특별 12만원 (지역사랑상품권으로 받으면 1만원 추가 가능)'],
+   ['신청','아동 주소지 읍·면·동 행정복지센터 · 복지로'],
+   ['지급','매월 25일 · 아동 또는 보호자 계좌']
+  ], note:'2026년 3월 법 개정으로 2017년 이후 출생 아동은 13세 생일이 있는 달의 전달까지 이어서 받아요.'},
+ {id:'care', name:'가정양육수당', tag:'24~86개월 미만',
+  amount:'월 10만원', amountSub:'',
+  rows:[
+   ['대상','어린이집·유치원 등 시설을 이용하지 않고 집에서 키우는 24~86개월 미만 아동'],
+   ['금액','월 10만원 (24~35개월 장애아동은 월 20만원)'],
+   ['신청','읍·면·동 행정복지센터 · 복지로'],
+   ['참고','0~23개월은 가정양육수당 대신 부모급여를 받아요']
+  ], note:''},
+ {id:'leave', name:'육아휴직급여', tag:'고용보험 가입 근로자',
+  amount:'월 최대 250만원', amountSub:' (첫 3개월)',
+  rows:[
+   ['대상','고용보험 가입 근로자 — 자녀 1명당 부모 각각 1년 (부모 모두 3개월 이상 쓰면 각 1년 6개월)'],
+   ['일반 급여','1~3개월 통상임금 100%·최대 250만원 · 4~6개월 최대 200만원 · 7개월부터 80%·최대 160만원 (하한 70만원)'],
+   ['부모 함께','생후 18개월 안에 부모가 모두 휴직하면 첫 6개월 상한이 250·250·300·350·400·450만원으로 올라가요'],
+   ['신청','고용24 · 가까운 고용센터 (1350)']
+  ], note:'회사와 개인 상황에 따라 달라요. 신청 전 고용센터(1350)에서 확인해 주세요.'}
+];
+
+/* ═══════════════ 자료: 엄마 회복·마음 ═══════════════ */
+const MOM_ITEMS=[
+ {id:'sleep', t:'수면', s:'한 번에 길지 않아도, 눈을 붙였어요'},
+ {id:'meal', t:'식사', s:'한 끼는 챙겨 먹었어요'},
+ {id:'iron', t:'철분·단백질', s:'쇠고기·달걀·콩·짙은 녹색 채소 중 한 가지'},
+ {id:'water', t:'수분', s:'물 6~8잔 — 수유 중이면 더 자주'},
+ {id:'rest', t:'짧은 휴식', s:'10분이라도 눈을 감거나 창문을 열고 숨을 쉬었어요'}
+];
+const EPDS_Q=[
+ {q:'지난 한 주, 웃고 재미있게 느껴지는 순간이 있었나요?', opts:[{t:'예전처럼 그랬어요',s:0},{t:'예전만큼은 아니에요',s:1},{t:'요즘은 거의 없어요',s:2},{t:'전혀 없었어요',s:3}]},
+ {q:'앞날을 기대하며 마음이 즐거울 때가 있었나요?', opts:[{t:'예전처럼 그랬어요',s:0},{t:'예전만큼은 아니에요',s:1},{t:'요즘은 거의 없어요',s:2},{t:'전혀 없었어요',s:3}]},
+ {q:'일이 잘 안 풀릴 때, 이유 없이 나 자신을 탓했어요.', opts:[{t:'거의 없었어요',s:0},{t:'가끔 그랬어요',s:1},{t:'자주 그랬어요',s:2},{t:'거의 늘 그랬어요',s:3}]},
+ {q:'이유 없이 불안하거나 걱정됐어요.', opts:[{t:'거의 없었어요',s:0},{t:'가끔 그랬어요',s:1},{t:'자주 그랬어요',s:2},{t:'거의 늘 그랬어요',s:3}]},
+ {q:'이유 없이 무섭거나 가슴이 두근두근한 순간이 있었어요.', opts:[{t:'거의 없었어요',s:0},{t:'가끔 그랬어요',s:1},{t:'자주 그랬어요',s:2},{t:'거의 늘 그랬어요',s:3}]},
+ {q:'해야 할 일이 벅차서 허덕였어요.', opts:[{t:'거의 없었어요',s:0},{t:'가끔 그랬어요',s:1},{t:'자주 그랬어요',s:2},{t:'거의 늘 그랬어요',s:3}]},
+ {q:'마음이 너무 시려서 잠드는 것이 어려웠어요.', opts:[{t:'거의 없었어요',s:0},{t:'가끔 그랬어요',s:1},{t:'자주 그랬어요',s:2},{t:'거의 늘 그랬어요',s:3}]},
+ {q:'가라앉고 우울한 기분이 들었어요.', opts:[{t:'거의 없었어요',s:0},{t:'가끔 그랬어요',s:1},{t:'자주 그랬어요',s:2},{t:'거의 늘 그랬어요',s:3}]},
+ {q:'너무 슬퍼서 눈물이 났어요.', opts:[{t:'거의 없었어요',s:0},{t:'가끔 그랬어요',s:1},{t:'자주 그랬어요',s:2},{t:'거의 늘 그랬어요',s:3}]},
+ {q:'나 자신을 해치고 싶은 생각이 스쳤어요.', opts:[{t:'전혀 없었어요',s:0},{t:'가끔 스쳤어요',s:1},{t:'자주 들었어요',s:2},{t:'거의 늘 있었어요',s:3}]}
+];
+function epdsBand(score){
+  if(score<=8) return {tone:'sage', t:'지금 마음은 대체로 괜찮아 보여요', p:'잘 쉬고 잘 먹는 것만으로도 충분할 때가 있어요. 점수가 낮아도 마음이 힘들면 언제든 이야기해도 괜찮아요.'};
+  if(score<=12) return {tone:'amber', t:'마음이 꽤 지쳐 있어요', p:'2주 넘게 기분이 가라앉거나 일상이 버겁다면, 가까운 정신건강복지센터나 정신건강위기상담(1577-0199)을 권해요.'};
+  return {tone:'red', t:'꼭 누군가의 도움이 필요해 보여요', p:'산후우울증은 흔하고, 도움을 받으면 좋아질 수 있어요. 오늘 1577-0199 또는 가까운 정신건강복지센터·산부인과에 연락해 보세요.'};
+}
+
+/* ═══════════════ 날짜·월령 계산 ═══════════════ */
+function ageBetween(birthDate, now){
+  const now0=startOfDay(now);
+  let months=(now0 && new Date(now0).getFullYear()-birthDate.getFullYear())*12 + (new Date(now0).getMonth()-birthDate.getMonth());
+  let anchor=addMonthsDate(birthDate, months).getTime();
+  if(anchor>now0){ months--; anchor=addMonthsDate(birthDate, months).getTime(); }
+  const days=Math.floor((now0-anchor)/DAY);
+  return {months:Math.max(0,months), days:Math.max(0,days)};
+}
+function babyInfo(baby, now){
+  const b=parseISO(baby.birth);
+  const age=ageBetween(b, now);
+  const totalDays=Math.floor((startOfDay(now)-b.getTime())/DAY)+1;
+  const weeks=(baby.weeks && baby.weeks>=22 && baby.weeks<37)? baby.weeks : null;
+  let adj=null, due=null;
+  if(weeks){ due=addDays(b, (40-weeks)*7); adj=ageBetween(due, now); }
+  const first=addMonthsDate(b,12).getTime();
+  const stage=stageFor(age.months);
+  return {birth:b, months:age.months, days:age.days, totalDays, weeks, adj, due: due? due.getTime():null, first, stage};
+}
+function getEvents(baby){
+  const b=parseISO(baby.birth), ev=[];
+  VAX.forEach(function(v){
+    if(v.info) return;
+    ev.push({kind:'vax', id:v.id, title:v.title, group:v.group, win:v.win, note:v.note||'', start:addMonthsDate(b,v.from).getTime(), end:addMonthsDate(b,v.to).getTime(), done:!!S.vax[v.id]});
+  });
+  CHK.forEach(function(c){
+    const start = c.startD!=null ? addDays(b,c.startD).getTime() : addMonthsDate(b,c.startM).getTime();
+    const end = c.endD!=null ? addDays(b,c.endD).getTime() : addMonthsDate(b,c.endM).getTime();
+    ev.push({kind:'chk', id:c.id, title:c.title, win:c.win, items:c.items, start:start, end:end, done:!!S.chk[c.id]});
+  });
+  return ev;
+}
+function evStatus(ev, now){
+  if(ev.done) return {k:'done', text:'완료'};
+  const t0=startOfDay(now);
+  if(now<ev.start){ const d=Math.max(1, Math.ceil((ev.start-t0)/DAY)); return {k:'future', text: d<=31? 'D-'+d : fmtMD(ev.start), d:d}; }
+  if(now<ev.end){ return {k:'now', text:'지금 시기'}; }
+  return {k:'past', text:'시기 지남'};
+}
+function upcomingEvents(baby, now, n){
+  if(!baby) return [];
+  const list=getEvents(baby).filter(function(e){ return !e.done && e.end>now; });
+  list.sort(function(a,b){ const an=a.start<=now?0:1, bn=b.start<=now?0:1; if(an!==bn) return an-bn; return a.start-b.start; });
+  return list.slice(0,n||3);
+}
+
+/* ═══════════════ 기록 요약 ═══════════════ */
+function findActiveSleep(now){
+  let best=null;
+  Object.keys(S.recs).forEach(function(id){ const r=S.recs[id]; if(r.type==='sleep' && r.end===null){ if(!best || r.t>best.t) best=r; } });
+  return best;
+}
+function summarize(iso, now){
+  const s=parseISO(iso).getTime(), e=s+DAY;
+  const out={feedCount:0, formulaMl:0, formulaCount:0, breastMin:0, breastCount:0, pee:0, poo:0, sleepMs:0, lastTemp:null, memoCount:0, activeSleep:null};
+  Object.keys(S.recs).forEach(function(id){
+    const r=S.recs[id];
+    if(r.type==='feed'){
+      if(r.t>=s && r.t<e){ out.feedCount++; if(r.method==='formula'){ out.formulaMl+=Number(r.ml)||0; out.formulaCount++; } else { out.breastMin+=Number(r.min)||0; out.breastCount++; } }
+    } else if(r.type==='diaper'){
+      if(r.t>=s && r.t<e){ if(r.kind==='pee'||r.kind==='both') out.pee++; if(r.kind==='poo'||r.kind==='both') out.poo++; }
+    } else if(r.type==='sleep'){
+      const b = r.end===null? now : r.end;
+      const overlap=Math.max(0, Math.min(b,e)-Math.max(r.t,s));
+      if(overlap>0){ out.sleepMs+=overlap; if(r.end===null) out.activeSleep=r; }
+    } else if(r.type==='temp'){
+      if(r.t>=s && r.t<e){ if(!out.lastTemp || r.t>out.lastTemp.t) out.lastTemp=r; }
+    } else if(r.type==='memo'){
+      if(r.t>=s && r.t<e) out.memoCount++;
+    }
+  });
+  return out;
+}
+function recsForDay(iso, now){
+  const s=parseISO(iso).getTime(), e=s+DAY;
+  const list=[];
+  Object.keys(S.recs).forEach(function(id){
+    const r=S.recs[id];
+    if(r.type==='sleep'){ const b=r.end===null? now : r.end; if(r.t<e && b>s) list.push(r); }
+    else if(r.t>=s && r.t<e) list.push(r);
+  });
+  list.sort(function(a,b){ return b.t-a.t; });
+  return list;
+}
+
+/* ═══════════════ 조각: 통계·빠른 기록 ═══════════════ */
+function statGrid(sm, now, opts){
+  opts=opts||{};
+  const feedSub = sm.feedCount ? [(sm.formulaMl? '분유 '+sm.formulaMl+'ml':''), (sm.breastMin? '모유 '+sm.breastMin+'분':''), (sm.feedCount && !sm.formulaMl && !sm.breastMin? '수유 '+sm.feedCount+'회':'')].filter(Boolean).join(' · ') : '아직 기록이 없어요';
+  const sleepVal = sm.sleepMs>0 ? fmtDur(sm.sleepMs) : '0분';
+  const sleepSub = (opts.showActive && sm.activeSleep) ? ('자고 있어요 · '+fmtDur(now-sm.activeSleep.t)+'째') : '이날 잔 시간';
+  const tempVal = sm.lastTemp ? sm.lastTemp.c.toFixed(1)+'℃' : '—';
+  const tempSub = sm.lastTemp ? (fmtHM(sm.lastTemp.t)+' 측정'+(sm.lastTemp.c>=38? ' · 발열(38℃ 이상)':'')) : '체온 기록 없음';
+  const tempAlert = sm.lastTemp && sm.lastTemp.c>=38;
+  return '<div class="stats" id="todayStats" data-feed="'+sm.feedCount+'" data-formula="'+sm.formulaMl+'" data-breast="'+sm.breastMin+'" data-pee="'+sm.pee+'" data-poo="'+sm.poo+'" data-sleep="'+sm.sleepMs+'" data-temp="'+(sm.lastTemp? sm.lastTemp.c.toFixed(1):'')+'">'
+   + '<div class="stat"><span class="stat-k">수유</span><span class="stat-v">'+sm.feedCount+'<small>회</small></span><span class="stat-s">'+feedSub+'</span></div>'
+   + '<div class="stat"><span class="stat-k">기저귀</span><span class="stat-v">'+(sm.pee+sm.poo)+'<small>회</small></span><span class="stat-s">소변 '+sm.pee+' · 대변 '+sm.poo+'</span></div>'
+   + '<div class="stat"><span class="stat-k">수면</span><span class="stat-v">'+sleepVal+'</span><span class="stat-s">'+sleepSub+'</span></div>'
+   + '<div class="stat'+(tempAlert?' is-alert':'')+'"><span class="stat-k">체온</span><span class="stat-v">'+tempVal+'</span><span class="stat-s">'+tempSub+'</span></div>'
+   + '</div>';
+}
+function quickTiles(now){
+  const act=findActiveSleep(now);
+  return '<div class="quick" id="quickGrid" role="group" aria-label="한 번 눌러 기록하기">'
+   + '<button class="q q-feed" data-act="open-feed" aria-label="수유 기록하기">'+ICON.feed+'<span>수유</span></button>'
+   + '<button class="q" data-act="tap-pee" aria-label="소변 기록하기">'+ICON.pee+'<span>소변</span></button>'
+   + '<button class="q" data-act="tap-poo" aria-label="대변 기록하기">'+ICON.poo+'<span>대변</span></button>'
+   + '<button class="q'+(act?' q-sleep-on':'')+'" data-act="tap-sleep" aria-label="'+(act?'잠 깨기 기록하기':'잠 재우기 기록하기')+'">'+ICON.sleep+'<span>'+(act?'잠 깨기':'잠 재우기')+'</span>'+(act?'<em>'+fmtDur(now-act.t)+'째</em>':'')+'</button>'
+   + '<button class="q" data-act="open-temp" aria-label="체온 기록하기">'+ICON.temp+'<span>체온</span></button>'
+   + '<button class="q" data-act="open-memo" aria-label="메모 남기기">'+ICON.memo+'<span>메모</span></button>'
+   + '</div>';
+}
+
+/* ═══════════════ 화면: 홈 ═══════════════ */
+function feverCard(){
+  return '<section class="card fever" id="feverCard">'
+   + '<div class="card-head"><h2 class="card-title">발열 · 응급 신호</h2></div>'
+   + '<p class="card-sub">질병관리청 국가건강정보포털 ‘소아 발열 대처법’ 기준 · 체온 숫자보다 아이의 컨디션을 함께 봐요</p>'
+   + '<div class="fever-grp"><span class="tag tag-red">바로 응급실 · 119</span><ul>'
+   + '<li><b>생후 3개월 미만</b>인데 38.0℃ 이상 — 컨디션이 좋아도 즉시</li>'
+   + '<li>깨워도 잘 깨지 않거나 반응이 약해요</li>'
+   + '<li>숨이 매우 빠르거나(영아 분당 60회 이상) 끙끙거려요</li>'
+   + '<li>입술·손톱이 푸르스름하거나 피부색이 얼룩덜룩해요</li>'
+   + '<li>눌러도 사라지지 않는 점 모양 발진이 있어요</li>'
+   + '<li>5분 이상 경련하거나, 멈춘 뒤에도 의식이 잘 안 돌아와요</li></ul></div>'
+   + '<div class="fever-grp"><span class="tag tag-amber">소아청소년과 진료</span><ul>'
+   + '<li>평소보다 처지고 잘 놀지 않아요</li>'
+   + '<li>잘 마시지 않거나 기저귀가 6시간 이상 젖지 않아요</li>'
+   + '<li>열이 5일 이상 이어져요 · 생후 3~6개월인데 39.0℃ 이상</li>'
+   + '<li>손발이 차고, 눌렀을 때 핏기가 3초 넘게 돌아오지 않아요</li>'
+   + '<li>보호자가 보기에 평소와 분명히 달라요</li></ul>'
+   + '<p class="fever-hint">밤이나 휴일에는 달빛어린이병원에서 진료받을 수 있어요.</p></div>'
+   + '<div class="fever-grp"><span class="tag tag-sage">집에서 지켜봐도 돼요</span><ul>'
+   + '<li>평소처럼 잘 놀고 잘 웃어요</li>'
+   + '<li>물을 잘 마시고 소변을 평소처럼 봐요</li>'
+   + '<li>피부색과 호흡이 평온하고, 깰 때 컨디션이 괜찮아요</li></ul></div>'
+   + '<a class="tel-btn tel-119" href="tel:119"><span>응급이면 <small>24시간</small></span><span class="num">119</span></a>'
+   + '<p class="note">진단·처방이 아닌 참고 정보예요. 걱정될 때는 119 또는 소아청소년과에 상담하세요.</p>'
+   + '</section>';
+}
+function babyFormCard(now){
+  return '<section class="card hero hero-empty" id="babySetup">'
+   + '<h2 class="hero-h">아기 생년월일을 넣어 주세요</h2>'
+   + '<p class="hero-p">월령과 성장 단계, 예방접종·검진 시기, 지원금을 한 번에 맞춰 드려요. 입력한 내용은 앱 밖으로 나가지 않고 이 미니앱에만 저장돼요.</p>'
+   + '<label class="f-label" for="birthInput">생년월일</label>'
+   + '<input id="birthInput" class="f-input" type="date" min="2015-01-01" max="'+todayISO()+'" autocomplete="off">'
+   + '<label class="f-label" for="nameInput">아기 이름 또는 태명 (선택)</label>'
+   + '<input id="nameInput" class="f-input" type="text" maxlength="12" placeholder="예: 콩이" autocomplete="off">'
+   + '<label class="f-label" for="weeksInput">출생 주수 (선택)</label>'
+   + '<input id="weeksInput" class="f-input" type="number" inputmode="numeric" min="22" max="42" placeholder="37주 미만 조산아만 적어 주세요" autocomplete="off">'
+   + '<p class="form-err" id="babyErr" hidden></p>'
+   + '<button type="button" class="btn btn-primary btn-block" data-act="save-baby">수첩 시작하기</button>'
+   + '</section>';
+}
+function introCard(){
+  return '<section class="card">'
+   + '<h2 class="card-title">이 수첩에 담긴 것</h2>'
+   + '<ul class="intro-list">'
+   + '<li><span class="rec-ico">'+ICON.book+'</span><span><b>월령 계산 · 성장 단계</b> — 오늘 기준 개월·일 수와 이 시기 돌봄 포인트, 발달 이정표, 이유식·수면 안내</span></li>'
+   + '<li><span class="rec-ico ico-coral">'+ICON.feed+'</span><span><b>원탭 육아 기록</b> — 수유·기저귀·수면·체온·메모를 한 번 눌러 기록하고 오늘 합계를 한눈에</span></li>'
+   + '<li><span class="rec-ico">'+ICON.plan+'</span><span><b>접종·검진·지원금</b> — 0~36개월 국가예방접종과 영유아 건강검진 시기, 2026년 양육 지원금</span></li>'
+   + '<li><span class="rec-ico ico-coral">'+ICON.sleep+'</span><span><b>엄마의 회복과 마음</b> — 오늘의 회복 체크, 산후 마음 돌아보기, 24시간 상담 전화</span></li>'
+   + '</ul></section>';
+}
+function heroCard(baby, now){
+  const info=babyInfo(baby, now);
+  const nextEv=upcomingEvents(baby, now, 1)[0];
+  let adjLine='';
+  if(info.weeks){ adjLine=' · 조정 월령 '+info.adj.months+'개월'+(info.adj.days? ' '+info.adj.days+'일':''); }
+  let foot='';
+  const firstChip = info.first>now ? '첫돌까지 <b>D-'+Math.ceil((info.first-startOfDay(now))/DAY)+'</b>' : '생후 <b>'+info.totalDays+'일</b>';
+  let nextChip='';
+  if(nextEv){ const st=evStatus(nextEv, now); nextChip='다음 일정 <b>'+esc(nextEv.title)+'</b>'+(st.k==='now'? ' 지금 시기':(st.k==='future'&&st.d<=31? ' '+st.text:'')); }
+  return '<section class="card hero" id="heroCard" aria-label="우리 아기 월령">'
+   + '<div class="hero-top"><div>'
+   + '<p class="eyebrow">'+esc(baby.name||'우리 아기')+' · '+fmtDateSlash(info.birth.getTime())+' 출생</p>'
+   + '<div class="age" id="ageBox" data-months="'+info.months+'" data-days="'+info.days+'"><span class="age-n" id="ageNum">'+info.months+'</span><span class="age-u">개월</span>'+(info.days? '<span class="age-d" id="ageDays">'+info.days+'일</span>':'')+'</div>'
+   + '<p class="hero-meta">태어난 지 '+info.totalDays+'일'+adjLine+'</p>'
+   + '</div><button class="icon-btn" data-act="open-baby" aria-label="아기 정보 바꾸기">'+ICON.more+'</button></div>'
+   + '<div class="hero-stage"><span class="stage-dot"></span><div><div class="stage-name" id="stageTitle">'+info.stage.title+'</div><div class="stage-line">'+info.stage.line+'</div></div></div>'
+   + '<div class="hero-foot"><span>'+firstChip+'</span>'+(nextChip? '<span>·</span><span>'+nextChip+'</span>':'')+'</div>'
+   + '</section>';
+}
+function todayCard(now){
+  const sm=summarize(todayISO(), now);
+  return '<section class="card today" id="todayCard">'
+   + '<div class="card-head"><h2 class="card-title">오늘의 기록</h2><button class="link-btn" data-act="go-log">기록장 전체 보기 ›</button></div>'
+   + statGrid(sm, now, {showActive:true})
+   + quickTiles(now)
+   + '<p class="q-note">수유·체온·메모는 누르면 양을 고를 수 있고, 소변·대변·잠은 한 번 누르면 바로 기록돼요.</p>'
+   + '</section>';
+}
+function stageCard(baby, now){
+  if(!baby) return '';
+  const info=babyInfo(baby, now); const st=info.stage;
+  return '<section class="card stage" id="stageCard">'
+   + '<div class="card-head"><h2 class="card-title">지금 시기 <span class="tag tag-sage">'+st.title+'</span></h2></div>'
+   + '<h3 class="sub-h">이 시기 돌봄 포인트</h3>'
+   + '<ul class="tips-list">'+st.points.map(function(p){ return '<li>'+p+'</li>'; }).join('')+'</ul>'
+   + '<div class="kv-grid">'
+   + '<div class="kv"><span class="kv-k">수유 · 이유식</span><span class="kv-v">'+st.food+'</span></div>'
+   + '<div class="kv"><span class="kv-k">수면</span><span class="kv-v">'+st.sleep+'</span></div>'
+   + '<div class="kv"><span class="kv-k">발달 이정표</span><span class="kv-v">'+st.dev.join(' · ')+'</span></div>'
+   + '</div></section>';
+}
+function upcomingCard(baby, now){
+  if(!baby) return '';
+  const list=upcomingEvents(baby, now, 3);
+  let body='';
+  if(!list.length){ body='<p class="empty-p">가까운 예정 일정이 없어요.</p>'; }
+  else{
+    body='<ul class="up-list" id="upList">'+list.map(function(e){
+      const st=evStatus(e, now);
+      const cls = st.k==='now'? 'pill-now' : (st.k==='past'? 'pill-past' : (st.k==='future'&&st.d<=31? 'pill-soon':''));
+      const label = st.k==='now'? '지금 시기' : (st.k==='future'? (st.d<=31? st.text : fmtMD(e.start)) : st.text);
+      return '<li class="up" data-kind="'+e.kind+'" data-id="'+e.id+'"><span class="up-date">'+fmtMD(e.start)+'</span><div class="up-main"><span class="up-title">'+esc(e.title)+'</span><span class="up-kind">'+(e.kind==='vax'?'예방접종':'영유아 건강검진')+' · '+e.win+'</span></div><span class="pill '+cls+'">'+label+'</span></li>';
+    }).join('')+'</ul>';
+  }
+  return '<section class="card upcoming" id="upcomingCard">'
+   + '<div class="card-head"><h2 class="card-title">다가오는 일정</h2><button class="link-btn" data-act="go-plan">전체 일정 ›</button></div>'
+   + body + '</section>';
+}
+function viewHome(now){
+  const baby=S.baby;
+  let colA='', colB='';
+  if(!baby){
+    colA = babyFormCard(now) + introCard();
+    colB = feverCard();
+  } else {
+    colA = heroCard(baby, now) + todayCard(now);
+    colB = stageCard(baby, now) + upcomingCard(baby, now) + feverCard();
+  }
+  return '<div class="home-grid"><div class="col">'+colA+'</div><div class="col">'+colB+'</div></div>';
+}
+
+/* ═══════════════ 화면: 기록장 ═══════════════ */
+function recHTML(r, now){
+  let ico=ICON.memo, ic='', title='', sub='';
+  if(r.type==='feed'){
+    ico=ICON.feed;
+    if(r.method==='formula'){ title='분유 '+r.ml+'ml'; sub='수유 · 분유'; }
+    else { title='모유 '+r.min+'분'+(r.side? ' · '+r.side:''); sub='수유 · 모유'; }
+  } else if(r.type==='diaper'){
+    ico= r.kind==='poo'? ICON.poo : ICON.pee; ic='ico-coral';
+    title= r.kind==='both'? '소변 + 대변' : (r.kind==='pee'? '소변' : '대변'); sub='기저귀';
+  } else if(r.type==='sleep'){
+    ico=ICON.sleep; ic='ico-coral';
+    const dur=fmtDur((r.end===null? now : r.end)-r.t);
+    title= r.end===null? '수면 중 · '+dur : '수면 '+dur;
+    sub= fmtHM(r.t)+' ~ '+(r.end===null? '자고 있어요' : fmtHM(r.end)+(isoOf(r.end)!==isoOf(r.t)? ' (다음 날)':''))+(isoOf(r.t)!==S.logDate? ' · '+fmtMD(r.t)+' 시작':'');
+  } else if(r.type==='temp'){
+    ico=ICON.temp; if(r.c>=38) ic='ico-coral';
+    title='체온 '+Number(r.c).toFixed(1)+'℃'; sub= r.c>=38? '체온 · 발열(38℃ 이상)' : '체온';
+  } else {
+    ico=ICON.memo; title=esc(r.text||''); sub='메모';
+  }
+  return '<li class="rec" data-id="'+r.id+'" data-type="'+r.type+'">'
+   + '<span class="rec-time">'+fmtHM(r.t)+'</span>'
+   + '<span class="rec-ico '+ic+'">'+ico+'</span>'
+   + '<div class="rec-main"><div class="rec-title">'+title+'</div><div class="rec-sub">'+sub+'</div></div>'
+   + '<div class="rec-btns"><button class="icon-btn" data-act="rec-edit" data-id="'+r.id+'" aria-label="기록 수정">'+ICON.edit+'</button>'
+   + '<button class="icon-btn" data-act="rec-del" data-id="'+r.id+'" aria-label="기록 삭제">'+ICON.trash+'</button></div></li>';
+}
+function viewLog(now){
+  const iso=S.logDate; const isToday = iso===todayISO();
+  const sm=summarize(iso, now);
+  const list=recsForDay(iso, now);
+  const d=parseISO(iso);
+  const head='<div class="page-head"><h1 class="page-h">기록장</h1>'
+   + '<div class="date-nav">'
+   + '<button class="icon-btn" data-act="date-prev" aria-label="이전 날">'+ICON.prev+'</button>'
+   + '<input type="date" id="logDateInput" class="date-input" value="'+iso+'" max="'+todayISO()+'" aria-label="기록 날짜">'
+   + '<button class="icon-btn" data-act="date-next" aria-label="다음 날">'+ICON.next+'</button>'
+   + '</div>'
+   + '<p class="page-sub">'+fmtDateKR(d.getTime())+(isToday? ' · 오늘' : '')+'</p></div>';
+
+  const colA='<section class="card today" id="logSummary">'
+   + '<div class="card-head"><h2 class="card-title">'+(isToday? '오늘 합계':'이날 합계')+'</h2>'+(isToday? '':'<button class="link-btn" data-act="date-today">오늘로 ›</button>')+'</div>'
+   + statGrid(sm, now, {showActive:isToday});
+  let qa;
+  if(isToday){ qa = quickTiles(now) + '<p class="q-note">수유·체온·메모는 누르면 양을 고를 수 있고, 소변·대변·잠은 한 번 누르면 바로 기록돼요.</p>'; }
+  else { qa = '<p class="rec-day-note">지난 날의 기록을 보고 있어요. 새 기록은 오늘 날짜에만 남길 수 있고, 지난 기록은 수정하거나 지울 수 있어요.</p>'; }
+  const colATotal = colA + qa + '</section>';
+  const right='<section class="card" id="recCard">'
+   + '<div class="card-head"><h2 class="card-title">기록 <span class="tag tag-sage">'+list.length+'개</span></h2></div>'
+   + (list.length? '<ul class="recs" id="recList">'+list.map(function(r){
+        let h=recHTML(r, now);
+        if(S.deleteConfirm===r.id){
+          h+='<li class="rec-confirm" id="recConfirm">이 기록을 지울까요?<span class="acts"><button class="btn-sm btn-cancel" data-act="rec-del-cancel">취소</button><button class="btn-sm btn-danger" data-act="rec-del-ok" data-id="'+r.id+'">지우기</button></span></li>';
+        }
+        return h;
+      }).join('')+'</ul>'
+      : '<div class="recs-empty"><p>이날 기록이 아직 없어요.<br>소변·수유 타일을 한 번 누르면 바로 기록돼요.</p></div>')
+   + '</section>';
+  return head + '<div class="grid2 log-grid"><div class="col">'+colATotal+'</div><div class="col">'+right+'</div></div>';
+}
+
+/* ═══════════════ 화면: 접종·검진 ═══════════════ */
+function viewPlan(now){
+  const baby=S.baby;
+  let h='<div class="page-head"><h1 class="page-h">접종 · 검진</h1><p class="page-sub">0~36개월 국가예방접종과 영유아 건강검진을 아기 생일 기준 날짜로 맞춰 보여 드려요.</p></div>';
+  h+='<div class="seg" role="tablist" aria-label="접종과 검진">'
+   + '<button class="seg-btn'+(S.planSeg==='vax'?' is-on':'')+'" data-act="plan-seg" data-v="vax" role="tab" aria-selected="'+(S.planSeg==='vax')+'">예방접종 <small id="segVaxN"></small></button>'
+   + '<button class="seg-btn'+(S.planSeg==='chk'?' is-on':'')+'" data-act="plan-seg" data-v="chk" role="tab" aria-selected="'+(S.planSeg==='chk')+'">건강검진 <small id="segChkN"></small></button>'
+   + '</div>';
+  if(!baby){
+    return h + '<section class="card"><p class="empty-p">생년월일을 넣으면 아기 월령에 맞춰 접종·검진 날짜를 계산해 드려요.</p><button class="btn btn-primary btn-block" data-act="go-home">생년월일 넣으러 가기</button></section>';
+  }
+  const evs=getEvents(baby);
+  const vaxEvs=evs.filter(function(e){ return e.kind==='vax'; });
+  const chkEvs=evs.filter(function(e){ return e.kind==='chk'; });
+  const vaxDone=vaxEvs.filter(function(e){ return e.done; }).length;
+  const chkDone=chkEvs.filter(function(e){ return e.done; }).length;
+
+  if(S.planSeg==='vax'){
+    let groups='';
+    let i=0;
+    while(i<VAX.length){
+      const g=VAX[i].group; const items=[];
+      while(i<VAX.length && VAX[i].group===g){ items.push(VAX[i]); i++; }
+      const tickEv=items.filter(function(v){ return !v.info; })[0];
+      const gDate = tickEv? addMonthsDate(babyInfo(baby, now).birth, tickEv.from) : null;
+      groups+='<section class="vax-group"><div class="group-head"><h3>'+g+'</h3><span>'+(g==='출생 직후'? fmtMD(babyInfo(baby, now).birth.getTime())+' 출생': (gDate? fmtMD(gDate.getTime()):''))+'</span></div><ul class="tick-list">';
+      items.forEach(function(v){
+        if(v.info){ groups+='<li class="tick-row tick-info"><div class="tick-main"><span class="tick-title">'+v.title+'</span><span class="tick-sub">'+v.win+'</span></div></li>'; return; }
+        const ev=vaxEvs.find(function(e){ return e.id===v.id; });
+        const st=evStatus(ev, now);
+        const sideCls = st.k==='done'? 'side-done' : (st.k==='now'? 'side-now' : (st.k==='past'? 'side-past':''));
+        groups+='<li class="tick-row'+(ev.done?' is-done':'')+'" data-kind="vax" data-id="'+v.id+'">'
+         + '<button class="tick" role="checkbox" aria-checked="'+ev.done+'" aria-label="'+esc(v.title)+' 접종 완료 표시" data-act="tick" data-kind="vax" data-id="'+v.id+'"><i>'+ICON.check+'</i></button>'
+         + '<div class="tick-main"><span class="tick-title">'+v.title+'</span><span class="tick-sub">'+v.win+(v.note? ' · '+v.note:'')+'</span></div>'
+         + '<span class="tick-side '+sideCls+'">'+st.text+'</span></li>';
+      });
+      groups+='</ul></section>';
+    }
+    return h + '<section class="card" id="vaxHead">'
+     + '<div class="card-head"><h2 class="card-title">국가예방접종 0~36개월</h2><span class="tag tag-sage">2026 표준접종시기</span></div>'
+     + '<div class="prog"><div class="bar"><i style="width:'+(vaxDone/VAX_TOTAL*100).toFixed(1)+'%"></i></div><span id="vaxProg" data-done="'+vaxDone+'" data-total="'+VAX_TOTAL+'">'+vaxDone+' / '+VAX_TOTAL+' 완료</span></div>'
+     + '<p class="note">질병관리청 「예방접종의 실시기준 및 방법」 표준접종시기 기준이에요. 접종 전 예진표를 쓰고, 접종 후 15~30분은 그 자리에서 아이 상태를 살펴요.</p>'
+     + '<div class="info-box" style="margin-top:12px">백신 종류와 아이 상황에 따라 시기·횟수가 달라질 수 있어요. 접종 전에는 꼭 예방접종도우미와 의료진 안내를 확인해 주세요.</div>'
+     + '</section>'
+     + '<div class="vax-groups" id="vaxList">'+groups+'</div>'
+     + '<p class="note">4~6세가 되면 DTaP·폴리오 4차, MMR·수두 2차 추가 접종이 이어져요. (이 수첩은 0~36개월까지)</p>';
+  }
+  // 건강검진
+  let rows='';
+  const b=babyInfo(baby, now).birth;
+  chkEvs.forEach(function(ev){
+    const c=CHK.find(function(x){ return x.id===ev.id; });
+    const st=evStatus(ev, now);
+    const sideCls = st.k==='done'? 'side-done' : (st.k==='now'? 'side-now' : (st.k==='past'? 'side-past':''));
+    rows+='<li class="tick-row'+(ev.done?' is-done':'')+'" data-kind="chk" data-id="'+c.id+'">'
+     + '<button class="tick" role="checkbox" aria-checked="'+ev.done+'" aria-label="'+esc(c.title)+' 완료 표시" data-act="tick" data-kind="chk" data-id="'+c.id+'"><i>'+ICON.check+'</i></button>'
+     + '<div class="tick-main"><span class="tick-title">'+c.title+' · '+c.win+'</span><span class="tick-sub">'+fmtDateSlash(ev.start)+' ~ '+fmtDateSlash(ev.end-DAY)+'</span><span class="tick-sub">'+c.items+'</span></div>'
+     + '<span class="tick-side '+sideCls+'">'+st.text+'</span></li>';
+  });
+  return h + '<section class="card" id="chkHead">'
+   + '<div class="card-head"><h2 class="card-title">영유아 건강검진</h2><span class="tag tag-sage">생후 14일~71개월 · 8회</span></div>'
+   + '<div class="prog"><div class="bar"><i style="width:'+(chkDone/CHK.length*100).toFixed(1)+'%"></i></div><span id="chkProg" data-done="'+chkDone+'" data-total="'+CHK.length+'">'+chkDone+' / '+CHK.length+' 완료</span></div>'
+   + '<p class="note">검진표는 국민건강보험공단에서 전자문서·우편으로 보내고, 전국 영유아 검진기관에서 비용 없이 받을 수 있어요. 문진표를 미리 써 가면 편해요.</p>'
+   + '</section>'
+   + '<ul class="tick-list" id="chkList" style="margin-top:14px;padding:6px 8px">'+rows+'</ul>'
+   + '<div class="info-box" style="margin-top:14px">검진은 6차(42~48개월), 7차(54~60개월), 8차(66~71개월)까지 이어져요.<br>37주 미만 조산아는 생후 24개월까지 출생 예정일 기준 조정 월령으로 평가해요.</div>';
+}
+
+/* ═══════════════ 화면: 지원금 ═══════════════ */
+function viewAid(now){
+  const cards=AIDS.map(function(a){
+    const on=!!S.sup[a.id];
+    return '<section class="card aid-card" data-id="'+a.id+'">'
+     + '<div class="aid-head"><div><h2 class="aid-name">'+a.name+'</h2><span class="tag tag-sage aid-tag">'+a.tag+'</span></div>'
+     + '<button class="check-pill" role="checkbox" aria-checked="'+on+'" data-act="aid-tick" data-id="'+a.id+'">'+(on? ICON.check : ICON.circle)+'<span>'+(on? '신청 완료':'신청 확인')+'</span></button></div>'
+     + '<div class="aid-amount">'+a.amount+'<small>'+a.amountSub+'</small></div>'
+     + '<div class="aid-rows">'+a.rows.map(function(r){ return '<div class="aid-row"><span class="aid-k">'+r[0]+'</span><span class="aid-v">'+r[1]+'</span></div>'; }).join('')+'</div>'
+     + (a.note? '<p class="note">'+a.note+'</p>':'')
+     + '</section>';
+  }).join('');
+  return '<div class="page-head"><h1 class="page-h">2026 양육 지원금</h1>'
+   + '<p class="page-sub">2026년 12월 공개된 보건복지부·지방자치단체 안내 기준이에요. 부모급여·아동수당·첫만남이용권·가정양육수당은 소득 기준 없이 지원돼요.</p></div>'
+   + '<div class="aid-grid">'+cards
+   + '<div class="col">'
+   + '<section class="card" id="aid2027"><div class="card-head"><h2 class="card-title">2027년 7월부터 달라져요</h2></div>'
+   + '<div class="info-box"><b>보건복지부 2026.12.3 보도자료 기준</b><br>아동수당·부모급여·첫만남이용권이 ‘아동기본수당’과 ‘아이맞이지원금’으로 합쳐져요. 아동기본수당은 13세 미만 월 20만원(우대지역 30만원 · 가정양육 0~1세는 월 30만원 추가), 아이맞이지원금은 첫째 1,000만원·둘째 1,200만원·셋째 이상 1,500만원(우대지역 +500만원)을 분기별 4회 지급해요. 2027년 1월 1일생부터 소급 적용돼요.</div>'
+   + '<p class="note">세부 시행 기준은 시행 전 보건복지부 공고를 확인해 주세요.</p></section>'
+   + '<section class="card" id="aidMore"><div class="card-head"><h2 class="card-title">그 밖에 확인해 볼 곳</h2></div>'
+   + '<ul class="tips-list"><li>거주지 시·군·구의 출산·양육 지원금 (지역마다 달라요 — 보건소·행정복지센터)</li><li>산모·신생아 건강관리 서비스, 아이돌봄서비스 — 거주지 보건소·복지로</li><li>국민행복카드 바우처 잔액 — 카드사 앱·사회서비스전자바우처</li></ul></section>'
+   + '<section class="card" id="aidHelp"><div class="card-head"><h2 class="card-title">전화로 물어보기</h2></div>'
+   + '<div class="tel-list">'
+   + '<a class="tel-btn" href="tel:129"><span>보건복지상담센터 <small>평일 09~18시</small></span><span class="num">129</span></a>'
+   + '<a class="tel-btn" href="tel:15663232"><span>아이사랑 헬프데스크 <small>첫만남이용권·보육료</small></span><span class="num">1566-3232</span></a>'
+   + '<a class="tel-btn" href="tel:16447373"><span>임신·출산·육아 상담 <small>아이사랑</small></span><span class="num">1644-7373</span></a>'
+   + '<a class="tel-btn" href="tel:1350"><span>고용노동부 고용센터 <small>육아휴직·급여</small></span><span class="num">1350</span></a>'
+   + '</div></section>'
+   + '</div></div>';
+}
+
+/* ═══════════════ 화면: 엄마 ═══════════════ */
+function epdsResultHTML(e){
+  const band=epdsBand(e.score);
+  const dateStr=fmtMD(e.at||parseISO(e.date).getTime());
+  return '<section class="card epds-card" id="epdsResult" data-score="'+e.score+'" data-q10="'+e.q10+'">'
+   + '<div class="card-head"><h2 class="card-title">마음 돌아보기 결과</h2><span class="tag tag-'+band.tone+'">'+dateStr+' 기록</span></div>'
+   + '<div class="epds-score"><span class="epds-num">'+e.score+'</span><span class="epds-unit">점 / 30</span></div>'
+   + '<p class="epds-title">'+band.t+'</p><p class="epds-p">'+band.p+'</p>'
+   + (e.q10>0 ? '<div class="alert-box" id="epdsQ10Warn">10번 문항에 ‘나를 해치고 싶은 생각’이 조금이라도 있었다고 답했어요. 점수와 상관없이 지금 바로 109 또는 1577-0199로 연락해 주세요. 24시간 열려 있어요.</div>' : '')
+   + '<div class="epds-scale"><span>0~8 대체로 괜찮음</span><span>9~12 상담 권장</span><span>13~30 전문가 상담 필요</span></div>'
+   + '<p class="note">한국판 에딘버러 산후우울척도(EPDS) 10문항을 바탕으로 한 참고용 자가 점검이에요. 병원 진단을 대신하지 않아요.</p>'
+   + '<div class="epds-acts"><button class="btn btn-soft" data-act="epds-retake">다시 해보기</button></div>'
+   + '</section>';
+}
+function epdsQuizHTML(){
+  const d=S.epdsDraft; const q=EPDS_Q[d.i]; const ans=d.answers[d.i];
+  return '<section class="card epds-card" id="epdsQuiz" data-i="'+d.i+'">'
+   + '<div class="card-head"><h2 class="card-title">마음 돌아보기</h2><button class="link-btn" data-act="epds-cancel">그만하기</button></div>'
+   + '<div class="quiz-bar"><span>'+pad(d.i+1)+' / 10</span><div class="bar"><i style="width:'+Math.round(d.i/10*100)+'%"></i></div></div>'
+   + '<p class="quiz-q">'+q.q+'</p>'
+   + '<div role="radiogroup" aria-label="문항 '+(d.i+1)+'">'+q.opts.map(function(o,oi){
+       return '<button class="opt'+(ans===oi?' is-on':'')+'" role="radio" aria-checked="'+(ans===oi)+'" data-act="epds-pick" data-v="'+oi+'">'+o.t+'</button>';
+     }).join('')+'</div>'
+   + (d.hint? '<p class="form-err" id="epdsHint">마음에 가장 가까운 답을 하나 골라 주세요.</p>':'')
+   + '<div class="quiz-nav">'+(d.i>0? '<button class="btn btn-soft" data-act="epds-prev">이전</button>':'')+'<button class="btn btn-primary" data-act="epds-next">'+(d.i===9? '결과 보기':'다음')+'</button></div>'
+   + '<p class="quiz-hint">지난 7일 동안의 기분을 떠올려 주세요. 정답은 없어요.</p>'
+   + '</section>';
+}
+function viewMom(now){
+  const today=todayISO();
+  let doneN=0;
+  const rows=MOM_ITEMS.map(function(m){
+    const on=!!S.mom[today+'|'+m.id]; if(on) doneN++;
+    return '<li class="mom-row'+(on?' is-done':'')+'" data-mom="'+m.id+'">'
+     + '<button class="tick" role="checkbox" aria-checked="'+on+'" aria-label="'+m.t+' 체크" data-act="mom-tick" data-id="'+m.id+'"><i>'+ICON.check+'</i></button>'
+     + '<span class="mom-text"><span class="mom-t">'+m.t+'</span><span class="mom-s">'+m.s+'</span></span></li>';
+  }).join('');
+  const countMsg = doneN===0? '오늘은 아직 0개 — 하나만 체크해도 충분해요' : (doneN>=5? '5개 모두 체크 — 오늘의 나를 꼭 안아 주세요' : doneN+' / 5 · 하나씩 해내고 있어요');
+
+  const momCard='<section class="card mom-card" id="momCheck">'
+   + '<div class="card-head"><h2 class="card-title">오늘의 회복 체크</h2><span class="tag tag-sage">'+fmtMD(now.getTime())+'</span></div>'
+   + '<p class="mom-count" id="momCount">'+countMsg+'</p>'
+   + '<ul class="mom-list" style="list-style:none;margin:4px 0 0;padding:0">'+rows+'</ul>'
+   + '<p class="note">완벽하게 다 하지 않아도 괜찮아요. 자정이 지나면 새 날의 체크로 다시 시작해요.</p>'
+   + '</section>';
+
+  let epds;
+  if(S.epdsDraft){ epds=epdsQuizHTML(); }
+  else if(S.epds){ epds=epdsResultHTML(S.epds); }
+  else {
+    epds='<section class="card epds-card" id="epdsIntro">'
+     + '<div class="card-head"><h2 class="card-title">마음 돌아보기</h2><span class="tag tag-sage">10문항 · 참고용</span></div>'
+     + '<p class="epds-p">지난 7일 동안의 마음을 10문항으로 살며시 돌아봐요. 출산 후 마음이 흔들리는 건 흔한 일이에요. 이 점검은 진단이 아니고, 결과는 이 미니앱에만 저장돼요.</p>'
+     + '<button class="btn btn-coral btn-block" data-act="epds-start">10문항 시작하기</button>'
+     + '</section>';
+  }
+
+  const body='<section class="card" id="momBody">'
+   + '<div class="card-head"><h2 class="card-title">출산 후 몸 · 이런 때는 바로 진료</h2></div>'
+   + '<ul class="tips-list">'
+   + '<li>38℃ 이상 열이 나요</li>'
+   + '<li>출혈이 갑자기 늘거나, 냄새 나는 분비물이 있어요</li>'
+   + '<li>심한 두통·눈이 흐려짐·가슴 통증·숨이 차요</li>'
+   + '<li>한쪽 다리가 붓고 아파요</li>'
+   + '<li>가슴 한쪽이 붉게 붓고 아프면서 열이 나요</li>'
+   + '<li>기분 저하·불안이 2주 넘게 이어져요</li></ul>'
+   + '<p class="note">일반적인 참고 안내예요. 응급이거나 걱정되면 119 또는 산부인과·소아청소년과에 바로 상담하세요.</p>'
+   + '</section>';
+
+  const help='<section class="card" id="momHelp">'
+   + '<div class="card-head"><h2 class="card-title">이야기할 곳</h2></div>'
+   + '<p class="card-sub" style="margin-top:-4px">혼자 견디지 않아도 돼요. 24시간 전화가 열려 있어요.</p>'
+   + '<div class="tel-list">'
+   + '<a class="tel-btn" href="tel:1577-0199"><span>정신건강위기상담 <small>24시간</small></span><span class="num">1577-0199</span></a>'
+   + '<a class="tel-btn" href="tel:109"><span>자살예방상담 <small>24시간</small></span><span class="num">109</span></a>'
+   + '<a class="tel-btn" href="tel:1644-7373"><span>임신·출산·육아 상담 <small>아이사랑</small></span><span class="num">1644-7373</span></a>'
+   + '<a class="tel-btn" href="tel:129"><span>보건복지상담센터</span><span class="num">129</span></a>'
+   + '<a class="tel-btn tel-119" href="tel:119"><span>응급 <small>24시간</small></span><span class="num">119</span></a>'
+   + '</div></section>';
+
+  return '<div class="page-head"><h1 class="page-h">엄마의 하루</h1><p class="page-sub">아이를 돌보는 만큼, 엄마도 돌봄이 필요해요.</p></div>'
+   + '<div class="mom-grid"><div class="col">'+momCard+epds+'</div><div class="col">'+body+help+'</div></div>';
+}
+
+/* ═══════════════ 시트 ═══════════════ */
+const SHEET_TITLE={feed:'수유 기록', temp:'체온 기록', memo:'메모 남기기', sleep:'수면 기록 고치기', diaper:'기저귀 기록 고치기', baby:'아기 정보'};
+function openSheet(sh){ hideToast(); S.sheet=sh; S.sheetErr=''; renderSheet(); }
+function closeSheet(){ S.sheet=null; S.sheetErr=''; $('#sheetLayer').hidden=true; }
+function tempWarnText(c, baby){
+  if(!(c>=38)) return '';
+  let months=null;
+  if(baby) months=babyInfo(baby, new Date()).months;
+  if(months!==null && months<3) return '생후 3개월 미만 아기가 38.0℃ 이상이면 컨디션이 좋아도 즉시 응급실 진료가 필요해요. 119 또는 가까운 응급실로 연락하세요.';
+  if(c>=39.0) return '39.0℃ 이상이에요. 생후 3~6개월이면 39℃ 이상에서 진료가 필요하고, 해열제를 먹여도 컨디션과 소변량을 함께 살펴보세요.';
+  return '발열(38.0℃ 이상)이에요. 처짐·6시간 이상 기저귀가 젖지 않음·5일 이상 지속 중 하나가 있으면 진료를 받으세요. 생후 3개월 미만이면 즉시 응급실이에요.';
+}
+function feedSheetHTML(sh){
+  let h='<div class="seg" role="tablist" aria-label="수유 방법">'
+   + '<button class="seg-btn'+(sh.method==='formula'?' is-on':'')+'" role="tab" aria-selected="'+(sh.method==='formula')+'" data-act="sh-method" data-v="formula">분유</button>'
+   + '<button class="seg-btn'+(sh.method==='breast'?' is-on':'')+'" role="tab" aria-selected="'+(sh.method==='breast')+'" data-act="sh-method" data-v="breast">모유</button></div>';
+  if(sh.method==='formula'){
+    h+='<div class="f-label first">먹인 양</div>'
+     + '<div class="stepper">'
+     + '<button data-act="sh-step" data-k="ml" data-v="-10" aria-label="10ml 줄이기">−</button>'
+     + '<div class="stepper-val"><input id="shMl" data-sh="ml" type="number" inputmode="numeric" min="10" max="400" step="10" value="'+sh.ml+'" aria-label="분유 양 ml"><span>ml</span></div>'
+     + '<button data-act="sh-step" data-k="ml" data-v="10" aria-label="10ml 늘리기">+</button></div>'
+     + '<div class="chips">'+[60,80,100,120,150,180,200].map(function(v){ return '<button class="chip'+(Number(sh.ml)===v?' is-on':'')+'" data-act="sh-set" data-k="ml" data-v="'+v+'">'+v+'</button>'; }).join('')+'</div>';
+  } else {
+    h+='<div class="f-label first">수유 시간</div>'
+     + '<div class="stepper">'
+     + '<button data-act="sh-step" data-k="min" data-v="-5" aria-label="5분 줄이기">−</button>'
+     + '<div class="stepper-val"><input id="shMin" data-sh="min" type="number" inputmode="numeric" min="1" max="180" step="1" value="'+sh.min+'" aria-label="모유 수유 시간 분"><span>분</span></div>'
+     + '<button data-act="sh-step" data-k="min" data-v="5" aria-label="5분 늘리기">+</button></div>'
+     + '<div class="chips">'+[5,10,15,20,30].map(function(v){ return '<button class="chip'+(Number(sh.min)===v?' is-on':'')+'" data-act="sh-set" data-k="min" data-v="'+v+'">'+v+'분</button>'; }).join('')+'</div>'
+     + '<div class="f-label">어느 쪽 (선택)</div>'
+     + '<div class="chips">'+[['왼쪽','왼쪽'],['오른쪽','오른쪽'],['양쪽','양쪽']].map(function(o){ return '<button class="chip'+(sh.side===o[1]?' is-on':'')+'" data-act="sh-side" data-v="'+o[1]+'">'+o[0]+'</button>'; }).join('')+'</div>';
+  }
+  h+='<p class="form-err" id="sheetErr"'+(S.sheetErr?'':' hidden')+'>'+(S.sheetErr||'')+'</p>'
+   + '<div class="sheet-foot"><button class="btn btn-soft" data-act="sh-close">취소</button><button class="btn btn-primary" data-act="sh-save">기록하기</button></div>';
+  return h;
+}
+function tempSheetHTML(sh){
+  const warn=tempWarnText(Number(sh.c), S.baby);
+  return '<div class="f-label first">체온</div>'
+   + '<div class="stepper">'
+   + '<button data-act="sh-step" data-k="c" data-v="-0.1" aria-label="0.1도 내리기">−</button>'
+   + '<div class="stepper-val"><input id="shTemp" data-sh="c" type="number" inputmode="decimal" min="34" max="42" step="0.1" value="'+Number(sh.c).toFixed(1)+'" aria-label="체온 섭씨"><span>℃</span></div>'
+   + '<button data-act="sh-step" data-k="c" data-v="0.1" aria-label="0.1도 올리기">+</button></div>'
+   + '<div class="chips">'+[37.0,37.5,38.0,38.5,39.0].map(function(v){ return '<button class="chip'+(Number(sh.c).toFixed(1)===v.toFixed(1)?' is-on':'')+'" data-act="sh-set" data-k="c" data-v="'+v.toFixed(1)+'">'+v.toFixed(1)+'</button>'; }).join('')+'</div>'
+   + '<div class="warn-box" id="tempWarn"'+(warn?'':' hidden')+'>'+warn+'</div>'
+   + '<p class="note">38.0℃ 이상이면 발열이에요. 생후 3개월 미만 아기의 38.0℃ 이상 발열은 컨디션과 상관없이 즉시 응급실 진료가 필요해요.</p>'
+   + '<p class="form-err" id="sheetErr"'+(S.sheetErr?'':' hidden')+'>'+(S.sheetErr||'')+'</p>'
+   + '<div class="sheet-foot"><button class="btn btn-soft" data-act="sh-close">취소</button><button class="btn btn-primary" data-act="sh-save">기록하기</button></div>';
+}
+function memoSheetHTML(sh){
+  return '<div class="f-label first">메모</div>'
+   + '<textarea class="f-input" id="shMemo" data-sh="text" maxlength="200" placeholder="예: 오후에 38.2℃ → 해열제 먹이고 1시간 뒤 37.4℃">'+esc(sh.text||'')+'</textarea>'
+   + '<p class="form-err" id="sheetErr"'+(S.sheetErr?'':' hidden')+'>'+(S.sheetErr||'')+'</p>'
+   + '<div class="sheet-foot"><button class="btn btn-soft" data-act="sh-close">취소</button><button class="btn btn-primary" data-act="sh-save">남기기</button></div>';
+}
+function sleepSheetHTML(sh){
+  return '<div class="f-label first">잠든 시각</div>'
+   + '<input class="f-input" id="shSleepStart" data-sh="startHM" type="time" value="'+sh.startHM+'" aria-label="잠든 시각">'
+   + '<div class="f-label">깬 시각</div>'
+   + '<input class="f-input" id="shSleepEnd" data-sh="endHM" type="time" value="'+sh.endHM+'" aria-label="깬 시각">'
+   + '<p class="note">깬 시각이 잠든 시각보다 이르면 다음 날 새벽으로 계산해요.</p>'
+   + '<p class="form-err" id="sheetErr"'+(S.sheetErr?'':' hidden')+'>'+(S.sheetErr||'')+'</p>'
+   + '<div class="sheet-foot"><button class="btn btn-soft" data-act="sh-close">취소</button><button class="btn btn-primary" data-act="sh-save">저장</button></div>';
+}
+function diaperSheetHTML(sh){
+  const opts=[['pee','소변'],['poo','대변'],['both','소변 + 대변']];
+  return '<div class="f-label first">종류</div><div class="chips" style="margin-top:0">'
+   + opts.map(function(o){ return '<button class="chip'+(sh.kind2===o[0]?' is-on':'')+'" data-act="sh-diaper" data-v="'+o[0]+'">'+o[1]+'</button>'; }).join('')+'</div>'
+   + '<p class="form-err" id="sheetErr"'+(S.sheetErr?'':' hidden')+'>'+(S.sheetErr||'')+'</p>'
+   + '<div class="sheet-foot"><button class="btn btn-soft" data-act="sh-close">취소</button><button class="btn btn-primary" data-act="sh-save">저장</button></div>';
+}
+function babySheetHTML(){
+  const b=S.baby||{birth:'', name:'', weeks:null};
+  return '<label class="f-label first" for="bBirth">생년월일</label>'
+   + '<input id="bBirth" class="f-input" type="date" min="2015-01-01" max="'+todayISO()+'" value="'+(b.birth||'')+'">'
+   + '<label class="f-label" for="bName">아기 이름 또는 태명 (선택)</label>'
+   + '<input id="bName" class="f-input" type="text" maxlength="12" value="'+esc(b.name||'')+'" placeholder="예: 콩이">'
+   + '<label class="f-label" for="bWeeks">출생 주수 (선택)</label>'
+   + '<input id="bWeeks" class="f-input" type="number" inputmode="numeric" min="22" max="42" value="'+(b.weeks||'')+'" placeholder="37주 미만 조산아만 적어 주세요">'
+   + '<p class="form-err" id="sheetErr"'+(S.sheetErr?'':' hidden')+'>'+(S.sheetErr||'')+'</p>'
+   + '<div class="sheet-foot"><button class="btn btn-soft" data-act="sh-close">취소</button><button class="btn btn-primary" data-act="sh-save">저장</button></div>';
+}
+function renderSheet(){
+  const layer=$('#sheetLayer'); const sh=S.sheet;
+  if(!sh){ layer.hidden=true; return; }
+  layer.hidden=false;
+  $('#sheetTitle').textContent=SHEET_TITLE[sh.kind]||'';
+  let h='';
+  if(sh.kind==='feed') h=feedSheetHTML(sh);
+  else if(sh.kind==='temp') h=tempSheetHTML(sh);
+  else if(sh.kind==='memo') h=memoSheetHTML(sh);
+  else if(sh.kind==='sleep') h=sleepSheetHTML(sh);
+  else if(sh.kind==='diaper') h=diaperSheetHTML(sh);
+  else if(sh.kind==='baby') h=babySheetHTML(sh);
+  $('#sheetBody').innerHTML=h;
+  const closeBtn=$('.sheet-close'); if(closeBtn) closeBtn.innerHTML=ICON.close;
+}
+function sheetErr(msg){ S.sheetErr=msg; const el=$('#sheetErr'); if(el){ el.textContent=msg; el.hidden=false; } }
+function openEdit(id){
+  const r=S.recs[id]; if(!r) return;
+  S.sheetErr='';
+  if(r.type==='feed') openSheet({kind:'feed', recId:id, method:r.method, ml:r.ml||120, min:r.min||15, side:r.side||''});
+  else if(r.type==='temp') openSheet({kind:'temp', recId:id, c:Number(r.c)});
+  else if(r.type==='memo') openSheet({kind:'memo', recId:id, text:r.text||''});
+  else if(r.type==='sleep') openSheet({kind:'sleep', recId:id, startHM:fmtHM(r.t), endHM:r.end!=null? fmtHM(r.end):fmtHM(Date.now())});
+  else if(r.type==='diaper') openSheet({kind:'diaper', recId:id, kind2:r.kind});
+}
+function timeOnDate(iso, hm, earlierThan){
+  const d=parseISO(iso); const p=hm.split(':').map(Number);
+  let t=new Date(d.getFullYear(), d.getMonth(), d.getDate(), p[0], p[1], 0, 0).getTime();
+  if(earlierThan!=null && t < earlierThan - 12*3600*1000) t += DAY;
+  return t;
+}
+function stepSheet(k, delta){
+  const sh=S.sheet; if(!sh) return;
+  let v=Number(sh[k]); if(!isFinite(v)) v=0; v += delta;
+  if(k==='ml') v=Math.min(400, Math.max(10, Math.round(v)));
+  else if(k==='min') v=Math.min(180, Math.max(1, Math.round(v)));
+  else if(k==='c') v=Math.round(Math.min(42, Math.max(34, v))*10)/10;
+  sh[k]=v; S.sheetErr=''; renderSheet();
+  if(k==='c'){ const i=$('#shTemp'); if(i) i.focus(); }
+}
+function setSheet(k, v){
+  const sh=S.sheet; if(!sh) return;
+  sh[k]= (k==='c')? Number(v) : Number(v);
+  S.sheetErr=''; renderSheet();
+}
+function saveSheet(){
+  const sh=S.sheet; if(!sh) return;
+  const now=Date.now(); const isEdit=!!sh.recId;
+  let rec=null;
+  if(sh.kind==='feed'){
+    if(sh.method==='formula'){
+      const ml=Math.round(Number(sh.ml));
+      if(!(ml>0 && ml<=400)){ sheetErr('분유량을 10~400ml 사이로 적어 주세요.'); return; }
+      rec={id: sh.recId||newId(), t: isEdit? S.recs[sh.recId].t : now, type:'feed', method:'formula', ml:ml};
+    } else {
+      const min=Math.round(Number(sh.min));
+      if(!(min>0 && min<=180)){ sheetErr('수유 시간을 1~180분 사이로 적어 주세요.'); return; }
+      rec={id: sh.recId||newId(), t: isEdit? S.recs[sh.recId].t : now, type:'feed', method:'breast', min:min};
+      if(sh.side) rec.side=sh.side;
+    }
+  } else if(sh.kind==='temp'){
+    const c=Math.round(Number(sh.c)*10)/10;
+    if(!(c>=34 && c<=42)){ sheetErr('체온을 34.0~42.0℃ 사이로 적어 주세요.'); return; }
+    rec={id: sh.recId||newId(), t: isEdit? S.recs[sh.recId].t : now, type:'temp', c:c};
+  } else if(sh.kind==='memo'){
+    const text=(sh.text||'').trim();
+    if(!text){ sheetErr('메모 내용을 적어 주세요.'); return; }
+    rec={id: sh.recId||newId(), t: isEdit? S.recs[sh.recId].t : now, type:'memo', text: text.slice(0,200)};
+  } else if(sh.kind==='sleep'){
+    const old=S.recs[sh.recId]; if(!old) return;
+    if(!sh.startHM || !sh.endHM){ sheetErr('잠든 시각과 깬 시각을 모두 넣어 주세요.'); return; }
+    const st=timeOnDate(isoOf(old.t), sh.startHM, null);
+    const en=timeOnDate(isoOf(old.t), sh.endHM, st);
+    if(en<=st){ sheetErr('깬 시각이 잠든 시각보다 늦어야 해요.'); return; }
+    rec={id:old.id, t:st, type:'sleep', end:en};
+  } else if(sh.kind==='diaper'){
+    const old=S.recs[sh.recId]; if(!old) return;
+    rec={id:old.id, t:old.t, type:'diaper', kind:sh.kind2};
+  } else if(sh.kind==='baby'){
+    saveBabyFrom('bBirth','bName','bWeeks');
+    return;
+  }
+  if(!rec) return;
+  saveRec(rec);
+  const kind=sh.kind;
+  closeSheet();
+  S.deleteConfirm=null;
+  render();
+  let msg='기록했어요 · '+fmtHM(rec.t);
+  if(kind==='feed') msg=(rec.method==='formula'? '분유 '+rec.ml+'ml':'모유 '+rec.min+'분')+' 기록했어요';
+  else if(kind==='temp') msg='체온 '+rec.c.toFixed(1)+'℃ 기록했어요';
+  else if(kind==='memo') msg='메모를 남겼어요';
+  else if(kind==='sleep') msg='수면 '+fmtDur(rec.end-rec.t)+' 기록했어요';
+  else if(kind==='diaper') msg='기저귀 기록을 고쳤어요';
+  toast(msg);
+}
+
+/* ═══════════════ 아기 정보 ═══════════════ */
+function validateBaby(birth, weeksRaw){
+  if(!birth) return {err:'생년월일을 먼저 골라 주세요.'};
+  if(birth>todayISO()) return {err:'오늘 이후 날짜는 넣을 수 없어요.'};
+  if(birth<'2015-01-01') return {err:'생년월일을 다시 확인해 주세요.'};
+  let weeks=null;
+  if(weeksRaw!=='' && weeksRaw!=null){
+    const w=Number(weeksRaw);
+    if(!isFinite(w) || w<22 || w>42 || Math.round(w)!==w) return {err:'출생 주수는 22~42 사이 숫자로 적어 주세요.'};
+    if(w<37) weeks=w;
+  }
+  return {birth:birth, weeks:weeks};
+}
+function showBabyErr(id, msg){
+  const el=document.getElementById(id); if(!el) return;
+  if(!msg){ el.hidden=true; el.textContent=''; return; }
+  el.textContent=msg; el.hidden=false;
+}
+function saveBabyInline(){
+  const birth=$('#birthInput').value; const name=($('#nameInput').value||'').trim(); const weeksRaw=$('#weeksInput').value;
+  const v=validateBaby(birth, weeksRaw);
+  if(v.err){ showBabyErr('babyErr', v.err); return; }
+  S.baby={birth:v.birth, name:name.slice(0,12), weeks:v.weeks};
+  LS.set('baby', S.baby);
+  render(); toast('수첩을 준비했어요');
+}
+function saveBabyFrom(bId,nId,wId){
+  const birth=document.getElementById(bId).value; const name=(document.getElementById(nId).value||'').trim(); const weeksRaw=document.getElementById(wId).value;
+  const v=validateBaby(birth, weeksRaw);
+  if(v.err){ sheetErr(v.err); return; }
+  S.baby={birth:v.birth, name:name.slice(0,12), weeks:v.weeks};
+  LS.set('baby', S.baby);
+  closeSheet(); render(); toast('아기 정보를 저장했어요');
+}
+
+/* ═══════════════ 동작 ═══════════════ */
+function switchTab(v){ S.tab=v; S.deleteConfirm=null; if(v==='log') S.logDate=todayISO(); render(); try{ window.scrollTo(0,0); }catch(e){} }
+function cycleTheme(){
+  const order=['auto','light','dark']; S.theme=order[(order.indexOf(S.theme)+1)%3]; applyTheme();
+  render(); toast('화면 모드: '+themeLabel(S.theme));
+}
+function themeLabel(t){ return t==='light'? '낮': (t==='dark'? '밤':'자동'); }
+function applyTheme(){
+  if(S.theme==='auto') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', S.theme);
+  LS.set('theme', S.theme);
+}
+function oneTapDiaper(kind, now){
+  const t=now||Date.now();
+  const rec={id:newId(), t:t, type:'diaper', kind:kind};
+  saveRec(rec);
+  const inLog = S.tab==='log';
+  if(inLog && S.logDate!==todayISO()) S.logDate=todayISO();
+  S.deleteConfirm=null; render();
+  toast((kind==='pee'?'소변':'대변')+' 기록했어요 · '+fmtHM(t), function(){ removeRec(rec.id); render(); });
+}
+function tapSleep(now){
+  const t=now||Date.now();
+  const act=findActiveSleep(t);
+  if(act){
+    act.end=t; saveRec(act); S.deleteConfirm=null; render();
+    toast('수면 '+fmtDur(act.end-act.t)+' 기록했어요', function(){ act.end=null; saveRec(act); render(); });
+  } else {
+    const rec={id:newId(), t:t, type:'sleep', end:null};
+    saveRec(rec); S.deleteConfirm=null; render();
+    toast('잠들었어요 · '+fmtHM(t)+' 시작', function(){ removeRec(rec.id); render(); });
+  }
+}
+function confirmDelete(id){
+  if(!S.recs[id]) { S.deleteConfirm=null; render(); return; }
+  removeRec(id); S.deleteConfirm=null; render(); toast('기록을 지웠어요');
+}
+function shiftLogDate(delta){
+  const cur=parseISO(S.logDate); const nx=addDays(cur, delta);
+  const niso=todayISO(nx);
+  if(niso>todayISO()){ toast('오늘까지만 볼 수 있어요'); return; }
+  if(niso<'2015-01-01') return;
+  S.logDate=niso; S.deleteConfirm=null; render();
+}
+function toggleTick(kind, id){
+  const on = !(kind==='vax'? S.vax[id] : S.chk[id]);
+  setTick(kind, id, on); render();
+}
+function toggleAid(id){ setAid(id, !S.sup[id]); render(); }
+function toggleMom(id){ const d=todayISO(); setMom(d, id, !S.mom[d+'|'+id]); render(); }
+function epdsNext(){
+  const d=S.epdsDraft; if(!d) return;
+  if(d.answers[d.i]===null){ d.hint=true; render(); return; }
+  if(d.i<9){ d.i++; render(); return; }
+  let score=0; d.answers.forEach(function(a,i){ score += EPDS_Q[i].opts[a].s; });
+  const q10=EPDS_Q[9].opts[d.answers[9]].s;
+  S.epds={date:todayISO(), at:Date.now(), answers:d.answers.slice(), score:score, q10:q10};
+  LS.set('epds', S.epds); S.epdsDraft=null; render();
+  try{ const el=$('#epdsResult'); if(el && el.scrollIntoView) el.scrollIntoView({block:'start'}); }catch(e){}
+  toast('마음 돌아보기를 저장했어요');
+}
+
+/* ═══════════════ 토스트 ═══════════════ */
+let toastTimer=null, undoFn=null;
+function toast(msg, undo){
+  const el=$('#toast'); if(!el) return;
+  undoFn = undo || null;
+  el.innerHTML='<span>'+esc(msg)+'</span>'+(undoFn? '<button data-act="toast-undo">되돌리기</button>':'');
+  el.hidden=false;
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){ el.hidden=true; undoFn=null; }, undoFn? 5200:2600);
+}
+function hideToast(){ const el=$('#toast'); if(el) el.hidden=true; if(toastTimer) clearTimeout(toastTimer); undoFn=null; }
+
+/* ═══════════════ 렌더 ═══════════════ */
+function renderChrome(){
+  const now=new Date();
+  $('#brandMark').innerHTML=ICON.sprout;
+  $('#topDate').textContent=fmtDateKR(now.getTime());
+  const tb=$('#themeBtn');
+  tb.innerHTML=(S.theme==='light'? ICON.sun : S.theme==='dark'? ICON.moon : ICON.auto)+'<span>'+themeLabel(S.theme)+'</span>';
+  tb.setAttribute('data-theme-state', S.theme);
+  tb.setAttribute('aria-label','화면 모드 바꾸기 — 지금 '+themeLabel(S.theme));
+}
+function render(){
+  const now=new Date();
+  renderChrome();
+  const tab=S.tab;
+  ['home','log','plan','aid','mom'].forEach(function(t){
+    const p=document.getElementById('page-'+t);
+    if(!p) return;
+    if(t===tab){ p.hidden=false; } else { p.hidden=true; p.innerHTML=''; }
+  });
+  const target=document.getElementById('page-'+tab);
+  if(tab==='home') target.innerHTML=viewHome(now);
+  else if(tab==='log') target.innerHTML=viewLog(now);
+  else if(tab==='plan'){ target.innerHTML=viewPlan(now); const sv=$('#segVaxN'), sc=$('#segChkN'); if(sv){ sv.textContent=Object.keys(S.vax).length+'/'+VAX_TOTAL; } if(sc){ sc.textContent=Object.keys(S.chk).length+'/'+CHK.length; } }
+  else if(tab==='aid') target.innerHTML=viewAid(now);
+  else if(tab==='mom') target.innerHTML=viewMom(now);
+  $$('.tab').forEach(function(b){
+    const on=b.dataset.v===tab;
+    b.classList.toggle('is-on', on);
+    if(on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
+  });
+  if(S.sheet) renderSheet();
+}
+
+/* ═══════════════ 이벤트 ═══════════════ */
+document.addEventListener('click', function(e){
+  const el=e.target.closest('[data-act]'); if(!el) return;
+  const act=el.dataset.act; const now=Date.now();
+  switch(act){
+    case 'tab': switchTab(el.dataset.v); break;
+    case 'theme': cycleTheme(); break;
+    case 'go-log': switchTab('log'); break;
+    case 'go-plan': switchTab('plan'); break;
+    case 'go-home': switchTab('home'); break;
+    case 'save-baby': saveBabyInline(); break;
+    case 'open-baby': openSheet({kind:'baby'}); break;
+    case 'open-feed': openSheet({kind:'feed', recId:null, method:'formula', ml:120, min:15, side:''}); break;
+    case 'open-temp': openSheet({kind:'temp', recId:null, c:37.0}); break;
+    case 'open-memo': openSheet({kind:'memo', recId:null, text:''}); break;
+    case 'tap-pee': oneTapDiaper('pee', now); break;
+    case 'tap-poo': oneTapDiaper('poo', now); break;
+    case 'tap-sleep': tapSleep(now); break;
+    case 'toast-undo': if(undoFn){ const f=undoFn; hideToast(); f(); } break;
+    case 'sh-method': S.sheet.method=el.dataset.v; if(S.sheet.method==='breast' && !S.sheet.min) S.sheet.min=15; S.sheetErr=''; renderSheet(); break;
+    case 'sh-step': stepSheet(el.dataset.k, Number(el.dataset.v)); break;
+    case 'sh-set': setSheet(el.dataset.k, el.dataset.v); break;
+    case 'sh-side': S.sheet.side = (S.sheet.side===el.dataset.v? '' : el.dataset.v); renderSheet(); break;
+    case 'sh-diaper': S.sheet.kind2=el.dataset.v; S.sheetErr=''; renderSheet(); break;
+    case 'sh-save': saveSheet(); break;
+    case 'sh-close': closeSheet(); break;
+    case 'rec-edit': openEdit(el.dataset.id); break;
+    case 'rec-del': S.deleteConfirm=el.dataset.id; render(); break;
+    case 'rec-del-cancel': S.deleteConfirm=null; render(); break;
+    case 'rec-del-ok': confirmDelete(el.dataset.id || S.deleteConfirm); break;
+    case 'date-prev': shiftLogDate(-1); break;
+    case 'date-next': shiftLogDate(1); break;
+    case 'date-today': S.logDate=todayISO(); S.deleteConfirm=null; render(); break;
+    case 'tick': toggleTick(el.dataset.kind, el.dataset.id); break;
+    case 'aid-tick': toggleAid(el.dataset.id); break;
+    case 'mom-tick': toggleMom(el.dataset.id); break;
+    case 'plan-seg': S.planSeg=el.dataset.v; render(); break;
+    case 'epds-start': case 'epds-retake': S.epdsDraft={answers:[null,null,null,null,null,null,null,null,null,null], i:0, hint:false}; render(); break;
+    case 'epds-cancel': S.epdsDraft=null; render(); break;
+    case 'epds-pick': S.epdsDraft.answers[S.epdsDraft.i]=Number(el.dataset.v); S.epdsDraft.hint=false; render(); break;
+    case 'epds-prev': if(S.epdsDraft.i>0) S.epdsDraft.i--; render(); break;
+    case 'epds-next': epdsNext(); break;
+  }
+});
+document.addEventListener('input', function(e){
+  const el=e.target; if(!el || !el.dataset || !el.dataset.sh || !S.sheet) return;
+  const k=el.dataset.sh;
+  if(k==='ml' || k==='min' || k==='c'){
+    const v=Number(el.value); if(isFinite(v)) S.sheet[k]=v;
+    if(k==='c'){ const w=tempWarnText(v, S.baby); const wb=$('#tempWarn'); if(wb){ wb.textContent=w; wb.hidden=!w; } }
+  } else if(k==='text' || k==='startHM' || k==='endHM'){
+    S.sheet[k]=el.value;
+  }
+});
+document.addEventListener('change', function(e){
+  const el=e.target; if(!el) return;
+  if(el.id==='logDateInput' && el.value){ const v=el.value>todayISO()? todayISO() : el.value; S.logDate=v; S.deleteConfirm=null; render(); }
+});
+
+/* ═══════════════ 시작 ═══════════════ */
+loadAll();
+applyTheme();
+render();
+setInterval(function(){ if(!S.sheet && (S.tab==='home'||S.tab==='log')){ render(); } }, 60000);
+</script>
+<script>
+/* PWA: 홈 화면 설치·오프라인 지원 (정적 자산만 캐시, 외부 요청 없음) */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>

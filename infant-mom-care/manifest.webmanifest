@@ -1,0 +1,20 @@
+{
+  "name": "육아 수첩 · 영유아 엄마 도우미",
+  "short_name": "육아 수첩",
+  "description": "월령 계산, 수유·기저귀·수면·체온 원탭 기록, 국가예방접종 29항목과 영유아 건강검진 7항목, 2026 양육 지원금, 엄마 회복 체크와 EPDS 자가 돌아보기. 서버 없이 브라우저 안에서만 동작합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F5EEE2",
+  "theme_color": "#F5EEE2",
+  "categories": ["health", "lifestyle", "parenting"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

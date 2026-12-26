@@ -1,0 +1,20 @@
+{
+  "name": "산모 수첩 · 임신·출산 준비함",
+  "short_name": "산모 수첩",
+  "description": "임신 주수·출산 예정일 계산, 시기별 산전 검진과 공공 지원금·행정 체크리스트, 출산 가방 3종, 엄마 컨디션과 병원 질문 메모를 한 곳에 담은 무료 참고 수첩. 서버 없이 브라우저 안에서만 동작합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FBF5EA",
+  "theme_color": "#FBF5EA",
+  "categories": ["health", "medical", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
