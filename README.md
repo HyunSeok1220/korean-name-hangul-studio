@@ -102,6 +102,14 @@ korean-name-hangul-studio/
 - `● 녹음하며 받아쓰기`(Web Speech API, 미지원 환경 안내·메모 붙여넣기·오디오 첨부) · 참석자·명함 사진 첨부 · 본문에서 참석자 찾기 · `요약 카드` 페이퍼/잉크/민트 3종 캔버스 렌더링 · PNG 저장 · 보내기(Web Share/복사/퀵쉐어).
 - 샘플 `12월 정기 운영회의 (2026. 12. 18)` 내장 · `localStorage` 기기 저장 · 서버 전송·로그인·광고·결제 0건 · 화이트·블루(`#3182F6`) Toss 스타일 UI · 하단 플로팅 내비게이션 `회의록 | 정리 | ＋ | 카드 | 설정`.
 
+### 🎨 K-라이프 무료 스티커·아이콘 20종 (free-stickers)
+
+- Live: https://hyunseok1220.github.io/korean-name-hangul-studio/free-stickers/
+- 다이어리 꾸미기(다꾸)·카페·겨울·한국 전통 테마의 오리지널 벡터 스티커 **20종**(SVG 20 + 투명 PNG 1024×1024 20 + 전체 ZIP)을 무료로 내려받는 쇼케이스입니다.
+- 붕어빵·호떡·아메리카노·유자차·달고나·달력/체크리스트 메모지·체크 배지·별/하트 포인트·겨울 목도리·복주머니·갓·한복 매듭 노리개·단청 구름·청사초롱·무궁화·감·K-패턴 마스킹 테이프·자개 달.
+- 카테고리 필터 · 크게 보기(라이트박스) · PNG/SVG 원탭 다운로드 · 링크 공유 · 체크/종이 배경 전환 · 모바일 원핸드 하단 바. 모든 도형은 코드로 직접 그린 100% 오리지널(외부 이미지·글자 0)이며, 광고·결제·제휴·로그인·외부 요청 0건입니다.
+- 미리캔버스 디자인허브 제출 준비: [`free-stickers/miricanvas-ready.md`](free-stickers/miricanvas-ready.md) · [`miricanvas-submission.csv`](free-stickers/miricanvas-submission.csv)
+
 ---
 
 ## License / 라이선스
