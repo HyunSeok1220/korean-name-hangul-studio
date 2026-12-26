@@ -1,5 +1,5 @@
 /* 오너스 차계부 — 오프라인 지원 서비스 워커 (정적 자산만 캐시) */
-const VERSION = "owners-car-ledger-v1.0.0";
+const VERSION = "owners-car-ledger-v1.0.1";
 const ASSETS = [
   "./",
   "./index.html",
