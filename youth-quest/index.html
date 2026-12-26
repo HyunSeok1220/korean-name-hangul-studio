@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B1633">
+<title>용돈 퀘스트 — 숙제·정리·운동 미션 클리어하고 레벨업!</title>
+<meta name="description" content="숙제, 방 정리, 운동, 독서를 게임 퀘스트처럼 완료하고 XP·레벨업! 용돈 기입장과 갖고 싶은 목표 아이템 저축 게이지·D-Day까지 한 번에. 무료, 광고·결제·로그인 없음.">
+<link rel="canonical" href="https://hyunseok1220.github.io/korean-name-hangul-studio/youth-quest/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="용돈 퀘스트 — 미션 클리어하고 레벨업!">
+<meta property="og:description" content="숙제·방 정리·운동·독서를 게임 퀘스트처럼! XP 레벨업 + 용돈 기입장 + 목표 아이템 저축 게이지 D-Day. 무료 앱.">
+<meta property="og:url" content="https://hyunseok1220.github.io/korean-name-hangul-studio/youth-quest/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B1633'/%3E%3Cpath d='M32 10 L51 17 V31 C51 44 43 52 32 56 C21 52 13 44 13 31 V17 Z' fill='%231C2E63' stroke='%233DE0A8' stroke-width='3'/%3E%3Cpath d='M32 19 L36.2 27.6 L45.6 29 L38.8 35.6 L40.4 45 L32 40.6 L23.6 45 L25.2 35.6 L18.4 29 L27.8 27.6 Z' fill='%23FFC94A'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg-deco" aria-hidden="true"></div>
+
+<div id="app">
+
+  <!-- ── HERO / 캐릭터 HUD ───────────────────────── -->
+  <header class="hero" aria-label="내 캐릭터 상태">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <svg class="hero-stars" viewBox="0 0 400 200" aria-hidden="true" focusable="false">
+      <path d="M40 28 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4 z" fill="rgba(255,201,74,.45)"/>
+      <path d="M340 22 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 z" fill="rgba(61,224,168,.45)"/>
+      <path d="M302 120 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5 z" fill="rgba(255,255,255,.28)"/>
+      <circle cx="366" cy="84" r="3" fill="rgba(255,255,255,.25)"/>
+      <circle cx="28" cy="118" r="2.5" fill="rgba(255,255,255,.22)"/>
+    </svg>
+
+    <div class="hero-top">
+      <span class="brand">
+        <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 8 L53 16 V31 C53 45 44 54 32 58 C20 54 11 45 11 31 V16 Z" fill="#1C2E63" stroke="#3DE0A8" stroke-width="3"/><path d="M32 18 L36.4 27.2 L46.2 28.6 L39 35.4 L40.8 45 L32 40.4 L23.2 45 L25 35.4 L17.8 28.6 L27.6 27.2 Z" fill="#FFC94A"/></svg>
+        용돈 퀘스트
+      </span>
+      <span class="hero-pill">무료 · 광고 없음</span>
+    </div>
+
+    <div class="hero-main">
+      <button class="avatar-btn" id="profileBtn" type="button" aria-label="이름과 캐릭터 바꾸기">
+        <svg class="xp-ring" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+          <circle class="ring-bg" cx="48" cy="48" r="44"/>
+          <circle class="ring-fg" id="xpRing" cx="48" cy="48" r="44"/>
+        </svg>
+        <span class="avatar-emoji" id="avatarEmoji" aria-hidden="true">🦸</span>
+        <span class="lv-chip" id="lvChip">Lv.1</span>
+      </button>
+
+      <div class="hero-info">
+        <div class="hero-name-row">
+          <strong class="hero-name" id="heroName">용사</strong>
+          <button class="edit-mini" id="profileBtn2" type="button" aria-label="이름과 캐릭터 바꾸기">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h4l10.5-10.5-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>
+          </button>
+          <span class="streak-chip" id="streakChip">🔥 0일 연속</span>
+        </div>
+        <div class="hero-title" id="heroTitle">새싹 탐험가</div>
+        <div class="xp-row">
+          <div class="xp-bar" id="xpBarWrap" role="progressbar" aria-label="레벨 경험치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="xpBarFill"></span></div>
+          <span class="xp-text" id="xpText">0 / 100 XP</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hstat">
+        <span class="hstat-ico" aria-hidden="true">💰</span>
+        <small>내 용돈</small><b id="hBalance">0원</b>
+      </div>
+      <div class="hstat">
+        <span class="hstat-ico" aria-hidden="true">⚡</span>
+        <small>오늘 XP</small><b id="hTodayXp">0 XP</b>
+      </div>
+      <div class="hstat">
+        <span class="hstat-ico" aria-hidden="true">🎯</span>
+        <small>목표</small><b id="hGoal">0개</b>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ── VIEW 1 : 퀘스트 ─────────────────────── -->
+    <section class="view" id="view-quests" role="tabpanel" aria-labelledby="tab-quests">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">DAILY QUEST</p>
+          <h2>오늘의 퀘스트</h2>
+        </div>
+        <div class="sec-right">
+          <span class="pill" id="questDatePill">오늘</span>
+          <span class="pill pill-mint" id="questProgPill">0 / 0</span>
+        </div>
+      </div>
+
+      <div class="quest-grid" id="questList"></div>
+
+      <button class="btn btn-ghost add-quest" id="btnAddQuest" type="button">
+        <span aria-hidden="true">＋</span> 내 퀘스트 추가하기
+      </button>
+
+      <div class="weekly-card" id="weeklyCard">
+        <div class="weekly-top">
+          <span class="weekly-ico" aria-hidden="true">🏆</span>
+          <div class="weekly-tt">
+            <strong>주간 도전</strong>
+            <small>이번 주 퀘스트 15개 완료하기</small>
+          </div>
+          <button class="btn btn-gold btn-sm" id="btnWeekly" type="button" disabled>보상 받기 +100 XP</button>
+        </div>
+        <div class="weekly-bar" id="weeklyBar" role="progressbar" aria-label="주간 도전 진행" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0"><span id="weeklyFill"></span></div>
+        <div class="weekly-foot"><span id="weeklyCount">이번 주 0개 완료</span><span>월요일~일요일</span></div>
+      </div>
+    </section>
+
+    <!-- ── VIEW 2 : 용돈 기입장 ─────────────────── -->
+    <section class="view" id="view-ledger" role="tabpanel" aria-labelledby="tab-ledger" hidden>
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">MY MONEY</p>
+          <h2>용돈 기입장</h2>
+        </div>
+        <span class="pill" id="ledgerMonthPill">이번 달</span>
+      </div>
+
+      <div class="balance-card">
+        <div class="balance-top"><span>지금 내 용돈</span><span class="balance-date" id="balanceMonth">2026년 12월</span></div>
+        <div class="balance-num" id="balanceNum">0원</div>
+        <div class="balance-split">
+          <div class="bs in"><small>이번 달 받은 돈</small><b id="monthIn">+0원</b></div>
+          <div class="bs out"><small>이번 달 쓴 돈</small><b id="monthOut">-0원</b></div>
+          <div class="bs save"><small>이번 달 저축</small><b id="monthSave">0원</b></div>
+        </div>
+      </div>
+
+      <div class="ledger-actions">
+        <button class="btn btn-mint btn-lg" id="btnAddIncome" type="button"><span aria-hidden="true">＋</span> 받았어요</button>
+        <button class="btn btn-rose btn-lg" id="btnAddExpense" type="button"><span aria-hidden="true">－</span> 썼어요</button>
+      </div>
+
+      <div class="chips" id="ledgerFilter" role="group" aria-label="기록 필터">
+        <button class="chip is-on" data-filter="all" type="button">전체</button>
+        <button class="chip" data-filter="month" type="button">이번 달</button>
+        <button class="chip" data-filter="in" type="button">받은 돈</button>
+        <button class="chip" data-filter="out" type="button">쓴 돈</button>
+      </div>
+
+      <div class="ledger-list" id="ledgerList"></div>
+    </section>
+
+    <!-- ── VIEW 3 : 목표 저축 ───────────────────── -->
+    <section class="view" id="view-goals" role="tabpanel" aria-labelledby="tab-goals" hidden>
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">GOAL SAVINGS</p>
+          <h2>갖고 싶은 것 모으기</h2>
+        </div>
+        <button class="btn btn-mint btn-sm" id="btnAddGoal" type="button"><span aria-hidden="true">＋</span> 새 목표</button>
+      </div>
+      <div class="goal-grid" id="goalList"></div>
+    </section>
+
+  </main>
+
+  <!-- ── 하단 한 손 조작 바 ───────────────────── -->
+  <nav class="dock" aria-label="하단 메뉴">
+    <div class="dock-in" role="tablist" aria-label="화면 이동">
+      <button class="dock-btn is-on" id="tab-quests" data-tab="quests" role="tab" aria-selected="true" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 21V4"/><path d="M6 4h11l-2.2 3.5L17 11H6"/></svg>
+        <span>퀘스트</span>
+      </button>
+      <button class="dock-btn" id="tab-ledger" data-tab="ledger" role="tab" aria-selected="false" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1.2"/></svg>
+        <span>용돈</span>
+      </button>
+      <button class="dock-btn" id="tab-goals" data-tab="goals" role="tab" aria-selected="false" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
+        <span>목표</span>
+      </button>
+      <span class="dock-sep" aria-hidden="true"></span>
+      <button class="dock-btn dock-share" id="btnShare" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.4 13.3l7.2 4.3M15.6 6.4L8.4 10.7"/></svg>
+        <span>공유</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── 바텀 시트 (입력·설정·공유) ───────────── -->
+  <div class="sheet-backdrop" id="sheetBackdrop" hidden>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-grip" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <h3 id="sheetTitle">제목</h3>
+        <button class="sheet-close" id="sheetClose" type="button" aria-label="닫기">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="sheet-body" id="sheetBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ── 레벨업 축하 ──────────────────────────── -->
+  <div class="levelup" id="levelup" hidden>
+    <div class="levelup-card" role="alertdialog" aria-modal="true" aria-labelledby="luTitle">
+      <div class="lu-rays" aria-hidden="true"></div>
+      <p class="lu-eyebrow">LEVEL UP!</p>
+      <div class="lu-badge" id="luLevel">Lv.2</div>
+      <h2 id="luTitle">주니어 기사</h2>
+      <p class="lu-desc" id="luDesc"></p>
+      <button class="btn btn-gold btn-lg" id="luClose" type="button">좋아, 계속! 🚀</button>
+    </div>
+  </div>
+
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

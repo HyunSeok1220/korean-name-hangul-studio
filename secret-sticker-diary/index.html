@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFF6EC">
+<title>비밀 스티커 일기 — 오늘의 기분을 스티커로 꾸미는 감성 다이어리</title>
+<meta name="description" content="오늘의 기분, 짧은 일기, 우정 문답을 적고 오리지널 귀여운 스티커와 프레임으로 꾸며 PNG 이미지 카드로 저장·공유하는 무료 감성 다이어리. 광고·결제·로그인 없음.">
+<link rel="canonical" href="https://hyunseok1220.github.io/korean-name-hangul-studio/secret-sticker-diary/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="비밀 스티커 일기 — 오늘의 기분을 스티커로 꾸미는 감성 다이어리">
+<meta property="og:description" content="기분·일기·우정 문답을 적고 스티커로 꾸며 PNG 카드로 저장! 무료 앱, 광고·결제 없음.">
+<meta property="og:url" content="https://hyunseok1220.github.io/korean-name-hangul-studio/secret-sticker-diary/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FFF1F3'/%3E%3Cpath d='M32 54 C15 42 9 33 9 24 C9 17 15 12 22 12 C26 12 30 15 32 20 C34 15 38 12 42 12 C49 12 55 17 55 24 C55 33 49 42 32 54 Z' fill='%23FF8A9B' stroke='%23F26D82' stroke-width='3'/%3E%3Cpath d='M21 21 C18 24 18 29 19 32' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg-deco" aria-hidden="true"></div>
+
+<div id="app">
+
+  <!-- ── 헤더 ─────────────────────────────────── -->
+  <header class="top">
+    <div class="top-brand">
+      <span class="top-heart" aria-hidden="true">
+        <svg viewBox="0 0 64 64" focusable="false"><path d="M32 54 C15 42 9 33 9 24 C9 17 15 12 22 12 C26 12 30 15 32 20 C34 15 38 12 42 12 C49 12 55 17 55 24 C55 33 49 42 32 54 Z" fill="#FF8A9B" stroke="#F26D82" stroke-width="3"/><path d="M21 21 C18 24 18 29 19 32" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
+      </span>
+      <div>
+        <p class="eyebrow">SECRET STICKER DIARY</p>
+        <h1>비밀 스티커 일기</h1>
+      </div>
+    </div>
+    <span class="top-pill">🔒 내 기기에만 저장</span>
+  </header>
+
+  <main id="main">
+
+    <!-- ── VIEW 1 : 쓰기 ────────────────────────── -->
+    <section class="view" id="view-write" role="tabpanel" aria-labelledby="tab-write">
+
+      <div class="date-bar">
+        <button class="date-arrow" id="dayPrev" type="button" aria-label="이전 날 일기 보기">‹</button>
+        <label class="date-current" for="dayPicker">
+          <span class="date-main" id="dayLabel">12월 26일 토요일</span>
+          <span class="date-sub" id="daySub">오늘</span>
+          <input type="date" id="dayPicker" aria-label="날짜 고르기">
+        </label>
+        <button class="date-arrow" id="dayNext" type="button" aria-label="다음 날 일기 보기">›</button>
+      </div>
+
+      <section class="panel mood-panel" aria-labelledby="moodTitle">
+        <div class="panel-head">
+          <h2 id="moodTitle">오늘의 기분</h2>
+          <span class="panel-hint" id="moodHint">하나를 골라 봐요</span>
+        </div>
+        <div class="mood-grid" id="moodGrid" role="group" aria-label="오늘의 기분 고르기"></div>
+      </section>
+
+      <section class="panel diary-panel" aria-labelledby="diaryTitle">
+        <div class="panel-head">
+          <h2 id="diaryTitle">오늘의 일기</h2>
+          <span class="panel-hint" id="charCount">0 / 200</span>
+        </div>
+        <textarea id="diaryText" class="diary-input" maxlength="200" rows="5" placeholder="오늘 있었던 일을 3줄만 적어 봐요. 누구와 무엇을 했는지 적어도 좋아요!"></textarea>
+      </section>
+
+      <section class="panel qa-panel" aria-labelledby="qaTitle">
+        <div class="panel-head">
+          <h2 id="qaTitle">우정 문답 💕</h2>
+          <span class="panel-hint">질문을 골라 답해 봐요</span>
+        </div>
+        <div id="qaList" class="qa-list"></div>
+        <button class="btn btn-soft btn-block" id="btnMoreQa" type="button">＋ 질문 하나 더 추가</button>
+      </section>
+
+      <div class="write-foot">
+        <span class="save-state" id="saveState">자동 저장돼요</span>
+        <button class="btn btn-coral btn-lg" id="btnToDeco" type="button">스티커로 꾸미고 카드 만들기 →</button>
+      </div>
+    </section>
+
+    <!-- ── VIEW 2 : 꾸미기 ──────────────────────── -->
+    <section class="view" id="view-deco" role="tabpanel" aria-labelledby="tab-deco" hidden>
+      <div class="deco-layout">
+        <div class="deco-left">
+          <div class="card" id="cardPreview" aria-label="일기 카드 미리보기">
+            <div class="card-frame" id="cardFrame" aria-hidden="true"></div>
+            <div class="card-paper">
+              <div class="card-head">
+                <span class="card-date" id="cardDate">2026.12.26 토</span>
+                <span class="card-brand">secret diary</span>
+              </div>
+              <div class="card-mood">
+                <span class="card-mood-face" id="cardMoodFace"></span>
+                <div>
+                  <small>오늘의 기분</small>
+                  <b id="cardMoodName">기분을 골라요</b>
+                </div>
+              </div>
+              <p class="card-text" id="cardText"></p>
+              <div class="card-qa" id="cardQa"></div>
+              <div class="card-foot" id="cardFoot">오늘의 비밀 일기 · 12.26</div>
+            </div>
+            <div class="card-stickers" id="cardStickers"></div>
+          </div>
+          <p class="card-tip">스티커를 한 번 탭해 고르고, 꾹 눌러 끌면 옮길 수 있어요.</p>
+        </div>
+
+        <div class="deco-right">
+          <section class="panel" aria-labelledby="frameTitle">
+            <div class="panel-head">
+              <h2 id="frameTitle">프레임</h2>
+              <span class="panel-hint" id="frameName">기본 점선</span>
+            </div>
+            <div class="frame-row" id="frameRow" role="group" aria-label="프레임 고르기"></div>
+          </section>
+
+          <section class="panel" aria-labelledby="stickerTitle">
+            <div class="panel-head">
+              <h2 id="stickerTitle">스티커</h2>
+              <span class="panel-hint">탭하면 카드에 붙어요</span>
+            </div>
+            <div class="sticker-tray" id="stickerTray" role="group" aria-label="스티커 고르기"></div>
+          </section>
+
+          <div class="sel-bar" id="selBar" hidden>
+            <span class="sel-label">고른 스티커</span>
+            <div class="sel-actions">
+              <button class="sel-btn" data-sact="smaller" type="button" aria-label="작게">－</button>
+              <button class="sel-btn" data-sact="bigger" type="button" aria-label="크게">＋</button>
+              <button class="sel-btn" data-sact="rotate" type="button" aria-label="돌리기">↻</button>
+              <button class="sel-btn" data-sact="front" type="button" aria-label="맨 앞으로">⬆</button>
+              <button class="sel-btn sel-del" data-sact="remove" type="button" aria-label="스티커 지우기">🗑</button>
+            </div>
+          </div>
+
+          <div class="deco-actions">
+            <button class="btn btn-coral btn-lg" id="btnPngSave" type="button">🖼 PNG 저장</button>
+            <button class="btn btn-lilac btn-lg" id="btnShare" type="button">📤 퀵쉐어</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── VIEW 3 : 보관함 ──────────────────────── -->
+    <section class="view" id="view-archive" role="tabpanel" aria-labelledby="tab-archive" hidden>
+      <div class="arc-stats" id="arcStats"></div>
+      <div class="arc-list" id="arcList"></div>
+    </section>
+
+  </main>
+
+  <!-- ── 하단 한 손 조작 바 ────────────────────── -->
+  <nav class="dock" aria-label="하단 메뉴">
+    <div class="dock-in" role="tablist" aria-label="화면 이동">
+      <button class="dock-btn is-on" id="tab-write" data-tab="write" role="tab" aria-selected="true" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>
+        <span>쓰기</span>
+      </button>
+      <button class="dock-btn" id="tab-deco" data-tab="deco" role="tab" aria-selected="false" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l2.2 5 5.3.5-4 3.5 1.2 5.2L12 14.4 7.3 17.2 8.5 12l-4-3.5 5.3-.5z"/></svg>
+        <span>꾸미기</span>
+      </button>
+      <button class="dock-btn" id="tab-archive" data-tab="archive" role="tab" aria-selected="false" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4z"/><path d="M18 8h1a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2"/><path d="M8 8h7M8 12h7"/></svg>
+        <span>보관함</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── 바텀 시트 ─────────────────────────────── -->
+  <div class="sheet-backdrop" id="sheetBackdrop" hidden>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-grip" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <h3 id="sheetTitle">제목</h3>
+        <button class="sheet-close" id="sheetClose" type="button" aria-label="닫기">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="sheet-body" id="sheetBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
