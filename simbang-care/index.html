@@ -729,7 +729,9 @@ var PROFILES = [
     prayer:'긍휼이 풍성하신 하나님, 자책과 죄책감으로 마음이 주저앉은 이 성도님께 용서의 은혜를 베풀어 주시옵소서. 잘못을 주 앞에 내려놓게 하시고, 그리스도의 피로 씻겨진 새 마음을 믿게 하여 주옵소서. 정한 마음과 정직한 영을 새롭게 하시고, 다시 일어서 걸어갈 힘을 주옵소서. 예수 그리스도의 이름으로 기도합니다. 아멘.' },
 
   { id:'family', label:'가정 갈등', summary:'가정 안의 갈등과 자녀 걱정으로 마음이 쓰이는 상태예요.',
-    kw:'자녀,아들,딸,남편,아내,부모,어머니,아버지,어머님,아버님,시댁,시어머니,며느리,가족,아이,부부,이혼,양육,형제,자매',
+    kw:'가정 갈등,가족 갈등,가정 불화,부부 갈등,부부 싸움,고부 갈등,시댁 갈등,며느리 갈등,자녀 문제,자녀 걱정,자식 문제,자식 걱정,아들 걱정,딸 걱정,아이 걱정,양육,이혼,별거,부양',
+    subjects:'어머니,아버지,어머님,아버님,부모,자녀,자식,아들,딸,남편,아내,시댁,시어머니,며느리,가족,아이,부부,형제,자매,손자,손녀,사위,친정,장모,장인',
+    context:'갈등,다툼,다투,다퉜,싸움,싸웠,싸우,불화,서운,미움,미워,원망,소외,무시,말다툼,속상,트러블,충돌,부딪,잔소리,불만,화가,짜증,눈치,멀어,연락이 끊,소원,대화가 안,이해가 안,편견,차별,용돈,부담,간병,병간호',
     verses:['eph4_32','pr22_6','ps133_1'], hymns:[555,468],
     questions:['가족 중에 지금 가장 마음이 쓰이는 분은 누구인가요?','그분과의 관계에서 내가 먼저 바꿀 수 있는 한 가지는 무엇일까요?'],
     prayer:'가정의 주인이신 하나님, 이 가정의 갈등과 상처를 긍휼히 보아 주시옵소서. 서로의 말을 이해하게 하시고, 용서할 수 있는 마음을 주시며, 부모와 자녀가 서로에게 다가가게 하옵소서. 우리 가정에 주의 사랑과 평화를 부어 주시고, 화해의 첫걸음을 용기 있게 내딛게 하여 주옵소서. 예수 그리스도의 이름으로 기도합니다. 아멘.' },
@@ -765,6 +767,10 @@ var TYPE_PROFILE = { illness:'health', grief:'grief', hardship:'finance', family
 /* init split keywords */
 TYPES.forEach(function(t){ t.keywords = t.kw.split(',').map(function(s){return s.trim();}).filter(Boolean); });
 PROFILES.forEach(function(p){ p.keywords = p.kw.split(',').map(function(s){return s.trim();}).filter(Boolean); });
+PROFILES.forEach(function(p){
+  if(p.subjects) p.subjects = p.subjects.split(',').map(function(s){return s.trim();}).filter(Boolean);
+  if(p.context) p.context = p.context.split(',').map(function(s){return s.trim();}).filter(Boolean);
+});
 var PROFILE_MAP = {};
 PROFILES.forEach(function(p){ PROFILE_MAP[p.id] = p; });
 PROFILE_MAP.general = GENERAL;
@@ -1034,6 +1040,12 @@ function kwWeight(kw){
   return base;
 }
 
+function countKw(hay, kw){
+  var k = kw.toLowerCase(); var idx = 0; var cnt = 0;
+  while(cnt < 3){ var i = hay.indexOf(k, idx); if(i < 0) break; cnt++; idx = i + k.length; }
+  return cnt;
+}
+
 function buildDiagnosis(text, chosenType){
   var src = String(text || '').trim();
   if(src.length < 2) return null;
@@ -1042,10 +1054,33 @@ function buildDiagnosis(text, chosenType){
   PROFILES.forEach(function(p){
     var score = 0; var hits = [];
     p.keywords.forEach(function(kw){
-      var k = kw.toLowerCase(); var idx = 0; var cnt = 0;
-      while(cnt < 3){ var i = hay.indexOf(k, idx); if(i < 0) break; cnt++; idx = i + k.length; }
+      var cnt = countKw(hay, kw);
       if(cnt > 0){ score += cnt * kwWeight(kw); if(hits.indexOf(kw) < 0) hits.push(kw); }
     });
+    /* 가족 호칭(어머니·아들 등)은 갈등·불화·돌봄 부담 맥락이 함께 있을 때만 점수화한다.
+       “어머니가 병환으로 투병 중” 같은 순수 안부·병환 맥락에서 가정 갈등으로 오탐되지 않도록. */
+    if(p.subjects && p.subjects.length && p.context && p.context.length){
+      var ctxHits = [];
+      p.context.forEach(function(kw){
+        var cnt = countKw(hay, kw);
+        if(cnt > 0) ctxHits.push({ kw:kw, cnt:cnt });
+      });
+      if(ctxHits.length){
+        p.subjects.forEach(function(kw){
+          var cnt = countKw(hay, kw);
+          if(cnt > 0){
+            score += cnt * kwWeight(kw) * 1.25;
+            if(hits.indexOf(kw) < 0) hits.push(kw);
+          }
+        });
+        if(score > 0){
+          ctxHits.forEach(function(h){
+            score += h.cnt * kwWeight(h.kw);
+            if(hits.indexOf(h.kw) < 0) hits.push(h.kw);
+          });
+        }
+      }
+    }
     if(score > 0) raw.push({ id:p.id, score:score, hits:hits });
   });
 
