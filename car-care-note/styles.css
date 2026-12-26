@@ -193,7 +193,7 @@ button { cursor: pointer; }
 .urgent-card[data-status="none"] { --st: var(--muted); }
 .urgent-top { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .urgent-top .item-txt { flex: 1 1 0; }
-.urgent-name { font-family: var(--font-serif); font-weight: 900; font-size: 26px; line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere; }
+.urgent-name { font-family: var(--font-serif); font-weight: 900; font-size: 26px; line-height: 1.25; word-break: keep-all; }
 .urgent-due { font-size: 16px; color: var(--silver-2); margin-top: 2px; }
 .urgent-dday { margin-left: auto; text-align: right; flex: none; }
 .urgent-dday strong { display: block; font-family: var(--font-serif); font-weight: 900; font-size: 40px; line-height: 1; color: var(--st, var(--amber)); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -532,10 +532,13 @@ button { cursor: pointer; }
 }
 
 @media (max-width: 420px) {
-  .urgent-dday strong { font-size: 34px; }
-  .urgent-name { font-size: 23px; }
-  .urgent-top { gap: 10px; }
-  .urgent-top .item-ic.big { width: 46px; height: 46px; }
+  .urgent-card { padding: 18px 14px 16px 20px; }
+  .urgent-dday strong { font-size: 30px; }
+  .urgent-name { font-size: 21px; }
+  .urgent-due { font-size: 15px; }
+  .urgent-top { gap: 8px; }
+  .urgent-top .item-ic.big { width: 42px; height: 42px; border-radius: 13px; }
+  .urgent-top .item-ic.big .ic { width: 24px; height: 24px; }
 }
 @media (max-width: 380px) {
   .brand-name { font-size: 19px; }
