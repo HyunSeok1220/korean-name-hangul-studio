@@ -66,6 +66,14 @@ korean-name-hangul-studio/
 │   ├── index.html · styles.css · app.js · data.js
 │   ├── manifest.webmanifest · sw.js · icons/ · assets/fonts/
 │   └── tools/make_icons.py
+├── gym-log-10s/      # 🏋️ 짐로그 10초 — 세트·3대 합계·단백질/칼로리 계산·오운완 카드 PNG PWA (무료)
+│   ├── index.html · styles.css · app.js
+│   ├── manifest.webmanifest · sw.js · icons/ · assets/fonts/
+│   └── tools/make_icons.py · qa_check.py
+├── pouch-calendar/   # 💄 내 파우치 캘린더 — 개봉일 D-Day·퍼스널 컬러 팔레트·위시 중복 방지 PWA (무료)
+│   ├── index.html · styles.css · app.js
+│   ├── manifest.webmanifest · sw.js · icons/ · assets/fonts/
+│   └── tools/make_icons.py · qa_check.py
 ├── README.md
 └── LICENSE
 ```
@@ -141,3 +149,17 @@ You are free to use, copy, modify, and redistribute this project, including comm
 - 한 손 조작 하단 독(검색·TOP 10·랜덤·테마·공유) · 퀵쉐어/문구 복사 · 품목 딥링크(`#i=id`) · 다크/라이트 테마 · PWA(매니페스트·서비스 워커·아이콘 5종).
 - 기준: 환경부 분리배출 가이드라인 · 서울시 60여 품목 표준 배출기준(2025). 지자체 조례에 따라 다를 수 있어요. 무료 · 광고·제휴·결제·로그인 0건 · 외부 CDN 없음.
 
+### 🏋️ 짐로그 10초 (gym-log-10s)
+
+- Live: https://hyunseok1220.github.io/korean-name-hangul-studio/gym-log-10s/
+- 20대 남성 운동 입문~중급자용 **헬스 기록 · 오운완 인증 카드** 무료 PWA입니다. 종목 칩 10종(스쿼트·벤치프레스·데드리프트 + 7종)을 고르고 무게 ±2.5kg·횟수 ±1 스텝퍼로 **＋ 세트 기록** 한 번이면 오늘 세트·볼륨·**3대 합계**가 자동으로 쌓여요. 자동 휴식 타이머 90초(±15초·건너뛰기) 내장.
+- **3대·통계**: 오늘 3대 합계와 체중 대비 배수, 최근 7일 볼륨 막대, 최근 운동 기록 8일, 오늘 비우기/전체 초기화.
+- **영양 10초 계산**: 체중·목표(감량/유지/증량)·운동 빈도만 누르면 하루 칼로리·단백질·지방·탄수화물(3끼/4끼 배분·단백질 채우기 예시 포함).
+- **오운완 카드**: 오늘 기록으로 1080×1350 카드(라임 펄스/시안 슬레이트 2종) → **PNG 저장** · **인스타·카톡 공유**(Web Share → 미지원 시 문구 복사). 다크/라이트 테마 · 하단 독 4탭 · PWA · 광고·로그인·결제 0건 · 외부 CDN 없음.
+
+### 💄 내 파우치 캘린더 (pouch-calendar)
+
+- Live: https://hyunseok1220.github.io/korean-name-hangul-studio/pouch-calendar/
+- 20대 여성용 **화장품 개봉일 D-Day · 퍼스널 컬러 · 위시리스트** 무료 PWA입니다. 립·쿠션·선크림·스킨케어·세럼·향수·기타의 개봉일을 넣으면 카테고리별 권장 사용기한(PAO)으로 사용기한을 자동 계산해 **임박 순**으로 정렬하고(지남/임박/주의/여유), 필터·상세·다 썼어요/되돌리기·수정·2단계 삭제를 지원해요.
+- **퍼스널 컬러**: 6문항 진단으로 봄웜·여쿨·갈웜·겨쿨을 판정(직접 선택도 가능) → 시즌별 추천 팔레트 10색(탭 → HEX 복사)·추천 립 5·베이스/선크림 톤·피할 컬러·메탈·팔레트 공유.
+- **위시리스트**: 담을 때 파우치·위시와 중복 비교(이름·같은 카테고리 키워드) → 경고 모달 → 그래도 담기/취소, **샀어요 → 파우치로** 한 번에 전환. 하단 독(＋추가)·바텀 시트 · PWA · 광고·로그인·결제 0건 · 외부 CDN 없음.

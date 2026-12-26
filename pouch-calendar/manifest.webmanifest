@@ -1,0 +1,19 @@
+{
+  "name": "내 파우치 캘린더",
+  "short_name": "파우치 캘린더",
+  "description": "립·쿠션·선크림·스킨케어 개봉일로 권장 사용기한 D-Day를 자동 계산하고, 4계절 퍼스널 컬러 팔레트와 중복 구매 방지 위시리스트를 챙겨 주는 무료 웹앱.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FBF6EE",
+  "theme_color": "#FBF6EE",
+  "categories": ["lifestyle", "beauty", "shopping", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

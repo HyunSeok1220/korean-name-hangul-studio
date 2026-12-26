@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" id="metaTheme" content="#0A0E13">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="짐로그 10초 — 헬스장 세트·무게·3대 운동 합계를 한 손으로 10초에 기록하고, 체중·목표별 하루 단백질·칼로리를 계산하며, 오늘의 오운완 인증 카드를 PNG로 저장·공유하는 무료 웹앱. 광고 없음 · 로그인 없음 · 기록은 이 기기에만.">
+<title>짐로그 10초 — 세트 기록 · 3대 합계 · 단백질 계산 · 오운완 카드</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="짐로그 10초">
+<link rel="stylesheet" href="styles.css">
+<script>
+/* 첫 렌더 전에 테마 적용 (깜빡임 방지) */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem("gymlog10s:v1"); if (t) { t = JSON.parse(t).prefs && JSON.parse(t).prefs.theme; } } catch (e) { t = null; }
+  if (t !== "light" && t !== "dark") { t = "dark"; }
+  document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M3.5 9v5M17.5 6.5v11M20.5 9v5M6.5 12h11"/></svg>
+      </span>
+      <div class="brand-text">
+        <span class="brand-kicker">GYM LOG · 10 SEC</span>
+        <strong class="brand-name">짐로그 10초</strong>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="date-chip" id="todayChip" aria-label="오늘 날짜">--.-- ---</span>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="라이트 모드로 전환" aria-pressed="false">
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= 기록 ================= -->
+    <section class="view" id="view-log" data-view="log" aria-labelledby="h-log">
+      <div class="hero">
+        <p class="eyebrow">TODAY'S SESSION</p>
+        <h1 class="hero-title" id="h-log">세트는 <em>한 손</em>으로,<br>기록은 <em>10초</em>에.</h1>
+        <p class="hero-lede">종목·무게·횟수만 탭하면 오늘의 볼륨과 3대 합계가 자동으로 쌓여요. 마지막엔 오운완 인증 카드까지.</p>
+      </div>
+
+      <div class="stat-strip" role="group" aria-label="오늘 요약">
+        <div class="stat">
+          <span class="stat-label">오늘 세트</span>
+          <div class="stat-line"><strong class="stat-num" id="sumSets">0</strong><span class="stat-unit">세트</span></div>
+        </div>
+        <div class="stat">
+          <span class="stat-label">오늘 볼륨</span>
+          <div class="stat-line"><strong class="stat-num" id="sumVol">0</strong><span class="stat-unit">kg</span></div>
+        </div>
+        <div class="stat stat-accent">
+          <span class="stat-label">3대 합계</span>
+          <div class="stat-line"><strong class="stat-num" id="sumBig3">0</strong><span class="stat-unit">kg</span></div>
+        </div>
+      </div>
+
+      <div class="grid-log">
+        <article class="panel panel-record">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">QUICK SET</p>
+              <h2 class="panel-title">한 세트 빠르게</h2>
+            </div>
+            <span class="mini-badge rest-badge" id="restBadge" hidden>휴식 <b id="restTime">01:30</b></span>
+          </div>
+
+          <div class="field-label">종목</div>
+          <div class="ex-chips" id="exChips" role="group" aria-label="운동 종목 선택"></div>
+
+          <div class="stepper-row">
+            <div class="stepper">
+              <label class="stepper-label" for="wInput">무게 <small>kg</small></label>
+              <div class="stepper-ctrl">
+                <button type="button" class="step-btn" id="wMinus" aria-label="무게 2.5kg 빼기">−</button>
+                <input class="step-input" id="wInput" type="number" inputmode="decimal" min="0" max="600" step="2.5" value="60" aria-label="무게(kg)">
+                <button type="button" class="step-btn" id="wPlus" aria-label="무게 2.5kg 더하기">+</button>
+              </div>
+            </div>
+            <div class="stepper">
+              <label class="stepper-label" for="rInput">횟수 <small>회</small></label>
+              <div class="stepper-ctrl">
+                <button type="button" class="step-btn" id="rMinus" aria-label="횟수 1회 빼기">−</button>
+                <input class="step-input" id="rInput" type="number" inputmode="numeric" min="1" max="100" step="1" value="8" aria-label="횟수">
+                <button type="button" class="step-btn" id="rPlus" aria-label="횟수 1회 더하기">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="quick-reps" id="quickReps" role="group" aria-label="횟수 빠른 선택">
+            <button type="button" data-reps="5">5회</button>
+            <button type="button" data-reps="8">8회</button>
+            <button type="button" data-reps="10">10회</button>
+            <button type="button" data-reps="12">12회</button>
+          </div>
+
+          <button type="button" class="btn-primary btn-add-set" id="addSetBtn">
+            <span class="btn-add-plus" aria-hidden="true">＋</span>
+            <span class="btn-add-text"><b id="addSetLabel">스쿼트</b> 세트 기록</span>
+            <span class="btn-add-sub" id="addSetSub">60kg × 8</span>
+          </button>
+
+          <div class="rest-bar" id="restBar" hidden>
+            <div class="rest-info"><span class="rest-dot" aria-hidden="true"></span><span>휴식 타이머</span><strong id="restTime2">01:30</strong></div>
+            <div class="rest-actions">
+              <button type="button" class="chip-btn" id="restMinus">−15초</button>
+              <button type="button" class="chip-btn" id="restPlus">+15초</button>
+              <button type="button" class="chip-btn" id="restSkip">건너뛰기</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel panel-today">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">TODAY</p>
+              <h2 class="panel-title">오늘 기록한 세트</h2>
+            </div>
+            <span class="mini-badge" id="todayCountBadge">0세트</span>
+          </div>
+          <div id="todaySets" class="today-sets"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= 3대·통계 ================= -->
+    <section class="view" id="view-stats" data-view="stats" aria-labelledby="h-stats" hidden>
+      <div class="hero hero-slim">
+        <p class="eyebrow">BIG 3 &amp; PROGRESS</p>
+        <h1 class="hero-title" id="h-stats">오늘의 <em>3대 합계</em>와<br>7일의 성장 기록.</h1>
+        <p class="hero-lede">스쿼트·벤치프레스·데드리프트의 최고 무게를 합친 3대 합계와, 최근 7일 볼륨을 한눈에 봐요.</p>
+      </div>
+
+      <div class="grid-stats">
+        <article class="panel big3-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">BIG 3 TOTAL</p>
+              <h2 class="panel-title">3대 합계</h2>
+            </div>
+            <span class="mini-badge" id="big3DateBadge">오늘 기준</span>
+          </div>
+          <div class="big3-total"><strong id="big3Total">0</strong><span>kg</span></div>
+          <p class="big3-sub" id="big3Ratio">체중을 입력하면 체중 대비 배수로도 보여드려요.</p>
+          <div class="big3-list" id="big3List"></div>
+          <p class="fine">3대 합계 = 오늘 기록한 스쿼트 · 벤치프레스 · 데드리프트의 최고 무게 합. 오늘 기록이 없는 종목은 최근 기록으로 표시하며 합계에는 넣지 않아요.</p>
+        </article>
+
+        <article class="panel chart-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">LAST 7 DAYS</p>
+              <h2 class="panel-title">최근 7일 볼륨</h2>
+            </div>
+            <span class="mini-badge" id="weekBadge">0일 운동</span>
+          </div>
+          <div class="bars" id="weekBars" role="img" aria-label="최근 7일 일별 볼륨 막대 그래프"></div>
+          <div class="week-totals">총 볼륨 <b id="weekVol">0</b> kg <span class="dot-sep">·</span> 총 세트 <b id="weekSets">0</b>세트</div>
+        </article>
+      </div>
+
+      <article class="panel history-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">RECENT SESSIONS</p>
+            <h2 class="panel-title">최근 운동 기록</h2>
+          </div>
+          <span class="mini-badge" id="historyBadge">최근 8일</span>
+        </div>
+        <ol id="historyList" class="history-list"></ol>
+      </article>
+
+      <article class="panel data-panel">
+        <div>
+          <h2 class="panel-title">데이터 관리</h2>
+          <p class="panel-desc">모든 기록은 이 기기(브라우저 저장소)에만 저장돼요. 서버로 보내지 않아요.</p>
+        </div>
+        <div class="data-actions">
+          <button class="chip-btn" id="clearTodayBtn" type="button">오늘 기록 비우기</button>
+          <button class="chip-btn danger" id="resetAllBtn" type="button">전체 초기화</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================= 영양 ================= -->
+    <section class="view" id="view-fuel" data-view="fuel" aria-labelledby="h-fuel" hidden>
+      <div class="hero hero-slim">
+        <p class="eyebrow">10-SECOND FUEL CALC</p>
+        <h1 class="hero-title" id="h-fuel">체중과 목표만 누르면,<br><em>단백질·칼로리</em> 끝.</h1>
+        <p class="hero-lede">체중·목표·운동 빈도만 고르면 하루 권장 칼로리와 단백질, 지방, 탄수화물을 10초에 계산해요.</p>
+      </div>
+
+      <div class="grid-fuel">
+        <article class="panel fuel-form">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">MY PROFILE</p>
+              <h2 class="panel-title">내 조건</h2>
+            </div>
+            <span class="mini-badge" id="fuelSavedBadge">자동 저장</span>
+          </div>
+
+          <label class="f-label" for="bwInput">체중 (kg)</label>
+          <div class="stepper-ctrl stepper-wide">
+            <button type="button" class="step-btn" id="bwMinus" aria-label="체중 1kg 빼기">−</button>
+            <input class="step-input" id="bwInput" type="number" inputmode="decimal" min="30" max="200" step="0.5" value="70" aria-label="체중(kg)">
+            <button type="button" class="step-btn" id="bwPlus" aria-label="체중 1kg 더하기">+</button>
+          </div>
+
+          <div class="f-label" id="goalLabel">목표</div>
+          <div class="seg" id="goalSeg" role="group" aria-labelledby="goalLabel">
+            <button type="button" data-goal="cut">감량</button>
+            <button type="button" data-goal="maintain">유지</button>
+            <button type="button" data-goal="bulk">증량</button>
+          </div>
+
+          <div class="f-label" id="actLabel">운동 빈도</div>
+          <div class="seg" id="actSeg" role="group" aria-labelledby="actLabel">
+            <button type="button" data-act="low">주 2~3회</button>
+            <button type="button" data-act="mid">주 4~5회</button>
+            <button type="button" data-act="high">주 6회+</button>
+          </div>
+
+          <p class="fine">체중 1kg당 간편 계수(활동량 30~36kcal, 목표에 따라 ±12~18%)로 계산한 실전용 추정치예요. 개인 체성분·질환·복용 약에 따라 달라질 수 있으니 참고용으로만 사용하세요.</p>
+        </article>
+
+        <article class="panel fuel-result" aria-live="polite">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">DAILY TARGET</p>
+              <h2 class="panel-title">오늘의 목표</h2>
+            </div>
+            <span class="mini-badge accent" id="fuelGoalBadge">유지</span>
+          </div>
+          <div class="fuel-hero">
+            <div class="fuel-kcal">
+              <strong id="fuelKcal">—</strong><span>kcal</span>
+              <small id="fuelKcalRange"></small>
+            </div>
+            <div class="fuel-protein">
+              <span class="fp-label">단백질</span>
+              <div><strong id="fuelProtein">—</strong><span>g</span></div>
+              <small id="fuelProteinRange"></small>
+            </div>
+          </div>
+
+          <div class="macro-grid">
+            <div class="macro"><span>단백질</span><strong id="macroP">—</strong></div>
+            <div class="macro"><span>지방</span><strong id="macroF">—</strong></div>
+            <div class="macro"><span>탄수화물</span><strong id="macroC">—</strong></div>
+          </div>
+
+          <div class="subhead">끼니별 단백질</div>
+          <div class="meal-split" id="mealSplit"></div>
+
+          <div class="subhead">단백질 채우기 예시 <small>(하루 합계 기준)</small></div>
+          <div class="protein-foods" id="proteinFoods"></div>
+
+          <div class="fuel-actions">
+            <button class="chip-btn strong" id="shareFuelBtn" type="button">목표 공유 · 복사</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= 오운완 카드 ================= -->
+    <section class="view" id="view-card" data-view="card" aria-labelledby="h-card" hidden>
+      <div class="hero hero-slim">
+        <p class="eyebrow">WORKOUT PROOF CARD</p>
+        <h1 class="hero-title" id="h-card">오늘의 땀을<br><em>오운완 카드</em>로.</h1>
+        <p class="hero-lede">오늘 기록으로 1080×1350 인증 카드를 만들어 인스타 스토리·카톡에 바로 공유하거나 PNG로 저장하세요.</p>
+      </div>
+
+      <div class="grid-card">
+        <div class="card-stage">
+          <canvas id="cardCanvas" width="1080" height="1350" aria-label="오운완 인증 카드 미리보기"></canvas>
+        </div>
+        <article class="panel card-controls">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">CUSTOMIZE</p>
+              <h2 class="panel-title">카드 꾸미기</h2>
+            </div>
+          </div>
+
+          <div class="f-label" id="cthemeLabel">카드 스타일</div>
+          <div class="seg" id="cardThemeSeg" role="group" aria-labelledby="cthemeLabel">
+            <button type="button" data-ctheme="lime">라임 펄스</button>
+            <button type="button" data-ctheme="cyan">시안 슬레이트</button>
+          </div>
+
+          <label class="f-label" for="nickInput">카드에 넣을 이름 (선택)</label>
+          <input id="nickInput" class="text-input" type="text" maxlength="14" placeholder="예: 현석" autocomplete="off">
+
+          <label class="f-label" for="memoInput">한 줄 문구 (선택)</label>
+          <input id="memoInput" class="text-input" type="text" maxlength="28" placeholder="예: 오늘도 이겼다" autocomplete="off">
+
+          <div class="card-actions">
+            <button class="btn-primary" id="savePngBtn" type="button">PNG 저장</button>
+            <button class="btn-ghost" id="shareCardBtn" type="button">인스타 · 카톡 공유</button>
+            <button class="btn-ghost" id="copyCardBtn" type="button">문구 복사</button>
+          </div>
+          <p class="fine" id="cardHint">오늘 세트를 기록하면 카드가 완성돼요.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <nav class="dock" aria-label="하단 메뉴">
+    <button class="dock-btn is-active" data-tab="log" type="button" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M3.5 9v5M17.5 6.5v11M20.5 9v5M6.5 12h11"/></svg>
+      <span>기록</span>
+    </button>
+    <button class="dock-btn" data-tab="stats" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V4.5M4 19.5h16M8 16v-4.5M12.5 16V8M17 16V5.5"/></svg>
+      <span>3대·통계</span>
+    </button>
+    <button class="dock-btn" data-tab="fuel" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c2.6 3.1 6 6.1 6 10.2a6 6 0 0 1-12 0c0-2.2 1.1-4.2 2.6-5.9"/><path d="M12 20a3 3 0 0 0 3-3c0-1.5-1.2-2.7-3-4.5-1.8 1.8-3 3-3 4.5a3 3 0 0 0 3 3z"/></svg>
+      <span>영양</span>
+    </button>
+    <button class="dock-btn" data-tab="card" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M3.5 10h17M8 15h4"/></svg>
+      <span>오운완</span>
+    </button>
+  </nav>
+</div>
+
+<!-- 확인 모달 -->
+<div class="modal" id="confirmModal" hidden>
+  <div class="modal-backdrop" id="confirmBackdrop"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmBody">
+    <h3 id="confirmTitle">확인</h3>
+    <p id="confirmBody"></p>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="confirmCancel" type="button">취소</button>
+      <button class="btn-primary danger-fill" id="confirmOk" type="button">확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- 복사 폴백 모달 -->
+<div class="modal" id="copyModal" hidden>
+  <div class="modal-backdrop" id="copyBackdrop"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="copyTitle">
+    <h3 id="copyTitle">문구 복사</h3>
+    <p>아래 문구를 길게 눌러 복사해 주세요.</p>
+    <textarea class="copy-area" id="copyArea" rows="6" readonly></textarea>
+    <div class="modal-actions">
+      <button class="btn-primary" id="copyClose" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
