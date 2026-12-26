@@ -538,6 +538,24 @@
     });
   }
 
+  function showCopyHelper(text) {
+    var box = q('copyHelper');
+    var ta = q('copyHelperText');
+    if (!box || !ta) return;
+    ta.value = text;
+    box.hidden = false;
+    try {
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      ta.focus();
+      ta.select();
+    } catch (e) {}
+  }
+
+  function hideCopyHelper() {
+    var box = q('copyHelper');
+    if (box) box.hidden = true;
+  }
+
   function downloadFile(name, text, mime) {
     try {
       var blob = new Blob([text], { type: mime + ';charset=utf-8' });
@@ -1295,7 +1313,13 @@
     q('reportCopy').addEventListener('click', function () {
       var text = currentReportText();
       copyText(text).then(function (ok) {
-        showToast(ok ? (state.reportFmt === 'json' ? 'JSON 리포트를 복사했어요' : 'Markdown 리포트를 복사했어요') : '복사가 막혀 있어요 — 미리보기를 길게 눌러 선택해 주세요');
+        if (ok) {
+          hideCopyHelper();
+          showToast(state.reportFmt === 'json' ? 'JSON 리포트를 복사했어요' : 'Markdown 리포트를 복사했어요');
+        } else {
+          showCopyHelper(text);
+          showToast('자동 복사가 막혀 있어요 — 아래 글을 길게 눌러 복사해 주세요');
+        }
       });
     });
     q('reportDownload').addEventListener('click', function () {
@@ -1313,18 +1337,34 @@
             showToast('공유 시트로 보냈어요');
           }, function (err) {
             if (err && err.name === 'AbortError') return;
-            copyText(text).then(function () { showToast('공유 대신 클립보드에 복사했어요'); });
+            copyText(text).then(function (ok) {
+              if (ok) { hideCopyHelper(); showToast('공유 대신 클립보드에 복사했어요'); }
+              else { showCopyHelper(text); showToast('자동 복사가 막혀 있어요 — 아래 글을 길게 눌러 복사해 주세요'); }
+            });
           });
           return;
         } catch (e) {}
       }
       copyText(text).then(function (ok) {
-        showToast(ok ? '공유 시트가 없어 클립보드에 복사했어요' : '공유를 열 수 없어요 — 리포트를 복사해 주세요');
+        if (ok) {
+          hideCopyHelper();
+          showToast('공유 시트가 없어 클립보드에 복사했어요');
+        } else {
+          showCopyHelper(text);
+          showToast('공유와 자동 복사가 막혀 있어요 — 아래 글을 길게 눌러 복사해 주세요');
+        }
       });
     });
     q('copyDigest').addEventListener('click', function () {
-      copyText(buildDigest()).then(function (ok) {
-        showToast(ok ? '한 줄 요약을 복사했어요' : '복사가 막혀 있어요 — 미리보기를 길게 눌러 선택해 주세요');
+      var text = buildDigest();
+      copyText(text).then(function (ok) {
+        if (ok) {
+          hideCopyHelper();
+          showToast('한 줄 요약을 복사했어요');
+        } else {
+          showCopyHelper(text);
+          showToast('자동 복사가 막혀 있어요 — 아래 글을 길게 눌러 복사해 주세요');
+        }
       });
     });
   }

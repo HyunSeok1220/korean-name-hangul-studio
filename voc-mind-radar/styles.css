@@ -4,42 +4,42 @@
 
 @font-face {
   font-family: "VMR Serif";
-  src: url("assets/fonts/Hahmlet-700.woff2") format("woff2");
+  src: url("assets/fonts/Hahmlet-700.woff") format("woff");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "VMR Serif";
-  src: url("assets/fonts/Hahmlet-900.woff2") format("woff2");
+  src: url("assets/fonts/Hahmlet-900.woff") format("woff");
   font-weight: 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "VMR Sans";
-  src: url("assets/fonts/Pretendard-Regular.woff2") format("woff2");
+  src: url("assets/fonts/Pretendard-Regular.woff") format("woff");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "VMR Sans";
-  src: url("assets/fonts/Pretendard-Medium.woff2") format("woff2");
+  src: url("assets/fonts/Pretendard-Medium.woff") format("woff");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "VMR Sans";
-  src: url("assets/fonts/Pretendard-SemiBold.woff2") format("woff2");
+  src: url("assets/fonts/Pretendard-SemiBold.woff") format("woff");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "VMR Sans";
-  src: url("assets/fonts/Pretendard-Bold.woff2") format("woff2");
+  src: url("assets/fonts/Pretendard-Bold.woff") format("woff");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -599,6 +599,13 @@ select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px
 .digest-kicker { font-size: 11px; font-weight: 800; letter-spacing: .14em; color: var(--on-indigo); opacity: .88; }
 .digest-card .btn { background: transparent; color: var(--on-indigo); border-color: var(--on-indigo); }
 .digest-text { margin: 0; font-size: 14px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+.copy-helper {
+  margin-top: 14px; padding: 16px; border-radius: 20px;
+  background: var(--card); border: 1px dashed var(--accent);
+}
+.ch-title { margin: 0 0 4px; font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--ink); }
+.ch-sub { margin: 0 0 10px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.ch-text { width: 100%; min-height: 140px; font-size: 13px; line-height: 1.6; }
 .report-pre {
   margin: 14px 0 0; padding: 18px; border-radius: 20px;
   background: var(--card); border: 1px solid var(--line-2);

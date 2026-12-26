@@ -36,7 +36,7 @@
 ## 디자인
 
 - 따뜻한 페이퍼(#F6F0E3) · 딥인디고(#241E5C) · 라일락(#C9BCF2/#6A55C9) 에디토리얼 UI
-- 자체 호스팅 폰트(Hahmlet 700/900 · Pretendard 400/500/600/700 woff2 부분화) — 외부 요청 0
+- 자체 호스팅 폰트(Hahmlet 700/900 · Pretendard 400/500/600/700 woff 부분화) — 외부 요청 0
 - 모바일 한 손 조작 하단 독(4탭, 터치 ≥44px) · 큰 글씨 · 명암비 4.5:1 이상 · 다크 모드 대응 · safe-area 대응
 - PWA: manifest · service worker(네트워크 우선 · 오프라인 폴백) · 아이콘 5종(`tools/make_icons.py`)
 
