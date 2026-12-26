@@ -6,14 +6,14 @@
   font-weight: 700;
   font-style: normal;
   font-display: swap;
-  src: url("fonts/NotoSerif-700.woff") format("woff");
+  src: url("fonts/NotoSerif-700.woff2") format("woff2");
 }
 @font-face {
   font-family: "Noto Serif KR";
   font-weight: 900;
   font-style: normal;
   font-display: swap;
-  src: url("fonts/NotoSerif-900.woff") format("woff");
+  src: url("fonts/NotoSerif-900.woff2") format("woff2");
 }
 :root {
   --bg: #EFF8FB;
