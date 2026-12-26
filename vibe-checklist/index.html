@@ -35,9 +35,10 @@ button{font:inherit;color:inherit;cursor:pointer;}
 /* header */
 .top{position:sticky;top:0;z-index:40;background:rgba(244,239,228,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
 .top .in{display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 0;}
-.brand{display:flex;align-items:center;gap:9px;text-decoration:none;min-width:0;}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;min-width:0;flex:1 1 auto;overflow:hidden;}
+.brand > span{min-width:0;overflow:hidden;}
 .brand .mark{flex:0 0 auto;width:28px;height:28px;border-radius:8px;background:var(--jjok);display:flex;align-items:center;justify-content:center;}
-.brand b{font-family:var(--font-d);font-weight:800;font-size:16.5px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.brand b{display:block;font-family:var(--font-d);font-weight:800;font-size:16.5px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .brand small{display:block;font-family:var(--font-m);font-size:10px;letter-spacing:.1em;color:var(--muted);}
 .score-mini{margin-left:auto;display:flex;align-items:center;gap:10px;flex:0 0 auto;}
 .score-mini .num{font-family:var(--font-d);font-weight:800;font-size:22px;line-height:1;font-variant-numeric:tabular-nums;}
@@ -132,6 +133,11 @@ footer p{margin:4px 0;}
   .scorecard .big{font-size:40px;}
   .bar{width:80px;}
   .brand small{display:none;}
+  .brand b{font-size:14.5px;letter-spacing:-.02em;}
+  .brand{padding-right:4px;}
+  .top .in{gap:8px;}
+  .score-mini{gap:7px;}
+  .score-mini .num{font-size:19px;}
   .item{padding:13px 12px 13px 52px;}
   .item .box{left:12px;top:14px;width:30px;height:30px;}
 }
