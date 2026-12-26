@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>바이브코딩 출시 전 자가진단 체크리스트 25항목 (무료)</title>
+<meta name="description" content="AI로 만든 앱·웹을 출시하기 전에 꼭 봐야 할 25가지 — 배포·환경, 보안, 모바일 390px, 기능·데이터, 검색·공유, 법·운영. 무료 체크리스트로 통과 항목을 세면 지금 고칠 것이 보입니다.">
+<meta property="og:title" content="바이브코딩 출시 전 자가진단 체크리스트 25항목 (무료)">
+<meta property="og:description" content="AI로 만든 앱·웹을 출시하기 전에 점검할 25가지. 브라우저에서 바로 체크하고, 점수가 자동 저장됩니다. 무료 참고용.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E3A5F'/%3E%3Cpath d='M18 33l10 10 18-22' fill='none' stroke='%23F4EFE4' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Hahmlet';src:url('../ui-kit-kr/fonts/Hahmlet.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:'Pretendard';src:url('../ui-kit-kr/fonts/PretendardVariable.ttf') format('truetype');font-weight:45 930;font-style:normal;font-display:swap;}
+@font-face{font-family:'JetBrains Mono';src:url('../ui-kit-kr/fonts/JetBrainsMono.ttf') format('truetype');font-weight:100 800;font-style:normal;font-display:swap;}
+:root{
+  --paper:#F4EFE4; --paper-2:#FBF8F1; --paper-3:#EDE6D7;
+  --ink:#191B1E; --ink-2:#3A3F45; --muted:#6D695F;
+  --line:#D6CEBC; --line-2:#E6E0D1;
+  --jjok:#1E3A5F; --jjok-2:#2B4F7C;
+  --ju:#B4453A; --ju-2:#9A372E;
+  --sol:#3E5B4A; --cheong:#7FA199; --gold:#A98448;
+  --r-s:6px; --r-m:12px; --r-l:18px;
+  --font-d:'Hahmlet', serif; --font-b:'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; --font-m:'JetBrains Mono', monospace;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:120px;-webkit-text-size-adjust:100%;}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-b);font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere;}
+a{color:inherit;}
+button{font:inherit;color:inherit;cursor:pointer;}
+:focus-visible{outline:2.5px solid var(--ju);outline-offset:3px;border-radius:4px;}
+.wrap{width:min(980px, calc(100% - 32px));margin:0 auto;}
+.mono{font-family:var(--font-m);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;}
+
+/* header */
+.top{position:sticky;top:0;z-index:40;background:rgba(244,239,228,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+.top .in{display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 0;}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;min-width:0;}
+.brand .mark{flex:0 0 auto;width:28px;height:28px;border-radius:8px;background:var(--jjok);display:flex;align-items:center;justify-content:center;}
+.brand b{font-family:var(--font-d);font-weight:800;font-size:16.5px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.brand small{display:block;font-family:var(--font-m);font-size:10px;letter-spacing:.1em;color:var(--muted);}
+.score-mini{margin-left:auto;display:flex;align-items:center;gap:10px;flex:0 0 auto;}
+.score-mini .num{font-family:var(--font-d);font-weight:800;font-size:22px;line-height:1;font-variant-numeric:tabular-nums;}
+.score-mini .num small{font-size:12px;color:var(--muted);font-weight:600;font-family:var(--font-b);}
+.bar{width:104px;height:7px;border-radius:999px;background:var(--paper-3);overflow:hidden;border:1px solid var(--line-2);}
+.bar i{display:block;height:100%;width:0%;background:var(--jjok);transition:width .25s ease;}
+
+/* hero */
+.hero{padding:34px 0 10px;}
+.eyebrow{font-family:var(--font-m);font-size:11.5px;letter-spacing:.16em;color:var(--ju);text-transform:uppercase;margin:0 0 12px;}
+h1{font-family:var(--font-d);font-weight:800;font-size:clamp(26px, 5.4vw, 40px);line-height:1.25;letter-spacing:-.015em;margin:0 0 12px;}
+h1 em{font-style:normal;color:var(--jjok);}
+.lead{font-size:15.5px;color:var(--ink-2);margin:0;max-width:44em;}
+.hero-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:14px;}
+.pill{font-size:12px;font-weight:600;color:var(--ink-2);background:var(--paper-2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;}
+
+/* score card */
+.scorecard{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r-l);padding:18px;margin:20px 0 6px;box-shadow:0 1px 0 rgba(25,27,30,.04), 0 14px 30px -24px rgba(25,27,30,.5);}
+.scorecard .toprow{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;}
+.scorecard .big{font-family:var(--font-d);font-weight:800;font-size:48px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em;}
+.scorecard .big small{font-family:var(--font-b);font-size:15px;font-weight:600;color:var(--muted);}
+.scorecard .band{flex:1 1 200px;min-width:0;}
+.scorecard .band b{display:block;font-size:16px;font-weight:800;}
+.scorecard .band span{font-size:13px;color:var(--ink-2);}
+.scorecard .bar{width:100%;height:10px;margin-top:14px;}
+.areas{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:12px;}
+.area-chip{display:flex;flex-direction:column;gap:1px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 8px;text-decoration:none;min-width:0;}
+.area-chip b{font-family:var(--font-m);font-size:10.5px;color:var(--ju);letter-spacing:.04em;}
+.area-chip span{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.area-chip i{font-style:normal;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;}
+.area-chip.done{border-color:var(--jjok);background:#F1F5FA;}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:1px solid var(--ink);background:var(--paper-2);border-radius:var(--r-s);padding:9px 14px;font-size:13.5px;font-weight:700;text-decoration:none;line-height:1.2;}
+.btn.primary{background:var(--jjok);border-color:var(--jjok);color:#fff;}
+.btn.danger{color:var(--ju);border-color:var(--ju);background:transparent;}
+.savenote{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);margin-top:10px;}
+.savenote .dot{width:7px;height:7px;border-radius:50%;background:var(--sol);flex:0 0 auto;}
+.savenote.off .dot{background:var(--ju);}
+
+/* band table */
+.bands{margin:18px 0 0;border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;background:var(--paper-2);}
+.bands .row{display:grid;grid-template-columns:78px 1fr 1.4fr;gap:10px;padding:10px 14px;border-top:1px solid var(--line-2);font-size:13.5px;align-items:baseline;}
+.bands .row:first-child{border-top:0;}
+.bands .row.head{background:var(--paper-3);font-family:var(--font-m);font-size:11px;letter-spacing:.08em;color:var(--muted);}
+.bands .row b{font-family:var(--font-d);font-weight:800;font-variant-numeric:tabular-nums;}
+.bands .row.cur{background:#F1F5FA;box-shadow:inset 3px 0 0 var(--jjok);}
+
+/* sections */
+main{padding-bottom:40px;}
+.area{margin-top:30px;}
+.area-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
+.area-head .k{font-family:var(--font-m);font-size:12px;letter-spacing:.1em;color:var(--ju);}
+.area-head h2{font-family:var(--font-d);font-weight:800;font-size:21px;letter-spacing:-.01em;margin:0;}
+.area-head .cnt{margin-left:auto;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;}
+.items{display:grid;gap:8px;}
+
+.item{position:relative;display:block;background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r-m);padding:14px 14px 14px 56px;cursor:pointer;transition:border-color .15s, background .15s;}
+.item:hover{border-color:#BFB49B;}
+.item input{position:absolute;opacity:0;width:1px;height:1px;margin:0;}
+.item .box{position:absolute;left:14px;top:15px;width:28px;height:28px;border:2px solid #B7AC94;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;transition:background .15s, border-color .15s;}
+.item .box svg{width:18px;height:18px;opacity:0;transform:scale(.6);transition:opacity .15s, transform .15s;}
+.item input:checked + .box{background:var(--jjok);border-color:var(--jjok);}
+.item input:checked + .box svg{opacity:1;transform:scale(1);}
+.item input:focus-visible + .box{outline:2.5px solid var(--ju);outline-offset:2px;}
+.item:has(input:checked){background:#F1F5FA;border-color:#B9C7D8;}
+.item .head{display:flex;align-items:baseline;gap:8px;}
+.item .no{font-family:var(--font-m);font-size:11.5px;color:var(--ju);font-weight:700;flex:0 0 auto;}
+.item h3{font-size:15.5px;font-weight:800;margin:0;line-height:1.45;}
+.item .how,.item .fix{margin:6px 0 0;font-size:13px;line-height:1.6;color:var(--ink-2);}
+.item .how b,.item .fix b{font-family:var(--font-m);font-size:10.5px;letter-spacing:.06em;padding:1px 5px;border-radius:4px;margin-right:5px;vertical-align:1px;font-weight:700;white-space:nowrap;}
+.item .how b{background:#E7EEF6;color:var(--jjok);}
+.item .fix b{background:#F7E7E3;color:var(--ju-2);}
+
+/* mapping + footer */
+.map{margin-top:34px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--paper-2);padding:16px;}
+.map h2{font-family:var(--font-d);font-size:19px;margin:0 0 8px;font-weight:800;}
+.map ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink-2);}
+.map li{margin:4px 0;}
+footer{margin-top:30px;border-top:1px solid var(--line);padding:18px 0 46px;font-size:12.5px;color:var(--muted);}
+footer p{margin:4px 0;}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper-2);padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:80;max-width:calc(100% - 32px);text-align:center;}
+#toast.on{opacity:1;transform:translate(-50%,0);}
+
+@media (max-width:640px){
+  .wrap{width:calc(100% - 28px);}
+  .hero{padding:24px 0 6px;}
+  .areas{grid-template-columns:repeat(3,1fr);}
+  .bands .row{grid-template-columns:58px 1fr;font-size:12.5px;}
+  .bands .row span:last-child{grid-column:2;}
+  .bands .row.head span:last-child{display:none;}
+  .scorecard{padding:15px;}
+  .scorecard .big{font-size:40px;}
+  .bar{width:80px;}
+  .brand small{display:none;}
+  .item{padding:13px 12px 13px 52px;}
+  .item .box{left:12px;top:14px;width:30px;height:30px;}
+}
+@media print{
+  .top,.actions,.savenote,#toast,.hero-meta{display:none !important;}
+  body{background:#fff;}
+  .item{break-inside:avoid;background:#fff;}
+  .scorecard{box-shadow:none;}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap in">
+    <a class="brand" href="#top" aria-label="맨 위로">
+      <span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3.5 9.5l3.6 3.6L14.5 5.5" fill="none" stroke="#F4EFE4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span><b>바이브코딩 출시 전 체크리스트</b><small>VIBECODING LAUNCH CHECK · 25</small></span>
+    </a>
+    <div class="score-mini" aria-hidden="true">
+      <span class="num"><span id="mini-score">0</span><small>/25</small></span>
+      <span class="bar"><i id="mini-bar"></i></span>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <p class="eyebrow">Free Checklist · 25 items</p>
+    <h1>AI로 만든 앱·웹, 출시 전에<br><em>이 25가지만</em> 확인하세요</h1>
+    <p class="lead">바이브코딩으로 만든 앱과 웹을 세상에 내놓기 전에 꼭 점검해야 할 25가지입니다. 항목마다 <b>확인 방법</b>과 <b>실패 시 조치</b>가 적혀 있으니 직접 해 보고 체크만 하면 됩니다. 체크한 내용은 이 브라우저에 자동으로 저장됩니다.</p>
+    <div class="hero-meta">
+      <span class="pill">무료 참고용</span>
+      <span class="pill">가입·결제·이메일 수집 없음</span>
+      <span class="pill">이 기기에만 저장</span>
+      <span class="pill">인쇄·PDF 저장 가능</span>
+    </div>
+
+    <div class="scorecard" id="scorecard">
+      <div class="toprow">
+        <div class="big"><span id="score">0</span><small> / 25점</small></div>
+        <div class="band" aria-live="polite">
+          <b id="band-title">아직 시작 전이에요</b>
+          <span id="band-desc">항목을 하나씩 확인하고 통과한 것에 체크해 보세요.</span>
+        </div>
+      </div>
+      <div class="bar" role="progressbar" aria-label="통과 항목 수" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0" id="bigbar"><i id="big-bar"></i></div>
+      <nav class="areas" id="areas" aria-label="구역별 바로가기"></nav>
+      <div class="actions">
+        <button class="btn primary" type="button" id="copy-btn">요약 복사</button>
+        <button class="btn" type="button" id="print-btn">인쇄·PDF로 저장</button>
+        <button class="btn danger" type="button" id="reset-btn">전체 초기화</button>
+      </div>
+      <p class="savenote" id="savenote"><span class="dot" aria-hidden="true"></span><span id="savenote-txt">이 브라우저에 자동 저장됩니다 · 아직 저장한 내용 없음</span></p>
+
+      <div class="bands" id="bands">
+        <div class="row head"><span>점수</span><span>뜻</span><span>권하는 다음 행동</span></div>
+        <div class="row" data-min="23" data-max="25"><b>23~25</b><span>출시 가능 수준</span><span>출시 후 2주 동안 오류 알림과 로그만 확인하세요.</span></div>
+        <div class="row" data-min="18" data-max="22"><b>18~22</b><span>작은 결함 몇 개</span><span>실패한 항목만 하나씩 고치면 됩니다.</span></div>
+        <div class="row" data-min="12" data-max="17"><b>12~17</b><span>출시 전 점검 필요</span><span>실패가 몰린 구역부터 우선순위를 정해 고치세요.</span></div>
+        <div class="row" data-min="0" data-max="11"><b>0~11</b><span>판단이 먼저</span><span>핵심 동선 하나를 끝까지 동작하게 만든 뒤 다시 점검하세요.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="map" aria-label="실패가 많을 때">
+      <h2>실패가 몰렸을 때 먼저 볼 곳</h2>
+      <ul>
+        <li><b>A 배포·환경 + D 기능·데이터</b> — 배포 로그와 핵심 동선(첫 화면 → 입력 → 저장 → 다시 보기)부터 확인합니다.</li>
+        <li><b>B 보안 + C 모바일</b> — 키 노출·RLS(행 수준 보안)·390px 가로 스크롤부터 확인합니다.</li>
+        <li><b>10개 이상 실패</b> — 새 기능은 멈추고, 고칠지 다시 만들지부터 판단합니다.</li>
+      </ul>
+    </section>
+    <div id="list" aria-live="off"></div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <p>이 체크리스트는 누구나 무료로 쓰는 참고용 자료입니다. 어떤 결제·회원가입·이메일 수집도 없으며, 체크 상태는 이 브라우저의 저장 공간(localStorage)에만 남습니다.</p>
+      <p>바이브코딩 출시 전 자가진단 체크리스트 25항목 · 무료 공개용 · 2026-12-26</p>
+    </div>
+  </footer>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var GROUPS = [
+    { key: 'A', name: '배포·환경', items: [
+      { id: 1, t: '실제 주소(URL)에서 열린다', how: '시크릿 창에서 배포 주소를 입력해 첫 화면이 5초 안에 뜨는지 본다.', fix: '배포 플랫폼(Vercel·Cloudflare Pages·Netlify) 빌드 로그에서 오류 확인' },
+      { id: 2, t: '새로고침·뒤로가기에서 404가 없다', how: '내부 페이지에서 F5를 3번, 뒤로가기 3번.', fix: 'SPA면 모든 경로를 index.html로 보내는 rewrites 규칙 추가' },
+      { id: 3, t: '환경변수(키)가 코드에 박혀 있지 않다', how: '저장소 검색에서 sk-, api_key, service_role, supabase.co/rest 등 검색.', fix: '키를 즉시 재발급(회전)하고 호스팅 환경변수로 옮긴다' },
+      { id: 4, t: '도메인·HTTPS 연결', how: '주소가 https://이고 자물쇠가 보이는지.', fix: '도메인 DNS를 호스팅에 연결하고 SSL 자동 발급 확인' },
+      { id: 5, t: '빌드가 실패해도 이전 버전이 살아 있다', how: '잘못된 커밋을 한 번 올려 보거나 배포 기록을 확인.', fix: '플랫폼의 롤백 버튼 위치를 미리 알아 둔다' }
+    ]},
+    { key: 'B', name: '보안', items: [
+      { id: 6, t: '관리자·테스트 계정에 비밀번호가 없다', how: '/admin, /test, /login을 직접 열어 본다.', fix: '바로 삭제하거나 인증을 건다' },
+      { id: 7, t: 'DB 행 수준 보안(RLS)이 켜져 있다', how: 'Supabase면 모든 테이블 RLS Enabled 확인, 앱 밖에서 API를 직접 호출해 본다.', fix: '테이블별 정책(policy) 작성 — “본인 것만”' },
+      { id: 8, t: '로그인 후 다른 사람 데이터가 안 보인다', how: '계정 2개로 번갈아 로그인해 같은 목록을 비교.', fix: '쿼리에 user_id = auth.uid() 필터 추가' },
+      { id: 9, t: '입력값이 화면에 그대로 실행되지 않는다', how: '입력칸에 ' + '<' + 'script>alert(1)<' + '/script>' + ' 를 넣어 본다.', fix: 'HTML 이스케이프·프레임워크 기본 보호 확인' },
+      { id: 10, t: '결제·주문 금액을 서버에서 다시 계산한다', how: '개발자도구로 금액을 바꿔 요청해 본다(테스트 결제).', fix: '금액·수량을 서버에서 검증' },
+      { id: 11, t: '개인정보를 로그·화면에 남기지 않는다', how: '브라우저 콘솔과 저장소에 전화번호·이메일이 찍히는지.', fix: 'console.log 제거, 마스킹 처리' }
+    ]},
+    { key: 'C', name: '모바일 390px', items: [
+      { id: 12, t: '390px에서 가로 스크롤이 없다', how: '크롬 개발자도구 기기 모드 iPhone 12/13(390×844)로 전 화면 확인.', fix: 'overflow-x, 고정 폭(width: 500px) 제거, max-width:100%' },
+      { id: 13, t: '버튼이 손가락으로 누를 수 있다', how: '주요 버튼 높이 44px 이상, 서로 안 붙어 있는지.', fix: '패딩 키우기, 간격 8px 이상' },
+      { id: 14, t: '첫 화면에 무슨 서비스인지 보인다', how: '스크롤 없이 제목·한 줄 설명·행동 버튼이 보이는지.', fix: '상단 문구를 한 문장으로 줄인다' },
+      { id: 15, t: '입력칸을 누르면 키보드에 가리지 않는다', how: '신청·로그인 폼에서 입력칸을 눌러 본다.', fix: '스크롤 여백(scroll-margin)·고정 하단바 조정' },
+      { id: 16, t: '폰트가 깨지지 않는다', how: '한글 폰트 로딩 후 굵기·줄바꿈 확인(단어 중간 줄바꿈).', fix: 'word-break: keep-all 적용, 폰트 preload' }
+    ]},
+    { key: 'D', name: '기능·데이터', items: [
+      { id: 17, t: '핵심 동선 하나가 끝까지 된다', how: '첫 화면 → 입력 → 저장 → 다시 보기.', fix: '끊긴 단계만 고친다(새 기능은 뒤로)' },
+      { id: 18, t: '저장했는데 새로고침하면 사라지지 않는다', how: '저장 후 F5, 다른 기기에서 같은 계정으로 확인.', fix: 'DB·로컬스토리지 쓰기 확인' },
+      { id: 19, t: '오류가 났을 때 흰 화면이 아니다', how: '잘못된 주소·빈 값·네트워크 끊김을 일부러 만들어 본다.', fix: '오류 안내 문구와 다시 시도 버튼' }
+    ]},
+    { key: 'E', name: '검색·공유', items: [
+      { id: 20, t: '제목·설명(메타)이 페이지마다 다르다', how: '페이지 소스에서 <title>, <meta name="description"> 확인.', fix: '페이지별 제목·설명 작성' },
+      { id: 21, t: '공유하면 카드가 뜬다', how: '카카오톡·문자에 링크를 붙여 미리보기 확인(og:title·og:image).', fix: 'og 태그·대표 이미지 1200×630' },
+      { id: 22, t: 'sitemap·robots가 있다', how: '/sitemap.xml, /robots.txt를 직접 연다.', fix: '사이트맵 생성 후 검색 콘솔에 제출' }
+    ]},
+    { key: 'F', name: '법·운영', items: [
+      { id: 23, t: '사업자 정보·이용약관·개인정보처리방침이 있다', how: '푸터와 별도 페이지 확인.', fix: '통신판매업이면 사업자 정보 표시, 개인정보 수집 항목·목적·기간' },
+      { id: 24, t: '결제·환불 규정이 보인다', how: '결제 전 화면에서 금액·환불 조건 확인.', fix: '문의처·환불 기간을 한 화면에' },
+      { id: 25, t: 'AI가 만든 부분을 사실대로 알린다', how: '상세·소개에 AI 활용 사실 한 줄, 저작권 있는 이미지·글 확인.', fix: '출처 없는 이미지 교체, AI 고지 문구 추가' }
+    ]}
+  ];
+  var TOTAL = 25;
+  var KEY = 'vibe-checklist-v1';
+  var BANDS = [
+    { min: 23, title: '출시 가능 수준', desc: '출시 후 2주 동안 오류 알림과 로그만 확인하세요.' },
+    { min: 18, title: '작은 결함 몇 개', desc: '실패한 항목만 하나씩 고치면 됩니다.' },
+    { min: 12, title: '출시 전 점검 필요', desc: '실패가 몰린 구역부터 우선순위를 정해 고치세요.' },
+    { min: 0,  title: '판단이 먼저', desc: '핵심 동선 하나를 끝까지 동작하게 만든 뒤 다시 점검하세요.' }
+  ];
+
+  var state = [];
+  var canStore = true;
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) state = parsed.filter(function (n) { return Number.isInteger(n) && n >= 1 && n <= TOTAL; });
+    }
+  } catch (e) { canStore = false; }
+
+  function save() {
+    if (!canStore) return false;
+    try { localStorage.setItem(KEY, JSON.stringify(state)); return true; }
+    catch (e) { canStore = false; return false; }
+  }
+
+  /* ── 렌더 ── */
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  var list = document.getElementById('list');
+  var areas = document.getElementById('areas');
+  var html = '';
+  var areaHtml = '';
+  GROUPS.forEach(function (g) {
+    html += '<section class="area" id="area-' + g.key + '" aria-labelledby="h-' + g.key + '">' +
+      '<div class="area-head"><span class="k">' + g.key + '</span><h2 id="h-' + g.key + '">' + g.name + '</h2>' +
+      '<span class="cnt" data-cnt="' + g.key + '">0 / ' + g.items.length + '</span></div><div class="items">';
+    g.items.forEach(function (it) {
+      var n = it.id;
+      html += '<label class="item" for="ck-' + n + '">' +
+        '<input type="checkbox" id="ck-' + n + '" data-id="' + n + '" value="' + n + '">' +
+        '<span class="box" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M3.5 9.5l3.6 3.6L13.8 5.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+        '<div class="head"><span class="no">' + (n < 10 ? '0' + n : n) + '</span><h3>' + esc(it.t) + '</h3></div>' +
+        '<p class="how"><b>확인 방법</b>' + esc(it.how) + '</p>' +
+        '<p class="fix"><b>실패 시 조치</b>' + esc(it.fix) + '</p>' +
+        '</label>';
+    });
+    html += '</div></section>';
+    areaHtml += '<a class="area-chip" href="#area-' + g.key + '" data-chip="' + g.key + '"><b>' + g.key + '</b><span>' + g.name + '</span><i>0/' + g.items.length + '</i></a>';
+  });
+  list.innerHTML = html;
+  areas.innerHTML = areaHtml;
+
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.item input[type=checkbox]'));
+  function isOn(id) { return state.indexOf(id) !== -1; }
+  boxes.forEach(function (b) { b.checked = isOn(Number(b.getAttribute('data-id'))); });
+
+  /* ── 점수·진행 표시 갱신 ── */
+  var scoreEl = document.getElementById('score');
+  var miniEl = document.getElementById('mini-score');
+  var bigBar = document.getElementById('big-bar');
+  var miniBar = document.getElementById('mini-bar');
+  var bigbarEl = document.getElementById('bigbar');
+  var bandTitle = document.getElementById('band-title');
+  var bandDesc = document.getElementById('band-desc');
+  var bandRows = Array.prototype.slice.call(document.querySelectorAll('#bands .row[data-min]'));
+  var noteTxt = document.getElementById('savenote-txt');
+  var noteEl = document.getElementById('savenote');
+
+  function render() {
+    var n = state.length;
+    scoreEl.textContent = n;
+    miniEl.textContent = n;
+    bigBar.style.width = (n / TOTAL * 100) + '%';
+    miniBar.style.width = (n / TOTAL * 100) + '%';
+    bigbarEl.setAttribute('aria-valuenow', String(n));
+
+    var band = BANDS.filter(function (b) { return n >= b.min; })[0];
+    if (n === 0) {
+      bandTitle.textContent = '아직 시작 전이에요';
+      bandDesc.textContent = '항목을 하나씩 확인하고 통과한 것에 체크해 보세요.';
+    } else {
+      bandTitle.textContent = n + '점 · ' + band.title;
+      bandDesc.textContent = band.desc;
+    }
+    bandRows.forEach(function (r) {
+      var mn = Number(r.getAttribute('data-min')), mx = Number(r.getAttribute('data-max'));
+      r.classList.toggle('cur', n >= mn && n <= mx && n > 0);
+    });
+
+    GROUPS.forEach(function (g) {
+      var done = g.items.filter(function (it) { return isOn(it.id); }).length;
+      var cnt = document.querySelector('[data-cnt="' + g.key + '"]');
+      if (cnt) cnt.textContent = done + ' / ' + g.items.length;
+      var chip = document.querySelector('[data-chip="' + g.key + '"]');
+      if (chip) {
+        chip.classList.toggle('done', done === g.items.length);
+        chip.querySelector('i').textContent = done + '/' + g.items.length;
+      }
+    });
+
+    noteEl.classList.toggle('off', !canStore);
+    onSaveNote();
+  }
+
+  function onSaveNote() {
+    if (!canStore) { noteTxt.textContent = '이 브라우저에서는 자동 저장을 쓸 수 없어요 — 체크 내용은 창을 닫으면 사라집니다.'; return; }
+    noteTxt.textContent = state.length
+      ? '이 브라우저에 자동 저장됨 · ' + state.length + '개 항목 통과 (' + new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }) + ' 기준)'
+      : '이 브라우저에 자동 저장됩니다 · 아직 저장한 내용 없음';
+  }
+
+  boxes.forEach(function (b) {
+    b.addEventListener('change', function () {
+      var id = Number(b.getAttribute('data-id'));
+      if (b.checked) { if (!isOn(id)) state.push(id); }
+      else { state = state.filter(function (x) { return x !== id; }); }
+      state.sort(function (a, c) { return a - c; });
+      save();
+      render();
+    });
+  });
+
+  /* ── 초기화 · 복사 · 인쇄 ── */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, 2400);
+  }
+
+  document.getElementById('reset-btn').addEventListener('click', function () {
+    if (!state.length) { toast('초기화할 체크가 없어요'); return; }
+    state = [];
+    boxes.forEach(function (b) { b.checked = false; });
+    save();
+    render();
+    toast('전체 25항목을 초기화했어요');
+  });
+
+  function summaryText() {
+    var lines = ['바이브코딩 출시 전 자가진단 체크리스트 — ' + state.length + ' / ' + TOTAL + '점'];
+    if (state.length) {
+      var band = BANDS.filter(function (b) { return state.length >= b.min; })[0];
+      lines.push('판정: ' + band.title + ' — ' + band.desc);
+    }
+    GROUPS.forEach(function (g) {
+      var done = g.items.filter(function (it) { return isOn(it.id); }).length;
+      lines.push('');
+      lines.push('[' + g.key + '] ' + g.name + ' — ' + done + '/' + g.items.length);
+      g.items.forEach(function (it) {
+        lines.push((isOn(it.id) ? '통과 ' : '실패 ') + (it.id < 10 ? '0' + it.id : it.id) + '. ' + it.t);
+      });
+    });
+    return lines.join('\n');
+  }
+
+  document.getElementById('copy-btn').addEventListener('click', function () {
+    var text = summaryText();
+    var btn = this;
+    function done() {
+      var old = btn.textContent;
+      btn.textContent = '복사됨 ✓';
+      toast('체크 결과 요약을 복사했어요');
+      setTimeout(function () { btn.textContent = old; }, 1600);
+    }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) done(); else toast('복사가 막혔어요 — 인쇄·PDF 저장을 써 보세요');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else { fallback(); }
+  });
+
+  document.getElementById('print-btn').addEventListener('click', function () { window.print(); });
+
+  render();
+})();
+</script>
+</body>
+</html>

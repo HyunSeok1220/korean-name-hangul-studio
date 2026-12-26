@@ -1,0 +1,1153 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한국형 UI 부품 키트 — 무료 시제품 6종 (참고용 데모)</title>
+<meta name="description" content="한국 소상공인 화면을 위해 만든 독창적 UI 부품 6종. 무료 참고용 데모 — 순수 HTML·CSS, 코드 복사 가능, 결제·예약·수집 없음.">
+<meta property="og:title" content="한국형 UI 부품 키트 — 무료 시제품 6종">
+<meta property="og:description" content="한지·먹·쪽빛·주칠 팔레트로 만든 소상공인 화면용 UI 부품 6종. 무료 참고용 데모, 코드 복사 가능.">
+<meta property="og:type" content="website">
+<style>
+@font-face{font-family:'Hahmlet';src:url('fonts/Hahmlet.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:'Pretendard';src:url('fonts/PretendardVariable.ttf') format('truetype');font-weight:45 930;font-style:normal;font-display:swap;}
+@font-face{font-family:'JetBrains Mono';src:url('fonts/JetBrainsMono.ttf') format('truetype');font-weight:100 800;font-style:normal;font-display:swap;}
+
+:root{
+  --paper:#F4EFE4; --paper-2:#FBF8F1; --paper-3:#EDE6D7;
+  --ink:#191B1E; --ink-2:#3A3F45; --muted:#6D695F;
+  --line:#D6CEBC; --line-2:#E6E0D1;
+  --jjok:#1E3A5F; --jjok-2:#2B4F7C;
+  --ju:#B4453A; --ju-2:#9A372E;
+  --sol:#3E5B4A; --cheong:#7FA199; --gold:#A98448;
+  --r-s:6px; --r-m:12px; --r-l:18px;
+  --shadow:0 1px 0 rgba(25,27,30,.04), 0 10px 30px -18px rgba(25,27,30,.28);
+  --font-d:'Hahmlet', serif; --font-b:'Pretendard', sans-serif; --font-m:'JetBrains Mono', monospace;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:74px;-webkit-text-size-adjust:100%;}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-b);font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere;}
+img,svg{display:block;max-width:100%;}
+a{color:inherit;}
+button{font:inherit;color:inherit;cursor:pointer;}
+:focus-visible{outline:2.5px solid var(--ju);outline-offset:3px;border-radius:4px;}
+.wrap{width:min(1180px, calc(100% - 48px));margin:0 auto;}
+.mono{font-family:var(--font-m);font-size:12px;letter-spacing:.08em;text-transform:uppercase;}
+
+/* ── free demo notice ── */
+.notice{background:var(--jjok);color:#F7F3EA;font-size:12.5px;line-height:1.55;}
+.notice .wrap{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:8px 0;}
+.notice b{flex:0 0 auto;font-family:var(--font-m);font-size:11px;letter-spacing:.08em;border:1px solid rgba(247,243,234,.7);border-radius:999px;padding:2px 9px;}
+.notice span{flex:1 1 260px;min-width:0;opacity:.94;}
+
+/* ── top bar ── */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(244,239,228,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+.topbar .in{display:flex;align-items:center;gap:22px;height:62px;}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;white-space:nowrap;}
+.brand b{font-family:var(--font-d);font-weight:800;font-size:19px;letter-spacing:-.01em;}
+.brand span{font-family:var(--font-m);font-size:11px;color:var(--muted);letter-spacing:.1em;}
+.navlinks{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none;}
+.navlinks::-webkit-scrollbar{display:none;}
+.navlinks a{text-decoration:none;padding:8px 11px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--ink-2);white-space:nowrap;}
+.navlinks a:hover{background:var(--paper-3);}
+.navlinks a b{font-family:var(--font-m);font-size:11px;color:var(--ju);margin-right:4px;}
+.badge{font-family:var(--font-m);font-size:11px;letter-spacing:.06em;border:1px solid var(--ink);border-radius:999px;padding:4px 10px;white-space:nowrap;background:var(--paper-2);}
+@media(max-width:900px){.navlinks{display:none;} .topbar .in{gap:10px;}}
+
+/* ── hero ── */
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line);}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.8fr);gap:48px;align-items:end;}
+.eyebrow{font-family:var(--font-m);font-size:12px;letter-spacing:.16em;color:var(--ju);text-transform:uppercase;margin:0 0 18px;}
+.hero h1{font-family:var(--font-d);font-weight:800;font-size:clamp(2.3rem,5.4vw,4.5rem);line-height:1.14;letter-spacing:-.025em;margin:0 0 22px;}
+.hero h1 em{font-style:normal;color:var(--jjok);}
+.hero .lead{font-size:clamp(16px,1.6vw,19px);line-height:1.7;color:var(--ink-2);max-width:38em;margin:0;}
+.hero-side{border-left:1px solid var(--line);padding-left:26px;display:grid;gap:14px;}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13.5px;margin:0;}
+.kv dt{font-family:var(--font-m);font-size:11px;letter-spacing:.08em;color:var(--muted);padding-top:2px;}
+.kv dd{margin:0;font-weight:600;color:var(--ink);}
+.hero-note{font-size:12.5px;color:var(--muted);line-height:1.55;margin:0;}
+@media(max-width:860px){.hero{padding:40px 0 26px;} .hero-grid{grid-template-columns:1fr;gap:26px;} .hero-side{border-left:0;border-top:1px solid var(--line);padding:18px 0 0;}}
+
+/* ── tokens strip ── */
+.tokens{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:0;border-bottom:1px solid var(--line);}
+.tokens > div{padding:22px 24px 22px 0;}
+.tokens > div + div{padding-left:24px;border-left:1px solid var(--line);}
+.tokens h2{font-family:var(--font-m);font-size:11px;letter-spacing:.12em;color:var(--muted);font-weight:600;margin:0 0 12px;}
+.swatches{display:flex;flex-wrap:wrap;gap:8px;}
+.sw{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 6px;background:var(--paper-2);}
+.sw i{width:16px;height:16px;border-radius:50%;display:block;border:1px solid rgba(0,0,0,.12);}
+.type-spec p{margin:0 0 4px;}
+.type-spec .t1{font-family:var(--font-d);font-size:25px;font-weight:800;letter-spacing:-.01em;line-height:1.2;}
+.type-spec .t2{font-size:14.5px;font-weight:500;}
+.type-spec .t3{font-family:var(--font-m);font-size:12px;letter-spacing:.06em;color:var(--muted);}
+.rule-list{margin:0;padding:0;list-style:none;font-size:13.5px;line-height:1.7;}
+.rule-list li{padding-left:14px;position:relative;}
+.rule-list li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:1px;background:var(--ju);}
+@media(max-width:860px){.tokens{grid-template-columns:1fr;} .tokens > div{padding:18px 0;} .tokens > div + div{padding-left:0;border-left:0;border-top:1px solid var(--line);}}
+
+/* ── section ── */
+.part{padding:66px 0 54px;border-bottom:1px solid var(--line);}
+.part-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 30px;align-items:end;margin-bottom:30px;}
+.part-no{font-family:var(--font-m);font-size:12px;letter-spacing:.14em;color:var(--ju);display:block;margin-bottom:8px;}
+.part h2{font-family:var(--font-d);font-weight:800;font-size:clamp(1.7rem,3.2vw,2.5rem);line-height:1.22;letter-spacing:-.02em;margin:0 0 10px;}
+.part .desc{margin:0;color:var(--ink-2);font-size:15.5px;line-height:1.68;max-width:46em;}
+.tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;}
+.tag{font-family:var(--font-m);font-size:11px;letter-spacing:.04em;border:1px solid var(--line);border-radius:4px;padding:3px 8px;color:var(--ink-2);background:var(--paper-2);white-space:nowrap;}
+.part-body{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:30px;align-items:start;}
+.part-body.wide{grid-template-columns:1fr;}
+.part-body > *{min-width:0;}
+@media(max-width:940px){.part{padding:46px 0 40px;} .part-body{grid-template-columns:minmax(0,1fr);} .part-head{grid-template-columns:1fr;} .tags{justify-content:flex-start;}}
+@media(max-width:600px){.brand span{display:none;} .badge{font-size:10px;padding:3px 8px;letter-spacing:.03em;}}
+
+.stage{background:var(--paper-3);border:1px solid var(--line);border-radius:var(--r-l);padding:clamp(16px,3vw,34px);display:flex;justify-content:center;align-items:flex-start;min-height:380px;}
+.stage.col{flex-direction:column;align-items:center;}
+.side{display:grid;gap:16px;min-width:0;}
+.side > *{min-width:0;}
+
+/* ── toolbar + code ── */
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--ink);background:var(--paper-2);border-radius:var(--r-s);padding:9px 14px;font-size:13.5px;font-weight:700;text-decoration:none;line-height:1.2;min-height:40px;transition:background .15s,color .15s,transform .05s;}
+.btn:hover{background:var(--ink);color:var(--paper-2);}
+.btn:active{transform:translateY(1px);}
+.btn.primary{background:var(--ju);border-color:var(--ju);color:#fff;}
+.btn.primary:hover{background:var(--ju-2);border-color:var(--ju-2);color:#fff;}
+.btn.ghost{border-color:var(--line);background:transparent;}
+.btn.sm{padding:5px 10px;min-height:40px;font-size:12.5px;border-radius:4px;}
+.code-wrap{margin-top:6px;min-width:0;max-width:100%;}
+.code-wrap pre{margin:0;background:#16191D;color:#E9E4D8;border-radius:var(--r-m);padding:18px 18px 16px;overflow-x:auto;max-height:430px;overflow-y:auto;font-family:var(--font-m);font-size:12px;line-height:1.65;letter-spacing:0;white-space:pre;-webkit-overflow-scrolling:touch;}
+.code-wrap code{font-family:inherit;}
+.code-head{display:flex;justify-content:space-between;align-items:center;background:#22262C;color:#B9B3A4;border-radius:var(--r-m) var(--r-m) 0 0;padding:8px 14px;font-family:var(--font-m);font-size:11px;letter-spacing:.06em;}
+.code-head .dots{display:flex;gap:5px;}
+.code-head .dots i{width:8px;height:8px;border-radius:50%;background:#4B525C;display:block;}
+.code-wrap .code-head + pre{border-radius:0 0 var(--r-m) var(--r-m);}
+.codewrap-outer{border-radius:var(--r-m);}
+.spec{border-top:1px solid var(--line);padding-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;}
+.spec h3{font-family:var(--font-m);font-size:10.5px;letter-spacing:.1em;color:var(--muted);margin:0 0 3px;font-weight:600;text-transform:uppercase;}
+.spec p{margin:0;font-size:13px;line-height:1.58;color:var(--ink-2);}
+@media(max-width:520px){.spec{grid-template-columns:1fr;}}
+
+/* ── phone frame ── */
+.phone{width:min(370px,100%);background:#101215;border-radius:40px;padding:10px;box-shadow:var(--shadow);}
+.phone-screen{background:var(--paper-2);border-radius:31px;overflow:hidden;position:relative;}
+.phone-status{display:flex;justify-content:space-between;align-items:center;padding:12px 20px 4px;font-family:var(--font-m);font-size:11px;color:var(--ink-2);letter-spacing:.04em;}
+.phone-status .notch{width:74px;height:20px;background:#101215;border-radius:999px;}
+.appbar{display:flex;align-items:center;justify-content:space-between;padding:10px 18px 12px;border-bottom:1px solid var(--line-2);}
+.appbar .shop{font-family:var(--font-d);font-weight:800;font-size:16px;}
+.appbar .loc{font-size:11.5px;color:var(--muted);font-weight:600;}
+
+/* ── 01 receipt ── */
+.receipt{width:min(360px,100%);background:#FFFDF7;border:1px solid var(--line);border-radius:10px 10px 0 0;box-shadow:var(--shadow);position:relative;padding:0 0 10px;}
+.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;background:linear-gradient(135deg, #FFFDF7 25%, transparent 25%) 0 0/12px 12px repeat-x, linear-gradient(225deg, #FFFDF7 25%, transparent 25%) 0 0/12px 12px repeat-x;}
+.rc-head{padding:22px 24px 14px;text-align:center;border-bottom:1px dashed var(--line);}
+.rc-head .s{font-family:var(--font-d);font-weight:800;font-size:21px;letter-spacing:.02em;margin:0;}
+.rc-head .m{font-size:11.5px;color:var(--muted);margin:4px 0 0;font-family:var(--font-m);letter-spacing:.05em;}
+.rc-meta{display:flex;justify-content:space-between;gap:12px;padding:12px 24px 6px;font-size:12px;color:var(--muted);}
+.rc-meta b{color:var(--ink);font-weight:700;}
+.rc-list{list-style:none;margin:0;padding:6px 24px 4px;}
+.rc-list li{display:flex;justify-content:space-between;gap:14px;padding:7px 0;font-size:13.5px;border-bottom:1px solid var(--line-2);}
+.rc-list li small{display:block;font-size:11.5px;color:var(--muted);font-weight:500;}
+.rc-list li span.n{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;}
+.rc-sums{padding:10px 24px 0;}
+.rc-sums div{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;color:var(--ink-2);}
+.rc-sums div.disc span:last-child{color:var(--ju);font-weight:700;}
+.rc-total{display:flex;justify-content:space-between;align-items:baseline;margin:10px 24px 0;padding-top:12px;border-top:2px solid var(--ink);}
+.rc-total .l{font-weight:800;font-size:14px;}
+.rc-total .v{font-family:var(--font-d);font-weight:800;font-size:31px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
+.rc-foot{padding:10px 24px 0;font-size:11px;color:var(--muted);line-height:1.55;}
+.rc-bar{display:flex;gap:2px;align-items:flex-end;height:26px;margin:14px 24px 0;opacity:.8;}
+.rc-bar i{display:block;background:var(--ink);height:100%;width:2px;}
+.rc-bar i:nth-child(3n){width:4px;} .rc-bar i:nth-child(5n){width:1px;height:78%;} .rc-bar i:nth-child(7n){height:88%;} .rc-bar i:nth-child(11n){width:3px;}
+.rc-no{font-family:var(--font-m);font-size:10.5px;letter-spacing:.14em;color:var(--muted);text-align:center;margin-top:6px;}
+
+/* ── 02 price + sticky cta ── */
+.plan-scroll{max-height:560px;overflow-y:auto;overscroll-behavior:contain;position:relative;}
+.plan-hero{padding:18px 18px 8px;}
+.plan-hero .k{font-family:var(--font-m);font-size:10.5px;letter-spacing:.1em;color:var(--muted);}
+.plan-hero h3{font-family:var(--font-d);font-size:23px;font-weight:800;letter-spacing:-.01em;margin:4px 0 6px;line-height:1.25;}
+.plan-hero p{margin:0;font-size:13px;color:var(--ink-2);}
+.plans{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:12px 14px 150px;}
+.plan{position:relative;border:1px solid var(--line);background:#fff;border-radius:10px;padding:12px 10px 11px;text-align:left;display:flex;flex-direction:column;gap:3px;min-height:118px;}
+.plan b{font-size:13.5px;font-weight:800;line-height:1.3;}
+.plan .p{font-family:var(--font-d);font-weight:800;font-size:17px;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.plan small{font-size:10.5px;color:var(--muted);line-height:1.4;}
+@media (max-width:520px){.plan{padding:11px 8px 10px;}.plan .p{font-size:14.5px;}.plan b{font-size:13px;}.plan small{font-size:10px;}}
+.plan[aria-pressed="true"]{border-color:var(--jjok);box-shadow:inset 0 0 0 1.5px var(--jjok);background:#F6F8FB;}
+.plan .pop{position:absolute;top:-9px;left:8px;background:var(--ju);color:#fff;font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;}
+.cta-bar{position:sticky;bottom:10px;margin:-118px 10px 10px;background:rgba(251,248,241,.96);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px;padding:9px 10px 9px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 12px 28px -16px rgba(25,27,30,.45);}
+.cta-bar .info{flex:1;min-width:0;}
+.cta-bar .info small{display:block;font-family:var(--font-m);font-size:9.5px;letter-spacing:.08em;color:var(--muted);}
+.cta-bar .info b{display:block;font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;}
+.cta-bar .btn{flex:0 0 auto;padding:11px 13px;font-size:13.5px;}
+
+/* ── 03 timeslots ── */
+.booking{width:min(420px,100%);background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r-l);padding:20px;box-shadow:var(--shadow);}
+.booking h3{font-family:var(--font-d);font-weight:800;font-size:20px;margin:0 0 2px;letter-spacing:-.01em;}
+.booking .sub{font-size:12.5px;color:var(--muted);margin:0 0 14px;}
+.dayrow{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin:0 -4px 14px;padding-left:4px;padding-right:4px;scrollbar-width:thin;}
+.day{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 0 7px;width:60px;text-align:center;line-height:1.25;}
+.day .w{font-size:11px;color:var(--muted);font-weight:600;display:block;}
+.day .d{font-family:var(--font-d);font-weight:800;font-size:20px;display:block;letter-spacing:-.01em;}
+.day[aria-pressed="true"]{background:var(--jjok);border-color:var(--jjok);color:#fff;}
+.day[aria-pressed="true"] .w{color:#C9D6E8;}
+.day[disabled]{opacity:.38;cursor:not-allowed;text-decoration:line-through;}
+.slot-label{font-family:var(--font-m);font-size:10.5px;letter-spacing:.1em;color:var(--muted);margin:10px 0 6px;}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+.slot{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 0;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;min-height:40px;}
+.slot[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;}
+.slot[disabled]{background:var(--paper-3);color:#A7A195;text-decoration:line-through;cursor:not-allowed;font-weight:500;}
+.booking-sum{margin-top:16px;border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;}
+.booking-sum .txt small{display:block;font-family:var(--font-m);font-size:9.5px;letter-spacing:.08em;color:var(--muted);}
+.booking-sum .txt b{font-size:14px;font-weight:800;}
+.booking-sum .txt span{display:block;font-size:11.5px;color:var(--muted);}
+
+/* ── 04 before / after ── */
+.ba{width:100%;max-width:640px;}
+.ba-frame{position:relative;border-radius:var(--r-m);overflow:hidden;border:1px solid var(--line);background:#E9E1D0;aspect-ratio:16/10;--pos:48%;}
+.ba-layer{position:absolute;inset:0;}
+.ba-layer svg{width:100%;height:100%;}
+.ba-before{clip-path:inset(0 calc(100% - var(--pos)) 0 0);}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:0;border-left:2px solid #fff;box-shadow:0 0 0 1px rgba(25,27,30,.25);pointer-events:none;}
+.ba-handle::after{content:"‹ ›";position:absolute;top:50%;left:0;transform:translate(-50%,-50%);background:#fff;color:var(--ink);border-radius:999px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-family:var(--font-b);font-size:21px;font-weight:700;line-height:1;box-shadow:0 4px 14px -6px rgba(0,0,0,.45);letter-spacing:1px;}
+.ba input[type=range]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;}
+.ba:focus-within .ba-handle::after{outline:2.5px solid var(--ju);outline-offset:2px;}
+.ba-lab{display:flex;justify-content:space-between;font-family:var(--font-m);font-size:11px;letter-spacing:.1em;color:var(--muted);margin-top:8px;}
+.ba-lab b{color:var(--ink);}
+
+/* ── 05 timeline ── */
+.timeline{width:min(430px,100%);background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r-l);padding:20px;box-shadow:var(--shadow);}
+.tl-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px;}
+.tl-head h3{font-family:var(--font-d);font-weight:800;font-size:20px;margin:0;letter-spacing:-.01em;}
+.tl-head .no{font-family:var(--font-m);font-size:11px;color:var(--muted);letter-spacing:.06em;}
+.tl-prog{height:4px;background:var(--line-2);border-radius:999px;overflow:hidden;margin:0 0 4px;}
+.tl-prog i{display:block;height:100%;width:50%;background:var(--jjok);}
+.tl-pct{font-size:11.5px;color:var(--muted);margin:0 0 16px;font-variant-numeric:tabular-nums;}
+.tl{list-style:none;margin:0;padding:0;position:relative;}
+.tl li{position:relative;padding:0 0 18px 34px;}
+.tl li:last-child{padding-bottom:0;}
+.tl li::before{content:"";position:absolute;left:9px;top:24px;bottom:-2px;width:1.5px;background:var(--line);}
+.tl li:last-child::before{display:none;}
+.tl .dot{position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;}
+.tl li.done .dot{background:var(--jjok);border-color:var(--jjok);color:#fff;}
+.tl li.now .dot{border:2px solid var(--ju);background:#fff;color:var(--ju);box-shadow:0 0 0 4px rgba(180,69,58,.14);}
+.tl .t{display:flex;justify-content:space-between;gap:10px;align-items:baseline;}
+.tl .t b{font-size:14.5px;font-weight:800;}
+.tl .t span{font-family:var(--font-m);font-size:10.5px;color:var(--muted);white-space:nowrap;letter-spacing:.02em;}
+.tl p{margin:2px 0 0;font-size:12.5px;color:var(--muted);line-height:1.55;}
+.tl li.now p{color:var(--ink-2);}
+.tl li.now{background:#FBF3EF;border:1px solid #ECD3CC;border-radius:10px;padding:10px 12px 11px 34px;margin-left:-12px;}
+.tl li.now .dot{left:12px;top:12px;}
+.tl li.now::before{left:21px;top:34px;}
+.tl-eta{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-2);margin-top:14px;border-top:1px dashed var(--line);padding-top:10px;}
+
+/* ── 06 empty / trust / faq ── */
+.trio{width:100%;display:grid;grid-template-columns:1fr;gap:14px;max-width:560px;}
+.card{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r-m);padding:18px;}
+.empty{text-align:center;padding:26px 18px 22px;}
+.empty svg{margin:0 auto 10px;}
+.empty h4{font-family:var(--font-d);font-weight:800;font-size:19px;margin:0 0 4px;}
+.empty p{margin:0 auto 14px;font-size:12.5px;color:var(--muted);max-width:26em;line-height:1.6;}
+.empty .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+.trust{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.tb{display:flex;gap:9px;align-items:flex-start;background:#fff;border:1px solid var(--line-2);border-radius:9px;padding:10px 11px;}
+.tb svg{flex:0 0 auto;margin-top:1px;}
+.tb b{display:block;font-size:12.5px;font-weight:800;line-height:1.35;}
+.tb small{display:block;font-size:11px;color:var(--muted);line-height:1.45;}
+.faq{margin:0;}
+.faq-item{border-bottom:1px solid var(--line-2);}
+.faq-item:last-child{border-bottom:0;}
+.faq-q{width:100%;background:none;border:0;padding:11px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;font-size:13.5px;font-weight:700;}
+.faq-q .ic{flex:0 0 auto;width:20px;height:20px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;transition:transform .18s, background .18s, color .18s;line-height:1;}
+.faq-q[aria-expanded="true"] .ic{transform:rotate(45deg);background:var(--ink);color:#fff;border-color:var(--ink);}
+.faq-a{padding:0 0 12px;font-size:12.5px;color:var(--ink-2);line-height:1.65;margin:0;}
+.faq-a[hidden]{display:none;}
+
+/* ── closing ── */
+.closing{padding:54px 0 70px;}
+.closing h2{font-family:var(--font-d);font-weight:800;font-size:clamp(1.55rem,3vw,2.2rem);letter-spacing:-.02em;margin:0 0 8px;}
+.closing p{color:var(--ink-2);max-width:46em;margin:0 0 14px;}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;font-size:12px;color:var(--muted);}
+
+/* ── toast ── */
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper-2);padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:80;max-width:calc(100% - 32px);text-align:center;}
+#toast.on{opacity:1;transform:translate(-50%,0);}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;} *{transition:none !important;animation:none !important;}}
+</style>
+</head>
+<body>
+
+<div class="notice" role="note">
+  <div class="wrap">
+    <b>무료 참고용 데모</b>
+    <span>이 페이지는 무료로 공개하는 참고용 시제품입니다. 결제·예약·상담·회원가입·이메일 수집 기능이 없으며, 화면 속 가게 “손때 수선”과 금액·후기는 모두 가상의 예시입니다.</span>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="wrap in">
+    <a class="brand" href="#top" aria-label="맨 위로"><b>한국형 UI 부품</b><span>試作 6종 · v0.1</span></a>
+    <nav class="navlinks" aria-label="부품 목차">
+      <a href="#p1"><b>01</b>영수증</a>
+      <a href="#p2"><b>02</b>하단 CTA</a>
+      <a href="#p3"><b>03</b>타임슬롯</a>
+      <a href="#p4"><b>04</b>전/후</a>
+      <a href="#p5"><b>05</b>타임라인</a>
+      <a href="#p6"><b>06</b>빈 상태·신뢰·FAQ</a>
+    </nav>
+    <span class="badge">무료 참고용 데모</span>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Korean UI Parts · Showcase</p>
+        <h1>소상공인 화면을 위해<br>만든 <em>여섯 개의 부품</em></h1>
+        <p class="lead">흔한 AI 화면(보라색 그라디언트, 둥근 카드, 제목·버튼·카드의 무한 반복)을 버리고, 한국 동네 가게의 실제 장면에서 다시 그렸습니다. 순수 HTML과 CSS만으로 동작하며, 부품마다 코드를 그대로 복사할 수 있습니다.</p>
+      </div>
+      <aside class="hero-side">
+        <dl class="kv">
+          <dt>구성</dt><dd>부품 6종 · 코드 6개</dd>
+          <dt>기술</dt><dd>HTML + CSS + Vanilla JS (외부 라이브러리 0)</dd>
+          <dt>검증</dt><dd>390px 모바일 · 1440px 데스크톱</dd>
+          <dt>공개</dt><dd>무료 참고용 데모 (결제·예약·수집 없음)</dd>
+        </dl>
+        <p class="hero-note">화면 속 가게 “손때 수선”과 주문·금액·후기는 모두 가상의 예시입니다. 이 페이지는 무료 참고용 데모로, 결제·예약·문의·이메일 수집 기능이 전혀 없습니다.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="wrap tokens" aria-label="디자인 토큰">
+    <div>
+      <h2>COLOR — 한지와 먹, 그리고 네 가지</h2>
+      <div class="swatches">
+        <span class="sw"><i style="background:#F4EFE4"></i>한지 #F4EFE4</span>
+        <span class="sw"><i style="background:#191B1E"></i>먹 #191B1E</span>
+        <span class="sw"><i style="background:#1E3A5F"></i>쪽빛 #1E3A5F</span>
+        <span class="sw"><i style="background:#B4453A"></i>주칠 #B4453A</span>
+        <span class="sw"><i style="background:#3E5B4A"></i>솔잎 #3E5B4A</span>
+        <span class="sw"><i style="background:#7FA199"></i>청자 #7FA199</span>
+      </div>
+    </div>
+    <div class="type-spec">
+      <h2>TYPE — 제목은 함렡, 본문은 프리텐다드</h2>
+      <p class="t1">오늘 17시에 찾으러 오세요</p>
+      <p class="t2">수선 기간 2일 · 30일 무상 재수선 · 부가세 포함</p>
+      <p class="t3">NO. 2026-1225 · 55,000 KRW</p>
+    </div>
+    <div>
+      <h2>RULE — 다섯 가지 금지</h2>
+      <ul class="rule-list">
+        <li>그라디언트·유리 효과·보라색 금지</li>
+        <li>그림자 대신 1px 선과 종이 색으로 구분</li>
+        <li>8px 그리드, 터치 영역 40px 이상</li>
+        <li>한글 줄바꿈은 단어 단위(keep-all)</li>
+        <li>모든 동작은 키보드로도 가능하게</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 01 -->
+  <section class="part" id="p1">
+    <div class="wrap">
+      <div class="part-head">
+        <div>
+          <span class="part-no">01 / 06</span>
+          <h2>영수증 · 주문 요약 카드</h2>
+          <p class="desc">수선·주문·견적을 마친 뒤 고객이 “무엇에 얼마를 냈는지” 한눈에 확인하는 종이 영수증입니다. 절취선, 항목별 가격, 할인, 합계, 부가세 표기를 한 카드에 담았습니다.</p>
+        </div>
+        <div class="tags"><span class="tag">주문 확인</span><span class="tag">견적</span><span class="tag">모바일</span></div>
+      </div>
+      <div class="part-body">
+        <div class="stage">
+          <article class="receipt" aria-label="주문 요약 영수증 예시">
+            <div class="rc-head">
+              <p class="s">손때 수선</p>
+              <p class="m">상계동 골목 공방 · 02-000-0000</p>
+            </div>
+            <div class="rc-meta"><span>주문번호 <b>2026-1225</b></span><span>2026.12.25 <b>15:20</b></span></div>
+            <ul class="rc-list">
+              <li><span>가죽 가방 손잡이 교체<small>소가죽 · 기본 바느질</small></span><span class="n">38,000</span></li>
+              <li><span>안감 부분 보강<small>면 안감 · 12cm</small></span><span class="n">12,000</span></li>
+              <li><span>특급 수선<small>당일 17시 완성</small></span><span class="n">8,000</span></li>
+            </ul>
+            <div class="rc-sums">
+              <div><span>소계</span><span>58,000</span></div>
+              <div class="disc"><span>재방문 할인</span><span>−3,000</span></div>
+            </div>
+            <div class="rc-total"><span class="l">받을 금액</span><span class="v">55,000</span></div>
+            <p class="rc-foot">부가세 포함 금액입니다. 현금영수증·세금계산서 발급 가능. 수선 후 30일 안에 재수선하면 무료입니다.</p>
+            <div class="rc-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <p class="rc-no">ORDER 2026-1225 · SONTTE</p>
+          </article>
+        </div>
+        <div class="side">
+          <div class="toolbar">
+            <button class="btn sm" type="button" data-toggle="code-01" aria-expanded="false" aria-controls="wrap-01">코드 보기</button>
+            <button class="btn sm ghost" type="button" data-copy="01">코드 복사</button>
+          </div>
+          <div class="code-wrap codewrap-outer" id="wrap-01" hidden>
+            <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span>receipt-card.html</span></div>
+            <pre><code id="code-01"></code></pre>
+          </div>
+          <div class="spec">
+            <div><h3>푸는 문제</h3><p>대화로 오간 금액과 실제 결제 금액이 달라 생기는 문의. 항목·할인·합계를 종이 영수증의 순서로 고정합니다.</p></div>
+            <div><h3>만든 방식</h3><p>점선 절취선과 톱니下단은 CSS만으로. 숫자는 tabular-nums로 자릿수를 맞췄습니다.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="part" id="p2">
+    <div class="wrap">
+      <div class="part-head">
+        <div>
+          <span class="part-no">02 / 06</span>
+          <h2>모바일 하단 CTA · 옵션 비교</h2>
+          <p class="desc">플랜 세 개를 한눈에 비교하고, 하나를 고르면 화면 아래 고정된 막대가 “무엇을 골랐는지”를 붙잡아 줍니다. 스크롤해도 버튼이 사라지지 않습니다. (금액은 모두 가상의 예시입니다.)</p>
+        </div>
+        <div class="tags"><span class="tag">옵션 3단</span><span class="tag">sticky CTA</span><span class="tag">상품 상세</span></div>
+      </div>
+      <div class="part-body">
+        <div class="stage col">
+          <div class="phone" aria-label="휴대전화 화면 예시">
+            <div class="phone-screen">
+              <div class="phone-status"><span>15:20</span><span class="notch"></span><span>▮▮▮</span></div>
+              <div class="appbar"><span class="shop">손때 수선</span><span class="loc">상계동 · 영업 중</span></div>
+              <div class="plan-scroll">
+                <div class="plan-hero">
+                  <span class="k">가죽 가방 손잡이 수선</span>
+                  <h3>얼마나 정밀하게<br>고칠까요?</h3>
+                  <p>모든 플랜 30일 무상 재수선 포함. 표시된 금액은 가상의 예시 숫자입니다.</p>
+                </div>
+                <div class="plans" role="group" aria-label="수선 플랜 선택">
+                  <button class="plan" type="button" aria-pressed="false" data-plan="기본 수선" data-price="28,000"><b>기본</b><span class="p">28,000</span><small>2일 · 실 가죽</small></button>
+                  <button class="plan" type="button" aria-pressed="true" data-plan="정밀 수선" data-price="48,000"><span class="pop">가장 많이 고른</span><b>정밀</b><span class="p">48,000</span><small>2일 · 소가죽 · 바느질 보강</small></button>
+                  <button class="plan" type="button" aria-pressed="false" data-plan="명품 수선" data-price="92,000"><b>명품</b><span class="p">92,000</span><small>3일 · 원단 염색 · 스티치</small></button>
+                </div>
+                <div class="cta-bar">
+                  <div class="info">
+                    <small>선택한 플랜 · 가상 금액</small>
+                    <b id="cta-label">정밀 수선 · 48,000원</b>
+                  </div>
+                  <button class="btn primary" type="button" id="cta-btn">선택 미리보기</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="side">
+          <div class="toolbar">
+            <button class="btn sm" type="button" data-toggle="code-02" aria-expanded="false" aria-controls="wrap-02">코드 보기</button>
+            <button class="btn sm ghost" type="button" data-copy="02">코드 복사</button>
+          </div>
+          <div class="code-wrap codewrap-outer" id="wrap-02" hidden>
+            <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span>mobile-cta-bar.html</span></div>
+            <pre><code id="code-02"></code></pre>
+          </div>
+          <div class="spec">
+            <div><h3>푸는 문제</h3><p>가격표를 봤는데 어디를 눌러야 할지 모르는 화면. 선택이 바뀌는 순간 하단 막대의 문구와 금액이 함께 바뀝니다.</p></div>
+            <div><h3>만든 방식</h3><p>position: sticky를 휴대전화 프레임 안에서만 동작시켜 실제 스크롤에서도 버튼이 남습니다. 3개 플랜은 aria-pressed로 선택 상태를 알립니다.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="part" id="p3">
+    <div class="wrap">
+      <div class="part-head">
+        <div>
+          <span class="part-no">03 / 06</span>
+          <h2>타임슬롯 선택기 (예약 화면 예시)</h2>
+          <p class="desc">미용실·한의원·수선공방의 예약 화면. 날짜를 고르면 그날 열린 시간만 남고, 시간을 고르면 아래에 “언제, 몇 시, 누구와”가 한 줄로 확정됩니다.</p>
+        </div>
+        <div class="tags"><span class="tag">예약</span><span class="tag">상담</span><span class="tag">터치 44px</span></div>
+      </div>
+      <div class="part-body">
+        <div class="stage">
+          <div class="booking" aria-label="예약 시간 선택 예시">
+            <h3>상담 시간 예시</h3>
+            <p class="sub">손때 수선 · 30분 현장 상담 · 예약금 없음 (가상 화면)</p>
+            <div class="dayrow" role="group" aria-label="날짜 선택">
+              <button class="day" type="button" aria-pressed="false" data-day="12월 26일 (토)"><span class="w">토</span><span class="d">26</span></button>
+              <button class="day" type="button" aria-pressed="false" disabled data-day="12월 27일 (일)"><span class="w">일</span><span class="d">27</span></button>
+              <button class="day" type="button" aria-pressed="true" data-day="12월 29일 (화)"><span class="w">화</span><span class="d">29</span></button>
+              <button class="day" type="button" aria-pressed="false" data-day="12월 30일 (수)"><span class="w">수</span><span class="d">30</span></button>
+              <button class="day" type="button" aria-pressed="false" data-day="12월 31일 (목)"><span class="w">목</span><span class="d">31</span></button>
+            </div>
+            <p class="slot-label">오전</p>
+            <div class="slots" role="group" aria-label="오전 시간 선택">
+              <button class="slot" type="button" aria-pressed="false" data-time="10:00">10:00</button>
+              <button class="slot" type="button" aria-pressed="false" data-time="10:30">10:30</button>
+              <button class="slot" type="button" aria-pressed="false" disabled>11:00</button>
+              <button class="slot" type="button" aria-pressed="false" data-time="11:30">11:30</button>
+            </div>
+            <p class="slot-label">오후</p>
+            <div class="slots" role="group" aria-label="오후 시간 선택">
+              <button class="slot" type="button" aria-pressed="true" data-time="14:30">14:30</button>
+              <button class="slot" type="button" aria-pressed="false" data-time="15:00">15:00</button>
+              <button class="slot" type="button" aria-pressed="false" disabled>15:30</button>
+              <button class="slot" type="button" aria-pressed="false" data-time="16:00">16:00</button>
+            </div>
+            <div class="booking-sum">
+              <div class="txt" id="slot-summary">
+                <small>선택 내용</small>
+                <b>12월 29일 (화) · 14:30</b>
+                <span>30분 현장 상담 · 취소는 하루 전까지</span>
+              </div>
+              <button class="btn primary" type="button" id="book-btn">선택 확인</button>
+            </div>
+          </div>
+        </div>
+        <div class="side">
+          <div class="toolbar">
+            <button class="btn sm" type="button" data-toggle="code-03" aria-expanded="false" aria-controls="wrap-03">코드 보기</button>
+            <button class="btn sm ghost" type="button" data-copy="03">코드 복사</button>
+          </div>
+          <div class="code-wrap codewrap-outer" id="wrap-03" hidden>
+            <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span>timeslot-picker.html</span></div>
+            <pre><code id="code-03"></code></pre>
+          </div>
+          <div class="spec">
+            <div><h3>푸는 문제</h3><p>“전화로 여쭤보세요”로 끝나는 예약. 마감된 칸은 지우지 않고 줄을 그어 보여 주어 “왜 안 되지” 대신 “여기는 마감이구나”를 알게 합니다.</p></div>
+            <div><h3>만든 방식</h3><p>버튼 하나로 선택을 관리하고, 날짜를 바꾸면 시간 선택이 초기화됩니다. 모든 칸은 40px 이상의 터치 영역.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="part" id="p4">
+    <div class="wrap">
+      <div class="part-head">
+        <div>
+          <span class="part-no">04 / 06</span>
+          <h2>전 / 후 비교 슬라이더</h2>
+          <p class="desc">수선·시공·정리 전후를 한 장 위에서 직접 끌어 비교합니다. 사진이 없어도 되는 곳은 SVG로 그렸고, 슬라이더는 키보드 좌우 화살표로도 움직입니다.</p>
+        </div>
+        <div class="tags"><span class="tag">before / after</span><span class="tag">range 입력</span><span class="tag">SVG</span></div>
+      </div>
+      <div class="part-body wide">
+        <div class="stage" style="padding-bottom:22px">
+          <div class="ba">
+            <div class="ba-frame" id="ba-frame" style="--pos:48%">
+              <div class="ba-layer ba-after" aria-hidden="true">
+                <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="수선 후: 새 손잡이가 달린 가죽 가방">
+                  <rect width="640" height="400" fill="#EDE5D3"/>
+                  <rect y="292" width="640" height="108" fill="#D9CDB4"/>
+                  <line x1="0" y1="292" x2="640" y2="292" stroke="#C3B696" stroke-width="2"/>
+                  <path d="M210 170 Q320 40 430 170" fill="none" stroke="#4A2F1B" stroke-width="20" stroke-linecap="round"/>
+                  <path d="M210 170 Q320 40 430 170" fill="none" stroke="#8A5A35" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round"/>
+                  <rect x="196" y="164" width="34" height="46" rx="6" fill="#5B3A22"/>
+                  <rect x="410" y="164" width="34" height="46" rx="6" fill="#5B3A22"/>
+                  <path d="M188 206 L452 206 L476 348 L164 348 Z" fill="#7A5233"/>
+                  <path d="M188 206 L452 206 L470 246 L170 246 Z" fill="#8C603D"/>
+                  <path d="M206 246 Q320 268 434 246" fill="none" stroke="#5B3A22" stroke-width="3" stroke-dasharray="6 6"/>
+                  <rect x="296" y="250" width="48" height="30" rx="4" fill="#C9A15C"/>
+                  <circle cx="320" cy="265" r="7" fill="#7A5233"/>
+                  <rect x="462" y="112" width="128" height="44" rx="6" fill="#1E3A5F"/>
+                  <text x="526" y="140" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="19" font-weight="700" fill="#fff">수선 후</text>
+                </svg>
+              </div>
+              <div class="ba-layer ba-before" aria-hidden="true">
+                <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="수선 전: 손잡이가 끊어진 가죽 가방">
+                  <rect width="640" height="400" fill="#E3D9C3"/>
+                  <rect y="292" width="640" height="108" fill="#CFC2A5"/>
+                  <line x1="0" y1="292" x2="640" y2="292" stroke="#B9AA88" stroke-width="2"/>
+                  <path d="M210 170 Q320 40 430 170" fill="none" stroke="#6E5338" stroke-width="20" stroke-linecap="round" stroke-dasharray="150 60"/>
+                  <rect x="196" y="164" width="34" height="46" rx="6" fill="#6B5B47"/>
+                  <rect x="410" y="164" width="34" height="46" rx="6" fill="#6B5B47"/>
+                  <path d="M188 206 L452 206 L476 348 L164 348 Z" fill="#8E7A5E"/>
+                  <path d="M188 206 L452 206 L470 246 L170 246 Z" fill="#9C8768"/>
+                  <path d="M206 246 Q320 268 434 246" fill="none" stroke="#6E5B42" stroke-width="3" stroke-dasharray="3 9"/>
+                  <rect x="296" y="250" width="48" height="30" rx="4" fill="#B39A6E"/>
+                  <path d="M232 290 l36 14 M300 300 l42 -10 M390 288 l30 12" stroke="#5E4E39" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+                  <circle cx="320" cy="322" r="5" fill="#5E4E39" opacity=".4"/>
+                  <rect x="50" y="112" width="128" height="44" rx="6" fill="#3A3F45"/>
+                  <text x="114" y="140" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="19" font-weight="700" fill="#fff">수선 전</text>
+                </svg>
+              </div>
+              <div class="ba-handle" aria-hidden="true"></div>
+              <input id="ba-range" type="range" min="0" max="100" value="48" aria-label="수선 전과 후 비교 — 좌우로 움직여 보세요">
+            </div>
+            <div class="ba-lab"><b>전</b><span>◀ 끌어서 비교 ▶</span><b>후</b></div>
+          </div>
+        </div>
+        <div class="toolbar" style="margin-top:6px">
+          <button class="btn sm" type="button" data-toggle="code-04" aria-expanded="false" aria-controls="wrap-04">코드 보기</button>
+          <button class="btn sm ghost" type="button" data-copy="04">코드 복사</button>
+        </div>
+        <div class="code-wrap codewrap-outer" id="wrap-04" hidden>
+          <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span>before-after-slider.html</span></div>
+          <pre><code id="code-04"></code></pre>
+        </div>
+        <div class="spec" style="margin-top:14px">
+          <div><h3>푸는 문제</h3><p>“얼마나 달라졌나요?”라는 질문에 글 대신 손으로 확인하게 합니다. 시공·피부·정리·수선 사진에 그대로 씁니다.</p></div>
+          <div><h3>만든 방식</h3><p>후 사진을 깔고 전 사진을 clip-path로 잘라 겹쳤습니다. 투명한 range 입력이 위에 있어 마우스·터치·키보드가 모두 동작합니다.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="part" id="p5">
+    <div class="wrap">
+      <div class="part-head">
+        <div>
+          <span class="part-no">05 / 06</span>
+          <h2>단계별 진행 타임라인</h2>
+          <p class="desc">“지금 어디까지 됐나요?”를 묻지 않게 합니다. 접수→진단→수선→검수→완성 다섯 칸 중 지금 칸을 주칠로 표시하고, 예상 시각을 함께 보여 줍니다.</p>
+        </div>
+        <div class="tags"><span class="tag">주문 추적</span><span class="tag">수리·행정</span><span class="tag">세로 타임라인</span></div>
+      </div>
+      <div class="part-body">
+        <div class="stage">
+          <div class="timeline" aria-label="수선 진행 단계 예시">
+            <div class="tl-head">
+              <div><h3>수선 진행 상황</h3><span class="no">NO. 2026-1225 · 가죽 가방</span></div>
+            </div>
+            <div class="tl-prog" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="2" aria-valuetext="5단계 중 2단계 완료, 3단계 진행 중"><i></i></div>
+            <p class="tl-pct">5단계 중 2단계 완료 · 오늘 17시 완성 예정</p>
+            <ol class="tl">
+              <li class="done"><span class="dot">✓</span><div class="t"><b>접수</b><span>12.23 10:12</span></div><p>매장 접수 · 사진 3장 확인</p></li>
+              <li class="done"><span class="dot">✓</span><div class="t"><b>진단</b><span>12.23 15:40</span></div><p>손잡이 교체 + 안감 보강 견적 확정</p></li>
+              <li class="now"><span class="dot">●</span><div class="t"><b>수선</b><span>진행 중 · 17:00 예정</span></div><p>새 소가죽 손잡이 바느질 중입니다. 4곳 중 3곳을 마쳤어요.</p></li>
+              <li><span class="dot">4</span><div class="t"><b>검수</b><span>12.25 저녁 예정</span></div><p>바늘땀·봉제 강도 확인</p></li>
+              <li><span class="dot">5</span><div class="t"><b>완성 · 안내</b><span>12.25 18:00 전</span></div><p>카카오 알림톡으로 찾으러 오실 시간 안내</p></li>
+            </ol>
+            <div class="tl-eta"><span>찾으러 오시는 시간</span><b>오늘 18:00 이후 언제든</b></div>
+          </div>
+        </div>
+        <div class="side">
+          <div class="toolbar">
+            <button class="btn sm" type="button" data-toggle="code-05" aria-expanded="false" aria-controls="wrap-05">코드 보기</button>
+            <button class="btn sm ghost" type="button" data-copy="05">코드 복사</button>
+          </div>
+          <div class="code-wrap codewrap-outer" id="wrap-05" hidden>
+            <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span>progress-timeline.html</span></div>
+            <pre><code id="code-05"></code></pre>
+          </div>
+          <div class="spec">
+            <div><h3>푸는 문제</h3><p>수리·행정·주문의 “언제 끝나나요” 문의. 완료(쪽빛 체크)·진행(주칠)·예정(회색) 세 상태만 씁니다.</p></div>
+            <div><h3>만든 방식</h3><p>ol 목록 하나로 순서 의미를 유지하고, 진행 막대에는 aria-valuetext로 “3단계 진행 중”을 읽어 줍니다.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section class="part" id="p6">
+    <div class="wrap">
+      <div class="part-head">
+        <div>
+          <span class="part-no">06 / 06</span>
+          <h2>빈 상태 · 신뢰 배지 · FAQ 아코디언</h2>
+          <p class="desc">화면이 비었을 때, 처음 보는 가게가 믿기지 않을 때, 질문이 남았을 때 — 소상공인 화면에서 가장 자주 빠지는 세 가지를 한 묶음으로 만들었습니다.</p>
+        </div>
+        <div class="tags"><span class="tag">빈 상태</span><span class="tag">신뢰 배지</span><span class="tag">FAQ</span></div>
+      </div>
+      <div class="part-body">
+        <div class="stage col">
+          <div class="trio">
+            <div class="card empty">
+              <svg width="88" height="66" viewBox="0 0 88 66" aria-hidden="true"><rect x="10" y="18" width="68" height="42" rx="3" fill="none" stroke="#1E3A5F" stroke-width="2"/><path d="M10 34h68" stroke="#1E3A5F" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M36 18l8-10 8 10" fill="none" stroke="#B4453A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="44" cy="46" r="7" fill="none" stroke="#7FA199" stroke-width="2"/></svg>
+              <h4>아직 주문이 없어요</h4>
+              <p>첫 수선을 맡기시면 여기에 진행 상황이 차곡차곡 나타납니다. 가방·옷·지퍼 무엇이든 먼저 사진으로 물어보세요.</p>
+              <div class="row">
+                <a class="btn sm ghost" href="#p2">수선 안내 보기</a>
+                <a class="btn sm primary" href="#p3" style="color:#fff">상담 시간 예시</a>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="trust">
+                <div class="tb"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9l4 4 8-8" fill="none" stroke="#1E3A5F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>사업자 정보 표시</b><small>손때 수선 · 대표 홍길동 · 제 123-45-67890호</small></span></div>
+                <div class="tb"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2l2.2 4.4 4.8.7-3.5 3.4.8 4.8L9 13.1 4.7 15.3l.8-4.8L2 7.1l4.8-.7z" fill="none" stroke="#A98448" stroke-width="1.8" stroke-linejoin="round"/></svg><span><b>후기 4.9 · 128건</b><small>네이버·카카오 리뷰 평균, 30일 무상 재수선</small></span></div>
+                <div class="tb"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="3" y="8" width="12" height="8" rx="2" fill="none" stroke="#3E5B4A" stroke-width="1.8"/><path d="M6 8V6a3 3 0 016 0v2" fill="none" stroke="#3E5B4A" stroke-width="1.8"/></svg><span><b>작업 전 견적 확인</b><small>예시 문구 · 실제 결제 없음</small></span></div>
+                <div class="tb"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.5" fill="none" stroke="#7FA199" stroke-width="1.8"/><path d="M9 5.5V9l2.5 1.8" fill="none" stroke="#7FA199" stroke-width="1.8" stroke-linecap="round"/></svg><span><b>영업시간 10–19시</b><small>일요일 휴무 · 카카오 채널 평균 10분 응답</small></span></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="faq" id="faq">
+                <div class="faq-item">
+                  <button class="faq-q" type="button" aria-expanded="true" aria-controls="faq-a1" id="faq-q1">요금은 언제 내나요?<span class="ic" aria-hidden="true">+</span></button>
+                  <p class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1">견적은 무료입니다. 진단 뒤 금액을 안내하고, 작업을 시작할 때만 미리 냅니다. 불가능하면 비용은 없습니다.</p>
+                </div>
+                <div class="faq-item">
+                  <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">수선 기간은 얼마나 걸리나요?<span class="ic" aria-hidden="true">+</span></button>
+                  <p class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2" hidden>기본 2일, 명품 수선은 3일입니다. 특급 수선(당일)은 오전 11시 이전 접수분에 한해 가능합니다.</p>
+                </div>
+                <div class="faq-item">
+                  <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">고치지 못하면 어떻게 되나요?<span class="ic" aria-hidden="true">+</span></button>
+                  <p class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3" hidden>진단 단계에서 불가능하다고 판단되면 먼저 말씀드리고, 비용을 받지 않습니다. 물건은 그대로 돌려드립니다.</p>
+                </div>
+                <div class="faq-item">
+                  <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">현금영수증·카드 결제가 되나요?<span class="ic" aria-hidden="true">+</span></button>
+                  <p class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4" hidden>카드·계좌이체·현금 모두 가능하고, 현금영수증과 세금계산서를 발급해 드립니다. 전자 영수증은 영수증 카드로 다시 보내 드립니다.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="side">
+          <div class="toolbar">
+            <button class="btn sm" type="button" data-toggle="code-06" aria-expanded="false" aria-controls="wrap-06">코드 보기</button>
+            <button class="btn sm ghost" type="button" data-copy="06">코드 복사</button>
+          </div>
+          <div class="code-wrap codewrap-outer" id="wrap-06" hidden>
+            <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span>empty-trust-faq.html</span></div>
+            <pre><code id="code-06"></code></pre>
+          </div>
+          <div class="spec">
+            <div><h3>푸는 문제</h3><p>비어 있는 목록은 “고장 난 화면”처럼 보입니다. 다음 행동 두 개를 함께 주고, 신뢰 정보는 한 카드에 모읍니다.</p></div>
+            <div><h3>만든 방식</h3><p>FAQ는 button + aria-expanded + hidden 패널. 답이 없는 질문이 아니라 고객이 실제로 묻는 네 가지만 남겼습니다.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <h2>이 여섯 개로 무엇을 만드나</h2>
+      <p>부품 하나는 작지만 여섯 개가 이어지면 수선·미용·상담·배달 가게의 “주문 → 금액 → 예약 → 결과 → 진행 → 재방문” 화면 한 벌이 됩니다. 이 페이지는 <b>무료 참고용 데모</b>로, 부품 코드는 누구나 자유롭게 복사해 쓸 수 있고 결제·회원가입·예약·이메일 수집 기능은 없습니다.</p>
+      <div class="foot">
+        <span>한국형 UI 부품 키트 · 무료 시제품 6종 · 2026-12-26</span>
+        <span>오프라인 동작 · 외부 라이브러리 0 · 결제·수집 없음</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- ── 복사용 코드 (text/plain): JS가 그대로 pre/code로 옮긴다 ── -->
+<script type="text/plain" id="src-01">
+<!-- 01 · 영수증/주문 요약 카드 -->
+<style>
+.rc{width:min(360px,100%);background:#FFFDF7;border:1px solid #D6CEBC;border-radius:10px 10px 0 0;padding-bottom:10px;
+  font-family:'Pretendard',sans-serif;color:#191B1E;word-break:keep-all;position:relative;}
+.rc::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;
+  background:linear-gradient(135deg,#FFFDF7 25%,transparent 25%) 0 0/12px 12px repeat-x,
+             linear-gradient(225deg,#FFFDF7 25%,transparent 25%) 0 0/12px 12px repeat-x;}
+.rc-head{padding:22px 24px 14px;text-align:center;border-bottom:1px dashed #D6CEBC;}
+.rc-head b{display:block;font-family:'Hahmlet',serif;font-size:21px;}
+.rc-head span{font-size:11.5px;color:#6D695F;letter-spacing:.05em;}
+.rc-meta{display:flex;justify-content:space-between;padding:12px 24px 6px;font-size:12px;color:#6D695F;}
+.rc ul{list-style:none;margin:0;padding:6px 24px 4px;}
+.rc li{display:flex;justify-content:space-between;gap:14px;padding:7px 0;font-size:13.5px;border-bottom:1px solid #E6E0D1;}
+.rc li small{display:block;font-size:11.5px;color:#6D695F;}
+.rc li span:last-child{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.rc-sum{padding:10px 24px 0;font-size:13px;color:#3A3F45;}
+.rc-sum div{display:flex;justify-content:space-between;padding:3px 0;}
+.rc-sum .disc{color:#B4453A;font-weight:700;}
+.rc-total{display:flex;justify-content:space-between;align-items:baseline;margin:10px 24px 0;padding-top:12px;border-top:2px solid #191B1E;}
+.rc-total b{font-family:'Hahmlet',serif;font-size:31px;font-variant-numeric:tabular-nums;}
+.rc-foot{margin:10px 24px 0;font-size:11px;color:#6D695F;line-height:1.55;}
+</style>
+
+<article class="rc" aria-label="주문 요약">
+  <div class="rc-head"><b>손때 수선</b><span>상계동 골목 공방 · 02-000-0000</span></div>
+  <div class="rc-meta"><span>주문번호 <b>2026-1225</b></span><span>2026.12.25 15:20</span></div>
+  <ul>
+    <li><span>가죽 가방 손잡이 교체<small>소가죽 · 기본 바느질</small></span><span>38,000</span></li>
+    <li><span>안감 부분 보강<small>면 안감 · 12cm</small></span><span>12,000</span></li>
+    <li><span>특급 수선<small>당일 17시 완성</small></span><span>8,000</span></li>
+  </ul>
+  <div class="rc-sum">
+    <div><span>소계</span><span>58,000</span></div>
+    <div class="disc"><span>재방문 할인</span><span>−3,000</span></div>
+  </div>
+  <div class="rc-total"><span>받을 금액</span><b>55,000</b></div>
+  <p class="rc-foot">부가세 포함 금액입니다. 현금영수증·세금계산서 발급 가능. 수선 후 30일 안에 재수선하면 무료입니다.</p>
+</article>
+</script>
+
+<script type="text/plain" id="src-02">
+<!-- 02 · 모바일 하단 CTA + 가격 비교 -->
+<style>
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 14px 110px;font-family:'Pretendard',sans-serif;}
+.plan{position:relative;border:1px solid #D6CEBC;background:#fff;border-radius:10px;padding:12px 10px;text-align:left;
+  display:flex;flex-direction:column;gap:3px;cursor:pointer;}
+.plan b{font-size:13.5px;color:#191B1E;}
+.plan .p{font-family:'Hahmlet',serif;font-weight:800;font-size:17px;color:#191B1E;white-space:nowrap;}
+.plan small{font-size:10.5px;color:#6D695F;line-height:1.4;}
+.plan[aria-pressed="true"]{border-color:#1E3A5F;box-shadow:inset 0 0 0 1.5px #1E3A5F;background:#F6F8FB;}
+.plan .pop{position:absolute;top:-9px;left:8px;background:#B4453A;color:#fff;font-size:10px;padding:1px 6px;border-radius:999px;}
+.cta-bar{position:sticky;bottom:10px;margin:-96px 10px 10px;display:flex;align-items:center;gap:10px;
+  background:rgba(251,248,241,.96);border:1px solid #D6CEBC;border-radius:14px;padding:9px 10px 9px 14px;
+  font-family:'Pretendard',sans-serif;box-shadow:0 12px 28px -16px rgba(25,27,30,.45);}
+.cta-bar .info{flex:1;min-width:0;}
+.cta-bar small{display:block;font-size:10px;letter-spacing:.08em;color:#6D695F;}
+.cta-bar b{display:block;font-size:13.5px;color:#191B1E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cta-bar button{flex:0 0 auto;border:0;border-radius:6px;background:#B4453A;color:#fff;font-weight:700;
+  padding:11px 13px;font-size:13.5px;cursor:pointer;min-height:42px;}
+</style>
+
+<div class="plans" role="group" aria-label="수선 플랜">
+  <button class="plan" type="button" aria-pressed="false" data-plan="기본 수선" data-price="28,000">
+    <b>기본</b><span class="p">28,000</span><small>2일 · 실 가죽</small></button>
+  <button class="plan" type="button" aria-pressed="true" data-plan="정밀 수선" data-price="48,000">
+    <span class="pop">가장 많이 고른</span><b>정밀</b><span class="p">48,000</span><small>2일 · 소가죽</small></button>
+  <button class="plan" type="button" aria-pressed="false" data-plan="명품 수선" data-price="92,000">
+    <b>명품</b><span class="p">92,000</span><small>3일 · 원단 염색</small></button>
+</div>
+
+<div class="cta-bar">
+  <div class="info"><small>선택한 플랜 · 가상 금액</small><b id="cta-label">정밀 수선 · 48,000원</b></div>
+  <button type="button" id="cta-btn">선택 미리보기</button>
+</div>
+
+<script>
+// 선택한 플랜 → 하단 막대 문구·금액 갱신
+document.querySelectorAll('.plan').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    document.querySelectorAll('.plan').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    btn.setAttribute('aria-pressed', 'true');
+    document.getElementById('cta-label').textContent = btn.dataset.plan + ' · ' + btn.dataset.price + '원';
+  });
+});
+</script>
+</script>
+
+<script type="text/plain" id="src-03">
+<!-- 03 · 예약/상담 타임슬롯 선택기 -->
+<style>
+.booking{width:min(420px,100%);background:#FBF8F1;border:1px solid #D6CEBC;border-radius:18px;padding:20px;font-family:'Pretendard',sans-serif;color:#191B1E;}
+.booking h3{font-family:'Hahmlet',serif;font-size:20px;margin:0 0 2px;}
+.booking .sub{font-size:12.5px;color:#6D695F;margin:0 0 14px;}
+.dayrow{display:flex;gap:6px;overflow-x:auto;padding:0 4px 6px;margin:0 -4px 14px;}
+.day{flex:0 0 auto;width:60px;border:1px solid #D6CEBC;background:#fff;border-radius:10px;padding:8px 0;text-align:center;cursor:pointer;}
+.day .w{display:block;font-size:11px;color:#6D695F;}
+.day .d{display:block;font-family:'Hahmlet',serif;font-weight:800;font-size:20px;}
+.day[aria-pressed="true"]{background:#1E3A5F;border-color:#1E3A5F;color:#fff;}
+.day[disabled]{opacity:.38;text-decoration:line-through;cursor:not-allowed;}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px;}
+.slot{border:1px solid #D6CEBC;background:#fff;border-radius:8px;padding:9px 0;font-weight:700;min-height:40px;cursor:pointer;}
+.slot[aria-pressed="true"]{background:#191B1E;border-color:#191B1E;color:#fff;}
+.slot[disabled]{background:#EDE6D7;color:#A7A195;text-decoration:line-through;cursor:not-allowed;font-weight:500;}
+.booking-sum{margin-top:16px;border-top:1px solid #D6CEBC;padding-top:12px;font-size:14px;font-weight:800;}
+.booking-sum span{display:block;font-size:11.5px;color:#6D695F;font-weight:500;}
+</style>
+
+<div class="booking">
+  <h3>상담 시간 예시</h3>
+  <p class="sub">손때 수선 · 30분 현장 상담 · 예약금 없음 (가상 화면)</p>
+  <div class="dayrow" role="group" aria-label="날짜 선택">
+    <button class="day" type="button" aria-pressed="false" data-day="12월 26일 (토)"><span class="w">토</span><span class="d">26</span></button>
+    <button class="day" type="button" aria-pressed="false" disabled><span class="w">일</span><span class="d">27</span></button>
+    <button class="day" type="button" aria-pressed="true" data-day="12월 29일 (화)"><span class="w">화</span><span class="d">29</span></button>
+    <button class="day" type="button" aria-pressed="false" data-day="12월 30일 (수)"><span class="w">수</span><span class="d">30</span></button>
+  </div>
+  <div class="slots" role="group" aria-label="시간 선택">
+    <button class="slot" type="button" aria-pressed="false" data-time="10:00">10:00</button>
+    <button class="slot" type="button" aria-pressed="false" data-time="10:30">10:30</button>
+    <button class="slot" type="button" aria-pressed="false" disabled>11:00</button>
+    <button class="slot" type="button" aria-pressed="true" data-time="14:30">14:30</button>
+    <button class="slot" type="button" aria-pressed="false" data-time="15:00">15:00</button>
+    <button class="slot" type="button" aria-pressed="false" disabled>15:30</button>
+    <button class="slot" type="button" aria-pressed="false" data-time="16:00">16:00</button>
+    <button class="slot" type="button" aria-pressed="false" data-time="16:30">16:30</button>
+  </div>
+  <p class="booking-sum" id="slot-summary">12월 29일 (화) · 14:30 <span>30분 현장 상담 · 취소는 하루 전까지</span></p>
+</div>
+
+<script>
+// 날짜·시간 하나만 선택되게 하고 요약 문구를 갱신
+(function () {
+  var day = '12월 29일 (화)', time = '14:30';
+  var out = document.getElementById('slot-summary');
+  function pick(group, btn) {
+    group.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    btn.setAttribute('aria-pressed', 'true');
+  }
+  document.querySelectorAll('.day').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      pick(document.querySelectorAll('.day'), btn);
+      day = btn.dataset.day;
+      out.textContent = day + ' · ' + time + ' ';
+      out.insertAdjacentHTML('beforeend', '<span>30분 현장 상담 · 취소는 하루 전까지</span>');
+    });
+  });
+  document.querySelectorAll('.slot:not([disabled])').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      pick(document.querySelectorAll('.slot'), btn);
+      time = btn.dataset.time;
+      out.textContent = day + ' · ' + time + ' ';
+      out.insertAdjacentHTML('beforeend', '<span>30분 현장 상담 · 취소는 하루 전까지</span>');
+    });
+  });
+})();
+</script>
+</script>
+
+<script type="text/plain" id="src-04">
+<!-- 04 · 전/후 비교 슬라이더 -->
+<style>
+.ba{position:relative;max-width:640px;aspect-ratio:16/10;border:1px solid #D6CEBC;border-radius:12px;overflow:hidden;--pos:48%;font-family:'Pretendard',sans-serif;}
+.ba img,.ba svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.ba .before{clip-path:inset(0 calc(100% - var(--pos)) 0 0);}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--pos);border-left:2px solid #fff;box-shadow:0 0 0 1px rgba(25,27,30,.25);pointer-events:none;}
+.ba .handle::after{content:"‹ ›";position:absolute;top:50%;left:0;transform:translate(-50%,-50%);
+  width:44px;height:44px;border-radius:999px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:700;box-shadow:0 4px 14px -6px rgba(0,0,0,.45);}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;}
+</style>
+
+<div class="ba" id="ba">
+  <svg viewBox="0 0 640 400" role="img" aria-label="수선 후 사진"><!-- 후 이미지: 새 손잡이 --></svg>
+  <svg class="before" viewBox="0 0 640 400" role="img" aria-label="수선 전 사진"><!-- 전 이미지: 끊어진 손잡이 --></svg>
+  <div class="handle" aria-hidden="true"></div>
+  <input type="range" min="0" max="100" value="48" aria-label="전과 후 비교 슬라이더">
+</div>
+
+<script>
+// 슬라이더 값을 CSS 변수(--pos)로 넘겨 전 사진을 잘라 겹친다
+var ba = document.getElementById('ba'), range = ba.querySelector('input');
+range.addEventListener('input', function () {
+  ba.style.setProperty('--pos', range.value + '%');
+});
+</script>
+</script>
+
+<script type="text/plain" id="src-05">
+<!-- 05 · 단계별 진행 타임라인 -->
+<style>
+.timeline{width:min(430px,100%);background:#FBF8F1;border:1px solid #D6CEBC;border-radius:18px;padding:20px;font-family:'Pretendard',sans-serif;color:#191B1E;}
+.timeline h3{font-family:'Hahmlet',serif;font-size:20px;margin:0 0 10px;}
+.tl-prog{height:4px;background:#E6E0D1;border-radius:999px;overflow:hidden;}
+.tl-prog i{display:block;height:100%;width:50%;background:#1E3A5F;}
+.tl-pct{font-size:11.5px;color:#6D695F;margin:6px 0 16px;}
+.tl{list-style:none;margin:0;padding:0;}
+.tl li{position:relative;padding:0 0 18px 34px;}
+.tl li:last-child{padding-bottom:0;}
+.tl li::before{content:"";position:absolute;left:9px;top:24px;bottom:-2px;width:1.5px;background:#D6CEBC;}
+.tl li:last-child::before{display:none;}
+.tl .dot{position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;border:1.5px solid #D6CEBC;background:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;}
+.tl li.done .dot{background:#1E3A5F;border-color:#1E3A5F;color:#fff;}
+.tl li.now .dot{border:2px solid #B4453A;color:#B4453A;box-shadow:0 0 0 4px rgba(180,69,58,.14);}
+.tl b{font-size:14.5px;}
+.tl .t{display:flex;justify-content:space-between;gap:10px;}
+.tl .t span{font-size:10.5px;color:#6D695F;white-space:nowrap;}
+.tl p{margin:2px 0 0;font-size:12.5px;color:#6D695F;line-height:1.55;}
+.tl li.now{background:#FBF3EF;border:1px solid #ECD3CC;border-radius:10px;padding:10px 12px 11px 34px;margin-left:-12px;}
+.tl li.now .dot{left:12px;top:12px;}
+</style>
+
+<div class="timeline">
+  <h3>수선 진행 상황</h3>
+  <div class="tl-prog" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="2"
+       aria-valuetext="5단계 중 2단계 완료, 3단계 진행 중"><i></i></div>
+  <p class="tl-pct">5단계 중 2단계 완료 · 오늘 17시 완성 예정</p>
+  <ol class="tl">
+    <li class="done"><span class="dot">✓</span><div class="t"><b>접수</b><span>12.23 10:12</span></div><p>매장 접수 · 사진 3장 확인</p></li>
+    <li class="done"><span class="dot">✓</span><div class="t"><b>진단</b><span>12.23 15:40</span></div><p>손잡이 교체 + 안감 보강 견적 확정</p></li>
+    <li class="now"><span class="dot">●</span><div class="t"><b>수선</b><span>진행 중 · 17:00 예정</span></div><p>새 소가죽 손잡이 바느질 중입니다. 4곳 중 3곳을 마쳤어요.</p></li>
+    <li><span class="dot">4</span><div class="t"><b>검수</b><span>12.25 저녁 예정</span></div><p>바늘땀·봉제 강도 확인</p></li>
+    <li><span class="dot">5</span><div class="t"><b>완성 · 안내</b><span>12.25 18:00 전</span></div><p>카카오 알림톡으로 찾으러 오실 시간 안내</p></li>
+  </ol>
+</div>
+</script>
+
+<script type="text/plain" id="src-06">
+<!-- 06 · 빈 상태 · 신뢰 배지 · FAQ 아코디언 -->
+<style>
+.card{background:#FBF8F1;border:1px solid #D6CEBC;border-radius:12px;padding:18px;font-family:'Pretendard',sans-serif;color:#191B1E;margin-bottom:14px;}
+.empty{text-align:center;padding:26px 18px 22px;}
+.empty h4{font-family:'Hahmlet',serif;font-size:19px;margin:10px 0 4px;}
+.empty p{font-size:12.5px;color:#6D695F;line-height:1.6;margin:0 auto 14px;max-width:26em;}
+.empty .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+.btn{border:1px solid #191B1E;background:#FBF8F1;border-radius:6px;padding:9px 14px;font-weight:700;font-size:13.5px;text-decoration:none;color:#191B1E;}
+.btn.primary{background:#B4453A;border-color:#B4453A;color:#fff;}
+.trust{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.tb{background:#fff;border:1px solid #E6E0D1;border-radius:9px;padding:10px 11px;font-size:12.5px;}
+.tb b{display:block;}
+.tb small{display:block;font-size:11px;color:#6D695F;line-height:1.45;}
+.faq-q{width:100%;background:none;border:0;border-bottom:1px solid #E6E0D1;padding:11px 0;display:flex;
+  justify-content:space-between;align-items:center;gap:12px;text-align:left;font-size:13.5px;font-weight:700;cursor:pointer;}
+.faq-q .ic{width:20px;height:20px;border:1px solid #D6CEBC;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform .18s;}
+.faq-q[aria-expanded="true"] .ic{transform:rotate(45deg);background:#191B1E;color:#fff;}
+.faq-a{padding:0 0 12px;font-size:12.5px;color:#3A3F45;line-height:1.65;margin:0;border-bottom:1px solid #E6E0D1;}
+.faq-a[hidden]{display:none;}
+</style>
+
+<div class="card empty">
+  <h4>아직 주문이 없어요</h4>
+  <p>첫 수선을 맡기시면 여기에 진행 상황이 차곡차곡 나타납니다. 먼저 사진으로 물어보세요.</p>
+  <div class="row"><a class="btn" href="#">수선 안내</a><a class="btn primary" href="#">상담 시간 예시</a></div>
+</div>
+
+<div class="card">
+  <div class="trust">
+    <div class="tb"><b>사업자 정보 표시</b><small>손때 수선 · 제 123-45-67890호</small></div>
+    <div class="tb"><b>후기 4.9 · 128건</b><small>30일 무상 재수선</small></div>
+    <div class="tb"><b>작업 전 견적 확인</b><small>예시 문구 · 실제 결제 없음</small></div>
+    <div class="tb"><b>영업시간 10–19시</b><small>일요일 휴무</small></div>
+  </div>
+</div>
+
+<div class="card">
+  <button class="faq-q" type="button" aria-expanded="true" aria-controls="a1">요금은 언제 내나요?<span class="ic" aria-hidden="true">+</span></button>
+  <p class="faq-a" id="a1" hidden>견적은 무료입니다. 진단 뒤 금액을 안내하고, 작업을 시작할 때만 미리 냅니다. 불가능하면 비용은 없습니다.</p>
+  <button class="faq-q" type="button" aria-expanded="false" aria-controls="a2">수선 기간은 얼마나 걸리나요?<span class="ic" aria-hidden="true">+</span></button>
+  <p class="faq-a" id="a2" hidden>기본 2일, 명품 수선은 3일입니다. 특급 수선은 오전 11시 이전 접수분만 가능합니다.</p>
+  <button class="faq-q" type="button" aria-expanded="false" aria-controls="a3">고치지 못하면 어떻게 되나요?<span class="ic" aria-hidden="true">+</span></button>
+  <p class="faq-a" id="a3" hidden>진단 단계에서 불가능하다고 판단되면 먼저 말씀드리고 비용을 받지 않습니다.</p>
+</div>
+
+<script>
+// FAQ 아코디언: 버튼의 aria-expanded와 답변 패널 hidden을 함께 바꾼다
+document.querySelectorAll('.faq-q').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    document.getElementById(btn.getAttribute('aria-controls')).hidden = open;
+  });
+});
+</script>
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  /* 1) 복사용 코드: text/plain 소스를 pre>code에 그대로 채운다 (이스케이프 문제 없음) */
+  var codeIds = ['01', '02', '03', '04', '05', '06'];
+  codeIds.forEach(function (id) {
+    var src = document.getElementById('src-' + id);
+    var dst = document.getElementById('code-' + id);
+    if (src && dst) dst.textContent = src.textContent.replace(/^\n/, '').replace(/\s+$/, '');
+  });
+
+  /* 2) 토스트 */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, 2200);
+  }
+
+  /* 3) 코드 보기/숨기기 */
+  document.querySelectorAll('[data-toggle]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var wrap = document.getElementById('wrap-' + btn.getAttribute('data-toggle').slice(-2));
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      btn.textContent = open ? '코드 보기' : '코드 숨기기';
+      if (wrap) wrap.hidden = open;
+    });
+  });
+
+  /* 4) 코드 복사 (클립보드 API → 실패 시 textarea 대체) */
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('data-copy');
+      var code = document.getElementById('code-' + id).textContent;
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = '복사됨 ✓';
+        toast('부품 ' + id + ' 코드를 복사했어요');
+        setTimeout(function () { btn.textContent = old; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(done).catch(function () {
+          if (fallbackCopy(code)) done(); else toast('복사가 막혔어요 — 코드를 직접 선택해 주세요');
+        });
+      } else {
+        if (fallbackCopy(code)) done(); else toast('복사가 막혔어요 — 코드를 직접 선택해 주세요');
+      }
+    });
+  });
+
+  /* 5) 02 · 플랜 선택 → 하단 CTA 갱신 */
+  var plans = document.querySelectorAll('.plan');
+  var ctaLabel = document.getElementById('cta-label');
+  plans.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      plans.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      btn.setAttribute('aria-pressed', 'true');
+      ctaLabel.textContent = btn.getAttribute('data-plan') + ' · ' + btn.getAttribute('data-price') + '원';
+    });
+  });
+  document.getElementById('cta-btn').addEventListener('click', function () {
+    toast('무료 참고용 데모입니다 — 실제 신청·결제는 되지 않아요');
+  });
+
+  /* 6) 03 · 날짜/시간 선택 */
+  var day = '12월 29일 (화)';
+  var time = '14:30';
+  var slotSummary = document.getElementById('slot-summary');
+  function renderSlot() {
+    slotSummary.innerHTML = '<small>선택 내용</small><b>' + day + (time ? ' · ' + time : '') + '</b><span>30분 현장 상담 · 취소는 하루 전까지</span>';
+  }
+  var days = document.querySelectorAll('.day');
+  days.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (btn.disabled) return;
+      days.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      btn.setAttribute('aria-pressed', 'true');
+      day = btn.getAttribute('data-day');
+      /* 날짜를 바꾸면 시간 선택 초기화 */
+      var slots = document.querySelectorAll('.slot');
+      slots.forEach(function (s) { s.setAttribute('aria-pressed', 'false'); });
+      time = '';
+      renderSlot();
+    });
+  });
+  var slots = document.querySelectorAll('.slot');
+  slots.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (btn.disabled) return;
+      slots.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      btn.setAttribute('aria-pressed', 'true');
+      time = btn.getAttribute('data-time');
+      renderSlot();
+    });
+  });
+  document.getElementById('book-btn').addEventListener('click', function () {
+    if (!time) { toast('먼저 시간을 골라 주세요'); return; }
+    toast('무료 참고용 데모입니다 — 실제 예약은 되지 않아요');
+  });
+
+  /* 7) 04 · 전/후 슬라이더 */
+  var baFrame = document.getElementById('ba-frame');
+  var baRange = document.getElementById('ba-range');
+  baRange.addEventListener('input', function () {
+    baFrame.style.setProperty('--pos', baRange.value + '%');
+  });
+
+  /* 8) 06 · FAQ 아코디언 */
+  document.querySelectorAll('.faq-q').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var panel = document.getElementById(btn.getAttribute('aria-controls'));
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      panel.hidden = open;
+    });
+  });
+})();
+</script>
+</body>
+</html>
