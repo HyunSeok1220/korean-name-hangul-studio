@@ -1610,7 +1610,7 @@ window.DIARY_APPS_DATA = {
               "kind": "noAds"
             },
             {
-              "label": "PC・Web対応",
+              "label": "PC・Web",
               "tone": "pink",
               "kind": "pcweb"
             },
