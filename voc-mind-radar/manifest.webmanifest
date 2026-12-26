@@ -1,0 +1,19 @@
+{
+  "name": "VoC 마음 레이더",
+  "short_name": "마음 레이더",
+  "description": "불편했던 점·바뀌었으면 하는 점·사실 진짜 원하는 것을 세 칸으로 남기면 표면 불만·숨은 욕구·심리·이탈 위험도 3층으로 자동 분석해 한눈에 보여 주는 무료 앱. 광고·결제·로그인 없음.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F6F0E3",
+  "theme_color": "#F6F0E3",
+  "categories": ["productivity", "utilities", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

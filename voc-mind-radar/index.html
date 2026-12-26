@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6F0E3">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="VoC 마음 레이더 — 불편했던 점, 바뀌었으면 하는 점, 사실 진짜 원하는 것까지 세 칸으로 편하게 남기면 표면 불만·숨은 욕구·심리·이탈 위험도 3층으로 자동 분석해 한눈에 보여 주는 무료 앱. 광고·결제·로그인 없음.">
+<meta property="og:title" content="VoC 마음 레이더 — 불만·숨은 욕구·심리 3층 분석">
+<meta property="og:description" content="지금 마음, 한 줄이면 충분해요. 세 칸으로 남긴 목소리를 표면 불만 · 숨은 욕구 · 심리·이탈 위험도로 읽어 드려요.">
+<meta property="og:type" content="website">
+<title>VoC 마음 레이더</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="마음 레이더">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<div class="app">
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand">
+        <span class="brand-kicker">VOICE OF HEART · RADAR</span>
+        <span class="brand-name">VoC 마음 레이더</span>
+      </div>
+      <span class="issue-chip" id="issueChip">0 VOICES</span>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+
+    <!-- ================= 01. 쓰기 ================= -->
+    <section class="view" id="view-write" data-view="write" aria-labelledby="h-write">
+      <div class="write-wrap">
+
+        <div class="cover">
+          <p class="eyebrow" id="coverDate">TODAY'S HEART CHECK-IN</p>
+          <h1 class="cover-title" id="h-write">지금 마음,<br><em>한 줄</em>이면 충분해요.</h1>
+          <div class="rule" aria-hidden="true"></div>
+          <p class="cover-lede">어떤 앱이든 좋아요. 불편했던 점, 바뀌었으면 하는 점, 사실은 바라는 점을 편하게 남겨 주세요. 레이더가 <strong>표면 불만 · 숨은 욕구 · 심리·이탈 위험도</strong> 세 겹으로 읽어 드려요.</p>
+        </div>
+
+        <form id="vocForm" novalidate>
+
+          <section class="block" aria-labelledby="h-app">
+            <div class="block-head">
+              <span class="block-no">01</span>
+              <h2 class="block-title" id="h-app">어떤 앱 이야기인가요?</h2>
+            </div>
+            <p class="block-help">하나만 골라 주세요.</p>
+            <div class="chip-grid" id="appChips" role="group" aria-label="앱 선택"></div>
+          </section>
+
+          <section class="block" aria-labelledby="h-emo">
+            <div class="block-head">
+              <span class="block-no">02</span>
+              <h2 class="block-title" id="h-emo">지금 마음은 어떤가요?</h2>
+            </div>
+            <p class="block-help">가장 가까운 마음 하나를 골라 주세요.</p>
+            <div class="emo-grid" id="emotionGrid" role="group" aria-label="지금 심리 상태"></div>
+          </section>
+
+          <section class="block" aria-labelledby="h-temp">
+            <div class="block-head">
+              <span class="block-no">03</span>
+              <h2 class="block-title" id="h-temp">감정 온도는 몇 도인가요?</h2>
+            </div>
+            <p class="block-help">1 잔잔한 마음 — 5 활활 타는 마음.</p>
+            <div class="temp-row">
+              <div class="temp-track" id="tempSteps" role="group" aria-label="감정 온도 1~5단계"></div>
+              <p class="temp-readout" id="tempReadout" aria-live="polite">3 · 보통</p>
+            </div>
+          </section>
+
+          <section class="block" aria-labelledby="h-story">
+            <div class="block-head">
+              <span class="block-no">04</span>
+              <h2 class="block-title" id="h-story">세 칸 이야기</h2>
+            </div>
+            <p class="block-help">세 칸 중 <strong>한 칸만</strong> 적어도 돼요. 편한 만큼만.</p>
+
+            <div class="field">
+              <label class="field-label" for="inpBother"><span class="fl-no">A</span> 불편했던 점</label>
+              <textarea id="inpBother" name="bother" rows="3" maxlength="600" placeholder="예: 위치 버튼을 눌러도 아무 반응이 없어요"></textarea>
+            </div>
+            <div class="field">
+              <label class="field-label" for="inpWish"><span class="fl-no">B</span> 바뀌었으면 하는 점</label>
+              <textarea id="inpWish" name="wish" rows="3" maxlength="600" placeholder="예: 스마트폰 지도 앱으로 바로 열리면 좋겠어요"></textarea>
+            </div>
+            <div class="field">
+              <label class="field-label" for="inpHidden"><span class="fl-no">C</span> 사실 진짜 원하는 것 <span class="fl-sub">숨은 욕구</span></label>
+              <textarea id="inpHidden" name="hidden" rows="3" maxlength="600" placeholder="예: 누르면 한 번에 가게까지 찾아가고 싶어요"></textarea>
+            </div>
+          </section>
+
+          <section class="live-card" id="liveCard" aria-labelledby="h-live">
+            <div class="live-head">
+              <span class="live-dot" aria-hidden="true"></span>
+              <h2 class="live-title" id="h-live">마음 레이더가 읽는 중</h2>
+            </div>
+            <div class="live-row">
+              <span class="live-k"><span class="lno">①</span> 표면 불만</span>
+              <span class="live-v" id="liveSurface"><span class="live-empty">한 칸만 적어도 바로 읽어 드려요</span></span>
+            </div>
+            <div class="live-row">
+              <span class="live-k"><span class="lno">②</span> 숨은 욕구</span>
+              <span class="live-v" id="liveNeed"><span class="live-empty">아직 비어 있어요</span></span>
+            </div>
+            <div class="live-row">
+              <span class="live-k"><span class="lno">③</span> 심리·이탈 위험도</span>
+              <span class="live-v" id="liveRisk"><span class="live-empty">아직 비어 있어요</span></span>
+            </div>
+          </section>
+
+          <p class="form-error" id="formError" role="alert" hidden></p>
+
+          <div class="submit-row">
+            <button class="btn btn-primary btn-submit" id="submitBtn" type="submit">마음 보내기</button>
+            <button class="btn btn-ghost" id="cancelEdit" type="button" hidden>수정 취소</button>
+          </div>
+          <p class="privacy-note">적은 내용은 이 기기의 브라우저 저장소에만 남아요 · 광고·결제·로그인 없음</p>
+        </form>
+
+        <section class="last-saved" id="lastSaved" aria-labelledby="h-last" hidden>
+          <div class="ls-head">
+            <span class="ls-kicker">JUST SAVED</span>
+            <h2 class="ls-title" id="h-last">방금 보낸 마음</h2>
+          </div>
+          <div id="lastSavedBody"></div>
+          <button class="btn btn-ghost" id="goBoardBtn" type="button">보드에서 보기 →</button>
+        </section>
+
+      </div>
+    </section>
+
+    <!-- ================= 02. 보드 ================= -->
+    <section class="view" id="view-board" data-view="board" aria-labelledby="h-board" hidden>
+      <div class="view-head">
+        <p class="eyebrow">FOR OI · OPERATOR VIEW</p>
+        <h1 class="view-title" id="h-board">마음 레이더 보드</h1>
+        <p class="view-lede" id="boardMeta">0건의 마음</p>
+      </div>
+
+      <div class="stat-grid" aria-label="요약 숫자">
+        <div class="stat">
+          <span class="stat-k">전체 마음</span>
+          <strong class="stat-v" id="statTotal">0</strong>
+        </div>
+        <div class="stat stat-urgent">
+          <span class="stat-k">긴급 신호</span>
+          <strong class="stat-v" id="statUrgent">0</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-k">고칠 버그</span>
+          <strong class="stat-v" id="statBug">0</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-k">새 앱 아이디어</span>
+          <strong class="stat-v" id="statIdea">0</strong>
+        </div>
+      </div>
+
+      <section class="layers" aria-labelledby="h-layers">
+        <h2 class="sr-only" id="h-layers">3층 마음 읽기</h2>
+        <article class="layer-card">
+          <p class="layer-no">①</p>
+          <h3 class="layer-title">표면 불만</h3>
+          <p class="layer-sub">눈에 보이는 버그·UI·문구</p>
+          <div class="tag-wrap" id="layerSurfaceTop"></div>
+        </article>
+        <article class="layer-card layer-card-need">
+          <p class="layer-no">②</p>
+          <h3 class="layer-title">숨은 욕구</h3>
+          <p class="layer-sub">그 밑에 있는 진짜 해결책</p>
+          <div class="tag-wrap" id="layerNeedTop"></div>
+        </article>
+        <article class="layer-card layer-card-risk">
+          <p class="layer-no">③</p>
+          <h3 class="layer-title">심리·이탈 위험도</h3>
+          <p class="layer-sub">긴급 · 보통 · 긍정</p>
+          <div class="layer-risk" id="layerRiskTop"></div>
+        </article>
+      </section>
+
+      <div class="board-grid">
+        <section class="chart-card" aria-labelledby="h-chart-apps">
+          <div class="chart-head">
+            <span class="chart-no">01</span>
+            <h2 class="chart-title" id="h-chart-apps">앱별 마음 분포</h2>
+          </div>
+          <div class="bars" id="chartApps"></div>
+        </section>
+
+        <section class="chart-card" aria-labelledby="h-chart-emo">
+          <div class="chart-head">
+            <span class="chart-no">02</span>
+            <h2 class="chart-title" id="h-chart-emo">마음의 결 — 감정 분포</h2>
+          </div>
+          <div class="bars" id="chartEmotions"></div>
+        </section>
+
+        <section class="chart-card span-2" aria-labelledby="h-chart-risk">
+          <div class="chart-head">
+            <span class="chart-no">03</span>
+            <h2 class="chart-title" id="h-chart-risk">심리·이탈 위험도</h2>
+          </div>
+          <div class="risk-bar" id="chartRisk" role="img" aria-label="위험도 분포"></div>
+          <div class="risk-legend" id="chartRiskLegend"></div>
+        </section>
+
+        <section class="chart-card" aria-labelledby="h-chart-surface">
+          <div class="chart-head">
+            <span class="chart-no">04</span>
+            <h2 class="chart-title" id="h-chart-surface">많이 나온 표면 불만</h2>
+          </div>
+          <div class="bars" id="chartSurfaceTop"></div>
+        </section>
+
+        <section class="chart-card" aria-labelledby="h-chart-need">
+          <div class="chart-head">
+            <span class="chart-no">05</span>
+            <h2 class="chart-title" id="h-chart-need">많이 바라는 숨은 욕구</h2>
+          </div>
+          <div class="bars" id="chartNeedTop"></div>
+        </section>
+      </div>
+
+      <section class="filter-block" aria-labelledby="h-filter">
+        <div class="filter-head">
+          <h2 class="filter-title" id="h-filter">목소리 모아 보기</h2>
+          <span class="filter-count" id="resultCount">0건 / 전체 0건</span>
+        </div>
+        <div class="seg" id="kindFilter" role="group" aria-label="분석 종류 필터">
+          <button class="seg-btn is-on" type="button" data-kind="all" aria-pressed="true">전체</button>
+          <button class="seg-btn" type="button" data-kind="bug" aria-pressed="false">🐞 지금 당장 고칠 버그</button>
+          <button class="seg-btn" type="button" data-kind="idea" aria-pressed="false">💡 새로 만들 앱 아이디어</button>
+          <button class="seg-btn" type="button" data-kind="praise" aria-pressed="false">🌿 칭찬·응원</button>
+        </div>
+        <div class="filter-selects">
+          <label class="select-wrap">
+            <span class="select-lab">앱</span>
+            <select id="filterApp" aria-label="앱별 필터">
+              <option value="all">전체 앱</option>
+            </select>
+          </label>
+          <label class="select-wrap">
+            <span class="select-lab">위험도</span>
+            <select id="filterRisk" aria-label="위험도 필터">
+              <option value="all">전체 위험도</option>
+              <option value="urgent">긴급</option>
+              <option value="normal">보통</option>
+              <option value="positive">긍정</option>
+            </select>
+          </label>
+          <button class="btn btn-ghost filter-reset" id="filterReset" type="button">필터 초기화</button>
+        </div>
+      </section>
+
+      <div class="card-list" id="boardList"></div>
+      <div class="empty" id="boardEmpty" hidden>
+        <p class="empty-title">이 필터에 맞는 마음이 아직 없어요.</p>
+        <p class="empty-sub">필터를 풀거나, 새 마음을 남겨 보세요.</p>
+        <button class="btn btn-primary" id="emptyResetBtn" type="button">전체 보기</button>
+      </div>
+    </section>
+
+    <!-- ================= 03. 기록 ================= -->
+    <section class="view" id="view-log" data-view="log" aria-labelledby="h-log" hidden>
+      <div class="view-head">
+        <p class="eyebrow">ARCHIVE · MANAGE</p>
+        <h1 class="view-title" id="h-log">기록 · 관리</h1>
+        <p class="view-lede" id="logMeta">0건</p>
+      </div>
+
+      <div class="log-tools">
+        <button class="btn btn-ghost" id="restoreSamples" type="button">샘플 5건 다시 불러오기</button>
+        <button class="btn btn-danger-ghost" id="clearAll" type="button">전체 비우기</button>
+      </div>
+      <div class="clear-confirm" id="clearConfirm" hidden>
+        <p>기록을 <strong>모두</strong> 지울까요? 되돌릴 수 없어요.</p>
+        <div class="clear-confirm-actions">
+          <button class="btn btn-danger" id="clearYes" type="button">모두 지우기</button>
+          <button class="btn btn-ghost" id="clearNo" type="button">취소</button>
+        </div>
+      </div>
+
+      <div class="log-list" id="logList"></div>
+      <div class="empty" id="logEmpty" hidden>
+        <p class="empty-title">아직 남긴 마음이 없어요.</p>
+        <p class="empty-sub">‘쓰기’에서 첫 마음을 남겨 보세요.</p>
+        <button class="btn btn-primary" id="logEmptyBtn" type="button">마음 남기러 가기</button>
+      </div>
+    </section>
+
+    <!-- ================= 04. 리포트 ================= -->
+    <section class="view" id="view-report" data-view="report" aria-labelledby="h-report" hidden>
+      <div class="view-head">
+        <p class="eyebrow">DAILY CHECK-IN REPORT</p>
+        <h1 class="view-title" id="h-report">취합 리포트</h1>
+        <p class="view-lede" id="reportSummary">0건</p>
+      </div>
+
+      <div class="report-tools">
+        <div class="seg" id="reportTabs" role="group" aria-label="리포트 형식">
+          <button class="seg-btn is-on" type="button" data-fmt="md" aria-pressed="true">Markdown</button>
+          <button class="seg-btn" type="button" data-fmt="json" aria-pressed="false">JSON</button>
+        </div>
+        <div class="report-actions">
+          <button class="btn btn-primary" id="reportCopy" type="button">복사</button>
+          <button class="btn btn-ghost" id="reportDownload" type="button">다운로드</button>
+          <button class="btn btn-ghost" id="reportShare" type="button">퀵쉐어</button>
+        </div>
+      </div>
+
+      <div class="digest-card">
+        <div class="digest-head">
+          <span class="digest-kicker">오늘의 한 줄 요약</span>
+          <button class="btn btn-sm btn-ghost" id="copyDigest" type="button">한 줄 요약 복사</button>
+        </div>
+        <p class="digest-text" id="digestText"></p>
+      </div>
+
+      <pre class="report-pre" id="reportPreview" tabindex="0" aria-label="리포트 미리보기"></pre>
+    </section>
+
+  </main>
+
+  <nav class="dock" id="dock" aria-label="주요 화면">
+    <button class="dock-btn" id="nav-write" data-view="write" type="button" aria-current="page">
+      <svg class="dock-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4.2-1 10-10a2.2 2.2 0 0 0-3.1-3.1l-10 10L4 20z"/><path d="M13.5 7.5l3 3"/></svg>
+      <span class="dock-lab">쓰기</span>
+    </button>
+    <button class="dock-btn" id="nav-board" data-view="board" type="button">
+      <svg class="dock-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6.2-5"/><circle cx="12" cy="12" r="1.3" class="fill"/></svg>
+      <span class="dock-lab">보드</span>
+    </button>
+    <button class="dock-btn" id="nav-log" data-view="log" type="button">
+      <svg class="dock-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="4" width="15" height="16" rx="2.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+      <span class="dock-lab">기록</span>
+    </button>
+    <button class="dock-btn" id="nav-report" data-view="report" type="button">
+      <svg class="dock-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5L12 3.5l4 4"/><path d="M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13"/></svg>
+      <span class="dock-lab">리포트</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
