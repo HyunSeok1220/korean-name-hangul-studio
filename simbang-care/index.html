@@ -278,6 +278,10 @@ html[data-size="xlarge"] #diagResult, html[data-size="xlarge"] .rec-form{scroll-
   .diag-actions{flex-direction:row;}
   .diag-actions .btn{flex:1;}
 }
+
+/* ── 마음·불만 소리함 푸터 ── */
+.voc-foot{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 16px calc(30px + env(safe-area-inset-bottom));text-align:center;}
+.voc-foot-note{margin:0;font-size:12px;line-height:1.5;color:var(--ink-3);}
 </style>
 </head>
 <body>
@@ -503,6 +507,10 @@ html[data-size="xlarge"] #diagResult, html[data-size="xlarge"] .rec-form{scroll-
     </section>
   </main>
   <p class="foot foot-global">성경 본문: 성경전서 개역한글판(1961) © 대한성서공회</p>
+  <div class="voc-foot">
+    <button type="button" class="vocw-trigger" id="vocOpenBtn" data-voc-open aria-label="의견·불만 남기기 — 마음·불만 소리함 열기">💜 의견·불만 남기기</button>
+    <p class="voc-foot-note">불편했던 점·바라는 점을 남겨 주시면 3층으로 정리해 보여 드려요. 이 기기에만 저장돼요.</p>
+  </div>
 </div>
 
 <div class="copy-panel" id="copyPanel" role="dialog" aria-modal="true" aria-labelledby="copyPanelTitle" hidden>
@@ -1537,5 +1545,6 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
+<script src="voc-widget.js" data-voc-app="simbang" data-voc-app-name="심방 동행"></script>
 </body>
 </html>

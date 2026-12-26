@@ -1215,6 +1215,11 @@
         '<div class="card-head"><div class="badge-sq">녹</div><h2 class="card-title">녹음 · 받아쓰기</h2></div>' +
         '<p class="card-desc">‘녹음하며 받아쓰기’는 브라우저의 음성 인식(Web Speech API)을 써요. 이를 지원하지 않는 환경(피클 미니앱 등)에서는 회의 메모에 직접 붙여넣거나 오디오 파일을 첨부하면 돼요. 녹음 파일은 이 기기에만 저장되고 서버로 보내지 않아요.</p>' +
       '</div>' +
+      '<div class="card" id="vocCard">' +
+        '<div class="card-head"><div class="badge-sq">💜</div><h2 class="card-title">마음·불만 소리함</h2></div>' +
+        '<p class="card-desc">불편했던 점·바라는 점·진짜 원하는 마음을 남겨 주세요. 바로 3층(표면 불만·숨은 욕구·위험도)으로 정리해 보여 드리고, 남긴 내용은 이 기기에만 저장돼요.</p>' +
+        '<div class="set-actions"><button type="button" class="btn-quiet" id="vocOpenBtn" data-voc-open aria-label="의견·불만 남기기 — 마음·불만 소리함 열기">💜 의견·불만 남기기</button></div>' +
+      '</div>' +
       '<div class="card about-line">' +
         '<div class="card-head"><div class="badge-sq">뚝</div><h2 class="card-title">회의뚝딱 v2.0.1</h2></div>' +
         '<p class="card-desc"><strong>기존 버전 복원</strong> · 회의 메모를 01 핵심 결정사항 · 02 약속 To-Do · 03 타임스케줄로 뚝딱 정리하고, 요약 카드 한 장으로 저장 · 전송해요. 무료 · 회원가입 없음 · 광고 · 결제 없음 · GitHub Pages 정적 배포.</p>' +

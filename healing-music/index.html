@@ -261,14 +261,14 @@
 
         <section id="historySec" class="history" aria-labelledby="historyH" hidden></section>
 
-        <section id="feedbackSec" class="feedback-sec" aria-label="건의 및 수정사항">
+        <section id="feedbackSec" class="feedback-sec" aria-label="마음·불만 소리함">
           <div class="feedback-card">
             <div class="feedback-copy">
-              <p class="feedback-kicker">FEEDBACK</p>
-              <h2 class="feedback-title">건의 · 수정사항</h2>
-              <p class="feedback-desc">불편한 점이나 바라는 기능을 알려주시면 매주 모아 확인 후 반영해요.</p>
+              <p class="feedback-kicker">VOICE OF HEART</p>
+              <h2 class="feedback-title">마음·불만 소리함</h2>
+              <p class="feedback-desc">불편했던 점·바라는 점·진짜 원하는 마음을 남겨 주세요. 바로 3층(표면 불만·숨은 욕구·위험도)으로 정리해 보여 드리고, 남긴 내용은 이 기기에만 저장돼요.</p>
             </div>
-            <a class="feedback-btn" id="feedbackBtn" href="prompt:마음쉼 처방전 건의·수정사항: (여기에 내용을 적어 보내주세요)">💬 건의·수정사항 입력하기</a>
+            <button type="button" class="feedback-btn" id="feedbackBtn" data-voc-open aria-label="의견·불만 남기기 — 마음·불만 소리함 열기">💜 의견·불만 남기기</button>
           </div>
         </section>
       </section>
@@ -298,5 +298,6 @@
 
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script src="voc-widget.js" data-voc-app="healing-music" data-voc-app-name="마음쉼 처방전"></script>
 </body>
 </html>

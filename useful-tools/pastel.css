@@ -567,3 +567,8 @@ body:not(.menu-clay-theme) .tool-body > .chips:first-child { margin-top: 0; }
   .mast-stat strong { font-size: 18px; }
   .mast-stat span { font-size: 10px; }
 }
+
+
+/* ───────── 마음·불만 소리함 푸터 (내장형 · 이 기기에만 저장) ───────── */
+.voc-foot { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 22px 0 8px; padding: 18px 12px 6px; text-align: center; }
+.voc-foot-note { margin: 0; font-size: 12px; line-height: 1.5; color: var(--muted, #6B7A88); }

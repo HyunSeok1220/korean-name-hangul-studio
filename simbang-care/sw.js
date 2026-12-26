@@ -1,5 +1,5 @@
 /* 심방 동행 · 신앙관리 — 오프라인 지원 서비스 워커 (정적 자산만 캐시, 외부 요청은 건드리지 않음) */
-const VERSION = "simbang-care-v1.0.0";
+const VERSION = "simbang-care-v1.0.1";
 const ASSETS = [
   "./",
   "./index.html",
@@ -8,7 +8,8 @@ const ASSETS = [
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
   "./icons/apple-touch-icon.png",
-  "./icons/favicon-32.png"
+  "./icons/favicon-32.png",
+  "./voc-widget.js"
 ];
 
 self.addEventListener("install", function (event) {

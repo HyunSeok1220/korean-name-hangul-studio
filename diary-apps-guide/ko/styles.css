@@ -2118,3 +2118,7 @@ body { padding-bottom: 118px; }
 /* 한국어 타이포 보정 */
 .hero h1 { word-break: keep-all; }
 .tl-desc, .quick-facts dd, .faq-item .faq-a, .card-summary, .card-list li, .card-changes p { word-break: keep-all; }
+
+
+/* ───────── 마음·불만 소리함 푸터 버튼 (내장형 · 이 기기에만 저장) ───────── */
+.site-footer .footer-voc { flex-basis: 100%; margin-top: 6px; padding-bottom: 6px; }

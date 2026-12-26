@@ -431,6 +431,10 @@
     shell.appendChild(visRow);
     shell.appendChild(h("nav", { class: "cats-row", "aria-label": "카테고리 필터" }, chipsEl));
     shell.appendChild(listHost);
+    shell.appendChild(h("div", { class: "voc-foot", id: "vocFoot" },
+      h("button", { type: "button", class: "vocw-trigger", "data-voc-open": "1", "aria-label": "의견·불만 남기기 — 마음·불만 소리함 열기" }, "💜 의견·불만 남기기"),
+      h("p", { class: "voc-foot-note", text: "불편했던 점을 남겨 주시면 3층으로 정리해 다음 업데이트에 반영해요. 이 기기에만 저장돼요." })
+    ));
     app.appendChild(shell);
     renderListArea();
     updateHandActive();

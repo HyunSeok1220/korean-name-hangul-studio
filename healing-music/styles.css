@@ -697,4 +697,5 @@ img, svg { display: block; max-width: 100%; }
   text-decoration: none;
   text-align: center;
 }
+.feedback-btn { border: 0; width: 100%; font-family: inherit; cursor: pointer; }
 .feedback-btn:active { transform: scale(0.98); }
