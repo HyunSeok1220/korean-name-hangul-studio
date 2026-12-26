@@ -1,0 +1,1190 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creator Fee Calculator — Etsy vs Gumroad vs Fiverr</title>
+<meta name="description" content="Compare what you keep on Etsy, Gumroad and Fiverr in 2026. Enter a sale price to see take-home pay, total fees, effective fee rate and monthly profit — free, no signup, no tracking.">
+<meta name="theme-color" content="#F5F3EC">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B8A63'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3E%24%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What fees does Etsy charge sellers in 2026?",
+      "acceptedAnswer": {"@type": "Answer", "text": "For a US seller paid in USD, Etsy charges $0.20 per listing and renewal, a 6.5% transaction fee on the full order total (item, shipping and gift wrap), and a 3% + $0.25 payment processing fee per order. Optional fees include Offsite Ads (15% of an attributed order for shops under $10,000 in the past 365 days, 12% at $10,000+, capped at $100 per order) and a 2.5% currency conversion fee when listing and payout currencies differ. The regulatory operating fee applies only to sellers in the UK, France, Italy, India, Spain, Türkiye, Vietnam and Canada."}
+    },
+    {
+      "@type": "Question",
+      "name": "Is Gumroad's 10% + $0.50 fee the whole cost?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Not for direct sales paid by card. Gumroad charges 10% + $0.50 per transaction on direct sales, and credit card processing of 2.9% + $0.30 is charged on top, for 12.9% + $0.80 in total. Sales through Gumroad Discover are a flat 30% that includes all processing fees. Once paid sales in a calendar month reach $20,000, new direct sales that month are 5% + $0.50 (card processing still applies). Gumroad is the merchant of record and handles sales tax."}
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Fiverr keep in 2026?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Fiverr keeps 20%: sellers earn 80% of the purchase amount, including Gig Extras and tips, at every seller level. Buyers pay a separate 5.5% service fee plus a $3.50 small-order fee on orders under $200 on top of the gig price; it is not deducted from the seller's 80%. Optional Early Payout costs 1% of earnings, and withdrawal fees are $0 with PayPal, $1 with Payoneer bank transfer and $3 with a Payoneer account."}
+    },
+    {
+      "@type": "Question",
+      "name": "Which platform pays the most — Etsy, Gumroad or Fiverr?",
+      "acceptedAnswer": {"@type": "Answer", "text": "With default settings for a US seller on their own traffic, a $25 sale nets $22.18 on Etsy (11.3% in fees), $20.98 on Gumroad Direct (16.1%), $20.00 on Fiverr (20.0%) and $17.50 on Gumroad Discover (30.0%). Etsy has the lowest variable fees (9.5% plus $0.45 fixed per order) and stays cheapest at most prices, but if every order came from a 15% Offsite Ads click it falls to about 24.5% + $0.45 and Fiverr's flat 20% wins. On very cheap orders (under about $4.29), Fiverr beats Etsy because Etsy's fixed fees matter more."}
+    }
+  ]
+}
+</script>
+<script>
+(function(){try{var k='creator-fee-theme',s=localStorage.getItem(k);var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',s||(d?'dark':'light'));}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
+</script>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#F5F3EC;
+  --bg-2:#EFECE2;
+  --surface:#FEFDFA;
+  --surface-2:#F8F6F0;
+  --ink:#111820;
+  --ink-2:#33404C;
+  --muted:#5F6B77;
+  --line:#E1DCD0;
+  --line-strong:#CFC8B8;
+  --emerald:#0B8A63;
+  --emerald-strong:#076B4C;
+  --emerald-soft:#E2F3EC;
+  --emerald-ink:#064E38;
+  --track:#E8E4D9;
+  --bar:#2B3946;
+  --danger:#B42318;
+  --primary-ink:#FFFFFF;
+  --shadow:0 1px 2px rgba(17,24,32,.05),0 18px 40px -28px rgba(17,24,32,.35);
+  --radius:20px;
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0B1015;
+  --bg-2:#0F161C;
+  --surface:#121A21;
+  --surface-2:#17212A;
+  --ink:#F1F5F7;
+  --ink-2:#C6D0D8;
+  --muted:#8E9CA8;
+  --line:#24313C;
+  --line-strong:#33434F;
+  --emerald:#3ED598;
+  --emerald-strong:#6BE7B4;
+  --emerald-soft:rgba(62,213,152,.12);
+  --emerald-ink:#9DF0CC;
+  --track:#1C2832;
+  --bar:#A9BAC7;
+  --danger:#FF8A7A;
+  --primary-ink:#04160E;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 24px 48px -30px rgba(0,0,0,.8);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:radial-gradient(1100px 520px at 88% -8%,var(--emerald-soft),transparent 62%),var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img,svg{max-width:100%}
+a{color:var(--emerald-strong)}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{width:min(1180px,calc(100% - 32px));margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--emerald);color:var(--primary-ink);padding:8px 14px;border-radius:10px;z-index:50;font-weight:700}
+.skip:focus{left:16px}
+:focus-visible{outline:2px solid var(--emerald);outline-offset:2px}
+
+/* ---------- header ---------- */
+.site-header{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.header-row{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;letter-spacing:-.01em;font-size:1rem;white-space:nowrap}
+.brand-mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,var(--emerald),var(--emerald-strong));color:#fff;font-weight:800;font-size:1.05rem;box-shadow:0 6px 14px -8px rgba(11,138,99,.8)}
+html[data-theme="dark"] .brand-mark{color:#04160E}
+.nav-right{display:flex;align-items:center;gap:6px}
+.nav-links{display:flex;gap:4px;margin-right:8px}
+.nav-links a{text-decoration:none;color:var(--ink-2);font-size:.9rem;font-weight:600;padding:8px 12px;border-radius:10px}
+.nav-links a:hover{background:var(--surface-2);color:var(--ink)}
+.icon-btn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer;transition:border-color .15s,background .15s}
+.icon-btn:hover{border-color:var(--emerald)}
+.theme-icon-sun{display:none}
+html[data-theme="dark"] .theme-icon-sun{display:block}
+html[data-theme="dark"] .theme-icon-moon{display:none}
+@media (max-width:720px){.nav-links{display:none}}
+
+/* ---------- hero ---------- */
+.hero{padding:46px 0 26px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--surface);font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2)}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 4px var(--emerald-soft)}
+h1{margin:18px 0 0;font-size:clamp(2.15rem,5.6vw,3.6rem);line-height:1.05;letter-spacing:-.035em;font-weight:800}
+h1 .h1-sub{display:block;margin-top:12px;font-size:clamp(1.05rem,2.4vw,1.5rem);font-weight:650;letter-spacing:-.01em;color:var(--muted)}
+.lede{max-width:640px;margin:16px 0 0;font-size:clamp(1rem,1.4vw,1.1rem);color:var(--ink-2)}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{font-size:.8rem;font-weight:650;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:5px 12px}
+.chip b{color:var(--emerald-strong)}
+
+/* ---------- calculator layout ---------- */
+.calc{display:grid;grid-template-columns:minmax(300px,370px) minmax(0,1fr);gap:24px;align-items:start;margin-top:8px;scroll-margin-top:80px}
+@media (max-width:900px){.calc{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.input-panel{position:sticky;top:84px}
+@media (max-width:900px){.input-panel{position:static}}
+.kicker{margin:0 0 2px;font-size:.74rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--emerald-strong)}
+h2{margin:0;font-size:1.45rem;letter-spacing:-.02em;line-height:1.2}
+h3{margin:0;font-size:1.02rem;letter-spacing:-.01em}
+
+.field{margin-top:16px}
+.field label{display:block;margin-bottom:6px;font-size:.85rem;font-weight:650;color:var(--ink-2)}
+.input-wrap{position:relative;display:flex;align-items:center}
+.input-wrap .prefix{position:absolute;left:16px;color:var(--muted);font-weight:700;font-size:1.1rem;pointer-events:none}
+input[type=number]{width:100%;height:54px;border-radius:14px;border:1px solid var(--line-strong);background:var(--surface-2);padding:0 14px;font-size:1.35rem;font-weight:750;letter-spacing:-.01em;font-variant-numeric:tabular-nums;outline:none;transition:border-color .15s,box-shadow .15s;-moz-appearance:textfield}
+.input-wrap input[type=number]{padding-left:34px}
+input[type=number]:focus{border-color:var(--emerald);box-shadow:0 0 0 3px var(--emerald-soft)}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.hint{margin:8px 0 0;font-size:.8rem;color:var(--muted);line-height:1.5}
+
+/* options */
+.options{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.options summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;font-weight:750;font-size:.95rem;padding:2px 0;user-select:none}
+.options summary::-webkit-details-marker{display:none}
+.chev{flex:none;transition:transform .18s ease;color:var(--muted)}
+details[open] > summary .chev{transform:rotate(180deg)}
+.opt-group{margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
+.opt-group h3{margin:0 0 8px;font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.opt-group h3 .opt-tag{float:right;letter-spacing:.02em;text-transform:none;font-weight:650;color:var(--muted);font-size:.72rem;opacity:.85}
+.switch-row{display:flex;gap:11px;align-items:flex-start;padding:7px 0}
+.switch{appearance:none;-webkit-appearance:none;flex:none;width:40px;height:24px;margin:2px 0 0;border-radius:99px;background:var(--line-strong);position:relative;cursor:pointer;transition:background .15s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.28);transition:transform .15s}
+.switch:checked{background:var(--emerald)}
+.switch:checked::after{transform:translateX(16px)}
+.switch:focus-visible{outline:2px solid var(--emerald);outline-offset:2px}
+.switch-row label{cursor:pointer}
+.switch-row label b{display:block;font-size:.88rem;font-weight:650;color:var(--ink);line-height:1.35}
+.switch-row label small{display:block;margin-top:2px;font-size:.76rem;color:var(--muted);line-height:1.45}
+.opt-sub{display:flex;flex-direction:column;gap:5px;margin:6px 0 2px 51px}
+.opt-sub[hidden]{display:none}
+.opt-sub label{font-size:.77rem;font-weight:650;color:var(--ink-2)}
+.opt-sub select{width:100%;height:40px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);padding:0 10px;font-size:.84rem;font-weight:600;color:var(--ink)}
+@media (max-width:520px){.opt-sub{margin-left:0}}
+.reset-btn{margin-top:12px;width:100%}
+
+/* ---------- results ---------- */
+.results{min-width:0;display:flex;flex-direction:column;gap:14px}
+.results-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+.result-context{margin:0;font-size:.84rem;color:var(--muted);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:660px){.cards{grid-template-columns:1fr}}
+.fee-card{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;padding:18px 18px 16px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.fee-card.best{border-color:var(--emerald);box-shadow:0 0 0 1px var(--emerald),var(--shadow)}
+.fee-card.best::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--emerald),var(--emerald-strong))}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.card-head h3{margin:0;font-size:1.05rem;line-height:1.25}
+.card-sub{margin:3px 0 0;font-size:.78rem;color:var(--muted);line-height:1.4}
+.badge{flex:none;font-size:.68rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:99px;white-space:nowrap}
+.badge.best{background:var(--emerald);color:var(--primary-ink)}
+.big{display:flex;align-items:baseline;gap:7px;margin-top:2px}
+.big strong{font-size:2.05rem;font-weight:800;letter-spacing:-.035em;line-height:1.1;font-variant-numeric:tabular-nums}
+.big span{font-size:.78rem;font-weight:600;color:var(--muted)}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px dashed var(--line);padding-top:10px}
+.stat span{display:block;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.stat b{display:block;font-size:.98rem;font-weight:700;font-variant-numeric:tabular-nums}
+.card-month{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--surface-2);border-radius:12px;padding:10px 12px}
+.fee-card.best .card-month{background:var(--emerald-soft)}
+.card-month span{display:block;font-size:.8rem;font-weight:650;color:var(--ink-2)}
+.card-month small{display:block;font-size:.72rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.card-month b{font-size:1.18rem;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.neg{color:var(--danger)}
+
+.chart-panel h3,.breakdown-panel h3,.share-panel h3{margin:0}
+.chart-wrap{margin-top:12px;width:100%}
+.chart-wrap svg{display:block;width:100%;height:auto;overflow:visible}
+.chart-name{fill:var(--ink);font-size:13px;font-weight:700}
+.chart-value{fill:var(--ink);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.chart-track{fill:var(--track)}
+.chart-bar{fill:var(--bar)}
+.chart-bar.best{fill:var(--emerald)}
+.chart-note{margin:8px 0 0;font-size:.78rem;color:var(--muted)}
+
+.bd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+@media (max-width:660px){.bd-grid{grid-template-columns:1fr}}
+.bd-card{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.bd-card h4{margin:0 0 8px;font-size:.92rem;letter-spacing:-.01em}
+.bd-row{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-size:.84rem}
+.bd-label{color:var(--ink-2);min-width:0}
+.bd-label em{font-style:normal;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.bd-val{font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bd-row.total{margin-top:5px;padding-top:7px;border-top:1px solid var(--line);font-weight:750}
+.bd-row.total .bd-label{color:var(--ink)}
+.bd-row.net .bd-val{color:var(--emerald-strong)}
+.bd-note{margin:8px 0 0;font-size:.74rem;color:var(--muted);line-height:1.45}
+
+/* share */
+.share-panel textarea{width:100%;min-height:92px;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line-strong);background:var(--surface-2);font-size:.86rem;line-height:1.5;resize:vertical;font-family:inherit}
+.share-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-weight:700;font-size:.88rem;cursor:pointer;transition:border-color .15s,background .15s,transform .05s}
+.btn:hover{border-color:var(--emerald)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--emerald);border-color:var(--emerald);color:var(--primary-ink)}
+.btn.primary:hover{background:var(--emerald-strong);border-color:var(--emerald-strong)}
+html[data-theme="dark"] .btn.primary:hover{background:var(--emerald-strong);color:#04160E}
+.btn.ghost{min-height:40px;font-size:.82rem;background:transparent}
+.status{font-size:.8rem;font-weight:650;color:var(--emerald-strong);min-height:1.2em}
+.share-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+
+/* ---------- faq / tools / footer ---------- */
+.section{margin-top:56px;scroll-margin-top:84px}
+.section-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
+.section-head p{margin:0;font-size:.86rem;color:var(--muted)}
+.faq-item{margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.faq-item summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;cursor:pointer;font-weight:750;font-size:.98rem;letter-spacing:-.01em}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-body{padding:0 18px 16px;color:var(--ink-2);font-size:.92rem;line-height:1.65}
+.faq-body p{margin:0}
+.faq-body .src{margin-top:8px;font-size:.76rem;color:var(--muted)}
+.tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+@media (max-width:820px){.tools-grid{grid-template-columns:1fr}}
+.tool-card{padding:16px;border:1px dashed var(--line-strong);border-radius:16px;background:var(--surface);opacity:.86}
+.tool-card .soon{display:inline-block;margin-bottom:8px;padding:3px 9px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);font-size:.68rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.tool-card h3{font-size:.95rem;margin:0 0 4px}
+.tool-card p{margin:0;font-size:.82rem;color:var(--muted);line-height:1.5}
+.tool-card .tool-link{display:inline-block;margin-top:10px;font-size:.8rem;font-weight:700;color:var(--muted);text-decoration:underline dotted;cursor:not-allowed}
+.tools-note{margin:12px 0 0;font-size:.78rem;color:var(--muted)}
+
+.site-footer{margin-top:56px;border-top:1px solid var(--line);background:var(--bg-2);padding:34px 0 40px;scroll-margin-top:84px}
+.footer-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:32px}
+@media (max-width:820px){.footer-grid{grid-template-columns:1fr}}
+.site-footer h2{font-size:1.05rem;letter-spacing:-.01em;margin:0 0 6px}
+.site-footer p{margin:8px 0 0;font-size:.84rem;color:var(--ink-2);line-height:1.6}
+.src-group{margin-top:12px}
+.src-group h3{margin:0 0 4px;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.src-list{list-style:none;margin:0;padding:0}
+.src-list li{margin:4px 0;font-size:.82rem;line-height:1.45}
+.src-list a{color:var(--emerald-strong);text-decoration:none;border-bottom:1px solid transparent;word-break:break-word}
+.src-list a:hover{border-bottom-color:currentColor}
+.src-list .asof{color:var(--muted);font-size:.76rem}
+.privacy-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.privacy-chips span{font-size:.74rem;font-weight:700;padding:5px 10px;border-radius:99px;background:var(--surface);border:1px solid var(--line);color:var(--ink-2)}
+.footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted)}
+noscript{display:block;padding:14px;border-radius:12px;background:var(--emerald-soft);color:var(--emerald-ink);font-weight:650;margin-top:16px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#calculator">Skip to calculator</a>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="#top" aria-label="Creator Fee Calculator — home">
+      <span class="brand-mark" aria-hidden="true">$</span>
+      <span>Creator Fee Calculator</span>
+    </a>
+    <div class="nav-right">
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#calculator">Calculator</a>
+        <a href="#faq">FAQ</a>
+        <a href="#sources">Sources</a>
+      </nav>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>2026 fee data · checked Dec 26, 2026</p>
+      <h1>Creator Fee Calculator <span class="h1-sub">Etsy vs Gumroad vs Fiverr</span></h1>
+      <p class="lede">Enter a sale price and your monthly order count to see exactly what each platform takes — take-home pay, total fees, effective fee rate and monthly profit, side by side.</p>
+      <div class="hero-chips" aria-label="Highlights">
+        <span class="chip"><b>4</b> fee models</span>
+        <span class="chip"><b>0</b> signups</span>
+        <span class="chip"><b>100%</b> in your browser</span>
+        <span class="chip"><b>No</b> ads or tracking</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap calc" id="calculator" aria-label="Fee calculator">
+    <div class="panel input-panel">
+      <p class="kicker">Step 1</p>
+      <h2>Your sale</h2>
+      <div class="field">
+        <label for="price">Sale price (USD)</label>
+        <div class="input-wrap">
+          <span class="prefix" aria-hidden="true">$</span>
+          <input id="price" type="number" inputmode="decimal" min="0" max="100000" step="0.01" value="25.00" autocomplete="off">
+        </div>
+      </div>
+      <div class="field">
+        <label for="sales">Sales per month</label>
+        <input id="sales" type="number" inputmode="numeric" min="0" max="100000" step="1" value="40" autocomplete="off">
+      </div>
+      <p class="hint">One order at the listed price. Shipping, sales tax and refunds are not included.</p>
+
+      <details class="options" id="options">
+        <summary>
+          <span>Fine-tune platform fees</span>
+          <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+
+        <div class="opt-group">
+          <h3>Etsy <span class="opt-tag">US seller · USD</span></h3>
+          <div class="switch-row">
+            <input class="switch" type="checkbox" id="etsy-listing" checked>
+            <label for="etsy-listing"><b>Include the $0.20 listing fee per sale</b><small>Charged on every new listing and renewal (every 4 months or after a sale).</small></label>
+          </div>
+          <div class="switch-row">
+            <input class="switch" type="checkbox" id="etsy-offsite">
+            <label for="etsy-offsite"><b>Order came from Offsite Ads</b><small>Applies this fee to every order (worst case). Capped at $100 per order.</small></label>
+          </div>
+          <div class="opt-sub" id="etsy-offsite-sub" hidden>
+            <label for="etsy-offsite-rate">Offsite Ads rate</label>
+            <select id="etsy-offsite-rate">
+              <option value="0.15" selected>15% — shop under $10,000</option>
+              <option value="0.12">12% — shop $10,000+</option>
+            </select>
+          </div>
+          <div class="opt-sub">
+            <label for="etsy-fx">Currency conversion</label>
+            <select id="etsy-fx">
+              <option value="0" selected>0% — same currency</option>
+              <option value="0.025">2.5% — Etsy currency conversion</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="opt-group">
+          <h3>Gumroad</h3>
+          <div class="switch-row">
+            <input class="switch" type="checkbox" id="gumroad-card" checked>
+            <label for="gumroad-card"><b>Include card processing 2.9% + $0.30</b><small>Charged on top of Gumroad's fee on direct card sales. Turn off to see Gumroad's fee alone.</small></label>
+          </div>
+          <div class="switch-row">
+            <input class="switch" type="checkbox" id="gumroad-volume">
+            <label for="gumroad-volume"><b>High-volume tier on direct sales</b><small>After $20,000 in paid sales in a calendar month, new direct sales drop from 10% + $0.50 to 5% + $0.50.</small></label>
+          </div>
+        </div>
+
+        <div class="opt-group">
+          <h3>Fiverr</h3>
+          <div class="switch-row">
+            <input class="switch" type="checkbox" id="fiverr-early">
+            <label for="fiverr-early"><b>Early Payout (1% fee)</b><small>Skip the 14-day clearing period. The 20% seller fee is always applied.</small></label>
+          </div>
+          <div class="opt-sub">
+            <label for="fiverr-payout">Payout method (fee per withdrawal, once a month)</label>
+            <select id="fiverr-payout">
+              <option value="paypal" selected>PayPal — $0 per withdrawal</option>
+              <option value="bank_transfer">Payoneer bank transfer — $1</option>
+              <option value="payoneer">Payoneer account — $3</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="button" class="btn ghost reset-btn" id="reset">Reset to defaults</button>
+      </details>
+    </div>
+
+    <div class="results">
+      <div class="results-head">
+        <div>
+          <p class="kicker">Step 2</p>
+          <h2>What you keep</h2>
+        </div>
+        <p class="result-context" id="result-context"></p>
+      </div>
+
+      <div class="cards" id="cards" aria-label="Platform comparison cards"></div>
+
+      <div class="panel chart-panel">
+        <h3>Monthly take-home comparison</h3>
+        <div class="chart-wrap">
+          <svg id="chart" viewBox="0 0 640 216" role="img" aria-label="Bar chart comparing monthly take-home by platform"></svg>
+        </div>
+        <p class="chart-note">Bars show estimated monthly take-home after platform fees. Lower fees don't mean more sales — Gumroad Discover and Fiverr can bring buyers you wouldn't reach on your own.</p>
+      </div>
+
+      <div class="panel breakdown-panel">
+        <h3>Fee breakdown per platform</h3>
+        <div class="bd-grid" id="breakdown"></div>
+      </div>
+
+      <div class="panel share-panel" id="share">
+        <h3>Share your comparison</h3>
+        <label class="hint" for="summary" style="display:block;margin-top:2px">One-line summary — select it to paste anywhere</label>
+        <textarea id="summary" rows="3" readonly spellcheck="false" aria-label="One-line fee comparison summary"></textarea>
+        <div class="share-actions">
+          <button type="button" class="btn" id="select-all">Select all</button>
+          <span class="status" id="copy-status" role="status" aria-live="polite"></span>
+        </div>
+        <div class="share-row">
+          <button type="button" class="btn primary" id="download-png">Download summary card (1080 × 1080 PNG)</button>
+        </div>
+        <p class="hint">Saved straight to your device. Everything runs locally in your browser — no uploads, no cookies, no tracking.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="faq">
+    <div class="section-head">
+      <h2>2026 creator fee FAQ</h2>
+      <p>Short answers, straight from the official fee pages (checked Dec 26, 2026).</p>
+    </div>
+
+    <details class="faq-item">
+      <summary><span>What fees does Etsy charge sellers in 2026?</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="faq-body">
+        <p>For a US seller paid in USD, Etsy charges <strong>$0.20 per listing and renewal</strong>, a <strong>6.5% transaction fee</strong> on the full order total (item, shipping and gift wrap), and a <strong>3% + $0.25 payment processing fee</strong> per order through Etsy Payments. Optional fees: <strong>Offsite Ads</strong> charges 15% of an attributed order if your shop has made under $10,000 in the past 365 days (12% once you've reached $10,000; never more than $100 per order), and <strong>2.5% currency conversion</strong> if Etsy converts your listing currency to your payout currency. The regulatory operating fee applies to sellers in the UK, France, Italy, India, Spain, Türkiye, Vietnam and Canada — not the US.</p>
+        <p class="src">Sources: Etsy Help — What are the Fees and Taxes for Selling on Etsy? · Payment Processing Fees · How Etsy's Offsite Ads Work.</p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary><span>Is Gumroad's 10% + $0.50 fee the whole cost?</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="faq-body">
+        <p>Not for direct sales paid by card. Gumroad charges <strong>10% + $0.50 per transaction</strong> on sales through your profile or direct links, and credit card processing (<strong>2.9% + $0.30</strong>) is charged on top — <strong>12.9% + $0.80</strong> in total. Sales from Gumroad's <strong>Discover</strong> marketplace are a <strong>flat 30%</strong> that includes all processing fees. Once your paid sales in a calendar month reach $20,000, new direct sales that month drop to <strong>5% + $0.50</strong> (card processing still applies). Gumroad is the merchant of record, so it collects and remits sales tax for you.</p>
+        <p class="src">Sources: Gumroad — Pricing · Gumroad's fees (Help Center).</p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary><span>How much does Fiverr keep in 2026?</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="faq-body">
+        <p><strong>20%.</strong> Fiverr's Payment Terms (last updated October 2026) credit sellers <strong>80% of the purchase amount</strong>, including Gig Extras and tips — the same 20% fee at every seller level. Buyers pay a separate <strong>5.5% service fee plus a $3.50 small-order fee on orders under $200</strong> on top of your price; it isn't deducted from your 80%. Optional: <strong>Early Payout</strong> costs 1% of your earnings, and withdrawals cost $0 with PayPal, $1 with Payoneer bank transfer or $3 with a Payoneer account.</p>
+        <p class="src">Sources: Fiverr — Payment Terms (Oct 2026) · Your earnings page · Withdrawing your earnings · Paying for orders, extras, or custom offers.</p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary><span>Which platform pays the most — Etsy, Gumroad or Fiverr?</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="faq-body">
+        <p id="faq-example">With the default settings (a US seller on their own traffic, $25 sale), Etsy pays $22.18 per sale (11.3% in fees), Gumroad Direct $20.98 (16.1%), Fiverr $20.00 (20.0%) and Gumroad Discover $17.50 (30.0%). Etsy's variable fees are the lowest (9.5% plus $0.45 fixed per order), so it stays cheapest at most prices — but that assumes no Offsite Ads. If every order came from a 15% Offsite Ads click, Etsy drops to roughly 24.5% + $0.45 and Fiverr's flat 20% wins. On very cheap orders (under about $4.29), Fiverr beats Etsy because Etsy's fixed fees matter more. Use the calculator above to check your own price.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="section wrap" id="more-tools">
+    <div class="section-head">
+      <h2>More free tools for creators</h2>
+      <p>Placeholders — these aren't live yet; links will activate as each tool launches.</p>
+    </div>
+    <div class="tools-grid">
+      <article class="tool-card">
+        <span class="soon">Coming soon</span>
+        <h3>Freelance Rate &amp; Take-Home Calculator</h3>
+        <p>Turn a target salary, billable days and tax rate into an hourly and day rate.</p>
+        <span class="tool-link" role="link" aria-disabled="true" tabindex="-1">Coming soon — not active</span>
+      </article>
+      <article class="tool-card">
+        <span class="soon">Coming soon</span>
+        <h3>AI Token &amp; API Cost Estimator</h3>
+        <p>Estimate monthly model costs from prompt length and call volume.</p>
+        <span class="tool-link" role="link" aria-disabled="true" tabindex="-1">Coming soon — not active</span>
+      </article>
+      <article class="tool-card">
+        <span class="soon">Coming soon</span>
+        <h3>Meeting Time Zone Overlap Finder</h3>
+        <p>Find overlapping business hours for up to four cities at once.</p>
+        <span class="tool-link" role="link" aria-disabled="true" tabindex="-1">Coming soon — not active</span>
+      </article>
+    </div>
+    <p class="tools-note">More English free tools are in the works. No ads, no affiliate links, no accounts.</p>
+  </section>
+</main>
+
+<footer class="site-footer" id="sources">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h2>Fee sources &amp; as-of date</h2>
+        <p>Fee data was checked on <strong>December 26, 2026</strong> against the official pages below. Rates change from time to time — if a number here differs from your seller dashboard, your dashboard wins.</p>
+
+        <div class="src-group">
+          <h3>Etsy</h3>
+          <ul class="src-list">
+            <li><a href="https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy" target="_blank" rel="noopener noreferrer">What are the Fees and Taxes for Selling on Etsy? — Etsy Help</a> <span class="asof">checked Dec 26, 2026</span></li>
+            <li><a href="https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy" target="_blank" rel="noopener noreferrer">What are Payment Processing Fees for Selling on Etsy? — Etsy Help</a> <span class="asof">checked Dec 26, 2026</span></li>
+            <li><a href="https://help.etsy.com/hc/en-us/articles/360000338367-How-Etsy-s-Offsite-Ads-Work" target="_blank" rel="noopener noreferrer">How Etsy's Offsite Ads Work — Etsy Help</a> <span class="asof">checked Dec 26, 2026</span></li>
+            <li><a href="https://help.etsy.com/hc/en-us/articles/360035902374-Etsy-Fee-Basics" target="_blank" rel="noopener noreferrer">Etsy Fee Basics — Etsy Help</a> <span class="asof">checked Dec 26, 2026</span></li>
+          </ul>
+        </div>
+
+        <div class="src-group">
+          <h3>Gumroad</h3>
+          <ul class="src-list">
+            <li><a href="https://gumroad.com/pricing" target="_blank" rel="noopener noreferrer">Gumroad pricing: 10% + 50¢ direct, 30% via Discover</a> <span class="asof">checked Dec 26, 2026</span></li>
+            <li><a href="https://gumroad.com/help/article/66-gumroads-fees" target="_blank" rel="noopener noreferrer">Gumroad's fees — Gumroad Help Center</a> <span class="asof">checked Dec 26, 2026</span></li>
+          </ul>
+        </div>
+
+        <div class="src-group">
+          <h3>Fiverr</h3>
+          <ul class="src-list">
+            <li><a href="https://www.fiverr.com/legal-portal/legal-terms/payment-terms-of-service" target="_blank" rel="noopener noreferrer">Payment Terms (last updated October 2026) — Fiverr</a> <span class="asof">checked Dec 26, 2026</span></li>
+            <li><a href="https://help.fiverr.com/hc/en-us/articles/9234443621137-Your-earnings-page" target="_blank" rel="noopener noreferrer">Your earnings page — Fiverr Help Center</a> <span class="asof">checked Dec 26, 2026</span></li>
+            <li><a href="https://help.fiverr.com/hc/en-us/articles/360010530058-Withdrawing-your-earnings-managing-payout-methods" target="_blank" rel="noopener noreferrer">Withdrawing your earnings &amp; managing payout methods — Fiverr Help Center</a> <span class="asof">checked Dec 26, 2026</span></li>
+            <li><a href="https://help.fiverr.com/hc/en-us/articles/360050216133-Paying-for-orders-extras-or-custom-offers" target="_blank" rel="noopener noreferrer">Paying for orders, extras, or custom offers — Fiverr Help Center</a> <span class="asof">checked Dec 26, 2026</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <h2>About this calculator</h2>
+        <p>Estimate only. Assumes a US-based seller paid in USD, one item per order, and no shipping charge, sales tax, refunds, ad spend or income tax. Etsy payment processing and regulatory fees vary by country; Fiverr estimates assume one withdrawal per month.</p>
+        <p>Not affiliated with Etsy, Gumroad or Fiverr. Platform names and fees belong to their owners.</p>
+        <div class="privacy-chips" aria-label="Privacy">
+          <span>No ads</span>
+          <span>No affiliate links</span>
+          <span>No cookies</span>
+          <span>No tracking</span>
+          <span>Works offline</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Creator Fee Calculator — Etsy vs Gumroad vs Fiverr</span>
+      <span>Fee data checked December 26, 2026</span>
+    </div>
+  </div>
+</footer>
+
+<noscript>This calculator needs JavaScript to run in your browser. Nothing is sent anywhere — all math happens on this page.</noscript>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- verified fee data (checked 2026-12-26) ---------- */
+  var FEE_DATA = {
+    checked: '2026-12-26',
+    etsy: {
+      listing: 0.20,
+      transactionRate: 0.065,
+      processingRate: 0.03,
+      processingFlat: 0.25,
+      offsiteRate: 0.15,
+      offsiteRateHigh: 0.12,
+      offsiteCap: 100,
+      currencyConversion: 0.025
+    },
+    gumroad: {
+      directRate: 0.10,
+      directFlat: 0.50,
+      volumeRate: 0.05,
+      cardRate: 0.029,
+      cardFlat: 0.30,
+      discoverRate: 0.30
+    },
+    fiverr: {
+      sellerRate: 0.20,
+      earlyPayoutRate: 0.01,
+      payoutFees: { paypal: 0, bank_transfer: 1, payoneer: 3 }
+    }
+  };
+
+  var DEFAULTS = { price: '25.00', sales: '40' };
+  var FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif';
+
+  var els = {
+    price: document.getElementById('price'),
+    sales: document.getElementById('sales'),
+    etsyListing: document.getElementById('etsy-listing'),
+    etsyOffsite: document.getElementById('etsy-offsite'),
+    etsyOffsiteRate: document.getElementById('etsy-offsite-rate'),
+    etsyOffsiteSub: document.getElementById('etsy-offsite-sub'),
+    etsyFx: document.getElementById('etsy-fx'),
+    gumroadCard: document.getElementById('gumroad-card'),
+    gumroadVolume: document.getElementById('gumroad-volume'),
+    fiverrEarly: document.getElementById('fiverr-early'),
+    fiverrPayout: document.getElementById('fiverr-payout'),
+    reset: document.getElementById('reset'),
+    context: document.getElementById('result-context'),
+    cards: document.getElementById('cards'),
+    chart: document.getElementById('chart'),
+    breakdown: document.getElementById('breakdown'),
+    summary: document.getElementById('summary'),
+    selectAll: document.getElementById('select-all'),
+    copyStatus: document.getElementById('copy-status'),
+    downloadPng: document.getElementById('download-png'),
+    themeToggle: document.getElementById('theme-toggle')
+  };
+
+  var usdFmt = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var usdCompact = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 1 });
+  var intFmt = new Intl.NumberFormat('en-US');
+
+  function money(n) {
+    if (!isFinite(n)) n = 0;
+    if (Math.abs(n) < 0.005) n = 0;
+    return usdFmt.format(n);
+  }
+  function moneyShort(n) {
+    if (!isFinite(n)) n = 0;
+    if (Math.abs(n) < 0.005) n = 0;
+    return Math.abs(n) >= 1000000 ? usdCompact.format(n) : usdFmt.format(n);
+  }
+  function pct(n) {
+    if (!isFinite(n)) n = 0;
+    if (Math.abs(n) < 0.05) n = 0;
+    return n.toFixed(1) + '%';
+  }
+  function num(el, min, max) {
+    var v = parseFloat(el.value);
+    if (!isFinite(v)) v = 0;
+    if (v < min) v = min;
+    if (v > max) v = max;
+    return v;
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /* ---------- fee models ---------- */
+  function calcEtsy(price, opt) {
+    var R = FEE_DATA.etsy;
+    var listing = opt.etsyListing ? R.listing : 0;
+    var transaction = price * R.transactionRate;
+    var processing = price * R.processingRate + R.processingFlat;
+    var offsiteRate = opt.etsyOffsiteRate;
+    var offsite = opt.etsyOffsite ? Math.min(price * offsiteRate, R.offsiteCap) : 0;
+    var currency = price * opt.etsyFx;
+    var lines = [
+      { label: opt.etsyListing ? 'Listing / renewal fee' : 'Listing fee (excluded)', amount: listing },
+      { label: 'Transaction fee (6.5%)', amount: transaction },
+      { label: 'Payment processing (3% + $0.25)', amount: processing },
+      { label: opt.etsyOffsite ? 'Offsite Ads (' + Math.round(offsiteRate * 100) + '% of order, cap $100)' : 'Offsite Ads (off)', amount: offsite },
+      { label: opt.etsyFx ? 'Currency conversion (2.5%)' : 'Currency conversion (same currency)', amount: currency }
+    ];
+    return {
+      key: 'etsy',
+      name: 'Etsy',
+      shortName: 'Etsy',
+      sub: 'US bank account · your own traffic',
+      perOrderFees: listing + transaction + processing + offsite + currency,
+      monthlyFixed: 0,
+      lines: lines,
+      monthlyLines: [],
+      note: 'US bank account, USD. Offsite Ads is charged only on orders an ad click produced (max $100 per order) — the toggle applies it to every order as a worst case.'
+    };
+  }
+
+  function calcGumroadDirect(price, opt) {
+    var R = FEE_DATA.gumroad;
+    var rate = opt.gumroadVolume ? R.volumeRate : R.directRate;
+    var platform = price * rate + R.directFlat;
+    var card = opt.gumroadCard ? price * R.cardRate + R.cardFlat : 0;
+    return {
+      key: 'gumroad_direct',
+      name: 'Gumroad — Direct',
+      shortName: 'Gumroad Direct',
+      sub: 'Profile or direct link · card payment',
+      perOrderFees: platform + card,
+      monthlyFixed: 0,
+      lines: [
+        { label: opt.gumroadVolume ? 'Gumroad fee — high-volume tier (5% + $0.50)' : 'Gumroad fee (10% + $0.50)', amount: platform },
+        { label: opt.gumroadCard ? 'Card processing (2.9% + $0.30)' : 'Card processing (excluded)', amount: card }
+      ],
+      monthlyLines: [],
+      note: 'Card processing 2.9% + $0.30 is charged on top of Gumroad\'s fee; PayPal payments have their own fees. Sales tax is handled by Gumroad as merchant of record.'
+    };
+  }
+
+  function calcGumroadDiscover(price) {
+    var fee = price * FEE_DATA.gumroad.discoverRate;
+    return {
+      key: 'gumroad_discover',
+      name: 'Gumroad — Discover',
+      shortName: 'Gumroad Discover',
+      sub: 'Gumroad marketplace traffic',
+      perOrderFees: fee,
+      monthlyFixed: 0,
+      lines: [
+        { label: 'Discover marketplace fee (30% flat)', amount: fee }
+      ],
+      monthlyLines: [],
+      note: 'Flat 30% includes all processing fees. You pay it only when a new customer finds and buys from you through Gumroad Discover.'
+    };
+  }
+
+  function calcFiverr(price, sales, opt) {
+    var R = FEE_DATA.fiverr;
+    var sellerFee = price * R.sellerRate;
+    var earnings = price - sellerFee;
+    var early = opt.fiverrEarly ? earnings * R.earlyPayoutRate : 0;
+    var withdrawal = sales > 0 ? (R.payoutFees[opt.fiverrPayout] || 0) : 0;
+    return {
+      key: 'fiverr',
+      name: 'Fiverr',
+      shortName: 'Fiverr',
+      sub: 'Gig order · buyer pays service fee on top',
+      perOrderFees: sellerFee + early,
+      monthlyFixed: withdrawal,
+      lines: [
+        { label: 'Fiverr seller fee (20%)', amount: sellerFee },
+        { label: opt.fiverrEarly ? 'Early Payout (1% of earnings)' : 'Early Payout (off)', amount: early }
+      ],
+      monthlyLines: [
+        { label: 'Withdrawal fee (' + payoutLabel(opt.fiverrPayout) + ')', amount: withdrawal }
+      ],
+      note: 'Buyers also pay Fiverr\'s 5.5% service fee plus a $3.50 small-order fee on orders under $200 — it is not deducted from your 80%. This estimate assumes one withdrawal per month.'
+    };
+  }
+
+  function payoutLabel(key) {
+    if (key === 'bank_transfer') return 'Payoneer bank transfer';
+    if (key === 'payoneer') return 'Payoneer account';
+    return 'PayPal';
+  }
+
+  function finalize(model, price, sales) {
+    if (price <= 0) {
+      model.perOrderFees = 0;
+      model.monthlyFixed = 0;
+      model.lines = model.lines.map(function (l) { return { label: l.label, amount: 0 }; });
+      model.monthlyLines = (model.monthlyLines || []).map(function (l) { return { label: l.label, amount: 0 }; });
+    }
+    var monthlyRevenue = price * sales;
+    var monthlyFees = model.perOrderFees * sales + model.monthlyFixed;
+    var monthlyNet = monthlyRevenue - monthlyFees;
+    var perSaleNet = sales > 0 ? monthlyNet / sales : price - model.perOrderFees;
+    var perSaleFees = sales > 0 ? monthlyFees / sales : model.perOrderFees;
+    var effectiveRate = monthlyRevenue > 0
+      ? (monthlyFees / monthlyRevenue) * 100
+      : (price > 0 ? (model.perOrderFees / price) * 100 : 0);
+    model.monthlyRevenue = monthlyRevenue;
+    model.monthlyFees = monthlyFees;
+    model.monthlyNet = monthlyNet;
+    model.perSaleNet = perSaleNet;
+    model.perSaleFees = perSaleFees;
+    model.effectiveRate = effectiveRate;
+    return model;
+  }
+
+  function readOptions() {
+    return {
+      etsyListing: els.etsyListing.checked,
+      etsyOffsite: els.etsyOffsite.checked,
+      etsyOffsiteRate: parseFloat(els.etsyOffsiteRate.value) || FEE_DATA.etsy.offsiteRate,
+      etsyFx: parseFloat(els.etsyFx.value) || 0,
+      gumroadCard: els.gumroadCard.checked,
+      gumroadVolume: els.gumroadVolume.checked,
+      fiverrEarly: els.fiverrEarly.checked,
+      fiverrPayout: els.fiverrPayout.value
+    };
+  }
+
+  function computeAll() {
+    var price = num(els.price, 0, 100000);
+    var sales = Math.floor(num(els.sales, 0, 100000));
+    var opt = readOptions();
+    var results = [
+      finalize(calcEtsy(price, opt), price, sales),
+      finalize(calcGumroadDirect(price, opt), price, sales),
+      finalize(calcGumroadDiscover(price), price, sales),
+      finalize(calcFiverr(price, sales, opt), price, sales)
+    ];
+    var best = null;
+    if (price > 0) {
+      var bestVal = sales > 0 ? results[0].monthlyNet : results[0].perSaleNet;
+      best = results[0];
+      for (var i = 1; i < results.length; i++) {
+        var v = sales > 0 ? results[i].monthlyNet : results[i].perSaleNet;
+        if (v > bestVal + 0.005) { bestVal = v; best = results[i]; }
+      }
+      if (bestVal <= 0) best = null;
+    }
+    return { price: price, sales: sales, results: results, best: best, opt: opt };
+  }
+
+  /* ---------- rendering ---------- */
+  function renderContext(m) {
+    if (m.sales > 0) {
+      els.context.textContent = 'At ' + money(m.price) + ' per sale × ' + intFmt.format(m.sales) + ' sales/mo = ' + money(m.price * m.sales) + ' monthly revenue';
+    } else {
+      els.context.textContent = 'At ' + money(m.price) + ' per sale · 0 sales/mo';
+    }
+  }
+
+  function renderCards(m) {
+    var html = m.results.map(function (r) {
+      var isBest = !!(m.best && m.best.key === r.key);
+      return '<article class="fee-card' + (isBest ? ' best' : '') + '" data-platform="' + r.key + '" data-best="' + (isBest ? 'true' : 'false') + '">' +
+        '<div class="card-head">' +
+          '<div><h3>' + esc(r.name) + '</h3><p class="card-sub">' + esc(r.sub) + '</p></div>' +
+          (isBest ? '<span class="badge best" data-field="bestBadge">Best take-home</span>' : '') +
+        '</div>' +
+        '<div class="big"><strong data-field="perSaleNet"' + (r.perSaleNet < 0 ? ' class="neg"' : '') + '>' + money(r.perSaleNet) + '</strong><span>take-home / sale</span></div>' +
+        '<div class="stat-grid">' +
+          '<div class="stat"><span>Total fees / sale</span><b data-field="perSaleFees">' + money(r.perSaleFees) + '</b></div>' +
+          '<div class="stat"><span>Effective fee rate</span><b data-field="effectiveRate">' + pct(r.effectiveRate) + '</b></div>' +
+        '</div>' +
+        '<div class="card-month">' +
+          '<div><span>Monthly net · ' + intFmt.format(m.sales) + ' sales</span><small data-field="monthlyFees">Fees ' + money(r.monthlyFees) + '</small></div>' +
+          '<b data-field="monthlyNet"' + (r.monthlyNet < 0 ? ' class="neg"' : '') + '>' + money(r.monthlyNet) + '</b>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+    els.cards.innerHTML = html;
+  }
+
+  function svgEl(tag, attrs, text) {
+    var el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (var k in attrs) { if (Object.prototype.hasOwnProperty.call(attrs, k)) el.setAttribute(k, attrs[k]); }
+    if (text != null) el.textContent = text;
+    return el;
+  }
+
+  function renderChart(m) {
+    var svg = els.chart;
+    var wrap = svg.parentElement;
+    var W = Math.max(250, Math.floor(wrap.clientWidth || 640));
+    var rowH = 54;
+    var H = rowH * m.results.length;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.style.height = H + 'px';
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+    var maxNet = 1;
+    m.results.forEach(function (r) { if (r.monthlyNet > maxNet) maxNet = r.monthlyNet; });
+    var innerW = W - 4;
+
+    m.results.forEach(function (r, i) {
+      var y = i * rowH;
+      var isBest = !!(m.best && m.best.key === r.key);
+      svg.appendChild(svgEl('text', { x: 2, y: y + 15, 'class': 'chart-name' }, r.shortName));
+      svg.appendChild(svgEl('text', { x: W - 2, y: y + 15, 'class': 'chart-value', 'text-anchor': 'end' }, moneyShort(r.monthlyNet) + '/mo · ' + pct(r.effectiveRate) + ' fees'));
+      svg.appendChild(svgEl('rect', { x: 2, y: y + 24, width: innerW, height: 12, rx: 6, 'class': 'chart-track' }));
+      if (r.monthlyNet > 0) {
+        var bw = Math.max(10, (r.monthlyNet / maxNet) * innerW);
+        svg.appendChild(svgEl('rect', { x: 2, y: y + 24, width: bw.toFixed(2), height: 12, rx: 6, 'class': 'chart-bar' + (isBest ? ' best' : ''), 'data-bar': r.key }));
+      }
+    });
+
+    svg.setAttribute('aria-label', 'Monthly take-home comparison: ' + m.results.map(function (r) {
+      return r.shortName + ' ' + money(r.monthlyNet);
+    }).join(', '));
+  }
+
+  function renderBreakdown(m) {
+    var html = m.results.map(function (r) {
+      function row(l, extraClass) {
+        return '<div class="bd-row' + (extraClass ? ' ' + extraClass : '') + '"><span class="bd-label">' + esc(l.label) + '</span><span class="bd-val">' + money(l.amount) + '</span></div>';
+      }
+      var monthly = (r.monthlyLines || []).map(function (l) {
+        return '<div class="bd-row"><span class="bd-label">' + esc(l.label) + ' <em>per month</em></span><span class="bd-val">' + money(l.amount) + '</span></div>';
+      }).join('');
+      return '<article class="bd-card" data-breakdown="' + r.key + '">' +
+        '<h4>' + esc(r.name) + '</h4>' +
+        r.lines.map(function (l) { return row(l); }).join('') +
+        monthly +
+        '<div class="bd-row total"><span class="bd-label">Total fees per sale</span><span class="bd-val" data-field="bdPerSaleFees">' + money(r.perSaleFees) + '</span></div>' +
+        '<div class="bd-row total"><span class="bd-label">Total fees per month</span><span class="bd-val" data-field="bdMonthlyFees">' + money(r.monthlyFees) + '</span></div>' +
+        '<div class="bd-row total net"><span class="bd-label">Monthly net</span><span class="bd-val" data-field="bdMonthlyNet">' + money(r.monthlyNet) + '</span></div>' +
+        (r.note ? '<p class="bd-note">' + esc(r.note) + '</p>' : '') +
+      '</article>';
+    }).join('');
+    els.breakdown.innerHTML = html;
+  }
+
+  function buildSummary(m) {
+    var bits = m.results.map(function (r) {
+      return r.shortName + ' ' + money(r.perSaleNet) + '/sale (' + pct(r.effectiveRate) + ' fees)';
+    }).join(' | ');
+    var head = 'Creator Fee Calculator — ' + money(m.price) + '/sale × ' + intFmt.format(m.sales) + ' sales/mo (' + money(m.price * m.sales) + ' revenue): ';
+    var tail = m.best ? ' Best take-home: ' + m.best.shortName + ' at ' + money(m.best.monthlyNet) + '/mo.' : '';
+    return head + bits + '.' + tail + ' Fees checked Dec 26, 2026.';
+  }
+
+  function renderSummary(m) {
+    els.summary.value = buildSummary(m);
+    els.summary.style.height = 'auto';
+    els.summary.style.height = (els.summary.scrollHeight + 2) + 'px';
+  }
+
+  var lastModel = null;
+  var resizeTimer = null;
+
+  function update() {
+    var m = computeAll();
+    lastModel = m;
+    els.etsyOffsiteSub.hidden = !els.etsyOffsite.checked;
+    renderContext(m);
+    renderCards(m);
+    renderChart(m);
+    renderBreakdown(m);
+    renderSummary(m);
+  }
+
+  /* ---------- share: select all (legacy execCommand copy only) ---------- */
+  function selectSummary() {
+    var ta = els.summary;
+    ta.focus();
+    ta.select();
+    if (ta.setSelectionRange) { try { ta.setSelectionRange(0, ta.value.length); } catch (e) {} }
+    var copied = false;
+    try { copied = document.execCommand('copy'); } catch (e) { copied = false; }
+    els.copyStatus.textContent = copied
+      ? 'Summary selected and copied to your clipboard.'
+      : 'Summary selected — press Ctrl+C (⌘C on Mac) to copy.';
+  }
+
+  /* ---------- share: 1080×1080 PNG card ---------- */
+  function roundRectPath(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawShareCard(ctx, m) {
+    var W = 1080, H = 1080;
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var C = dark ? {
+      bg: '#0B1015', ink: '#F1F5F7', ink2: '#C6D0D8', muted: '#8E9CA8', line: '#24313C',
+      track: '#1C2832', bar: '#9FB2C0', emerald: '#3ED598', emeraldInk: '#9DF0CC',
+      soft: 'rgba(62,213,152,0.14)', badgeInk: '#052015', glow: 'rgba(62,213,152,0.20)'
+    } : {
+      bg: '#F5F3EC', ink: '#111820', ink2: '#33404C', muted: '#5F6B77', line: '#E1DCD0',
+      track: '#E8E4D9', bar: '#2B3946', emerald: '#0B8A63', emeraldInk: '#076B4C',
+      soft: '#E2F3EC', badgeInk: '#FFFFFF', glow: 'rgba(11,138,99,0.16)'
+    };
+
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = C.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    var g = ctx.createRadialGradient(W * 0.9, -60, 40, W * 0.9, -60, 640);
+    g.addColorStop(0, C.glow);
+    g.addColorStop(1, 'rgba(11,138,99,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, 720);
+
+    var M = 64;
+    ctx.textAlign = 'left';
+    ctx.font = '800 22px ' + FONT;
+    ctx.fillStyle = C.emerald;
+    ctx.fillText('CREATOR FEE CALCULATOR · 2026', M, 104);
+    ctx.textAlign = 'right';
+    ctx.font = '500 22px ' + FONT;
+    ctx.fillStyle = C.muted;
+    ctx.fillText('Fees checked Dec 26, 2026', W - M, 104);
+    ctx.textAlign = 'left';
+
+    var title = money(m.price) + ' per sale × ' + intFmt.format(m.sales) + ' / month';
+    var fs = 68;
+    ctx.font = '800 ' + fs + 'px ' + FONT;
+    while (ctx.measureText(title).width > W - 2 * M && fs > 34) {
+      fs -= 2;
+      ctx.font = '800 ' + fs + 'px ' + FONT;
+    }
+    ctx.fillStyle = C.ink;
+    ctx.fillText(title, M, 214);
+
+    ctx.font = '500 28px ' + FONT;
+    ctx.fillStyle = C.muted;
+    ctx.fillText('Etsy vs Gumroad vs Fiverr · ' + money(m.price * m.sales) + ' monthly revenue', M, 266);
+
+    ctx.strokeStyle = C.line;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(M, 302);
+    ctx.lineTo(W - M, 302);
+    ctx.stroke();
+
+    var rowTop = 330, rowH = 130, barW = W - 2 * M;
+    var maxNet = 1;
+    m.results.forEach(function (r) { if (r.monthlyNet > maxNet) maxNet = r.monthlyNet; });
+
+    m.results.forEach(function (r, i) {
+      var y = rowTop + i * rowH;
+      var isBest = !!(m.best && m.best.key === r.key);
+
+      ctx.font = '700 32px ' + FONT;
+      ctx.fillStyle = C.ink;
+      ctx.fillText(r.shortName, M, y + 34);
+      var nameW = ctx.measureText(r.shortName).width;
+
+      if (isBest) {
+        var label = 'BEST';
+        ctx.font = '800 18px ' + FONT;
+        var tw = ctx.measureText(label).width;
+        var bx = M + nameW + 16;
+        roundRectPath(ctx, bx, y + 7, tw + 24, 32, 16);
+        ctx.fillStyle = C.emerald;
+        ctx.fill();
+        ctx.fillStyle = C.badgeInk;
+        ctx.fillText(label, bx + 12, y + 30);
+      }
+
+      ctx.textAlign = 'right';
+      ctx.font = '800 32px ' + FONT;
+      ctx.fillStyle = C.ink;
+      ctx.fillText(money(r.monthlyNet) + ' /mo', W - M, y + 34);
+      ctx.textAlign = 'left';
+
+      roundRectPath(ctx, M, y + 54, barW, 20, 10);
+      ctx.fillStyle = C.track;
+      ctx.fill();
+      if (r.monthlyNet > 0) {
+        var w = Math.max(14, (r.monthlyNet / maxNet) * barW);
+        roundRectPath(ctx, M, y + 54, w, 20, 10);
+        ctx.fillStyle = isBest ? C.emerald : C.bar;
+        ctx.fill();
+      }
+
+      ctx.font = '500 24px ' + FONT;
+      ctx.fillStyle = C.muted;
+      ctx.fillText(money(r.perSaleNet) + ' per sale · ' + pct(r.effectiveRate) + ' effective fees · ' + money(r.perSaleFees) + ' fees/sale', M, y + 108);
+    });
+
+    var cy = rowTop + 4 * rowH + 14;
+    roundRectPath(ctx, M, cy, W - 2 * M, 88, 22);
+    ctx.fillStyle = C.soft;
+    ctx.fill();
+    if (m.best) {
+      var t = 'Best take-home: ' + m.best.shortName + ' — ' + money(m.best.monthlyNet) + '/mo';
+      var f2 = 32;
+      ctx.font = '700 ' + f2 + 'px ' + FONT;
+      while (ctx.measureText(t).width > W - 2 * M - 56 && f2 > 22) {
+        f2 -= 1;
+        ctx.font = '700 ' + f2 + 'px ' + FONT;
+      }
+      ctx.fillStyle = C.emeraldInk;
+      ctx.fillText(t, M + 28, cy + 55);
+    } else {
+      ctx.font = '600 30px ' + FONT;
+      ctx.fillStyle = C.muted;
+      ctx.fillText('Enter a sale price to compare platforms', M + 28, cy + 55);
+    }
+
+    ctx.font = '500 22px ' + FONT;
+    ctx.fillStyle = C.muted;
+    var footLeft = 'No ads · No tracking · Runs in your browser';
+    var footRight = 'Estimate only';
+    var footSize = 22;
+    ctx.font = '500 ' + footSize + 'px ' + FONT;
+    while (ctx.measureText(footLeft).width + ctx.measureText(footRight).width + 40 > W - 2 * M && footSize > 16) {
+      footSize -= 1;
+      ctx.font = '500 ' + footSize + 'px ' + FONT;
+    }
+    ctx.textAlign = 'left';
+    ctx.fillText(footLeft, M, 1024);
+    ctx.textAlign = 'right';
+    ctx.fillText(footRight, W - M, 1024);
+    ctx.textAlign = 'left';
+  }
+
+  function downloadCard() {
+    if (!lastModel) return;
+    var m = lastModel;
+    var canvas = document.createElement('canvas');
+    canvas.width = 1080;
+    canvas.height = 1080;
+    var ctx = canvas.getContext('2d');
+    drawShareCard(ctx, m);
+    var fileName = 'creator-fee-card-' + String(m.price).replace(/[^0-9.]/g, '') + 'x' + m.sales + '.png';
+
+    function trigger(href, revoke) {
+      var a = document.createElement('a');
+      a.href = href;
+      a.download = fileName;
+      a.rel = 'noopener';
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      if (revoke) { setTimeout(function () { URL.revokeObjectURL(href); }, 4000); }
+    }
+
+    if (canvas.toBlob) {
+      canvas.toBlob(function (blob) {
+        if (blob) { trigger(URL.createObjectURL(blob), true); }
+        else { trigger(canvas.toDataURL('image/png'), false); }
+      }, 'image/png');
+    } else {
+      trigger(canvas.toDataURL('image/png'), false);
+    }
+    els.copyStatus.textContent = 'Summary card saved as a 1080 × 1080 PNG.';
+  }
+
+  /* ---------- theme ---------- */
+  var THEME_KEY = 'creator-fee-theme';
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    var isDark = theme === 'dark';
+    els.themeToggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    els.themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+  function toggleTheme() {
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  }
+
+  /* ---------- wiring ---------- */
+  function resetDefaults() {
+    els.price.value = DEFAULTS.price;
+    els.sales.value = DEFAULTS.sales;
+    els.etsyListing.checked = true;
+    els.etsyOffsite.checked = false;
+    els.etsyOffsiteRate.value = '0.15';
+    els.etsyFx.value = '0';
+    els.gumroadCard.checked = true;
+    els.gumroadVolume.checked = false;
+    els.fiverrEarly.checked = false;
+    els.fiverrPayout.value = 'paypal';
+    els.copyStatus.textContent = '';
+    update();
+  }
+
+  [els.price, els.sales].forEach(function (el) {
+    el.addEventListener('input', update);
+    el.addEventListener('change', update);
+  });
+  els.price.addEventListener('change', function () {
+    if (parseFloat(els.price.value) < 0) els.price.value = '0';
+    update();
+  });
+  els.sales.addEventListener('change', function () {
+    var v = parseFloat(els.sales.value);
+    if (isFinite(v)) { els.sales.value = String(Math.max(0, Math.floor(v))); }
+    update();
+  });
+  [els.etsyListing, els.etsyOffsite, els.gumroadCard, els.gumroadVolume, els.fiverrEarly].forEach(function (el) {
+    el.addEventListener('change', update);
+  });
+  [els.etsyOffsiteRate, els.etsyFx, els.fiverrPayout].forEach(function (el) {
+    el.addEventListener('change', update);
+  });
+  els.reset.addEventListener('click', resetDefaults);
+  els.selectAll.addEventListener('click', selectSummary);
+  els.downloadPng.addEventListener('click', downloadCard);
+  els.themeToggle.addEventListener('click', toggleTheme);
+
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { if (lastModel) renderChart(lastModel); }, 120);
+  });
+
+  var currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+  applyTheme(currentTheme);
+  update();
+})();
+</script>
+</body>
+</html>
