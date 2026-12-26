@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F6F4EF">
+<title>직장인 오피스 툴킷 — 직군별 8종 업무 도구 통합 허브</title>
+<meta name="description" content="경리·회계, 영업, 기획·디자인, 오너 지시, 개발·QA, HR·총무, CS·운영, 마케팅까지 직장인 8개 직군 도구를 한 앱에. 음성 장부·10초 견적·기획서·지시 보드·연차 계산·클레임 응대를 무료로, 광고·로그인 없이.">
+<link rel="canonical" href="https://hyunseok1220.github.io/korean-name-hangul-studio/office-toolkit/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="직장인 오피스 툴킷 — 직군별 8종 업무 도구">
+<meta property="og:description" content="말로 부르는 경리 장부, 10초 견적서, 1장 기획서, 부장 지시 보드, 배포 체크, 연차·경조사, 클레임 3단 응대, UTM·성과 계산기까지 한 앱에. 무료·광고 없음.">
+<meta property="og:url" content="https://hyunseok1220.github.io/korean-name-hangul-studio/office-toolkit/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231A2140'/%3E%3Crect x='14' y='22' width='36' height='26' rx='6' fill='%23FFFFFF'/%3E%3Cpath d='M25 22v-3a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v3' stroke='%23FFD98A' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Crect x='14' y='32' width='36' height='4' fill='%231A2140'/%3E%3Crect x='29' y='30' width='6' height='8' rx='2' fill='%23FFD98A'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="./" aria-label="직장인 오피스 툴킷">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3" fill="currentColor" stroke="none" opacity=".22"/><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M3 12h18"/><path d="M11 12v2h2v-2"/></svg>
+      </span>
+      <span class="brand-text"><span class="brand-name">오피스 툴킷</span><span class="brand-sub">직장인 8종 통합 허브</span></span>
+    </a>
+    <span class="top-pill">무료 · 광고 0</span>
+  </div>
+</header>
+
+<main class="app-main">
+  <section class="tk-hero" aria-label="오피스 툴킷 소개">
+    <div class="tk-eyebrow">OFFICE TOOLKIT · 8 ROLES</div>
+    <h1 class="tk-title">말로 부르면 정리되는<br><em>직장인 8종</em> 오피스 툴킷</h1>
+    <p class="tk-sub">경리·회계, 영업, 기획·디자인, 오너 지시부터 개발·QA, HR·총무, CS·운영, 마케팅까지. 직군 탭을 누르면 바로 쓰는 업무 도구 8종이 한 앱에 모여 있어요.</p>
+    <div class="tk-stats">
+      <span class="tk-stat"><b>8</b>개 직군 도구</span>
+      <span class="tk-stat"><b>0</b> 로그인 · 결제</span>
+      <span class="tk-stat"><b>내 기기</b>에만 저장</span>
+      <span class="tk-stat"><b>음성 · 복사 · CSV · PNG</b></span>
+    </div>
+  </section>
+
+  <nav class="role-rail" aria-label="직군 도구 선택">
+    <div class="role-rail-in" id="roleRail"></div>
+  </nav>
+
+  <div id="moduleRoot" aria-live="polite"></div>
+
+  <p class="page-foot" style="padding-bottom:0;margin-top:6px">무료 · 광고·결제·로그인 없음 · 모든 입력은 이 브라우저에만 저장돼요 · 외부로 보내는 요청 0건</p>
+</main>
+
+<nav class="handbar" aria-label="빠른 작업">
+  <div class="handbar-in">
+    <button type="button" class="hand-btn primary" data-hand="copy"><span class="hb-ico" aria-hidden="true">📋</span>복사</button>
+    <button type="button" class="hand-btn" data-hand="share"><span class="hb-ico" aria-hidden="true">📤</span>공유</button>
+    <button type="button" class="hand-btn" data-hand="top"><span class="hb-ico" aria-hidden="true">⬆️</span>맨 위</button>
+  </div>
+</nav>
+
+<script src="js/core.js"></script>
+<script src="js/accounting.js"></script>
+<script src="js/sales.js"></script>
+<script src="js/planning.js"></script>
+<script src="js/executive.js"></script>
+<script src="js/devqa.js"></script>
+<script src="js/hr.js"></script>
+<script src="js/cs.js"></script>
+<script src="js/marketing.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
