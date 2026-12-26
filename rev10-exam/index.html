@@ -289,9 +289,55 @@ h1,h2,h3,p{margin:0}
 .review-item b{display:block;font-size:15px}
 .review-item .quiet{font-size:14px;line-height:1.6;display:block;margin-top:2px}
 .result-actions{display:flex;flex-direction:column;gap:10px;margin-top:16px}
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:6px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--card);box-shadow:var(--tab-shadow);max-width:560px;margin:0 auto;border-radius:22px 22px 0 0}
-.tab-btn{flex:1;min-height:52px;border-radius:14px;font-size:16px;font-weight:800;color:var(--quiet);padding:0 4px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:5px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--card);box-shadow:var(--tab-shadow);max-width:560px;margin:0 auto;border-radius:22px 22px 0 0}
+.tab-btn{flex:1;min-width:0;min-height:52px;border-radius:13px;font-size:14px;font-weight:800;color:var(--quiet);padding:0 2px;line-height:1.2;white-space:nowrap;letter-spacing:-.02em}
 .tab-btn.active{background:var(--key);color:var(--on-key)}
+@media (max-width:360px){ .tab-btn{font-size:12.5px} }
+/* ───── 밑줄 괄호 넣기 (시험공지 밑줄 15곳) ───── */
+.ul-hero{background:var(--card);border-radius:22px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+.ul-kicker{font-size:13px;font-weight:800;color:var(--seal);letter-spacing:.01em}
+.ul-h1{font-family:Hahmlet,serif;font-size:22px;font-weight:700;line-height:1.4;margin:4px 0 6px}
+.ul-sub{font-size:14.5px;line-height:1.6}
+.ul-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--key);color:var(--on-key);border-radius:22px;padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow);width:100%;text-align:left;transition:transform .12s ease-out}
+.ul-cta:active{transform:scale(.985)}
+.ul-cta b{display:block;font-family:Hahmlet,serif;font-size:19px;font-weight:700;line-height:1.35}
+.ul-cta .ul-cta-sub{display:block;font-size:13.5px;font-weight:600;opacity:.92;margin-top:2px}
+.ul-cta .ul-go{flex:none;font-size:22px;font-weight:800}
+.ul-ctrl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.ul-ctrl .btn{flex:1 1 auto}
+.ul-meta{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:15px;padding:2px 4px 10px}
+.ul-meta .quiet{font-size:13px}
+.ul-result{background:var(--card);border-radius:20px;padding:16px 18px;box-shadow:var(--shadow);margin-bottom:14px;text-align:center}
+.ul-score{display:flex;justify-content:center;align-items:baseline;gap:6px}
+.ul-score b{font-size:46px;font-weight:800;line-height:1.05;letter-spacing:-.02em}
+.ul-score span{font-size:19px;font-weight:700;color:var(--quiet)}
+.ul-res-msg{font-family:Hahmlet,serif;font-size:16.5px;font-weight:600;margin:6px 0 12px}
+.ul-res-msg.ok{color:var(--ok)}
+.ul-res-actions{display:flex;flex-direction:column;gap:8px}
+.ul-para-head{font-family:Hahmlet,serif;font-size:17px;font-weight:700;margin:18px 4px 8px;color:var(--text)}
+.ul-none{font-size:12px;font-weight:800;color:var(--quiet);background:var(--fill);padding:4px 9px;border-radius:999px;flex:none}
+.ul-count{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--accent);background:var(--wash);padding:4px 9px;border-radius:999px;flex:none}
+.ub{display:inline-block;vertical-align:middle;font-family:Hahmlet,serif;font-size:19px;font-weight:600;line-height:1.5;max-width:100%;margin:2px 1px;border-radius:10px;text-align:center}
+.ub-flash{min-height:44px;padding:3px 8px;background:var(--fill);color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--wash);transition:transform .1s ease-out}
+.ub-flash:active{transform:scale(.97)}
+.ub-flash.shown{background:var(--accent-soft);color:var(--text);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.ub-flash .ub-show{display:none}
+.ub-flash.shown .ub-show{display:inline}
+.ub-flash.shown .ub-hide{display:none}
+.ub-hide{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.ub-hide::before{content:'('}
+.ub-hide::after{content:')'}
+.ub-sp{display:inline-block;height:1.05em;border-bottom:2px dashed var(--accent)}
+.ub-typed{display:inline-block;vertical-align:middle;max-width:100%;padding:3px 5px;background:var(--fill);border-radius:10px}
+.ub-typed .ub-par{font-size:19px;font-weight:600;color:var(--accent);vertical-align:middle}
+.ub-in{display:inline-block;vertical-align:middle;font-family:Hahmlet,serif;font-size:18px;font-weight:600;line-height:1.4;color:var(--text);background:var(--card);border:none;border-bottom:2px solid var(--accent);border-radius:7px 7px 2px 2px;padding:6px 8px;min-height:44px;resize:none;overflow:hidden;outline:none;margin:0;max-width:100%}
+.ub-in:focus{box-shadow:0 0 0 2px var(--accent)}
+.ub-in::placeholder{color:var(--faint);font-weight:500}
+.ub-typed.ok .ub-in{border-bottom-color:var(--ok);background:var(--card);color:var(--ok);box-shadow:inset 0 0 0 1.5px var(--ok)}
+.ub-typed.bad .ub-in{border-bottom-color:var(--seal);background:var(--card);color:var(--seal);box-shadow:inset 0 0 0 1.5px var(--seal)}
+.ub-typed.locked .ub-in{cursor:default}
+.ub-hint{display:block;font-size:13.5px;font-weight:700;line-height:1.45;color:var(--seal);font-family:Hahmlet,serif;padding:2px 2px 2px;text-align:left}
+.ub-hint:empty{display:none}
 .page[hidden]{display:none}
 .toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(8px);background:var(--text);color:var(--bg);font-size:15px;font-weight:700;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s ease-out, transform .2s ease-out;z-index:40;white-space:nowrap;max-width:88vw;overflow:hidden;text-overflow:ellipsis}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -313,6 +359,7 @@ h1,h2,h3,p{margin:0}
     <button id="themeBtn" class="theme-btn" type="button" aria-label="야간 모드 전환">야간 모드</button>
   </header>
   <main id="view">
+    <section id="page-underline" class="page" aria-label="밑줄 괄호 넣기"></section>
     <section id="page-home" class="page" aria-label="홈"></section>
     <section id="page-fill" class="page" aria-label="성구 빈칸 채우기" hidden></section>
     <section id="page-cards" class="page" aria-label="참뜻 카드와 퀴즈" hidden></section>
@@ -320,7 +367,8 @@ h1,h2,h3,p{margin:0}
   </main>
 </div>
 <nav class="tabbar" role="tablist" aria-label="메뉴">
-  <button class="tab-btn active" data-tab="home" role="tab" type="button">홈</button>
+  <button class="tab-btn active" data-tab="underline" role="tab" type="button" aria-label="밑줄 괄호 넣기 15곳">밑줄 괄호</button>
+  <button class="tab-btn" data-tab="home" role="tab" type="button">홈</button>
   <button class="tab-btn" data-tab="fill" role="tab" type="button">빈칸</button>
   <button class="tab-btn" data-tab="cards" role="tab" type="button">참뜻 카드</button>
   <button class="tab-btn" data-tab="exam" role="tab" type="button">모의시험</button>
@@ -403,6 +451,41 @@ const SHORT_ACCEPT = {
 const CARD = {};
 CARDS.forEach(c => { CARD[c.id] = c; });
 
+/* ─────────── 밑줄 15곳 (2026-12-26 텔레그램 시험공지 사진 3장과 대조) ───────────
+   원문 VERSES 를 그대로 두고, 그 안에서 밑줄 친 부분만 찾아 괄호로 바꾼다. */
+const UNDERLINES = {
+  1: ['힘센 다른 천사', '구름을 입고 하늘에서 내려 오는데', '그 얼굴은 해 같고 그 발은 불기둥 같으며'],
+  2: ['펴 놓인 작은 책', '바다', '땅'],
+  3: ['일곱 우뢰가 그 소리를 발하더라'],
+  4: ['인봉하고 기록하지 말라 하더라'],
+  5: [],
+  6: [],
+  7: ['일곱째 천사가 소리', '그 나팔', '하나님의 비밀'],
+  8: [],
+  9: [],
+  10: ['내가 천사의 손에서 작은 책을 갖다 먹어버리니', '입에는 꿀 같이 다나 먹은 후에 내 배에서는 쓰게 되더라'],
+  11: ['백성과 나라와 방언과 임금', '다시 예언하여야 하리라']
+};
+const UL_LIST = [];
+const UL_PARTS = {};
+[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].forEach(v => {
+  const src = VERSES[v];
+  const parts = [];
+  let pos = 0;
+  UNDERLINES[v].forEach((t, i) => {
+    const at = src.indexOf(t, pos);
+    if (at < 0) return;
+    if (at > pos) parts.push({ text: src.slice(pos, at) });
+    const id = 'v' + v + '-' + i;
+    parts.push({ id: id, v: v, i: i, ans: t });
+    UL_LIST.push({ id: id, v: v, i: i, ans: t });
+    pos = at + t.length;
+  });
+  if (pos < src.length) parts.push({ text: src.slice(pos) });
+  UL_PARTS[v] = parts;
+});
+const UL_TOTAL = UL_LIST.length;
+
 /* ─────────── 작은 도우미 ─────────── */
 function esc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -480,7 +563,7 @@ function effectiveDark() {
 }
 
 /* ─────────── 화면 전환 ─────────── */
-let tab = 'home';
+let tab = 'underline';
 function goTab(t) {
   tab = t;
   render();
@@ -492,11 +575,12 @@ function render() {
     b.classList.toggle('active', on);
     b.setAttribute('aria-selected', on ? 'true' : 'false');
   });
-  ['home', 'fill', 'cards', 'exam'].forEach(name => {
+  ['underline', 'home', 'fill', 'cards', 'exam'].forEach(name => {
     const el = document.getElementById('page-' + name);
     if (el) el.hidden = (name !== tab);
   });
-  if (tab === 'home') renderHome();
+  if (tab === 'underline') renderUnderline();
+  else if (tab === 'home') renderHome();
   else if (tab === 'fill') renderFill();
   else if (tab === 'cards') renderCards();
   else if (tab === 'exam') renderExam();
@@ -522,6 +606,12 @@ function renderHome() {
     '<div class="hero-meta">' + esc(META.scope) + '</div>' +
     '<h1 class="hero-title">' + esc(META.title) + '</h1>' +
     '</section>';
+
+  const ulBest = store.get('rev10:ul:best');
+  h += '<button class="ul-cta" type="button" data-goto="underline">' +
+    '<span class="ul-cta-t"><b>밑줄 괄호 넣기 (15곳)</b>' +
+    '<span class="ul-cta-sub">시험공지 밑줄 부분 · 눌러서 가리기 / 직접 입력' + (ulBest ? ' · 최고 ' + esc(ulBest) + ' / 15점' : '') + '</span></span>' +
+    '<span class="ul-go" aria-hidden="true">→</span></button>';
 
   h += '<section class="card">' +
     '<div class="card-head"><h2>암기 현황</h2><span class="quiet">' + p.done + ' / ' + p.total + ' 완료</span></div>' +
@@ -591,6 +681,7 @@ function resetLearning() {
   fillState.para = 0;
   fillState.diff = 1;
   fillState.hideFirst = false;
+  ulResetState();
   cardUI = { mode: 'card', filter: 'all', idx: 0, quiz: null, flipped: false };
   exam = null;
   render();
@@ -772,6 +863,234 @@ document.getElementById('page-fill').addEventListener('click', e => {
   else if (act === 'cover') { const v = +b.dataset.v; fillState.cover[v] = !fillState.cover[v]; renderFill(); }
   else if (act === 'chk') { chkVerse(+b.dataset.v); }
   else if (act === 'clear') { const v = +b.dataset.v; drafts[fillState.diff + ':' + v] = {}; renderFill(); }
+});
+
+/* ─────────── 밑줄 괄호 넣기 (시험공지 밑줄 15곳) ─────────── */
+const ulState = { mode: 'flash', para: 0, shown: {}, opened: {}, draft: {}, locked: {}, graded: null, flashDone: false };
+function ulResetState() {
+  ulState.para = 0;
+  ulState.shown = {};
+  ulState.opened = {};
+  ulState.draft = {};
+  ulState.locked = {};
+  ulState.graded = null;
+  ulState.flashDone = false;
+}
+function ulFlashHtml(x) {
+  const shown = !!ulState.shown[x.id];
+  const bw = Math.min(Math.max(24, Math.min(x.ans.length, 10) * 12 + 16), 120);
+  return '<button class="ub ub-flash' + (shown ? ' shown' : '') + '" type="button" data-act="ultap" data-id="' + x.id + '" aria-pressed="' + shown + '" aria-label="계 10장 ' + x.v + '절 밑줄 빈칸 ' + (x.i + 1) + ' · 누르면 정답 확인">' +
+    '<span class="ub-hide" aria-hidden="true"><span class="ub-sp" style="width:' + bw + 'px"></span></span>' +
+    '<span class="ub-show">(' + esc(x.ans) + ')</span></button>';
+}
+function ulTypedHtml(x) {
+  const val = ulState.draft[x.id] != null ? ulState.draft[x.id] : '';
+  const locked = !!ulState.locked[x.id];
+  const g = ulState.graded ? ulState.graded.res[x.id] : null;
+  let cls = 'ub ub-typed';
+  if (locked) cls += ' ok locked';
+  else if (g === true) cls += ' ok';
+  else if (g === false) cls += ' bad';
+  const hint = (g === false && !locked) ? '정답: ' + x.ans : '';
+  const wpx = Math.min(Math.max(48, x.ans.length * 18 + 28), 280);
+  return '<span class="' + cls + '" data-id="' + x.id + '">' +
+    '<span class="ub-par" aria-hidden="true">(</span>' +
+    '<textarea class="ub-in" rows="1" data-id="' + x.id + '" style="width:' + wpx + 'px" aria-label="계 10장 ' + x.v + '절 밑줄 빈칸 ' + (x.i + 1) + ' 입력" autocomplete="off" autocapitalize="off" spellcheck="false"' + (locked ? ' readonly' : '') + '>' + esc(val) + '</textarea>' +
+    '<span class="ub-par" aria-hidden="true">)</span>' +
+    '<span class="ub-hint" aria-hidden="true">' + esc(hint) + '</span>' +
+    '</span>';
+}
+function ulMetaHtml() {
+  if (ulState.mode === 'flash') {
+    const opened = UL_LIST.filter(x => ulState.opened[x.id]).length;
+    return '펼쳐 본 곳 <b>' + opened + ' / ' + UL_TOTAL + '</b>';
+  }
+  if (!ulState.graded) {
+    const filled = UL_LIST.filter(x => (ulState.draft[x.id] || '').trim() !== '').length;
+    return '입력한 곳 <b>' + filled + ' / ' + UL_TOTAL + '</b>';
+  }
+  const right = UL_LIST.filter(x => ulState.locked[x.id] || (ulState.graded && ulState.graded.res[x.id])).length;
+  return '맞힌 곳 <b>' + right + ' / ' + UL_TOTAL + '</b>';
+}
+function updateUlMeta() {
+  const meta = document.querySelector('#page-underline [data-ulmeta]');
+  if (meta) meta.innerHTML = ulMetaHtml();
+}
+function ulControlsHtml() {
+  if (ulState.mode === 'flash') {
+    return '<div class="ul-ctrl">' +
+      '<button class="btn btn-fill sm" type="button" data-act="ulhideall">전체 가리기</button>' +
+      '<button class="btn btn-fill sm" type="button" data-act="ulshowall">전체 보기</button>' +
+      '<button class="btn btn-key sm" type="button" data-act="ulreset">다시 풀기</button>' +
+      '</div>';
+  }
+  return '<div class="ul-ctrl">' +
+    '<button class="btn btn-key sm" type="button" data-act="ulgrade">채점하기</button>' +
+    '<button class="btn btn-fill sm" type="button" data-act="ulreset">다시 풀기</button>' +
+    '</div>';
+}
+function ulResultHtml() {
+  if (ulState.mode !== 'type' || !ulState.graded) return '';
+  const right = UL_LIST.filter(x => ulState.graded.res[x.id]).length;
+  const wrong = UL_TOTAL - right;
+  const msg = wrong === 0 ? '만점! ' + UL_TOTAL + '곳을 모두 맞혔어요.'
+    : right >= 12 ? '잘했어요! ' + wrong + '곳만 다시 보면 돼요.'
+    : right >= 8 ? '절반 넘었어요. 틀린 곳을 다시 풀어 보세요.'
+    : '틀린 곳을 먼저 익히고 다시 도전해요.';
+  return '<div class="ul-result" id="ulResult">' +
+    '<div class="ul-score"><b>' + right + '</b><span>/ ' + UL_TOTAL + '점</span></div>' +
+    '<p class="ul-res-msg' + (wrong === 0 ? ' ok' : '') + '">' + msg + '</p>' +
+    '<div class="ul-res-actions">' +
+    (wrong > 0 ? '<button class="btn btn-key" type="button" data-act="ulretrywrong">오답만 다시 풀기 (' + wrong + '곳)</button>' : '') +
+    '<button class="btn btn-fill" type="button" data-act="ulreset">처음부터 다시 풀기</button>' +
+    '</div></div>';
+}
+function renderUnderline() {
+  const el = document.getElementById('page-underline');
+  const m = ulState.mode;
+  let h = '<section class="ul-hero">' +
+    '<div class="ul-kicker">시험공지 밑줄 ' + UL_TOTAL + '곳 · 계 10:1~11</div>' +
+    '<h1 class="ul-h1">밑줄 괄호 넣기</h1>' +
+    '<p class="ul-sub quiet">' + (m === 'flash'
+      ? '괄호를 누르면 밑줄 친 부분이 열리고, 다시 누르면 가려져요.'
+      : '괄호 안에 밑줄 친 부분을 직접 써 넣고 채점해 보세요. 띄어쓰기가 달라도 정답이에요.') + '</p>' +
+    '</section>';
+  h += '<div class="seg" role="tablist" aria-label="밑줄 괄호 풀이 방식">' +
+    '<button class="seg-btn' + (m === 'flash' ? ' active' : '') + '" type="button" role="tab" aria-selected="' + (m === 'flash') + '" data-act="ulmode" data-v="flash">눌러서 가리기</button>' +
+    '<button class="seg-btn' + (m === 'type' ? ' active' : '') + '" type="button" role="tab" aria-selected="' + (m === 'type') + '" data-act="ulmode" data-v="type">직접 입력</button>' +
+    '</div>';
+  const chipDefs = [{ id: 0, label: '전체 1~11절' }].concat(PARAS.map(p => ({ id: p.id, label: p.short + ' ' + p.range })));
+  h += '<div class="chips">' + chipDefs.map(c =>
+    '<button class="chip' + (ulState.para === c.id ? ' active' : '') + '" type="button" data-act="ulpara" data-v="' + c.id + '">' + c.label + '</button>').join('') + '</div>';
+  h += '<div class="ul-meta"><span data-ulmeta>' + ulMetaHtml() + '</span><span class="quiet">' + (m === 'flash' ? '괄호를 누르면 정답이 열려요' : '띄어쓰기가 달라도 정답으로 채점해요') + '</span></div>';
+  h += ulControlsHtml();
+  h += ulResultHtml();
+  const groups = ulState.para === 0 ? PARAS : PARAS.filter(p => p.id === ulState.para);
+  groups.forEach(pa => {
+    h += '<h2 class="ul-para-head">' + esc(PARA_HEADS[pa.id - 1]) + '</h2>';
+    h += '<div class="verse-list">';
+    pa.verses.forEach(v => {
+      const cnt = UNDERLINES[v].length;
+      let body = '';
+      UL_PARTS[v].forEach(pt => {
+        if (pt.text != null) body += esc(pt.text);
+        else body += (m === 'flash' ? ulFlashHtml(pt) : ulTypedHtml(pt));
+      });
+      h += '<article class="verse-card ul-card" data-v="' + v + '">' +
+        '<div class="verse-head"><span class="vno">' + v + '</span><span class="vlab">계 10:' + v + '</span>' +
+        (cnt ? '<span class="ul-count">밑줄 ' + cnt + '곳</span>' : '<span class="ul-none">밑줄 없음 · 원문 참고</span>') +
+        '</div>' +
+        '<p class="verse-text ul-text" data-verse="' + v + '">' + body + '</p>' +
+        '</article>';
+    });
+    h += '</div>';
+  });
+  h += ulControlsHtml();
+  el.innerHTML = h;
+  if (m === 'type') ulAutoGrowAll();
+}
+function ulAutoGrow(inp) {
+  inp.style.height = 'auto';
+  inp.style.height = Math.max(44, inp.scrollHeight) + 'px';
+}
+function ulAutoGrowAll() {
+  document.querySelectorAll('#page-underline .ub-in').forEach(inp => ulAutoGrow(inp));
+}
+function ulTap(id) {
+  const btn = document.querySelector('#page-underline .ub-flash[data-id="' + id + '"]');
+  if (!btn) return;
+  const on = !ulState.shown[id];
+  ulState.shown[id] = on;
+  if (on) ulState.opened[id] = true;
+  btn.classList.toggle('shown', on);
+  btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  updateUlMeta();
+  if (on && !ulState.flashDone && UL_LIST.every(x => ulState.opened[x.id])) {
+    ulState.flashDone = true;
+    toast(UL_TOTAL + '곳을 모두 펼쳐 봤어요!');
+  }
+}
+function ulGrade() {
+  if (ulState.mode !== 'type') return;
+  const res = {};
+  UL_LIST.forEach(x => {
+    if (ulState.locked[x.id]) { res[x.id] = true; return; }
+    const inp = document.querySelector('#page-underline .ub-in[data-id="' + x.id + '"]');
+    const val = inp ? inp.value : (ulState.draft[x.id] || '');
+    res[x.id] = norm(val) !== '' && norm(val) === norm(x.ans);
+    if (inp) ulState.draft[x.id] = inp.value;
+  });
+  ulState.graded = { res: res };
+  const right = UL_LIST.filter(x => res[x.id]).length;
+  const best = +(store.get('rev10:ul:best') || 0);
+  if (right > best) store.set('rev10:ul:best', String(right));
+  renderUnderline();
+  const r = document.getElementById('ulResult');
+  if (r) { try { r.scrollIntoView({ block: 'start' }); } catch (e) { try { window.scrollTo(0, 0); } catch (e2) {} } }
+  toast(right === UL_TOTAL ? UL_TOTAL + ' / ' + UL_TOTAL + '점 만점!' : '채점 완료 · ' + right + ' / ' + UL_TOTAL + '점');
+}
+function ulRetryWrong() {
+  if (!ulState.graded) return;
+  UL_LIST.forEach(x => {
+    if (ulState.graded.res[x.id]) ulState.locked[x.id] = true;
+    else delete ulState.draft[x.id];
+  });
+  ulState.graded = null;
+  renderUnderline();
+  try { window.scrollTo(0, 0); } catch (e) {}
+  toast('틀린 곳만 다시 풀어요');
+}
+function ulReset() {
+  ulResetState();
+  renderUnderline();
+  try { window.scrollTo(0, 0); } catch (e) {}
+  toast(ulState.mode === 'flash' ? '모두 가려 두었어요' : '처음부터 다시 풀어요');
+}
+document.getElementById('page-underline').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  const act = b.dataset.act;
+  if (act === 'ulmode') { ulState.mode = b.dataset.v; renderUnderline(); }
+  else if (act === 'ulpara') { ulState.para = +b.dataset.v; renderUnderline(); }
+  else if (act === 'ultap') { ulTap(b.dataset.id); }
+  else if (act === 'ulshowall') {
+    UL_LIST.forEach(x => { ulState.shown[x.id] = true; ulState.opened[x.id] = true; });
+    ulState.flashDone = true;
+    renderUnderline();
+  }
+  else if (act === 'ulhideall') { UL_LIST.forEach(x => { ulState.shown[x.id] = false; }); renderUnderline(); }
+  else if (act === 'ulreset') { ulReset(); }
+  else if (act === 'ulgrade') { ulGrade(); }
+  else if (act === 'ulretrywrong') { ulRetryWrong(); }
+});
+document.getElementById('page-underline').addEventListener('input', e => {
+  const inp = e.target.closest('.ub-in');
+  if (!inp) return;
+  if (inp.value.indexOf('\n') >= 0) inp.value = inp.value.replace(/\n/g, ' ');
+  ulState.draft[inp.dataset.id] = inp.value;
+  ulAutoGrow(inp);
+  const box = inp.closest('.ub-typed');
+  if (box && (box.classList.contains('ok') || box.classList.contains('bad'))) {
+    box.classList.remove('ok', 'bad');
+    const hint = box.querySelector('.ub-hint');
+    if (hint) hint.textContent = '';
+  }
+  if (ulState.graded) {
+    ulState.graded = null;
+    const rb = document.getElementById('ulResult');
+    if (rb) rb.remove();
+  }
+  updateUlMeta();
+});
+document.getElementById('page-underline').addEventListener('keydown', e => {
+  const inp = e.target && e.target.closest ? e.target.closest('.ub-in') : null;
+  if (!inp) return;
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    const ins = Array.prototype.slice.call(document.querySelectorAll('#page-underline .ub-in')).filter(x => !x.readOnly);
+    const idx = ins.indexOf(inp);
+    if (idx >= 0 && ins[idx + 1]) ins[idx + 1].focus();
+  }
 });
 
 /* ─────────── 참뜻 카드 & 퀴즈 ─────────── */
@@ -1144,7 +1463,7 @@ applyTheme();
 render();
 
 /* 검증용 읽기 전용 데이터 */
-window.__REV10__ = { META: META, VERSES: VERSES, KEY: KEY, TOK: TOK, CARDS: CARDS, SHORT_ACCEPT: SHORT_ACCEPT, PARAS: PARAS, PARA_HEADS: PARA_HEADS };
+window.__REV10__ = { META: META, VERSES: VERSES, KEY: KEY, TOK: TOK, CARDS: CARDS, SHORT_ACCEPT: SHORT_ACCEPT, PARAS: PARAS, PARA_HEADS: PARA_HEADS, UNDERLINES: UNDERLINES, UL_LIST: UL_LIST, UL_TOTAL: UL_TOTAL };
 </script>
 </body>
 </html>
