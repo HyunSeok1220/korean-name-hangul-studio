@@ -1,0 +1,19 @@
+{
+  "name": "제철 살림 수첩 — 제철 식재료 · 오늘 저녁 반찬 · 살림 체크",
+  "short_name": "제철 살림 수첩",
+  "description": "월별 제철 식재료와 제철 재료로 만드는 오늘 저녁 반찬 조합, 장보기·냉장고 체크리스트(카톡 복사·공유), 수면·관절·물 마시기 건강 루틴을 담은 무료 웹앱.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F5EFE3",
+  "theme_color": "#F5EFE3",
+  "categories": ["lifestyle", "food", "health"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

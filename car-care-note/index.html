@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A1422">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="오너스 차계부 — 내 차 엔진오일·타이어·배터리·와이퍼·자동차보험·정기검사 만기를 주행거리와 날짜로 자동 계산해 D-Day로 알려주고, 주유비·정비비를 간편하게 기록해 월간 차량 유지비 요약 카드로 공유하는 무료 웹앱. 광고·로그인 없음.">
+<title>오너스 차계부 — 내 차 소모품 D-Day · 유지비 기록</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="오너스 차계부">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- 아이콘 스프라이트 (자체 제작 인라인 SVG) -->
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute">
+  <symbol id="i-oil" viewBox="0 0 24 24"><path d="M12 3.2c3.2 4 6 7.4 6 10.8a6 6 0 0 1-12 0c0-3.4 2.8-6.8 6-10.8z"/><path d="M9.4 14.4a2.8 2.8 0 0 0 2.4 2.7"/></symbol>
+  <symbol id="i-tire" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="3.4"/><path d="M12 3.4v5.2M12 15.4v5.2M3.4 12h5.2M15.4 12h5.2"/></symbol>
+  <symbol id="i-battery" viewBox="0 0 24 24"><rect x="3" y="7.2" width="18" height="10.6" rx="2"/><path d="M7.4 4.2v3M16.6 4.2v3M11 12h4M13 10v4"/></symbol>
+  <symbol id="i-wiper" viewBox="0 0 24 24"><path d="M3.4 16.6c2.6-7.4 14.6-7.4 17.2 0"/><path d="M12.4 16.6 18.8 7.4"/><path d="M6.4 20h11.2"/></symbol>
+  <symbol id="i-brake" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="3.4"/><path d="M12 3.6v2.2M12 18.2v2.2M3.6 12h2.2M18.2 12h2.2M6.2 6.2l1.6 1.6M16.2 16.2l1.6 1.6M17.8 6.2l-1.6 1.6M7.8 16.2l-1.6 1.6"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><rect x="4.4" y="3.4" width="15.2" height="17.2" rx="2"/><path d="M8 7.4h8M8 11h8M8 14.6h8M8 18.2h5"/></symbol>
+  <symbol id="i-coolant" viewBox="0 0 24 24"><path d="M10 14.2V5.4a2 2 0 1 1 4 0v8.8a4.4 4.4 0 1 1-4 0z"/><path d="M12 9.4v7.4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.2 19 6v5.2c0 4.6-3 8.2-7 10-4-1.8-7-5.4-7-10V6z"/><path d="m9 12 2.2 2.2L15.2 10"/></symbol>
+  <symbol id="i-stamp" viewBox="0 0 24 24"><path d="M9.2 4h5.6v2.6l-1 4.2h3.6a2 2 0 0 1 2 2v2.8H4.6v-2.8a2 2 0 0 1 2-2h3.6l-1-4.2z"/><path d="M5.4 19.6h13.2"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.4 12 4.4l8 7"/><path d="M6.2 10v9.4h11.6V10"/><path d="M10 19.4v-5.2h4v5.2"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.6 6.4a4.4 4.4 0 0 0-5.8 5.8L3.8 17.2a1.8 1.8 0 0 0 2.6 2.6l5-5a4.4 4.4 0 0 0 5.8-5.8l-2.7 2.7-2.6-2.6z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><rect x="4.4" y="3.6" width="15.2" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19.4h16"/><path d="M6.6 19.4v-6.2M11 19.4V6.8M15.4 19.4v-9M19.8 19.4V4.6" /></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.4v2.4M12 18.2v2.4M3.4 12h2.4M18.2 12h2.4M5.9 5.9l1.7 1.7M16.4 16.4l1.7 1.7M18.1 5.9l-1.7 1.7M7.6 16.4l-1.7 1.7"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15.4V4.2M8.2 7.8 12 4l3.8 3.8"/><path d="M5.4 12.6v6a1.6 1.6 0 0 0 1.6 1.6h10a1.6 1.6 0 0 0 1.6-1.6v-6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M8.2 11.4 12 15.2l3.8-3.8"/><path d="M5.4 18.6h13.2"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.4" y="8.4" width="11.2" height="11.2" rx="2"/><path d="M15.6 8.4V6a1.6 1.6 0 0 0-1.6-1.6H6A1.6 1.6 0 0 0 4.4 6v8a1.6 1.6 0 0 0 1.6 1.6h2.4"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.6 4.6 4.6L19 7.4"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m14.6 5.4-6.6 6.6 6.6 6.6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.4 5.4 6.6 6.6-6.6 6.6"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.6 7h14.8M9.4 7V4.8h5.2V7M6.6 7l.8 12.2h9.2L17.4 7"/><path d="M10.2 10.6v5.6M13.8 10.6v5.6"/></symbol>
+</svg>
+
+<a class="skip" href="#main">본문 바로가기</a>
+
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="20" cy="20" r="6.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 4.6v9.2M9 31l7-5.2M31 31l-7-5.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </span>
+      <div class="brand-text">
+        <p class="eyebrow">OWNER'S CAR LEDGER</p>
+        <p class="brand-name">오너스 차계부</p>
+      </div>
+    </div>
+    <button type="button" class="car-btn" id="carBtn" aria-label="차량 정보 수정">
+      <span class="car-btn-name" id="topCarName">내 차</span>
+      <svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg>
+    </button>
+  </header>
+
+  <main id="main">
+    <!-- ── 홈 ── -->
+    <section class="view" id="view-home" data-view="home" aria-label="홈">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">MY GARAGE · 오늘 <span id="todayLabel"></span></p>
+          <h1 class="hero-title" id="heroTitle">내 차</h1>
+          <p class="hero-model" id="heroModel"></p>
+          <div class="odo-row">
+            <div class="odo-block">
+              <span class="odo-label">현재 주행거리</span>
+              <div class="odo-value"><strong id="odoNum">0</strong><span class="odo-unit">km</span></div>
+            </div>
+            <button type="button" class="btn small line" id="odoEditBtn">주행거리 수정</button>
+          </div>
+          <dl class="hero-meta">
+            <div><dt>연간 주행거리</dt><dd id="annualKmTxt">0 km</dd></div>
+            <div><dt>이번 달 유지비</dt><dd id="heroMonthCost">0원</dd></div>
+          </dl>
+        </div>
+        <div class="gauge" aria-label="가장 급한 정비 진행률">
+          <svg viewBox="0 0 240 160" class="gauge-svg" aria-hidden="true">
+            <path class="g-track" d="M20 140 A100 100 0 0 1 220 140" pathLength="100"/>
+            <path class="g-fill" id="gaugeArc" d="M20 140 A100 100 0 0 1 220 140" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+            <g class="g-ticks" id="gaugeTicks"></g>
+          </svg>
+          <div class="gauge-center">
+            <span class="gauge-label" id="gaugeLabel">정비 현황</span>
+            <strong class="gauge-num" id="gaugeNum">–</strong>
+            <span class="gauge-sub" id="gaugeSub">주기를 입력해 주세요</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" id="urgentSection">
+        <div class="sec-head">
+          <h2>가장 급한 정비</h2>
+          <span class="sec-note" id="urgentNote"></span>
+        </div>
+        <div id="urgentCard" class="urgent-card"></div>
+      </div>
+
+      <div class="section" id="upcomingSection">
+        <div class="sec-head">
+          <h2>정비 캘린더</h2>
+          <button type="button" class="link-btn" data-goto="care">전체 보기 →</button>
+        </div>
+        <div class="cards" id="homeCards"></div>
+      </div>
+
+      <div class="section">
+        <div class="sec-head"><h2>간편 기록</h2></div>
+        <div class="quick-grid">
+          <button type="button" class="quick-btn fuel" data-add="fuel">
+            <span class="qb-ic" aria-hidden="true"><svg class="ic"><use href="#i-oil"/></svg></span>
+            <span><strong>주유 기록</strong><small>금액·주유량·단가</small></span>
+          </button>
+          <button type="button" class="quick-btn repair" data-add="repair">
+            <span class="qb-ic" aria-hidden="true"><svg class="ic"><use href="#i-wrench"/></svg></span>
+            <span><strong>정비 기록</strong><small>오일·타이어 등</small></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 정비 ── -->
+    <section class="view" id="view-care" data-view="care" aria-label="소모품 정비" hidden>
+      <div class="page-head">
+        <p class="eyebrow">MAINTENANCE SCHEDULE</p>
+        <h1>소모품 정비</h1>
+        <p class="lede">주행거리와 날짜 중 <b>먼저 도래하는 기준</b>으로 교체 시기를 계산해요. 카드를 누르면 최근 교체일과 주기를 수정할 수 있습니다.</p>
+      </div>
+      <div class="filter-row" id="careFilters" role="group" aria-label="정비 상태 필터"></div>
+      <div class="care-list" id="careList"></div>
+      <div class="tip-card">
+        <svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>
+        <p>정비 주기는 차종·운전 습관·주행 환경에 따라 달라요. 제조사 정비 지침서의 권장 주기를 함께 확인하세요.</p>
+      </div>
+    </section>
+
+    <!-- ── 기록 ── -->
+    <section class="view" id="view-records" data-view="records" aria-label="주유·정비 기록" hidden>
+      <div class="page-head">
+        <p class="eyebrow">FUEL &amp; REPAIR LOG</p>
+        <h1>주유·정비 기록</h1>
+        <p class="lede">주유 한 번, 정비 한 번도 남겨 두면 월간 유지비가 한눈에 보여요.</p>
+      </div>
+      <div class="rec-summary" id="recSummary"></div>
+      <div class="filter-row" id="recFilters" role="group" aria-label="기록 항목 필터"></div>
+      <div class="rec-list" id="recList"></div>
+      <button type="button" class="btn primary block rec-add-btn" data-add="fuel" id="recAddBtn">+ 기록 추가</button>
+    </section>
+
+    <!-- ── 요약 ── -->
+    <section class="view" id="view-summary" data-view="summary" aria-label="월간 유지비 요약" hidden>
+      <div class="page-head">
+        <p class="eyebrow">MONTHLY COST REPORT</p>
+        <h1>월간 유지비 요약</h1>
+      </div>
+      <div class="month-nav">
+        <button type="button" class="month-btn" id="sumPrev" aria-label="이전 달"><svg class="ic"><use href="#i-left"/></svg></button>
+        <strong class="month-title" id="sumMonthTitle">2026년 12월</strong>
+        <button type="button" class="month-btn" id="sumNext" aria-label="다음 달"><svg class="ic"><use href="#i-right"/></svg></button>
+      </div>
+
+      <div class="sum-hero card">
+        <p class="sum-label">이번 달 차량 유지비</p>
+        <p class="sum-total" id="sumTotal">0원</p>
+        <p class="sum-delta" id="sumDelta"></p>
+        <div class="sum-mini" id="sumMini"></div>
+      </div>
+
+      <div class="sum-grid">
+        <div class="card sum-card">
+          <h3>올해 누적 · 월평균</h3>
+          <div class="sum-stat"><span>올해 누적</span><strong id="sumYearTotal">0원</strong></div>
+          <div class="sum-stat"><span>월평균 (기록 있는 달)</span><strong id="sumYearAvg">0원</strong></div>
+          <div class="sum-stat"><span>이번 달 기록 건수</span><strong id="sumCount">0건</strong></div>
+        </div>
+        <div class="card sum-card">
+          <h3>항목별 비중</h3>
+          <div class="breakdown" id="sumBreakdown"></div>
+        </div>
+        <div class="card sum-card wide">
+          <h3>최근 6개월 유지비</h3>
+          <div class="bars" id="sumBars"></div>
+        </div>
+      </div>
+
+      <div class="share-row">
+        <button type="button" class="btn amber" id="saveCardBtn"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>요약 카드 PNG 저장</button>
+        <button type="button" class="btn primary" id="shareCardBtn"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg>공유하기</button>
+        <button type="button" class="btn line" id="copySummaryBtn"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>글로 복사</button>
+      </div>
+      <p class="hint center">요약 카드는 이미지(1080×1350)로 저장하거나 가족·정비소에 바로 공유할 수 있어요.</p>
+      <canvas id="summaryCanvas" width="1080" height="1350" hidden></canvas>
+    </section>
+  </main>
+
+  <nav class="dock" aria-label="주요 메뉴">
+    <button type="button" class="dock-btn on" data-nav="home" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>홈</span></button>
+    <button type="button" class="dock-btn" data-nav="care"><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg><span>정비</span></button>
+    <button type="button" class="dock-add" id="dockAdd" aria-label="주유·정비 기록 추가"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+    <button type="button" class="dock-btn" data-nav="records"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><span>기록</span></button>
+    <button type="button" class="dock-btn" data-nav="summary"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><span>요약</span></button>
+  </nav>
+</div>
+
+<div class="backdrop" id="backdrop" hidden></div>
+
+<!-- 기록 추가 시트 -->
+<section class="sheet" id="sheetRecord" role="dialog" aria-modal="true" aria-labelledby="sheetRecordTitle" hidden>
+  <form id="recordForm" novalidate>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="sheetRecordTitle">기록 추가</h2>
+      <button type="button" class="sheet-close" data-close aria-label="닫기"><svg class="ic"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="field">
+      <span class="field-label">항목</span>
+      <div class="chip-row" id="recTypeChips" role="group" aria-label="기록 항목"></div>
+    </div>
+    <div class="grid2">
+      <label class="field"><span class="field-label">날짜</span><input type="date" id="recDate" required></label>
+      <label class="field"><span class="field-label">금액 (원)</span><input type="text" inputmode="numeric" id="recAmount" placeholder="0" autocomplete="off"></label>
+    </div>
+    <div class="field" id="fuelField">
+      <label><span class="field-label">주유량 (L · 선택)</span><input type="text" inputmode="decimal" id="recLiters" placeholder="예: 42.5" autocomplete="off"></label>
+      <p class="hint" id="unitPriceHint">금액과 주유량을 넣으면 리터당 단가를 계산해요.</p>
+    </div>
+    <label class="field"><span class="field-label">메모 (선택)</span><input type="text" id="recMemo" maxlength="40" placeholder="예: 셀프 주유, 엔진오일 교환" autocomplete="off"></label>
+    <label class="field" id="recOdoField"><span class="field-label">주행거리 (km · 선택)</span><input type="text" inputmode="numeric" id="recOdo" placeholder="예: 78420" autocomplete="off"></label>
+    <div class="sheet-actions">
+      <button type="button" class="btn ghost" data-close>취소</button>
+      <button type="submit" class="btn amber" id="recSubmit">저장</button>
+    </div>
+  </form>
+</section>
+
+<!-- 정비 항목 편집 시트 -->
+<section class="sheet" id="sheetItem" role="dialog" aria-modal="true" aria-labelledby="itemSheetName" hidden>
+  <form id="itemForm" novalidate>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <div class="item-head">
+        <span class="item-ic big" id="itemSheetIcon" aria-hidden="true"><svg class="ic"><use href="#i-oil"/></svg></span>
+        <h2 id="itemSheetName">엔진오일</h2>
+      </div>
+      <button type="button" class="sheet-close" data-close aria-label="닫기"><svg class="ic"><use href="#i-close"/></svg></button>
+    </div>
+    <p class="hint item-desc" id="itemSheetDesc"></p>
+    <button type="button" class="btn amber block" id="itemDoneToday">오늘 교체 완료로 기록</button>
+    <div class="grid2">
+      <label class="field"><span class="field-label">최근 교체일</span><input type="date" id="itemLastDate"></label>
+      <label class="field" id="itemLastKmField"><span class="field-label">교체 당시 주행거리 (km)</span><input type="text" inputmode="numeric" id="itemLastKm" placeholder="예: 71500" autocomplete="off"></label>
+    </div>
+    <div class="grid2">
+      <label class="field" id="itemKmField"><span class="field-label">교체 주기 (km)</span><input type="text" inputmode="numeric" id="itemKm" placeholder="예: 10000" autocomplete="off"></label>
+      <label class="field" id="itemMonthsField"><span class="field-label">교체 주기 (개월)</span><input type="text" inputmode="numeric" id="itemMonths" placeholder="예: 12" autocomplete="off"></label>
+    </div>
+    <p class="hint">주행거리와 날짜 중 먼저 도래하는 기준으로 계산해요. 주기는 차종·운전 습관에 맞게 조정하세요.</p>
+    <div class="sheet-actions">
+      <button type="button" class="btn ghost" id="itemClear">입력 지우기</button>
+      <button type="submit" class="btn amber">저장</button>
+    </div>
+  </form>
+</section>
+
+<!-- 차량 정보 시트 -->
+<section class="sheet" id="sheetCar" role="dialog" aria-modal="true" aria-labelledby="sheetCarTitle" hidden>
+  <form id="carForm" novalidate>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="sheetCarTitle">차량 정보</h2>
+      <button type="button" class="sheet-close" data-close aria-label="닫기"><svg class="ic"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="grid2">
+      <label class="field"><span class="field-label">차 이름</span><input type="text" id="carName" maxlength="16" placeholder="예: 내 차" autocomplete="off"></label>
+      <label class="field"><span class="field-label">차종·연식 (선택)</span><input type="text" id="carModel" maxlength="24" placeholder="예: 그랜저 IG 2.5" autocomplete="off"></label>
+    </div>
+    <div class="grid2">
+      <label class="field"><span class="field-label">현재 주행거리 (km)</span><input type="text" inputmode="numeric" id="carOdo" placeholder="예: 78420" autocomplete="off"></label>
+      <label class="field"><span class="field-label">연간 주행거리 (km)</span><input type="text" inputmode="numeric" id="carAnnual" placeholder="예: 12000" autocomplete="off"></label>
+    </div>
+    <div class="sheet-actions">
+      <button type="button" class="btn ghost" data-close>닫기</button>
+      <button type="submit" class="btn amber">저장</button>
+    </div>
+    <div class="sheet-extra">
+      <button type="button" class="btn line block" id="loadSampleBtn">예시 데이터로 둘러보기</button>
+      <button type="button" class="btn danger-line block" id="resetAllBtn">모든 데이터 지우기</button>
+    </div>
+  </form>
+</section>
+
+<!-- 첫 방문 환영 시트 -->
+<section class="sheet" id="sheetWelcome" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle" hidden>
+  <div class="sheet-handle" aria-hidden="true"></div>
+  <p class="eyebrow">WELCOME · 오너스 차계부</p>
+  <h2 class="welcome-title" id="welcomeTitle">내 차 소모품,<br>언제 갈아야 할지<br>계산해 드릴게요.</h2>
+  <p class="lede">주행거리와 날짜를 넣으면 엔진오일·타이어·배터리·와이퍼·자동차보험·정기검사 만기를 <b>D-Day</b>로 알려드려요.</p>
+  <ol class="welcome-steps">
+    <li><span>1</span>차 이름과 현재 주행거리 입력</li>
+    <li><span>2</span>최근 교체일·주행거리 입력</li>
+    <li><span>3</span>주유·정비 기록 → 월간 유지비 요약</li>
+  </ol>
+  <button type="button" class="btn amber block big" id="welcomeStartBtn">내 차 등록하고 시작</button>
+  <button type="button" class="btn line block big" id="welcomeSampleBtn">예시 데이터로 먼저 둘러보기</button>
+  <p class="hint center">모든 기록은 이 기기에만 저장돼요. 광고·결제·로그인 없음.</p>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

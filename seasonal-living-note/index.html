@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5EFE3">
+<meta name="color-scheme" content="light">
+<meta name="description" content="제철 살림 수첩 — 월별 제철 식재료와 제철 재료로 만드는 오늘 저녁 반찬 조합 추천, 장보기·냉장고 체크리스트(카톡으로 바로 복사·공유), 수면·관절 스트레칭·물 마시기 데일리 건강 루틴까지 한 곳에 담은 무료 웹앱. 광고·로그인 없음.">
+<title>제철 살림 수첩 — 제철 식재료 · 오늘 저녁 반찬 · 살림 체크</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="제철 살림 수첩">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute">
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-8"/><path d="M12 13c0-4.2 3.2-7.2 7.4-7.2 0 4.2-3.2 7.2-7.4 7.2z"/><path d="M12 15.4c0-3.2-2.6-5.6-6.2-5.6 0 3.2 2.6 5.6 6.2 5.6z"/></symbol>
+  <symbol id="i-season" viewBox="0 0 24 24"><path d="M5 19.4c0-8.4 6.8-13.6 14.4-13.6 0 8.2-5 14.6-13.4 14.6"/><path d="M5 19.4c2.8-4 6-7.2 10.4-9.4"/></symbol>
+  <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M4 12.4h16a8 8 0 0 1-16 0z"/><path d="M8 8.4c0-1.4.9-1.9.9-2.9M12 8.4c0-1.4.9-1.9.9-2.9M16 8.4c0-1.4.9-1.9.9-2.9"/><path d="M3.4 20.4h17.2"/></symbol>
+  <symbol id="i-basket" viewBox="0 0 24 24"><path d="M4.2 9.4h15.6l-1.5 9.6a1.8 1.8 0 0 1-1.8 1.5H7.5a1.8 1.8 0 0 1-1.8-1.5z"/><path d="M8.6 9.4 11 4.2M15.4 9.4 13 4.2"/><path d="M9.2 13.2v4M12 13.2v4M14.8 13.2v4"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.2s-7.4-4.5-7.4-9.8A4.2 4.2 0 0 1 12 8.2a4.2 4.2 0 0 1 7.4 2.2c0 5.3-7.4 9.8-7.4 9.8z"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.4c3 3.9 5.7 7 5.7 10.2a5.7 5.7 0 0 1-11.4 0c0-3.2 2.7-6.3 5.7-10.2z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.6 14.8A7.8 7.8 0 0 1 9.2 4.4a7.8 7.8 0 1 0 10.4 10.4z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.6 4.6 4.6L19 7.4"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m14.6 5.4-6.6 6.6 6.6 6.6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.4 5.4 6.6 6.6-6.6 6.6"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15.4V4.2M8.2 7.8 12 4l3.8 3.8"/><path d="M5.4 12.6v6a1.6 1.6 0 0 0 1.6 1.6h10a1.6 1.6 0 0 0 1.6-1.6v-6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.4" y="8.4" width="11.2" height="11.2" rx="2"/><path d="M15.6 8.4V6a1.6 1.6 0 0 0-1.6-1.6H6A1.6 1.6 0 0 0 4.4 6v8a1.6 1.6 0 0 0 1.6 1.6h2.4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.6 7h14.8M9.4 7V4.8h5.2V7M6.6 7l.8 12.2h9.2L17.4 7"/><path d="M10.2 10.6v5.6M13.8 10.6v5.6"/></symbol>
+  <symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.6" fill="currentColor" stroke="none"/></symbol>
+</svg>
+
+<a class="skip" href="#main">본문 바로가기</a>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><svg class="ic"><use href="#i-sprout"/></svg></span>
+      <div class="brand-text">
+        <p class="eyebrow">SEASONAL LIVING NOTE</p>
+        <p class="brand-name">제철 살림 수첩</p>
+      </div>
+    </div>
+    <span class="today-chip" id="todayChip">12월 26일 (토)</span>
+  </header>
+
+  <main id="main">
+    <!-- ── 제철 ── -->
+    <section class="view" id="view-season" data-view="season" aria-label="이달의 제철">
+      <div class="month-hero">
+        <p class="eyebrow" id="monthEn">DECEMBER · 열두 번째 달</p>
+        <div class="month-row">
+          <button type="button" class="round-btn" id="monthPrev" aria-label="이전 달"><svg class="ic"><use href="#i-left"/></svg></button>
+          <h1 class="month-title"><span id="monthNum">12</span><small>월</small></h1>
+          <button type="button" class="round-btn" id="monthNext" aria-label="다음 달"><svg class="ic"><use href="#i-right"/></svg></button>
+        </div>
+        <p class="month-line" id="monthLine"></p>
+        <div class="month-chips" id="monthChips" role="group" aria-label="월 선택"></div>
+      </div>
+
+      <div class="sec-head">
+        <h2>이달의 제철 식재료</h2>
+        <span class="sec-note" id="seasonCount"></span>
+      </div>
+      <div class="season-grid" id="seasonGrid"></div>
+
+      <div class="tip-grid">
+        <article class="tip-card">
+          <p class="tip-label">이달의 살림 팁</p>
+          <p id="livingTip"></p>
+        </article>
+        <article class="tip-card store">
+          <p class="tip-label">제철 보관법</p>
+          <p id="storeTip"></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── 저녁반찬 ── -->
+    <section class="view" id="view-dinner" data-view="dinner" aria-label="오늘 저녁 반찬" hidden>
+      <div class="page-head">
+        <p class="eyebrow">DINNER IN 10 SECONDS</p>
+        <h1>오늘 저녁, 뭐 해 먹지?</h1>
+        <p class="lede">이달의 제철 재료로 <b>메인·국·무침·곁들임</b> 한 상을 10초 만에 골라 드려요. 버튼만 누르면 조합이 바뀝니다.</p>
+      </div>
+      <div class="filter-row" id="dinnerFilters" role="group" aria-label="조합 종류"></div>
+      <article class="combo-card" id="comboCard" aria-live="polite"></article>
+      <div class="combo-actions">
+        <button type="button" class="btn primary block big" id="shuffleBtn">다른 조합 보기</button>
+        <div class="combo-actions-row">
+          <button type="button" class="btn line" id="comboShareBtn" aria-label="오늘 저녁 반찬 가족에게 공유"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg>공유하기</button>
+          <button type="button" class="btn line" id="comboAddBtn" aria-label="재료 장보기 목록에 담기"><svg class="ic" aria-hidden="true"><use href="#i-basket"/></svg>장보기 담기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 장보기 ── -->
+    <section class="view" id="view-shop" data-view="shop" aria-label="장보기와 냉장고" hidden>
+      <div class="page-head">
+        <p class="eyebrow">SHOPPING &amp; FRIDGE</p>
+        <h1>장보기 · 냉장고 수첩</h1>
+        <p class="lede">체크한 목록을 <b>카톡으로 가족에게 바로</b> 복사·공유하세요.</p>
+      </div>
+      <div class="seg" role="tablist" aria-label="목록 선택">
+        <button type="button" class="seg-btn on" data-list="shopping" role="tab" aria-selected="true" id="segShopping">장 볼 것 <span id="cntShopping">0</span></button>
+        <button type="button" class="seg-btn" data-list="fridge" role="tab" aria-selected="false" id="segFridge">냉장고 확인 <span id="cntFridge">0</span></button>
+      </div>
+      <form class="add-form" id="addItemForm" novalidate>
+        <input type="text" id="itemName" placeholder="예: 대파 한 단" maxlength="24" autocomplete="off" aria-label="품목 이름">
+        <select id="itemCat" aria-label="분류"></select>
+        <button type="submit" class="btn primary add-submit" id="addItemBtn">추가</button>
+      </form>
+      <div class="quick-add" id="quickAdd"></div>
+      <ul class="check-list" id="checkList"></ul>
+      <div class="list-actions">
+        <button type="button" class="btn primary block big" id="shareListBtn"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>카톡으로 복사·공유</button>
+        <div class="list-actions-row">
+          <button type="button" class="btn line" id="clearDoneBtn">체크한 것 지우기</button>
+          <button type="button" class="btn line" id="clearAllBtn">목록 전체 비우기</button>
+        </div>
+      </div>
+      <p class="hint center">공유 문구를 복사해 카톡에 붙여넣기만 하면 돼요. 목록은 이 기기에만 저장됩니다.</p>
+    </section>
+
+    <!-- ── 건강 ── -->
+    <section class="view" id="view-health" data-view="health" aria-label="건강 루틴" hidden>
+      <div class="page-head">
+        <p class="eyebrow">DAILY ROUTINE</p>
+        <h1>오늘의 건강 루틴</h1>
+        <p class="lede" id="healthDate"></p>
+      </div>
+      <div class="score-card" id="scoreCard"></div>
+
+      <article class="routine-card">
+        <div class="routine-head"><h2>물 마시기</h2><span class="routine-state" id="waterState">0 / 8잔</span></div>
+        <p class="routine-sub">컵을 누르면 잔 수가 바뀌어요. 하루 8잔(약 1.6L)을 목표로 해요.</p>
+        <div class="cups" id="cups" role="group" aria-label="물 마신 잔 수"></div>
+      </article>
+
+      <article class="routine-card">
+        <div class="routine-head"><h2>관절 스트레칭</h2><span class="routine-state" id="stretchState">0 / 3개</span></div>
+        <ul class="stretch-list" id="stretchList"></ul>
+      </article>
+
+      <article class="routine-card">
+        <div class="routine-head"><h2>수면</h2><span class="routine-state" id="sleepState">7시간 목표</span></div>
+        <div class="sleep-row">
+          <label><span>어젯밤 취침</span><input type="time" id="sleepBed"></label>
+          <label><span>오늘 아침 기상</span><input type="time" id="sleepWake"></label>
+        </div>
+        <p class="sleep-result empty" id="sleepResult">취침·기상 시간을 넣어 주세요.</p>
+      </article>
+
+      <article class="routine-card">
+        <div class="routine-head"><h2>최근 7일</h2><span class="routine-state" id="weekState"></span></div>
+        <div class="week-dots" id="weekDots"></div>
+      </article>
+
+      <p class="disclaimer">이 루틴은 일상 생활 습관을 돕기 위한 참고용이에요. 통증이 계속되거나 몸 상태가 좋지 않으면 의료기관에서 상담하세요.</p>
+    </section>
+  </main>
+
+  <nav class="dock" aria-label="주요 메뉴">
+    <button type="button" class="dock-btn on" data-nav="season" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-season"/></svg><span>제철</span></button>
+    <button type="button" class="dock-btn" data-nav="dinner"><svg class="ic" aria-hidden="true"><use href="#i-bowl"/></svg><span>저녁반찬</span></button>
+    <button type="button" class="dock-btn" data-nav="shop"><svg class="ic" aria-hidden="true"><use href="#i-basket"/></svg><span>장보기</span></button>
+    <button type="button" class="dock-btn" data-nav="health"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg><span>건강</span></button>
+  </nav>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
