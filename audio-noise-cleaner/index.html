@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide data-voc-app="audio-noise-cleaner" data-voc-app-name="말소리 클리너">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F3EFE6">
+<title>녹음 잡음 제거 — 말소리 클리너 (무료·업로드 없음)</title>
+<meta name="description" content="녹음 파일의 잡음을 브라우저에서 바로 걷어내는 무료 도구. 에어컨 험·고주파 히스·말 사이 배경 소음을 5단계 필터로 정리하고 WAV로 저장하세요. 서버 업로드·회원가입·광고 없음.">
+<meta name="keywords" content="녹음 잡음 제거, 노이즈 제거, 온라인 잡음 제거, 무료 잡음 제거 프로그램, 오디오 노이즈 클리너, WAV, 회의 녹음 정리, 강의 녹음 잡음">
+<meta property="og:type" content="website">
+<meta property="og:title" content="녹음 잡음 제거 — 말소리 클리너">
+<meta property="og:description" content="에어컨 험, 고주파 히스, 말 사이 배경 소음까지. 파일을 올리면 이 기기 안에서 정리하고 WAV로 바로 저장해요. 무료·업로드 없음.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231D5A50'/%3E%3Cg fill='%23F8F5EE'%3E%3Crect x='12' y='27' width='5' height='10' rx='2.5'/%3E%3Crect x='21' y='19' width='5' height='26' rx='2.5'/%3E%3Crect x='30' y='12' width='5' height='40' rx='2.5'/%3E%3Crect x='39' y='22' width='5' height='20' rx='2.5'/%3E%3Crect x='48' y='28' width='5' height='8' rx='2.5' fill='%23F2B56B'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Pretendard-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://hyunseok1220.github.io/korean-name-hangul-studio/audio-noise-cleaner/#app",
+      "name": "말소리 클리너 — 녹음 잡음 제거",
+      "url": "https://hyunseok1220.github.io/korean-name-hangul-studio/audio-noise-cleaner/",
+      "description": "에어컨 험, 고주파 히스, 말 사이 배경 소음을 브라우저 안에서 5단계 DSP 필터로 정리하고 16-bit WAV로 저장하는 무료 녹음 잡음 제거 도구. 파일은 서버로 전송되지 않습니다.",
+      "applicationCategory": "MultimediaApplication",
+      "applicationSubCategory": "Audio Noise Reduction",
+      "operatingSystem": "최신 웹 브라우저 (Chrome, Safari, Edge, Firefox)",
+      "browserRequirements": "Web Audio API를 지원하는 브라우저",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "하이패스 80~140Hz 험 제거",
+        "디히스 로우패스·고역 셸프",
+        "2.5~3.5kHz 프레즌스 부스트",
+        "다이나믹 컴프레서 + 적응형 노이즈 게이트",
+        "피크 노멀라이즈",
+        "원본·정리 후 파형 비교와 A/B 재생",
+        "16-bit WAV 즉시 저장",
+        "100% 브라우저 로컬 처리 (파일 업로드 없음)"
+      ],
+      "publisher": { "@type": "Organization", "name": "HyunSeok1220", "url": "https://github.com/HyunSeok1220" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://hyunseok1220.github.io/korean-name-hangul-studio/audio-noise-cleaner/#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "무료인가요? 광고나 회원가입이 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "완전 무료입니다. 광고·회원가입·로그인·결제·제휴 링크가 없고 사용 횟수 제한도 없습니다." } },
+        { "@type": "Question", "name": "녹음 파일이 서버로 업로드되나요?", "acceptedAnswer": { "@type": "Answer", "text": "아니요. 파일은 브라우저 메모리에서만 읽고 처리합니다. 네트워크로 보내는 요청이 없어 비밀 회의·강의·상담 녹음도 안심하고 정리할 수 있습니다." } },
+        { "@type": "Question", "name": "어떤 파일 형식을 지원하나요?", "acceptedAnswer": { "@type": "Answer", "text": "MP3, WAV, M4A, OGG, WebM, FLAC처럼 브라우저가 읽을 수 있는 형식이면 됩니다. 결과는 16-bit PCM WAV로 저장됩니다." } },
+        { "@type": "Question", "name": "어떤 잡음이 줄어드나요?", "acceptedAnswer": { "@type": "Answer", "text": "에어컨·선풍기·바람·책상 진동 같은 낮은 험(80~140Hz), 고주파 쉬익 히스, 말이 없는 사이의 배경 소음에 효과가 있습니다. 사람들의 대화 소리나 음악은 완전히 지우지 못합니다." } },
+        { "@type": "Question", "name": "잡음이 완전히 사라지나요? 음질은 괜찮나요?", "acceptedAnswer": { "@type": "Answer", "text": "기본 강도(중)에서 배경 소음이 보통 10~16dB 줄어듭니다. 강도를 높이면 더 조용해지지만 말소리 끝부분도 함께 작아질 수 있으니 중으로 먼저 들어 보고 부족하면 강으로 올려 보세요." } },
+        { "@type": "Question", "name": "통화·화상회의 때 실시간으로도 쓸 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "아니요, 이미 녹음된 파일을 정리하는 후처리 도구입니다. 실시간 마이크 소음 제거가 필요하면 Krisp 같은 프로그램을 함께 쓰는 것이 좋습니다." } },
+        { "@type": "Question", "name": "결과 파일은 어디에 저장되나요?", "acceptedAnswer": { "@type": "Answer", "text": "WAV로 저장을 누르면 기기의 기본 다운로드 폴더나 공유 시트로 저장됩니다. 파일은 자동으로 어디에도 전송되지 않습니다." } }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://hyunseok1220.github.io/korean-name-hangul-studio/audio-noise-cleaner/#programs",
+      "name": "무료 잡음 제거 프로그램 비교",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "말소리 클리너 (브라우저, 설치 없음, 무료 무제한)" },
+        { "@type": "ListItem", "position": 2, "name": "Audacity (데스크톱 오픈소스 편집기, 무료)" },
+        { "@type": "ListItem", "position": 3, "name": "Krisp (실시간 AI 소음 제거, 무료 플랜)" },
+        { "@type": "ListItem", "position": 4, "name": "Ocenaudio (가벼운 무료 편집기)" },
+        { "@type": "ListItem", "position": 5, "name": "NoiseGator (노이즈 게이트, 무료)" },
+        { "@type": "ListItem", "position": 6, "name": "WavePad (편집·변환, 무료 버전)" },
+        { "@type": "ListItem", "position": 7, "name": "Lalal.ai (웹 기반 AI 음성 분리, 무료 사용량 제한)" },
+        { "@type": "ListItem", "position": 8, "name": "UniConverter (올인원 변환·편집, 무료 체험)" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#cleaner">본문 바로가기</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><rect x="3" y="13" width="3" height="6" rx="1.5" fill="currentColor"/><rect x="8.5" y="8" width="3" height="16" rx="1.5" fill="currentColor"/><rect x="14" y="4" width="3" height="24" rx="1.5" fill="currentColor"/><rect x="19.5" y="10" width="3" height="12" rx="1.5" fill="currentColor"/><rect x="25" y="14" width="3" height="4" rx="1.5" fill="var(--tick)"/></svg>
+      </span>
+      <span class="brand-text"><span class="brand-name">말소리 클리너</span><span class="brand-sub">녹음 잡음 제거</span></span>
+    </div>
+    <span class="top-pill">무료 · 업로드 0</span>
+  </div>
+</header>
+
+<main class="page">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-copy">
+      <h1 id="heroTitle">녹음 속 잡음,<br><em>이 기기 안에서</em><br>조용히 걷어냅니다.</h1>
+      <p class="hero-sub">에어컨 험, 고주파 쉬익, 말 사이 배경 소음까지. 녹음 파일을 올리면 브라우저 안에서 5단계 필터로 정리하고 WAV로 바로 저장해요. 서버 전송·회원가입·광고 없음.</p>
+      <ul class="facts" aria-label="주요 특징">
+        <li><b>100%</b> 이 기기에서 처리</li>
+        <li><b>5단계</b> DSP 필터</li>
+        <li><b>WAV</b> 즉시 저장</li>
+      </ul>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="hero-art-card">
+        <div class="hero-row">
+          <span class="hero-tag">원본</span>
+          <svg viewBox="0 0 320 68" preserveAspectRatio="xMidYMid meet" class="hero-svg orig">
+            <rect x="6.0" y="30" width="3.2" height="8" rx="1.6"/><rect x="12.4" y="31" width="3.2" height="6" rx="1.6"/><rect x="18.8" y="30" width="3.2" height="8" rx="1.6"/><rect x="25.2" y="26" width="3.2" height="16" rx="1.6"/><rect x="31.6" y="22" width="3.2" height="24" rx="1.6"/><rect x="38.0" y="18" width="3.2" height="32" rx="1.6"/><rect x="44.4" y="20" width="3.2" height="28" rx="1.6"/><rect x="50.8" y="12" width="3.2" height="44" rx="1.6"/><rect x="57.2" y="9" width="3.2" height="50" rx="1.6"/><rect x="63.6" y="11" width="3.2" height="46" rx="1.6"/><rect x="70.0" y="23" width="3.2" height="22" rx="1.6"/><rect x="76.4" y="15" width="3.2" height="38" rx="1.6"/><rect x="82.8" y="14" width="3.2" height="40" rx="1.6"/><rect x="89.2" y="19" width="3.2" height="30" rx="1.6"/><rect x="95.6" y="12" width="3.2" height="44" rx="1.6"/><rect x="102.0" y="19" width="3.2" height="30" rx="1.6"/><rect x="108.4" y="24" width="3.2" height="20" rx="1.6"/><rect x="114.8" y="15" width="3.2" height="38" rx="1.6"/><rect x="121.2" y="17" width="3.2" height="34" rx="1.6"/><rect x="127.6" y="17" width="3.2" height="34" rx="1.6"/><rect x="134.0" y="9" width="3.2" height="50" rx="1.6"/><rect x="140.4" y="23" width="3.2" height="22" rx="1.6"/><rect x="146.8" y="28" width="3.2" height="12" rx="1.6"/><rect x="153.2" y="30" width="3.2" height="8" rx="1.6"/><rect x="159.6" y="29" width="3.2" height="10" rx="1.6"/><rect x="166.0" y="13" width="3.2" height="42" rx="1.6"/><rect x="172.4" y="11" width="3.2" height="46" rx="1.6"/><rect x="178.8" y="14" width="3.2" height="40" rx="1.6"/><rect x="185.2" y="26" width="3.2" height="16" rx="1.6"/><rect x="191.6" y="18" width="3.2" height="32" rx="1.6"/><rect x="198.0" y="20" width="3.2" height="28" rx="1.6"/><rect x="204.4" y="12" width="3.2" height="44" rx="1.6"/><rect x="210.8" y="6" width="3.2" height="56" rx="1.6"/><rect x="217.2" y="11" width="3.2" height="46" rx="1.6"/><rect x="223.6" y="18" width="3.2" height="32" rx="1.6"/><rect x="230.0" y="12" width="3.2" height="44" rx="1.6"/><rect x="236.4" y="23" width="3.2" height="22" rx="1.6"/><rect x="242.8" y="20" width="3.2" height="28" rx="1.6"/><rect x="249.2" y="13" width="3.2" height="42" rx="1.6"/><rect x="255.6" y="16" width="3.2" height="36" rx="1.6"/><rect x="262.0" y="28" width="3.2" height="12" rx="1.6"/><rect x="268.4" y="29" width="3.2" height="10" rx="1.6"/><rect x="274.8" y="17" width="3.2" height="34" rx="1.6"/><rect x="281.2" y="17" width="3.2" height="34" rx="1.6"/><rect x="287.6" y="17" width="3.2" height="34" rx="1.6"/><rect x="294.0" y="28" width="3.2" height="12" rx="1.6"/><rect x="300.4" y="31" width="3.2" height="6" rx="1.6"/><rect x="306.8" y="31" width="3.2" height="6" rx="1.6"/>
+          </svg>
+        </div>
+        <div class="hero-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v14"/><path d="m6 13 6 6 6-6"/></svg>
+        </div>
+        <div class="hero-row">
+          <span class="hero-tag clean">정리 후</span>
+          <svg viewBox="0 0 320 68" preserveAspectRatio="xMidYMid meet" class="hero-svg clean">
+            <rect x="6.0" y="32" width="3.2" height="4" rx="1.6"/><rect x="12.4" y="32" width="3.2" height="4" rx="1.6"/><rect x="18.8" y="32" width="3.2" height="4" rx="1.6"/><rect x="25.2" y="32" width="3.2" height="4" rx="1.6"/><rect x="31.6" y="25" width="3.2" height="18" rx="1.6"/><rect x="38.0" y="19" width="3.2" height="30" rx="1.6"/><rect x="44.4" y="25" width="3.2" height="18" rx="1.6"/><rect x="50.8" y="17" width="3.2" height="34" rx="1.6"/><rect x="57.2" y="7" width="3.2" height="54" rx="1.6"/><rect x="63.6" y="17" width="3.2" height="34" rx="1.6"/><rect x="70.0" y="21" width="3.2" height="26" rx="1.6"/><rect x="76.4" y="12" width="3.2" height="44" rx="1.6"/><rect x="82.8" y="21" width="3.2" height="26" rx="1.6"/><rect x="89.2" y="18" width="3.2" height="32" rx="1.6"/><rect x="95.6" y="9" width="3.2" height="50" rx="1.6"/><rect x="102.0" y="18" width="3.2" height="32" rx="1.6"/><rect x="108.4" y="23" width="3.2" height="22" rx="1.6"/><rect x="114.8" y="17" width="3.2" height="34" rx="1.6"/><rect x="121.2" y="23" width="3.2" height="22" rx="1.6"/><rect x="127.6" y="22" width="3.2" height="24" rx="1.6"/><rect x="134.0" y="12" width="3.2" height="44" rx="1.6"/><rect x="140.4" y="22" width="3.2" height="24" rx="1.6"/><rect x="146.8" y="32" width="3.2" height="4" rx="1.6"/><rect x="153.2" y="32" width="3.2" height="4" rx="1.6"/><rect x="159.6" y="30" width="3.2" height="8" rx="1.6"/><rect x="166.0" y="18" width="3.2" height="32" rx="1.6"/><rect x="172.4" y="9" width="3.2" height="50" rx="1.6"/><rect x="178.8" y="18" width="3.2" height="32" rx="1.6"/><rect x="185.2" y="24" width="3.2" height="20" rx="1.6"/><rect x="191.6" y="17" width="3.2" height="34" rx="1.6"/><rect x="198.0" y="24" width="3.2" height="20" rx="1.6"/><rect x="204.4" y="15" width="3.2" height="38" rx="1.6"/><rect x="210.8" y="6" width="3.2" height="56" rx="1.6"/><rect x="217.2" y="15" width="3.2" height="38" rx="1.6"/><rect x="223.6" y="22" width="3.2" height="24" rx="1.6"/><rect x="230.0" y="14" width="3.2" height="40" rx="1.6"/><rect x="236.4" y="22" width="3.2" height="24" rx="1.6"/><rect x="242.8" y="19" width="3.2" height="30" rx="1.6"/><rect x="249.2" y="10" width="3.2" height="48" rx="1.6"/><rect x="255.6" y="19" width="3.2" height="30" rx="1.6"/><rect x="262.0" y="30" width="3.2" height="8" rx="1.6"/><rect x="268.4" y="31" width="3.2" height="6" rx="1.6"/><rect x="274.8" y="21" width="3.2" height="26" rx="1.6"/><rect x="281.2" y="14" width="3.2" height="40" rx="1.6"/><rect x="287.6" y="21" width="3.2" height="26" rx="1.6"/><rect x="294.0" y="31" width="3.2" height="6" rx="1.6"/><rect x="300.4" y="32" width="3.2" height="4" rx="1.6"/><rect x="306.8" y="32" width="3.2" height="4" rx="1.6"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cleaner" class="cleaner" aria-label="녹음 잡음 제거 도구">
+
+    <!-- 1 · 파일 -->
+    <div class="panel" id="panelSource">
+      <div class="panel-head">
+        <span class="step-no" aria-hidden="true">01</span>
+        <div>
+          <h2>녹음 파일을 올려 주세요</h2>
+          <p class="panel-sub">파일은 이 기기 밖으로 나가지 않아요.</p>
+        </div>
+      </div>
+
+      <label class="dropzone" id="dropzone" for="fileInput">
+        <input id="fileInput" type="file" class="sr-only" accept="audio/*,.mp3,.wav,.m4a,.ogg,.webm,.flac">
+        <span class="dz-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5"/><path d="m7 10 5-5 5 5"/><path d="M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16"/></svg>
+        </span>
+        <span class="dz-title">녹음 파일 고르기</span>
+        <span class="dz-sub">탭해서 고르거나, 파일을 여기로 끌어다 놓으세요</span>
+        <span class="dz-formats">MP3 · WAV · M4A · OGG · WebM · FLAC</span>
+      </label>
+
+      <p class="no-audio-note" id="noAudioNote" hidden>이 브라우저에서는 파일 디코딩(AudioContext)을 지원하지 않아요. 아래 샘플 체험은 바로 쓸 수 있어요.</p>
+
+      <div class="alt-row">
+        <button type="button" id="btnSample" class="btn secondary">
+          <span aria-hidden="true">🎙️</span> 샘플 잡음 녹음으로 체험하기
+        </button>
+        <p class="hint">파일이 없다면, 잡음 섞인 샘플 목소리를 만들어 전/후를 바로 들어 볼 수 있어요. 지금 고른 프리셋에 맞춰 만들어요.</p>
+      </div>
+
+      <div class="file-info" id="fileInfo" hidden>
+        <canvas id="previewCanvas" class="preview-canvas" height="52" aria-label="원본 녹음 파형"></canvas>
+        <div class="file-info-text">
+          <strong id="fileInfoName">—</strong>
+          <span id="fileInfoMeta">—</span>
+        </div>
+        <button type="button" id="btnClear" class="icon-btn" aria-label="불러온 파일 지우기">✕</button>
+      </div>
+    </div>
+
+    <!-- 2 · 설정 -->
+    <div class="panel" id="panelSetup">
+      <div class="panel-head">
+        <span class="step-no" aria-hidden="true">02</span>
+        <div>
+          <h2>어떤 녹음인가요?</h2>
+          <p class="panel-sub">상황에 맞는 프리셋과 강도를 고르세요.</p>
+        </div>
+      </div>
+
+      <div class="preset-grid" id="presetGrid" role="radiogroup" aria-label="녹음 상황 프리셋">
+        <button type="button" class="preset" data-preset="meeting" role="radio" aria-checked="true">
+          <span class="preset-name">회의·강의</span>
+          <span class="preset-desc">회의실·강의실 · 에어컨 험과 공조 소리</span>
+        </button>
+        <button type="button" class="preset" data-preset="cafe" role="radio" aria-checked="false">
+          <span class="preset-name">카페·야외</span>
+          <span class="preset-desc">카페·야외 · 웅성거림과 바람, 주변 소음</span>
+        </button>
+        <button type="button" class="preset" data-preset="podcast" role="radio" aria-checked="false">
+          <span class="preset-name">유튜브·팟캐스트</span>
+          <span class="preset-desc">말소리를 또렷하게, 히스 정리</span>
+        </button>
+      </div>
+
+      <div class="strength-block">
+        <div class="strength-head">
+          <label for="strength">잡음 제거 강도</label>
+          <output id="strengthOut" for="strength">중</output>
+        </div>
+        <input id="strength" type="range" min="1" max="3" step="1" value="2" aria-describedby="strengthDesc">
+        <div class="strength-labels" aria-hidden="true"><span>약 · 말소리 보존</span><span>중 · 추천</span><span>강 · 최대 감쇠</span></div>
+        <p class="strength-desc" id="strengthDesc">중: 말소리는 그대로 두고 배경 소음을 또렷하게 줄여요. 더 조용하게 하려면 강으로 올려 보세요.</p>
+      </div>
+
+      <button type="button" id="btnProcess" class="btn primary big" disabled>
+        <span class="btn-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-4"/><path d="M8 18V6"/><path d="M12 15V9"/><path d="M16 20V4"/><path d="M20 13v-2"/></svg>
+        </span>
+        <span id="btnProcessLabel">잡음 제거하기</span>
+      </button>
+      <p class="chain-line">하이패스 → 디히스 → 프레즌스 → 컴프레서·게이트 → 노멀라이즈</p>
+    </div>
+
+    <!-- 3 · 결과 -->
+    <div class="panel result-panel" id="panelResult" hidden>
+      <div class="panel-head">
+        <span class="step-no" aria-hidden="true">03</span>
+        <div>
+          <h2>전 / 후를 들어 보세요</h2>
+          <p class="panel-sub">원본과 정리된 소리를 바로 오가며 비교할 수 있어요.</p>
+        </div>
+      </div>
+
+      <div class="wave-card">
+        <div class="wave-head">
+          <span class="wave-title">파형 비교</span>
+          <span class="wave-meta" id="waveMeta">—</span>
+        </div>
+        <canvas id="waveCanvas" class="wave-canvas" height="176" aria-label="원본과 잡음 제거 후 파형 비교"></canvas>
+        <div class="wave-legend">
+          <span class="lg"><i class="dot orig" aria-hidden="true"></i>원본</span>
+          <span class="lg"><i class="dot clean" aria-hidden="true"></i>정리 후</span>
+          <span class="wave-times"><span>0:00</span><span id="waveEnd">0:00</span></span>
+        </div>
+      </div>
+
+      <dl class="stats" aria-label="처리 결과">
+        <div class="stat">
+          <dt>배경 소음</dt>
+          <dd id="statReduction">—</dd>
+        </div>
+        <div class="stat">
+          <dt>신호 대 잡음비</dt>
+          <dd id="statSnr">—</dd>
+        </div>
+        <div class="stat">
+          <dt>처리 시간</dt>
+          <dd id="statTime">—</dd>
+        </div>
+      </dl>
+      <p class="stat-detail" id="statDetail"></p>
+
+      <div class="player">
+        <button type="button" id="btnPlay" class="play-btn" aria-label="재생">
+          <svg class="ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.2-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5Z"/></svg>
+          <svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>
+        </button>
+        <div class="ab-toggle" role="group" aria-label="듣기 전환">
+          <button type="button" id="abOrig" class="ab-btn" aria-pressed="false">원본</button>
+          <button type="button" id="abClean" class="ab-btn" aria-pressed="true">정리 후</button>
+        </div>
+        <span class="play-time" id="playTime">0:00 / 0:00</span>
+      </div>
+      <div class="progress" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div class="download-row">
+        <a id="btnDownload" class="btn primary big" href="#" download="clean.wav">
+          <span class="btn-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+          </span>
+          WAV로 저장
+        </a>
+        <button type="button" id="btnAgain" class="btn ghost">다른 파일</button>
+      </div>
+      <p class="result-note" id="resultNote">16-bit PCM WAV로 저장돼요. 파일은 기기 밖으로 나가지 않아요.</p>
+    </div>
+
+    <p class="status" id="statusLine" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- 이렇게 정리해요 -->
+  <section class="how" aria-labelledby="howTitle">
+    <div class="section-head">
+      <h2 id="howTitle">브라우저 안에서 이렇게 정리해요</h2>
+      <p>외부 서버나 유료 API 없이, Web Audio로 디코딩한 파형을 다섯 단계로 손봅니다.</p>
+    </div>
+    <ol class="chain-grid">
+      <li>
+        <span class="chain-no">1</span>
+        <h3>하이패스 · 80~140Hz</h3>
+        <p>에어컨·선풍기·바람·책상 진동처럼 낮게 깔리는 험을 4차 필터로 걷어냅니다.</p>
+      </li>
+      <li>
+        <span class="chain-no">2</span>
+        <h3>디히스 · 고역 정리</h3>
+        <p>고역 셸프와 로우패스를 겹쳐 “쉬익”하는 고주파 히스를 부드럽게 누릅니다.</p>
+      </li>
+      <li>
+        <span class="chain-no">3</span>
+        <h3>프레즌스 · 2.5~3.5kHz</h3>
+        <p>말소리가 또렷하게 들리는 대역을 살짝 올려 목소리 존재감을 되살립니다.</p>
+      </li>
+      <li>
+        <span class="chain-no">4</span>
+        <h3>컴프레서 + 적응형 게이트</h3>
+        <p>큰 소리는 부드럽게 누르고, 조용한 구간에서 잰 실제 노이즈 플로어를 기준으로 말 사이 배경음을 줄입니다.</p>
+      </li>
+      <li>
+        <span class="chain-no">5</span>
+        <h3>노멀라이즈 · −0.7dBFS</h3>
+        <p>결과의 가장 큰 소리를 −0.7dBFS에 맞춰, 작아진 목소리도 또렷하게 들리도록 정리합니다.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 무료 프로그램 비교 -->
+  <section class="compare" id="compare" aria-labelledby="compareTitle">
+    <div class="section-head">
+      <h2 id="compareTitle">무료 잡음 제거 프로그램, 무엇이 다를까</h2>
+      <p>상황에 따라 알맞은 도구가 달라요. 설치 없이 파일 하나만 정리한다면 이 페이지로 충분하고, 편집·실시간 통화·AI 분리가 필요하면 아래 무료 프로그램을 함께 살펴보세요.</p>
+    </div>
+
+    <div class="prog-grid">
+      <article class="prog prog-here">
+        <header class="prog-head">
+          <h3>말소리 클리너 <span class="prog-badge">이 페이지</span></h3>
+          <span class="prog-meta">브라우저 · 설치 없음 · 업로드 없음 · 무료 무제한</span>
+        </header>
+        <p>파일을 올리면 5단계 필터(하이패스·디히스·프레즌스·컴프레서·적응형 게이트·노멀라이즈)를 적용하고 WAV로 바로 저장해요. 잡음 정리만 필요할 때 가장 빠르고, 파일이 기기 밖으로 나가지 않아요.</p>
+      </article>
+
+      <article class="prog">
+        <header class="prog-head">
+          <h3>Audacity</h3>
+          <span class="prog-meta">데스크톱 · 오픈소스 · 무료 (Windows·macOS·Linux)</span>
+        </header>
+        <p>가장 널리 쓰는 무료 오디오 편집기예요. ‘노이즈 프로파일링’으로 배경 소음을 지우고 멀티트랙 편집·효과·플러그인까지 쓸 수 있어요. 처음엔 손이 조금 필요하지만 기능은 전문가급이에요.</p>
+        <p class="prog-link-row"><a class="prog-link" href="https://www.audacityteam.org/" target="_blank" rel="noopener noreferrer">Audacity 공식 사이트 →</a></p>
+      </article>
+
+      <article class="prog">
+        <header class="prog-head">
+          <h3>Krisp</h3>
+          <span class="prog-meta">실시간 AI 소음 제거 · 무료 플랜 제공 (Windows·macOS·Chrome 확장)</span>
+        </header>
+        <p>마이크와 스피커의 배경 소음을 통화 중 실시간으로 줄여 줘요. Zoom·Teams·Meet와 함께 쓰기 좋고, 무료 플랜은 사용 시간에 제한이 있어요.</p>
+        <p class="prog-link-row"><a class="prog-link" href="https://krisp.ai/" target="_blank" rel="noopener noreferrer">Krisp 공식 사이트 →</a></p>
+      </article>
+
+      <article class="prog">
+        <header class="prog-head">
+          <h3>Ocenaudio</h3>
+          <span class="prog-meta">데스크톱 · 무료 (Windows·macOS·Linux)</span>
+        </header>
+        <p>가볍고 빠른 무료 편집기예요. 효과를 실시간으로 미리 들으며 편집할 수 있고, 큰 파일도 부담이 적어 초보자·중급자에게 알맞아요.</p>
+        <p class="prog-link-row"><a class="prog-link" href="https://www.ocenaudio.com/" target="_blank" rel="noopener noreferrer">Ocenaudio 공식 사이트 →</a></p>
+      </article>
+
+      <article class="prog">
+        <header class="prog-head">
+          <h3>NoiseGator</h3>
+          <span class="prog-meta">노이즈 게이트 · 무료 (Windows·macOS)</span>
+        </header>
+        <p>설정한 음량 아래의 소리를 잘라내는 게이트 방식이에요. 아주 가볍고 무료지만, 게이트 기준을 직접 조절해야 해서 처음 쓰는 사람에겐 조금 낯설 수 있어요.</p>
+      </article>
+
+      <article class="prog">
+        <header class="prog-head">
+          <h3>WavePad</h3>
+          <span class="prog-meta">데스크톱·모바일 · 무료 버전 제공 (NCH Software)</span>
+        </header>
+        <p>편집·잡음 제거·형식 변환을 한데 모은 편집기예요. 무료 버전은 기능 제한이 있고, 고급 기능과 일부 형식은 유료예요.</p>
+        <p class="prog-link-row"><a class="prog-link" href="https://www.nch.com.au/wavepad/index.html" target="_blank" rel="noopener noreferrer">WavePad 공식 페이지 →</a></p>
+      </article>
+
+      <article class="prog">
+        <header class="prog-head">
+          <h3>Lalal.ai</h3>
+          <span class="prog-meta">웹 기반 AI 분리 · 무료 사용량 제한</span>
+        </header>
+        <p>보컬·드럼·베이스·배경 소음을 AI로 나눠 주는 웹 서비스예요. 품질이 좋지만 무료 사용량을 넘으면 유료이고, 파일을 서비스 서버에 올려야 해요.</p>
+        <p class="prog-link-row"><a class="prog-link" href="https://www.lalal.ai/" target="_blank" rel="noopener noreferrer">Lalal.ai 공식 사이트 →</a></p>
+      </article>
+
+      <article class="prog">
+        <header class="prog-head">
+          <h3>UniConverter</h3>
+          <span class="prog-meta">올인원 변환·편집 · 무료 체험 (Wondershare)</span>
+        </header>
+        <p>영상·오디오 변환, 압축, 잡음 제거까지 묶은 프로그램이에요. 무료 체험 범위가 제한적이고 대부분의 기능이 유료예요.</p>
+      </article>
+    </div>
+
+    <div class="pick-guide">
+      <h3>이럴 땐 이렇게 고르세요</h3>
+      <ul>
+        <li><b>설치 없이 한 파일만 빨리 정리</b> → 이 페이지의 말소리 클리너</li>
+        <li><b>자르기·붙이기·여러 트랙 편집까지</b> → Audacity 또는 Ocenaudio</li>
+        <li><b>화상회의·통화 중 실시간 제거</b> → Krisp</li>
+        <li><b>보컬과 배경음 분리</b> → Lalal.ai</li>
+      </ul>
+    </div>
+    <p class="compare-foot">참고: FliFlik ‘잡음 제거 프로그램 랭킹’ 자료(2025년 12월)와 각 프로그램의 공식 안내를 바탕으로 정리했어요. 가격과 무료 제공 범위는 각 사 정책에 따라 달라질 수 있습니다. 이 페이지에는 광고·제휴 링크가 없습니다.</p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq" aria-labelledby="faqTitle">
+    <div class="section-head">
+      <h2 id="faqTitle">자주 묻는 질문</h2>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary>무료인가요? 광고나 회원가입이 있나요?</summary>
+        <p>완전 무료예요. 광고·회원가입·로그인·결제·제휴 링크가 없고, 사용 횟수 제한도 없어요.</p>
+      </details>
+      <details>
+        <summary>녹음 파일이 서버로 업로드되나요?</summary>
+        <p>아니요. 파일은 브라우저 메모리에서만 읽고 처리해요. 네트워크로 보내는 요청이 없어서 비밀 회의·강의·상담 녹음도 안심하고 정리할 수 있어요.</p>
+      </details>
+      <details>
+        <summary>어떤 파일 형식을 지원하나요?</summary>
+        <p>MP3, WAV, M4A, OGG, WebM, FLAC처럼 브라우저가 읽을 수 있는 형식이면 돼요. 결과는 16-bit PCM WAV로 저장돼요.</p>
+      </details>
+      <details>
+        <summary>어떤 잡음이 줄어드나요?</summary>
+        <p>에어컨·선풍기·바람·책상 진동 같은 낮은 험(80~140Hz), 고주파 쉬익 히스, 말이 없는 사이의 배경 소음에 효과가 있어요. 사람들의 대화 소리나 음악은 완전히 지우지 못해요.</p>
+      </details>
+      <details>
+        <summary>잡음이 완전히 사라지나요? 음질은 괜찮나요?</summary>
+        <p>기본 강도(중)에서 배경 소음이 보통 10~16dB 줄어들어요. 강도를 높이면 더 조용해지지만 말소리 끝부분도 함께 작아질 수 있으니, 먼저 중으로 들어 보고 부족하면 강으로 올려 보세요.</p>
+      </details>
+      <details>
+        <summary>통화·화상회의 때 실시간으로도 쓸 수 있나요?</summary>
+        <p>아니요, 이미 녹음된 파일을 정리하는 후처리 도구예요. 실시간 마이크 소음 제거가 필요하면 Krisp 같은 프로그램을 함께 쓰는 게 좋아요.</p>
+      </details>
+      <details>
+        <summary>결과 파일은 어디에 저장되나요?</summary>
+        <p>‘WAV로 저장’을 누르면 기기의 기본 다운로드 폴더(또는 공유 시트)로 저장돼요. 파일은 자동으로 어디에도 전송되지 않아요.</p>
+      </details>
+    </div>
+  </section>
+
+  <div class="voc-foot" id="vocFoot">
+    <button type="button" class="vocw-trigger" data-voc-open aria-label="의견·불만 남기기 — 마음·불만 소리함 열기">💜 의견·불만 남기기</button>
+    <p class="voc-foot-note">쓰다가 불편했던 점·바라는 점을 남겨 주시면 3층으로 정리해 다음 업데이트에 반영해요. 이 기기에만 저장돼요.</p>
+  </div>
+
+  <p class="page-foot">무료 · 광고·결제·로그인 없음 · 파일은 이 기기 밖으로 나가지 않아요</p>
+</main>
+
+<nav class="handbar" id="handbar" aria-label="주요 작업">
+  <div class="handbar-in">
+    <button type="button" id="handFile" class="hand-btn">
+      <span class="hb-ico" aria-hidden="true">📂</span>파일
+    </button>
+    <button type="button" id="handSample" class="hand-btn">
+      <span class="hb-ico" aria-hidden="true">🎙️</span>샘플
+    </button>
+    <button type="button" id="handMain" class="hand-btn primary" disabled>
+      <span class="hb-ico" aria-hidden="true">✨</span><span id="handMainLabel">정리하기</span>
+    </button>
+  </div>
+</nav>
+
+<audio id="audioOrig" preload="auto" hidden></audio>
+<audio id="audioClean" preload="auto" hidden></audio>
+
+<noscript>
+  <p style="max-width:640px;margin:40px auto;padding:0 20px;font-family:sans-serif;color:#1C1A16">
+    말소리 클리너를 쓰려면 브라우저에서 JavaScript를 켜 주세요. 모든 처리는 이 기기 안에서만 이뤄지고 광고·로그인은 없어요.
+  </p>
+</noscript>
+
+<script src="voc-widget.js" data-voc-app="audio-noise-cleaner" data-voc-app-name="말소리 클리너"></script>
+<script src="dsp.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

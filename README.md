@@ -74,6 +74,7 @@ korean-name-hangul-studio/
 │   ├── index.html · styles.css · app.js
 │   ├── manifest.webmanifest · sw.js · icons/ · assets/fonts/
 │   └── tools/make_icons.py · qa_check.py
+├── audio-noise-cleaner/ # 🎙️ 말소리 클리너 — 녹음 잡음 제거 (100% 로컬 Web Audio DSP · WAV 저장 · 무료)
 ├── README.md
 └── LICENSE
 ```
@@ -173,3 +174,12 @@ You are free to use, copy, modify, and redistribute this project, including comm
 - **기록·리포트**: Markdown/JSON 미리보기·복사·다운로드·퀵쉐어, 매일 점검용 한 줄 요약. `localStorage` `vocMindRadar:v1:*` 항목별 키 저장 · 초안은 `sessionStorage`.
 - 따뜻한 페이퍼(#F6F0E3) · 딥인디고(#241E5C) · 라일락(#C9BCF2/#6A55C9) 에디토리얼 UI · 한 손 하단 독(터치 ≥44px) · 자체 호스팅 폰트 · 다크 모드 · PWA · **광고·결제·유료화·제휴 링크 0건** · 외부 CDN 없음.
 - **내장형 '마음·불만 소리함' (voc-widget.js)**: 6종 미니앱(유용한 도구 허브 · 하루돌봄 · 마음쉼 처방전 · 다이어리 앱 8선 · 회의뚝딱 · 심방 동행)의 화면 안에 `💜 의견·불만 남기기` 버튼을 두고, 누르면 같은 화면에서 바텀시트로 ① 심리 태그 6종 + 감정 온도 1~5 ② 세 칸 입력(불편했던 점 / 바뀌었으면 하는 점 / 진짜 원하는 것) ③ 저장(각 앱 `localStorage` `voc:<appId>:v1`) → 즉시 3층 요약(표면 불만 · 숨은 욕구 · 위험도) → **VoC 마음 레이더용 JSON/텍스트 복사**(차단 시 길게 눌러 복사 글상자 폴백)가 열립니다. 다른 앱으로 보내는 링크·외부 요청 0, 라이트 모드, 터치 ≥44px. 검수: `tests/voc-embedded/e2e_test.py`.
+
+### 🎙️ 말소리 클리너 — 녹음 잡음 제거 (audio-noise-cleaner)
+
+- Live: https://hyunseok1220.github.io/korean-name-hangul-studio/audio-noise-cleaner/
+- 녹음 파일의 잡음을 **브라우저 안에서만**(서버 업로드 0 · 외부 API 0) 정리하는 무료 도구입니다. 파일을 고르거나 끌어다 놓으면 Web Audio로 디코딩해 5단계 DSP 체인 — ① 하이패스(80~140Hz, 4차) ② 디히스(고역 셸프 + 로우패스) ③ 프레즌스(2.5~3.5kHz 피킹) ④ 다이나믹 컴프레서 + 적응형 노이즈 게이트(실측 노이즈 플로어 기준) ⑤ 피크 노멀라이즈(−0.7dBFS) — 을 적용하고 **16-bit WAV**로 바로 저장합니다.
+- **파일이 없어도 체험**: ‘샘플 잡음 녹음으로 체험하기’ 버튼이 프리셋에 맞는 잡음 섞인 목소리(8초 · 스테레오)를 합성해 전/후 차이를 바로 들려줍니다. 프리셋 3종(회의·강의 / 카페·야외 / 유튜브·팟캐스트) × 강도 3단계(약·중·강).
+- **비교·듣기**: 원본 vs 정리 후 **파형 비교 캔버스**, 두 트랙을 동시에 재생하고 음소거만 바꾸는 **A/B 실시간 전환**(원본 ↔ 정리 후), 진행 바·시간 표시. 배경 소음 감소(dB)·SNR 개선(dB)·처리 시간 통계(회의·강의 샘플 중간 강도 기준 −15.8dB / +16.3dB).
+- **안내**: 5단계 DSP 설명 · 무료 잡음 제거 프로그램 비교(Audacity·Krisp·Ocenaudio·NoiseGator·WavePad·Lalal.ai·UniConverter) · FAQ 7문항 · JSON-LD(WebApplication·FAQPage·ItemList) · 내장 VoC ‘마음·불만 소리함’.
+- 지원 형식: MP3·WAV·M4A·OGG·WebM·FLAC(브라우저 디코딩) · 결과 16-bit PCM WAV · 최대 15분/200MB · 다크 모드 · 320~1280px 반응형 · 한 손 하단 바 · 자체 호스팅 폰트(Pretendard·Noto Serif KR, OFL) · **광고·제휴·결제·로그인 0건**. 같은 원본이 피클 미니앱과 토스 미니앱(`toss-miniapp/audio-noise-cleaner-toss/`)으로 이어지며, 검수는 `tests/audio-noise-cleaner/e2e_test.py`(2회차).
