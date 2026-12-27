@@ -28,6 +28,10 @@
 - 🤝 영업·영업지원 10초 견적·팔로업 — `../office-sales/`
 - 📐 기획·디자인 브리프 & 체크리스트 — `../office-planning/`
 - ⚡ 오너·임원 → 부장 10초 지시 보드 — `../office-executive/`
+- 🛠️ 배포 전 10초 체크 & 장애 대응 노트 — `../office-devqa/`
+- 🗂️ HR·총무 — 연차·경조사·비품 — `../office-hr/`
+- 💬 CS·운영 — 클레임 3단 응대·FAQ — `../office-cs/`
+- 📈 마케팅 — 캠페인 UTM·성과 계산기 — `../office-marketing/`
 
 ## 구조
 

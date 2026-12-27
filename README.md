@@ -49,7 +49,7 @@ Deploying is equally simple: push the folder to GitHub Pages, Netlify, Vercel, o
 ```
 korean-name-hangul-studio/
 ├── index.html        # Korean Name · Hangul Studio (single file)
-├── hub/              # 🧭 오이 도구함 — 무료 웹앱 38종 통합 허브 (실시간 검색·카테고리·공유·VoC·다크 모드)
+├── hub/              # 🧭 오이 도구함 — 무료 웹앱 42종 통합 허브 (실시간 검색·카테고리·공유·VoC·다크 모드)
 │   ├── index.html · og-cover.png · voc-widget.js · fonts/ …
 ├── sitemap.xml       # 루트·허브·모든 라이브 웹앱 URL (Google SEO)
 ├── robots.txt        # 크롤링 허용 + Sitemap 안내
