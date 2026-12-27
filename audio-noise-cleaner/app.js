@@ -90,6 +90,11 @@
     el.statusLine.className = 'status' + (tone ? ' is-' + tone : '');
   }
 
+  /* 토스 미니앱에서만(ANC_TOSS 존재 시) Analytics 이벤트를 남깁니다. 웹·피클에서는 아무 일도 하지 않아요. */
+  function logEvent(name, params) {
+    try { if (window.ANC_TOSS && window.ANC_TOSS.log) window.ANC_TOSS.log(name, params); } catch (e) { /* noop */ }
+  }
+
   function scrollToEl(node) {
     if (!node || node.hidden) return;
     var r = node.getBoundingClientRect();
@@ -340,6 +345,7 @@
 
     syncUI();
     requestAnimationFrame(function () { drawPreview(); });
+    logEvent('anc_load', { kind: source.kind });
     setStatus(source.kind === 'sample'
       ? '샘플을 만들었어요. 아래에서 「잡음 제거하기」를 눌러 주세요.'
       : '파일을 불러왔어요. 아래에서 「잡음 제거하기」를 눌러 주세요.', '');
@@ -454,6 +460,7 @@
         state.busy = false;
         syncUI();
         var red = out.stats.reductionDb;
+        logEvent('anc_process', { preset: out.params.preset, strength: String(out.params.strength), reductionDb: String(Math.abs(red).toFixed(1)) });
         setStatus('정리 완료 — 배경 소음이 ' + Math.abs(red).toFixed(1) + ' dB 줄었어요.', 'ok');
         scrollToEl(el.panelResult);
       } catch (err) {
@@ -552,6 +559,7 @@
     syncMute();
     state.isPlaying = true;
     updatePlayUI();
+    logEvent('anc_play', { track: state.activeTrack });
     Promise.all([safePlay(a), safePlay(b)]).then(function (res) {
       if (!state.isPlaying) return;
       if (master.paused) {
@@ -610,6 +618,7 @@
     }
     syncMute();
     updatePlayUI();
+    logEvent('anc_ab_switch', { track: track });
   }
 
   /* ---------------- 설정 변경 ---------------- */
@@ -709,6 +718,7 @@
       else if (state.decoded) processAudio();
     });
     el.handFile.addEventListener('click', function () { el.fileInput.click(); });
+    el.btnDownload.addEventListener('click', function () { logEvent('anc_download', { preset: state.preset }); });
 
     // 재생 · A/B
     el.btnPlay.addEventListener('click', togglePlay);

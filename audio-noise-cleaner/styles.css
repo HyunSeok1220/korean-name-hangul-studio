@@ -3,13 +3,7 @@
  * 종이 톤의 조용한 스튜디오 디자인. 외부 요청 0 (폰트도 함께 포함).
  */
 
-/* ---------- 글꼴 (OFL) ---------- */
-@font-face { font-family: "Pretendard"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/Pretendard-Regular.woff2") format("woff2"); }
-@font-face { font-family: "Pretendard"; font-weight: 500; font-style: normal; font-display: swap; src: url("fonts/Pretendard-Medium.woff2") format("woff2"); }
-@font-face { font-family: "Pretendard"; font-weight: 600; font-style: normal; font-display: swap; src: url("fonts/Pretendard-SemiBold.woff2") format("woff2"); }
-@font-face { font-family: "Pretendard"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/Pretendard-Bold.woff2") format("woff2"); }
-@font-face { font-family: "Noto Serif KR"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/NotoSerif-700.woff2") format("woff2"); }
-@font-face { font-family: "Noto Serif KR"; font-weight: 900; font-style: normal; font-display: swap; src: url("fonts/NotoSerif-900.woff2") format("woff2"); }
+/* 글꼴: 웹·토스 빌드는 fonts.css(@font-face)를 함께 불러오고, 피클 미니앱은 앱의 지정 글꼴(Pretendard · Hahmlet)을 이름으로 씁니다. */
 
 /* ---------- 토큰 ---------- */
 :root {
@@ -35,6 +29,7 @@
   --warn-bg: #F6E6D4;
   --warn-text: #6E4312;
   --handbar-shadow: 0 10px 30px rgba(28, 26, 22, .18);
+  --sdk-safe-bottom: 0px;
   --sans: "Pretendard", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --serif: "Noto Serif KR", "Hahmlet", Georgia, "Times New Roman", serif;
 }
@@ -84,7 +79,7 @@ body {
   overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
-  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  padding-bottom: calc(96px + max(env(safe-area-inset-bottom), var(--sdk-safe-bottom)));
 }
 [hidden] { display: none !important; }
 h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
@@ -408,7 +403,7 @@ a { color: inherit; }
 
 /* ---------- 한 손 하단 바 ---------- */
 .handbar {
-  position: fixed; left: 0; right: 0; bottom: calc(10px + env(safe-area-inset-bottom));
+  position: fixed; left: 0; right: 0; bottom: calc(10px + max(env(safe-area-inset-bottom), var(--sdk-safe-bottom)));
   display: flex; justify-content: center; padding: 0 12px; z-index: 60; pointer-events: none;
 }
 .handbar-in {
