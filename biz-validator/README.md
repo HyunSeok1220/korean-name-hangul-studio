@@ -86,10 +86,11 @@ Playwright(Chromium headless)로 **데스크톱 1440×900 + 모바일 390×844**
 
 | 회차 | 대상 | 결과 |
 |---|---|---|
-| Round 1 | 로컬 `127.0.0.1` (index.html·styles.css·app.js) | **119/119 PASS** · 콘솔 에러 0 · 페이지 에러 0 · 외부 요청 0 |
-| Round 2 | GitHub Pages 라이브 | **Round 2 라이브 검수 결과는 배포 후 기입** |
+| Round 1 | 로컬 `127.0.0.1:8765` (최종 커밋 파일) — 2026-12-28 00:25:57~00:26:17 KST | **119/119 PASS** · 콘솔 에러 0 · 페이지 에러 0 · 가로 넘침 0 · 외부 요청 0 |
+| Round 2 | GitHub Pages 라이브 `https://hyunseok1220.github.io/korean-name-hangul-studio/biz-validator/` — 2026-12-28 00:25:25~00:25:45 KST | **119/119 PASS** · 콘솔 에러 0 · 페이지 에러 0 · 가로 넘침 0 · 외부 요청 0 |
 
-- 검수 스크립트: 워크스페이스 `.tmp/biz-validator-test/test_biz_validator.py`
-- 결과 JSON·스크린샷: `.tmp/biz-validator-test/results/round*.json`, `round*-shots/`
+- 검수 스크립트: `tests/biz-validator/e2e_test.py` (워크스페이스)
+- 결과 JSON·스크린샷: `tests/biz-validator/results-local-round1.json`, `results-live-round2.json`, `screens-local-round1/`, `screens-live-round2/`
+- 실행 예: `LD_LIBRARY_PATH=... python3 tests/biz-validator/e2e_test.py --base https://hyunseok1220.github.io/korean-name-hangul-studio --round 2`
 
 > 수치는 모두 가정 기반 추정 [Estimate]이며, 사업검증 점수는 자기진단 [Opinion]입니다. 실제 투자·법률·세무 판단은 전문가와 확인하세요.
