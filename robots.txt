@@ -1,0 +1,6 @@
+# 오이 도구함 — 무료 웹앱 통합 허브 (GitHub Pages)
+# 모든 페이지 공개 · 광고·추적 없음
+User-agent: *
+Allow: /
+
+Sitemap: https://hyunseok1220.github.io/korean-name-hangul-studio/sitemap.xml
