@@ -724,7 +724,8 @@
       function grabStaticAnchor(id) {
         if (staticMapAnchors[id]) return staticMapAnchors[id];
         const dock = document.getElementById("menu-map-links");
-        const el = dock ? dock.querySelector("#" + id) : null;
+        let el = dock ? dock.querySelector("#" + id) : null;
+        if (!el) el = document.querySelector('a[data-static-map="1"]#' + id);
         if (el && el.tagName === "A") { staticMapAnchors[id] = el; return el; }
         return null;
       }
@@ -861,14 +862,14 @@
       }
       function googleSearchUrl(kw) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(kw); }
       function extLink(id, label, url, cls, extra) {
-        // target은 어디에도 붙이지 않아요 — 피클 미니앱은 확인 시트를 띄운 뒤 외부로 열어 주고,
-        // 일반 브라우저에서는 같은 창에서 지도가 열려요(뒤로 가기로 돌아오면 돼요).
+        // 실제 URL 링크: HTML 파일에 정적으로 적어 둔 <a href="https://..."> 앵커를 그대로 옮기고
+        // href만 현재 검색어(위치+메뉴/가게) URL로 바꿉니다. target="_blank"도 함께 둡니다.
         const a = id ? grabStaticAnchor(id) : null;
         if (a) {
           a.setAttribute("href", url);
           a.setAttribute("rel", "noopener noreferrer");
+          a.setAttribute("target", "_blank");
           a.setAttribute("data-url", url);
-          a.removeAttribute("target");
           a.removeAttribute("download");
           a.className = cls || "btn";
           a.textContent = label;
@@ -876,7 +877,7 @@
           if (a.parentNode) a.parentNode.removeChild(a);
           return a;
         }
-        const attrs = Object.assign({ class: cls || "btn", href: url, rel: "noopener noreferrer", "data-url": url }, extra || {});
+        const attrs = Object.assign({ class: cls || "btn", href: url, rel: "noopener noreferrer", target: "_blank", "data-url": url }, extra || {});
         if (id) attrs.id = id;
         return h("a", attrs, label);
       }
