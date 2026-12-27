@@ -1,0 +1,7 @@
+/*! 자체 호스팅 폰트 (OFL) — Pretendard · Noto Serif KR. fonts/ 폴더의 woff2 파일을 씁니다. */
+@font-face { font-family: "Pretendard"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/Pretendard-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Pretendard"; font-weight: 500; font-style: normal; font-display: swap; src: url("fonts/Pretendard-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Pretendard"; font-weight: 600; font-style: normal; font-display: swap; src: url("fonts/Pretendard-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Pretendard"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/Pretendard-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Noto Serif KR"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/NotoSerif-700.woff2") format("woff2"); }
+@font-face { font-family: "Noto Serif KR"; font-weight: 900; font-style: normal; font-display: swap; src: url("fonts/NotoSerif-900.woff2") format("woff2"); }

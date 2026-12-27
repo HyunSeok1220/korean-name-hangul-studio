@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ko" data-voc-app="pdf-studio" data-voc-app-name="PDF 스튜디오">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5F1E8">
+<title>PDF 합치기·분할·회전 무료 — PDF 스튜디오 (업로드 없음)</title>
+<meta name="description" content="PDF 합치기, 페이지 나누기·추출, 90° 회전을 브라우저에서 바로. PDF 파일을 서버에 올리지 않고 이 기기 안에서만 처리하는 100% 무료 PDF 편집 도구. 회원가입·설치·광고 없음.">
+<meta name="keywords" content="PDF 합치기, PDF 합치기 무료, PDF 페이지 나누기, PDF 분할, PDF 회전, PDF 페이지 추출, PDF 병합, 온라인 PDF 편집, 업로드 없는 PDF, pdf-lib">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hyunseok1220.github.io/korean-name-hangul-studio/pdf-studio/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PDF 스튜디오">
+<meta property="og:title" content="PDF 합치기·분할·회전 무료 — PDF 스튜디오">
+<meta property="og:description" content="여러 PDF 합치기, 페이지 추출·분할, 90° 회전까지. 파일을 서버에 올리지 않고 브라우저 안에서만 정리하는 무료 PDF 도구.">
+<meta property="og:url" content="https://hyunseok1220.github.io/korean-name-hangul-studio/pdf-studio/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="PDF 합치기·분할·회전 무료 — PDF 스튜디오">
+<meta name="twitter:description" content="서버 업로드 0건. 이 기기 안에서 PDF 합치기·분할·회전·추출.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C2402A'/%3E%3Cpath d='M20 14h17l9 9v27a2 2 0 0 1-2 2H20a2 2 0 0 1-2-2V16a2 2 0 0 1 2-2z' fill='%23FFF8F1'/%3E%3Cpath d='M37 14v9h9' fill='%23F3C9BE'/%3E%3Cpath d='M25 36h14M25 42h10' stroke='%23C2402A' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Pretendard-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://hyunseok1220.github.io/korean-name-hangul-studio/pdf-studio/#app",
+      "name": "PDF 스튜디오 — PDF 합치기·분할·회전",
+      "url": "https://hyunseok1220.github.io/korean-name-hangul-studio/pdf-studio/",
+      "description": "PDF 합치기(순서 변경), 특정 페이지 추출·낱장 분할, 페이지 90°/180°/270° 회전을 브라우저 안에서 처리하는 무료 PDF 도구. 파일은 서버로 전송되지 않습니다.",
+      "applicationCategory": "UtilitiesApplication",
+      "applicationSubCategory": "PDF Editor",
+      "operatingSystem": "최신 웹 브라우저 (Chrome, Edge, Safari, Firefox)",
+      "browserRequirements": "JavaScript를 지원하는 최신 브라우저",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "여러 PDF 합치기 · 파일 순서 변경",
+        "특정 페이지만 골라 새 PDF로 추출",
+        "모든 페이지를 낱장 PDF로 분할",
+        "페이지 90° / 180° / 270° 회전",
+        "결과 PDF 즉시 다운로드",
+        "100% 브라우저 로컬 처리 (서버 업로드 없음)"
+      ],
+      "publisher": { "@type": "Organization", "name": "HyunSeok1220", "url": "https://github.com/HyunSeok1220" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://hyunseok1220.github.io/korean-name-hangul-studio/pdf-studio/#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "정말 무료인가요? 광고나 회원가입이 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "완전 무료입니다. 광고·회원가입·로그인·결제·제휴 링크가 없고 파일 수나 페이지 수 제한도 없습니다." } },
+        { "@type": "Question", "name": "PDF 파일이 서버로 업로드되나요?", "acceptedAnswer": { "@type": "Answer", "text": "아니요. PDF 파일은 이 브라우저 안에서만 읽고 처리합니다. 서버로 보내는 요청이 없어 계약서·증명서·개인 서류도 안심하고 다룰 수 있습니다." } },
+        { "@type": "Question", "name": "어떤 PDF에서 동작하나요?", "acceptedAnswer": { "@type": "Answer", "text": "암호가 걸리지 않은 일반 PDF라면 글자·이미지가 들어 있든 스캔본이든 모두 동작합니다. 비밀번호로 잠긴 PDF는 잠금을 푼 뒤 넣어 주세요." } },
+        { "@type": "Question", "name": "PDF 합치기는 어떻게 하나요?", "acceptedAnswer": { "@type": "Answer", "text": "파일을 여러 개 담은 뒤 화살표로 순서를 정하고 ‘합치기 → PDF 저장’을 누르면 됩니다. 페이지 회전도 합쳐진 결과에 그대로 적용됩니다." } },
+        { "@type": "Question", "name": "특정 페이지만 빼거나 나눌 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 파일을 눌러 페이지 편집을 연 뒤 원하는 페이지를 고르고 ‘선택 페이지 추출’을 누르면 새 PDF로 저장됩니다. ‘낱장으로 분할’을 누르면 모든 페이지가 1장짜리 PDF로 나뉩니다." } },
+        { "@type": "Question", "name": "페이지 회전은 원본을 바꾸나요?", "acceptedAnswer": { "@type": "Answer", "text": "아니요. 이 도구 안에서만 회전이 적용되고 원본 파일은 그대로입니다. 회전한 상태로 합치기·추출·분할하면 결과 PDF에 반영됩니다." } },
+        { "@type": "Question", "name": "파일 크기 제한이 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "서버에 올리지 않고 기기 메모리에서 처리하므로 고정된 제한은 없습니다. 다만 수백 MB가 넘는 아주 큰 PDF는 기기의 메모리 사정에 따라 처리 시간이 길어질 수 있습니다." } },
+        { "@type": "Question", "name": "결과 PDF는 어디에 저장되나요?", "acceptedAnswer": { "@type": "Answer", "text": "저장 버튼을 누르면 기기의 기본 다운로드 폴더나 공유 시트로 저장됩니다. 파일은 어디에도 자동 전송되지 않습니다." } }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://hyunseok1220.github.io/korean-name-hangul-studio/pdf-studio/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "전체 도구 허브", "item": "https://hyunseok1220.github.io/korean-name-hangul-studio/hub/" },
+        { "@type": "ListItem", "position": 2, "name": "PDF 스튜디오", "item": "https://hyunseok1220.github.io/korean-name-hangul-studio/pdf-studio/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#upload">본문 바로가기</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="./" aria-label="PDF 스튜디오 처음으로">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+      </span>
+      <span class="brand-text"><span class="brand-name">PDF 스튜디오</span><span class="brand-sub">합치기 · 분할 · 회전 · 추출</span></span>
+    </a>
+    <div class="top-actions">
+      <span class="pill"><i></i>100% 로컬 · 업로드 0</span>
+      <button type="button" class="icon-btn" id="btnShare" aria-label="이 도구 주소 공유하기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+        <span class="ico-label">공유</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-copy">
+      <p class="hero-eyebrow">PDF Studio · 무료 유틸리티</p>
+      <h1 id="heroTitle">PDF는 <em>서버 없이</em><br>이 브라우저에서 정리합니다.</h1>
+      <p class="hero-sub">여러 PDF를 순서대로 합치고, 필요한 페이지만 골라 빼고, 돌리고, 낱장으로 나눠요. 파일은 어디에도 올리지 않고 이 기기 안에서만 처리합니다.</p>
+      <ul class="facts" aria-label="주요 특징">
+        <li><b>업로드 0KB</b> 100% 로컬 처리</li>
+        <li><b>무제한</b> 무료 · 가입 없음</li>
+        <li><b>즉시</b> 결과 PDF 저장</li>
+      </ul>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="pdf-stack">
+        <div class="pdf-sheet s1"><span class="sh-no">P. 01</span><div class="sh-hero"></div><i></i><i></i><i class="short"></i></div>
+        <div class="pdf-sheet s2"><span class="sh-no">P. 02</span><div class="sh-hero"></div><i></i><i class="short"></i><i></i></div>
+        <div class="pdf-sheet s3"><span class="sh-no">P. 03</span><div class="sh-hero"></div><i></i><i></i><i class="short"></i></div>
+        <span class="pdf-chip c-merge">＋ 합치기</span>
+        <span class="pdf-chip acc c-rot">↻ 90° 회전</span>
+        <span class="pdf-chip c-extract">⤓ 페이지 추출</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="upload" aria-labelledby="hUpload">
+    <div class="sec-head">
+      <span class="sec-no">01</span>
+      <h2 id="hUpload">PDF 파일 담기</h2>
+      <p>여러 파일을 한 번에 골라도 돼요</p>
+    </div>
+    <div class="panel drop-panel">
+      <label class="dropzone" id="dropzone">
+        <input type="file" id="fileInput" multiple accept="application/pdf,.pdf" aria-label="PDF 파일 선택 (여러 개 가능)">
+        <span class="dz-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M5 20h14"/></svg>
+        </span>
+        <span class="dz-title">PDF를 여기로 끌어다 놓거나 눌러서 선택</span>
+        <span class="dz-sub">여러 개 동시 선택 가능 · <b>서버 업로드 0건</b> · 100% 이 브라우저 안에서만 처리</span>
+      </label>
+      <div class="drop-foot">
+        <button type="button" class="btn ghost sm" id="btnSample">샘플 PDF 2개로 체험</button>
+        <span class="drop-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.4 3 8.2 7 9 4-.8 7-4.6 7-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
+          파일은 이 기기 밖으로 나가지 않아요
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="queueSec" aria-labelledby="hQueue" hidden>
+    <div class="sec-head">
+      <span class="sec-no">02</span>
+      <h2 id="hQueue">순서 정하기 · 페이지 편집</h2>
+      <p>파일을 누르면 페이지를 돌리거나 골라 낼 수 있어요</p>
+    </div>
+    <div class="panel">
+      <ul class="queue" id="fileList" aria-label="담은 PDF 파일 목록"></ul>
+
+      <div id="editorWrap" hidden>
+        <div class="editor-head">
+          <span class="editor-title" id="editorTitle">파일</span>
+          <span class="badge accent" id="editorCount">0페이지</span>
+        </div>
+        <p class="editor-sub">페이지를 골라 <b>추출</b>하거나, <b>90° 버튼</b>으로 돌린 뒤 합치기·분할에 반영할 수 있어요. 회전은 이 도구 안에서만 적용되고 원본 파일은 그대로예요.</p>
+        <div class="pg-toolbar">
+          <button type="button" class="btn ghost sm" id="btnSelectAll">전체 선택</button>
+          <button type="button" class="btn ghost sm" id="btnSelectNone">선택 해제</button>
+          <span class="t-sep" aria-hidden="true"></span>
+          <button type="button" class="btn soft sm" id="btnRotReset">회전 초기화</button>
+        </div>
+        <div class="pg-grid" id="pageGrid" aria-label="페이지 목록"></div>
+        <div class="row" style="margin-top:14px">
+          <button type="button" class="btn primary" id="btnExtract" disabled>선택 페이지 추출</button>
+          <button type="button" class="btn ghost" id="btnSplit">이 파일 낱장으로 분할</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="result" aria-labelledby="hResult">
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <h2 id="hResult">PDF 만들기 · 저장</h2>
+      <p>만든 PDF는 바로 내려받아요</p>
+    </div>
+    <div class="panel merge-card">
+      <div class="merge-top">
+        <div class="merge-summary">
+          <div class="big" id="mergeBig">파일을 담아 주세요</div>
+          <div class="small" id="mergeSmall">파일을 담으면 합칠 페이지 수가 여기에 표시돼요.</div>
+        </div>
+        <button type="button" class="btn primary" id="btnMerge" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/><path d="M12 8v8M8 12h8"/></svg>
+          <span id="mergeBtnLabel">합치기 → PDF 저장</span>
+        </button>
+      </div>
+
+      <div class="results-head" id="resultsHead" hidden>
+        <h3>만든 PDF <span id="resultsCount"></span></h3>
+        <button type="button" class="btn ghost sm" id="btnClearResults">결과 비우기</button>
+      </div>
+      <ul class="results" id="resultsList" aria-live="polite"></ul>
+      <div class="empty-note" id="resultsEmpty">
+        <b>아직 만든 PDF가 없어요.</b>
+        <span>합치기·추출·분할을 실행하면 여기에 파일이 쌓이고, 하나씩 다시 받을 수 있어요.</span>
+      </div>
+    </div>
+    <div class="trust-row" aria-label="안심 안내">
+      <span class="badge ok">서버 업로드 0건</span>
+      <span class="badge ok">광고·결제·로그인 없음</span>
+      <span class="badge ok">원본 파일은 그대로</span>
+    </div>
+  </section>
+
+  <section class="sec" id="more" aria-labelledby="hMore">
+    <div class="sec-head">
+      <span class="sec-no">＋</span>
+      <h2 id="hMore">함께 쓰면 좋은 무료 도구</h2>
+    </div>
+    <div class="siblings">
+      <a class="sib" href="../image-squish/">
+        <span class="sib-ico" aria-hidden="true">IMG</span>
+        <span><b>이미지 스퀴시</b><span>사진 압축 · WebP/JPG/PNG 변환</span></span>
+        <svg class="sib-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+      <a class="sib" href="../qr-studio/">
+        <span class="sib-ico" aria-hidden="true">QR</span>
+        <span><b>QR 스튜디오</b><span>디자인 QR 코드 · Wi-Fi · 명함</span></span>
+        <svg class="sib-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <section class="sec" id="faq" aria-labelledby="hFaq">
+    <div class="sec-head">
+      <span class="sec-no">?</span>
+      <h2 id="hFaq">자주 묻는 질문</h2>
+    </div>
+    <div class="panel faq">
+      <details open>
+        <summary>정말 무료인가요? 광고나 회원가입이 있나요?</summary>
+        <p>완전 무료예요. 광고·회원가입·로그인·결제·제휴 링크가 없고 파일 수나 페이지 수 제한도 없어요.</p>
+      </details>
+      <details>
+        <summary>PDF 파일이 서버로 업로드되나요?</summary>
+        <p>아니요. PDF 파일은 이 브라우저 안에서만 읽고 처리해요. 서버로 보내는 요청이 없어 계약서·증명서·개인 서류도 안심하고 다룰 수 있어요.</p>
+      </details>
+      <details>
+        <summary>어떤 PDF에서 동작하나요?</summary>
+        <p>암호가 걸리지 않은 일반 PDF라면 글자·이미지가 들어 있든 스캔본이든 모두 동작해요. 비밀번호로 잠긴 PDF는 잠금을 푼 뒤 넣어 주세요.</p>
+      </details>
+      <details>
+        <summary>PDF 합치기는 어떻게 하나요?</summary>
+        <p>파일을 여러 개 담은 뒤 화살표로 순서를 정하고 ‘합치기 → PDF 저장’을 누르면 돼요. 페이지 회전도 합쳐진 결과에 그대로 적용돼요.</p>
+      </details>
+      <details>
+        <summary>특정 페이지만 빼거나 나눌 수 있나요?</summary>
+        <p>네. 파일을 눌러 페이지 편집을 연 뒤 원하는 페이지를 고르고 ‘선택 페이지 추출’을 누르면 새 PDF로 저장돼요. ‘낱장으로 분할’을 누르면 모든 페이지가 1장짜리 PDF로 나뉘어요.</p>
+      </details>
+      <details>
+        <summary>페이지 회전은 원본을 바꾸나요?</summary>
+        <p>아니요. 이 도구 안에서만 회전이 적용되고 원본 파일은 그대로예요. 회전한 상태로 합치기·추출·분할하면 결과 PDF에 반영돼요.</p>
+      </details>
+      <details>
+        <summary>파일 크기 제한이 있나요?</summary>
+        <p>서버에 올리지 않고 기기 메모리에서 처리하므로 고정된 제한은 없어요. 다만 수백 MB가 넘는 아주 큰 PDF는 기기의 메모리 사정에 따라 처리 시간이 길어질 수 있어요.</p>
+      </details>
+      <details>
+        <summary>결과 PDF는 어디에 저장되나요?</summary>
+        <p>저장 버튼을 누르면 기기의 기본 다운로드 폴더나 공유 시트로 저장돼요. 파일은 어디에도 자동 전송되지 않아요.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="sec" id="sources" aria-labelledby="hSources">
+    <div class="sec-head">
+      <span class="sec-no">§</span>
+      <h2 id="hSources">오픈소스 출처 · 라이선스</h2>
+    </div>
+    <div class="panel">
+      <p class="license" style="margin-top:0">
+        <b>pdf-lib</b> v1.17.1 · MIT License · Copyright (c) 2019 Andrew Dillon · <a href="https://github.com/Hopding/pdf-lib" target="_blank" rel="noopener noreferrer">github.com/Hopding/pdf-lib</a> — PDF를 브라우저에서 합치고 나누고 돌리는 핵심 엔진.<br>
+        <b>Pretendard</b> · <b>Noto Serif KR</b> — SIL Open Font License 1.1 (fonts/ 폴더에 라이선스 원문 포함).<br>
+        라이선스 원문은 저장소의 <code>pdf-studio/vendor/pdf-lib.LICENSE.md</code>, <code>pdf-studio/fonts/OFL-LICENSE.txt</code>에 함께 있습니다. MIT 라이선스는 저작권 고지와 허가 고지를 포함하는 한 자유롭게 사용·복제·수정·배포할 수 있습니다.
+      </p>
+    </div>
+  </section>
+
+  <div class="voc-foot" id="vocFoot">
+    <button type="button" class="vocw-trigger" data-voc-open aria-label="의견·불만 남기기 — 마음·불만 소리함 열기">💜 의견·불만 남기기</button>
+    <p class="voc-foot-note">쓰다가 불편했던 점·바라는 점을 남겨 주시면 다음 업데이트에 반영해요. 이 기기에만 저장돼요.</p>
+  </div>
+
+  <div class="app-foot">
+    <span>무료 · 광고·결제·로그인 없음 · 파일은 이 기기 밖으로 나가지 않아요</span>
+    <a class="hub-link" href="../hub/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+      전체 도구 허브 보기
+    </a>
+  </div>
+  <p class="page-foot">PDF 스튜디오 — 합치기 · 분할 · 회전 · 추출 · 100% 브라우저 로컬 처리</p>
+</main>
+
+<nav class="handbar" id="handbar" aria-label="빠른 작업">
+  <div class="handbar-in">
+    <button type="button" class="hand-btn" id="handAdd">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      PDF 추가
+    </button>
+    <button type="button" class="hand-btn primary" id="handMerge" disabled>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+      합치기 → 저장
+    </button>
+  </div>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <p style="max-width:640px;margin:40px auto;padding:0 20px;font-family:sans-serif">
+    PDF 스튜디오를 쓰려면 브라우저에서 JavaScript를 켜 주세요. 모든 처리는 이 기기 안에서만 이뤄지고 광고·로그인은 없어요.
+  </p>
+</noscript>
+
+<script src="voc-widget.js" data-voc-app="pdf-studio" data-voc-app-name="PDF 스튜디오"></script>
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

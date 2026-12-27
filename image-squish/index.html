@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ko" data-voc-app="image-squish" data-voc-app-name="이미지 스퀴시">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F2F4EC">
+<title>이미지 압축·WebP 변환 무료 — 이미지 스퀴시 (업로드 없음)</title>
+<meta name="description" content="사진 여러 장을 한 번에 압축하고 WebP·JPG·PNG로 바꾸는 무료 도구. 목표 용량·품질 슬라이더로 용량을 줄이고 절감률을 비교해요. 이미지는 서버에 올리지 않고 이 브라우저 안에서만 처리합니다.">
+<meta name="keywords" content="이미지 압축, 사진 용량 줄이기, WebP 변환, JPG 변환, PNG 변환, 이미지 일괄 압축, 사진 압축 무료, 업로드 없는 이미지 압축, browser-image-compression">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hyunseok1220.github.io/korean-name-hangul-studio/image-squish/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="이미지 스퀴시">
+<meta property="og:title" content="이미지 압축·WebP 변환 무료 — 이미지 스퀴시">
+<meta property="og:description" content="사진 여러 장을 한 번에 압축하고 WebP·JPG·PNG로 변환. 절감률 비교와 일괄 ZIP 저장. 서버 업로드 0건.">
+<meta property="og:url" content="https://hyunseok1220.github.io/korean-name-hangul-studio/image-squish/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="이미지 압축·WebP 변환 무료 — 이미지 스퀴시">
+<meta name="twitter:description" content="서버 업로드 0건. 브라우저에서 일괄 이미지 압축·포맷 변환.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E7C63'/%3E%3Crect x='13' y='17' width='38' height='30' rx='7' fill='none' stroke='%23FFFFFF' stroke-width='4'/%3E%3Ccircle cx='24' cy='27' r='4' fill='%23FFE28C'/%3E%3Cpath d='M16 42l10-9 8 7 6-5 8 7' fill='none' stroke='%23FFFFFF' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Pretendard-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://hyunseok1220.github.io/korean-name-hangul-studio/image-squish/#app",
+      "name": "이미지 스퀴시 — 일괄 이미지 압축·포맷 변환",
+      "url": "https://hyunseok1220.github.io/korean-name-hangul-studio/image-squish/",
+      "description": "여러 이미지를 한 번에 압축하고 WebP·JPEG·PNG로 변환하는 무료 브라우저 도구. 목표 용량과 품질을 슬라이더로 정하고 압축 전후 용량과 절감률을 비교합니다. 이미지는 서버로 전송되지 않습니다.",
+      "applicationCategory": "MultimediaApplication",
+      "applicationSubCategory": "Image Compression",
+      "operatingSystem": "최신 웹 브라우저 (Chrome, Edge, Safari, Firefox)",
+      "browserRequirements": "Canvas와 Blob을 지원하는 최신 브라우저",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "드래그 & 드롭 다중 이미지 일괄 압축",
+        "목표 용량(KB/MB) 자동 맞춤",
+        "품질 슬라이더 10~100%",
+        "WebP · JPEG · PNG 포맷 변환",
+        "압축 전후 용량·절감률(%) 비교",
+        "개별 저장 · 전체 ZIP 다운로드",
+        "100% 브라우저 로컬 처리 (업로드 없음)"
+      ],
+      "publisher": { "@type": "Organization", "name": "HyunSeok1220", "url": "https://github.com/HyunSeok1220" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://hyunseok1220.github.io/korean-name-hangul-studio/image-squish/#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "정말 무료인가요? 광고나 회원가입이 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "완전 무료입니다. 광고·회원가입·로그인·결제·제휴 링크가 없고 이미지 장수나 용량 제한도 없습니다." } },
+        { "@type": "Question", "name": "이미지가 서버로 업로드되나요?", "acceptedAnswer": { "@type": "Answer", "text": "아니요. 이미지는 이 브라우저 안에서만 읽고 압축합니다. 서버로 보내는 요청이 없어 증명사진·신분증 사본·가족 사진도 안심하고 줄일 수 있습니다." } },
+        { "@type": "Question", "name": "어떤 이미지 형식을 지원하나요?", "acceptedAnswer": { "@type": "Answer", "text": "브라우저가 읽을 수 있는 JPEG, PNG, WebP, GIF(첫 프레임), BMP, AVIF 등을 지원합니다. HEIC처럼 브라우저가 열지 못하는 형식은 오류로 표시됩니다." } },
+        { "@type": "Question", "name": "WebP로 바꾸면 뭐가 좋나요?", "acceptedAnswer": { "@type": "Answer", "text": "같은 화질에서 JPEG보다 보통 25~35% 더 작습니다. 블로그·쇼핑몰·홈페이지 업로드 용량을 줄일 때 가장 효과적이고, 최신 브라우저 대부분이 WebP를 보여 줄 수 있습니다." } },
+        { "@type": "Question", "name": "목표 용량은 어떻게 맞춰지나요?", "acceptedAnswer": { "@type": "Answer", "text": "목표 용량을 고르면 결과가 그 용량 이하가 될 때까지 품질을 단계적으로 낮추며 다시 압축합니다. PNG처럼 무손실 형식은 목표 용량 맞춤에 한계가 있으니 WebP나 JPEG를 골라 주세요." } },
+        { "@type": "Question", "name": "PNG를 압축하면 용량이 잘 안 줄어요.", "acceptedAnswer": { "@type": "Answer", "text": "PNG는 무손실 형식이라 화질을 낮추는 압축이 통하지 않습니다. ‘최대 가로·세로’로 크기를 줄이거나 WebP·JPEG로 바꾸면 용량이 크게 줄어듭니다." } },
+        { "@type": "Question", "name": "결과 파일은 어디에 저장되나요?", "acceptedAnswer": { "@type": "Answer", "text": "‘저장’을 누르면 기기의 다운로드 폴더나 공유 시트로 저장됩니다. ‘전체 ZIP 받기’는 모든 결과를 ZIP 파일 하나로 묶어 저장합니다. 파일은 어디에도 자동 전송되지 않습니다." } }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://hyunseok1220.github.io/korean-name-hangul-studio/image-squish/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "전체 도구 허브", "item": "https://hyunseok1220.github.io/korean-name-hangul-studio/hub/" },
+        { "@type": "ListItem", "position": 2, "name": "이미지 스퀴시", "item": "https://hyunseok1220.github.io/korean-name-hangul-studio/image-squish/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#upload">본문 바로가기</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="./" aria-label="이미지 스퀴시 처음으로">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.6"/><path d="m4 17 5-4.5 4 3.5 3-2.5 4 3.5"/></svg>
+      </span>
+      <span class="brand-text"><span class="brand-name">이미지 스퀴시</span><span class="brand-sub">일괄 압축 · WebP · JPG · PNG</span></span>
+    </a>
+    <div class="top-actions">
+      <span class="pill"><i></i>100% 로컬 · 업로드 0</span>
+      <button type="button" class="icon-btn" id="btnShare" aria-label="이 도구 주소 공유하기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+        <span class="ico-label">공유</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-copy">
+      <p class="hero-eyebrow">Image Squish · 무료 유틸리티</p>
+      <h1 id="heroTitle">사진은 가볍게,<br><em>화질은 그대로.</em></h1>
+      <p class="hero-sub">사진 여러 장을 한 번에 끌어다 놓고, 목표 용량과 품질만 정하면 끝. WebP·JPG·PNG로 바꾸고 줄어든 용량을 한눈에 비교해요. 이미지는 이 기기 안에서만 처리합니다.</p>
+      <ul class="facts" aria-label="주요 특징">
+        <li><b>업로드 0KB</b> 100% 로컬 처리</li>
+        <li><b>일괄</b> 여러 장 한 번에</li>
+        <li><b>ZIP</b> 전체 한 번에 저장</li>
+      </ul>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="sq-stage">
+        <div class="sq-card before">
+          <div class="sq-photo"></div>
+          <div class="sq-meta"><span class="sq-format">JPG</span><b>2.4 MB</b></div>
+        </div>
+        <span class="sq-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </span>
+        <div class="sq-card after">
+          <span class="sq-badge">-87%</span>
+          <div class="sq-photo"></div>
+          <div class="sq-meta"><span class="sq-format webp">WebP</span><b>312 KB</b></div>
+        </div>
+      </div>
+      <div class="sq-formats"><span class="on">WebP</span><span>JPG</span><span>PNG</span><span>원본 유지</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="upload" aria-labelledby="hUpload">
+    <div class="sec-head">
+      <span class="sec-no">01</span>
+      <h2 id="hUpload">이미지 담기</h2>
+      <p>여러 장을 한 번에 골라도 돼요</p>
+    </div>
+    <div class="panel" style="padding:16px">
+      <label class="dropzone" id="dropzone">
+        <input type="file" id="fileInput" multiple accept="image/*" aria-label="이미지 파일 선택 (여러 개 가능)">
+        <span class="dz-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.6"/><path d="m4 17 5-4.5 4 3.5 3-2.5 4 3.5"/></svg>
+        </span>
+        <span class="dz-title">이미지를 여기로 끌어다 놓거나 눌러서 선택</span>
+        <span class="dz-sub">JPG · PNG · WebP · GIF · BMP · AVIF · <b>서버 업로드 0건</b> · 붙여넣기(Ctrl+V)도 돼요</span>
+      </label>
+      <div class="drop-foot">
+        <button type="button" class="btn ghost sm" id="btnSample">샘플 이미지 2장으로 체험</button>
+        <span class="drop-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.4 3 8.2 7 9 4-.8 7-4.6 7-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
+          이미지는 이 기기 밖으로 나가지 않아요
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="options" aria-labelledby="hOptions">
+    <div class="sec-head">
+      <span class="sec-no">02</span>
+      <h2 id="hOptions">압축 설정</h2>
+      <p>바꾸면 담은 이미지에 바로 다시 적용돼요</p>
+    </div>
+    <div class="panel">
+      <div class="opt-grid">
+        <div class="opt-block">
+          <div class="opt-head"><span class="label" id="fmtLabel">출력 형식</span><span class="opt-val" id="fmtVal">원본 유지</span></div>
+          <div class="seg accent" id="optFormat" role="radiogroup" aria-labelledby="fmtLabel">
+            <button type="button" role="radio" aria-checked="true" data-fmt="original">원본 유지</button>
+            <button type="button" role="radio" aria-checked="false" data-fmt="image/webp">WebP</button>
+            <button type="button" role="radio" aria-checked="false" data-fmt="image/jpeg">JPEG</button>
+            <button type="button" role="radio" aria-checked="false" data-fmt="image/png">PNG</button>
+          </div>
+          <p class="hint">WebP는 JPEG보다 같은 화질에서 25~35% 더 작아요. PNG는 무손실이라 용량이 잘 안 줄어요.</p>
+        </div>
+
+        <div class="opt-block">
+          <div class="opt-head">
+            <label class="label" for="quality">품질</label>
+            <span class="opt-val" id="qualVal">80%</span>
+          </div>
+          <input type="range" class="range" id="quality" min="10" max="100" step="5" value="80" aria-label="품질 (10~100%)">
+          <div class="range-scale"><span>10% · 최소 용량</span><span>100% · 최고 화질</span></div>
+          <p class="hint">낮출수록 용량이 줄어요. 사진은 75~85%면 눈으로 구분하기 어려워요.</p>
+        </div>
+
+        <div class="opt-block">
+          <div class="opt-head"><span class="label" id="maxLabel">목표 용량</span><span class="opt-val" id="maxVal">제한 없음</span></div>
+          <div class="chip-row" id="optMax" role="radiogroup" aria-labelledby="maxLabel">
+            <button type="button" class="chip" role="radio" aria-checked="true" data-max="0">제한 없음</button>
+            <button type="button" class="chip" role="radio" aria-checked="false" data-max="100">100KB</button>
+            <button type="button" class="chip" role="radio" aria-checked="false" data-max="300">300KB</button>
+            <button type="button" class="chip" role="radio" aria-checked="false" data-max="500">500KB</button>
+            <button type="button" class="chip" role="radio" aria-checked="false" data-max="1024">1MB</button>
+            <button type="button" class="chip" role="radio" aria-checked="false" data-max="2048">2MB</button>
+          </div>
+          <p class="hint">고른 용량 이하가 될 때까지 품질을 단계적으로 낮춰 다시 압축해요.</p>
+        </div>
+
+        <div class="opt-block">
+          <div class="opt-head"><label class="label" for="maxDim">최대 가로·세로</label><span class="opt-val" id="dimVal">원본 유지</span></div>
+          <select class="select" id="maxDim" aria-label="최대 가로·세로 크기">
+            <option value="0">원본 유지</option>
+            <option value="1920">긴 변 1920px · 블로그·SNS</option>
+            <option value="1280">긴 변 1280px · 웹 게시용</option>
+            <option value="800">긴 변 800px · 썸네일</option>
+            <option value="640">긴 변 640px · 작은 미리보기</option>
+          </select>
+          <div class="opt-check">
+            <label class="check"><input type="checkbox" id="keepSmaller" checked> 결과가 원본보다 크면 원본 그대로 두기</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="run-row">
+        <span class="run-state" id="runState"><b>이미지를 담으면</b> 위 설정으로 바로 압축을 시작해요.</span>
+        <button type="button" class="btn ghost sm" id="btnRun">압축 다시 실행</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="result" aria-labelledby="hResult">
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <h2 id="hResult">결과 비교 · 저장</h2>
+      <p>줄어든 용량과 절감률을 한눈에</p>
+    </div>
+    <div class="panel">
+      <div class="sum-top">
+        <div class="sum-figs">
+          <div class="sum-fig"><span>원본 합계</span><b id="sumOrig">0 B</b></div>
+          <div class="sum-fig"><span>압축 후 합계</span><b id="sumNew">0 B</b></div>
+          <div class="sum-fig"><span>절감률</span><b class="ok" id="sumSaved">0%</b></div>
+          <div class="sum-fig"><span>이미지</span><b id="sumCount">0장</b></div>
+        </div>
+        <div class="sum-actions">
+          <button type="button" class="btn ghost sm" id="btnClear">비우기</button>
+          <button type="button" class="btn primary" id="btnZip" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+            전체 ZIP 받기
+          </button>
+        </div>
+      </div>
+      <ul class="img-list" id="imgList" aria-live="polite"></ul>
+      <div class="empty-note" id="resultsEmpty">
+        <b>아직 압축한 이미지가 없어요.</b>
+        <span>이미지를 담으면 여기에 원본 → 결과 용량과 절감률이 표시되고, 한 장씩 또는 ZIP 하나로 저장할 수 있어요.</span>
+      </div>
+    </div>
+    <div class="trust-row" aria-label="안심 안내">
+      <span class="badge ok">서버 업로드 0건</span>
+      <span class="badge ok">광고·결제·로그인 없음</span>
+      <span class="badge ok">원본 파일은 그대로</span>
+    </div>
+  </section>
+
+  <section class="sec" id="tips" aria-labelledby="hTips">
+    <div class="sec-head">
+      <span class="sec-no">＋</span>
+      <h2 id="hTips">이럴 때 이렇게 줄여요</h2>
+    </div>
+    <div class="tips">
+      <div class="tip"><b><i>01</i>블로그·쇼핑몰 업로드</b><p>WebP · 품질 80% · 긴 변 1280px로 맞추면 사진 한 장이 보통 150~300KB로 가벼워져요.</p></div>
+      <div class="tip"><b><i>02</i>증명사진·서류 첨부</b><p>‘목표 용량 300KB’를 고르면 사이트가 정한 용량 제한에 맞춰 자동으로 줄여 줘요.</p></div>
+      <div class="tip"><b><i>03</i>카톡·메일로 보낼 때</b><p>JPEG · 품질 75% · 긴 변 1280px면 원본 느낌 그대로 보내기 좋아요.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="more" aria-labelledby="hMore">
+    <div class="sec-head">
+      <span class="sec-no">＋</span>
+      <h2 id="hMore">함께 쓰면 좋은 무료 도구</h2>
+    </div>
+    <div class="siblings">
+      <a class="sib" href="../pdf-studio/">
+        <span class="sib-ico" aria-hidden="true">PDF</span>
+        <span><b>PDF 스튜디오</b><span>합치기 · 분할 · 회전 · 페이지 추출</span></span>
+        <svg class="sib-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+      <a class="sib" href="../qr-studio/">
+        <span class="sib-ico" aria-hidden="true">QR</span>
+        <span><b>QR 스튜디오</b><span>디자인 QR 코드 · Wi-Fi · 명함</span></span>
+        <svg class="sib-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <section class="sec" id="faq" aria-labelledby="hFaq">
+    <div class="sec-head">
+      <span class="sec-no">?</span>
+      <h2 id="hFaq">자주 묻는 질문</h2>
+    </div>
+    <div class="panel faq">
+      <details open>
+        <summary>정말 무료인가요? 광고나 회원가입이 있나요?</summary>
+        <p>완전 무료예요. 광고·회원가입·로그인·결제·제휴 링크가 없고 이미지 장수나 용량 제한도 없어요.</p>
+      </details>
+      <details>
+        <summary>이미지가 서버로 업로드되나요?</summary>
+        <p>아니요. 이미지는 이 브라우저 안에서만 읽고 압축해요. 서버로 보내는 요청이 없어 증명사진·신분증 사본·가족 사진도 안심하고 줄일 수 있어요.</p>
+      </details>
+      <details>
+        <summary>어떤 이미지 형식을 지원하나요?</summary>
+        <p>브라우저가 읽을 수 있는 JPEG, PNG, WebP, GIF(첫 프레임), BMP, AVIF 등을 지원해요. HEIC처럼 브라우저가 열지 못하는 형식은 오류로 표시돼요.</p>
+      </details>
+      <details>
+        <summary>WebP로 바꾸면 뭐가 좋나요?</summary>
+        <p>같은 화질에서 JPEG보다 보통 25~35% 더 작아요. 블로그·쇼핑몰·홈페이지 업로드 용량을 줄일 때 가장 효과적이고, 최신 브라우저 대부분이 WebP를 보여 줄 수 있어요.</p>
+      </details>
+      <details>
+        <summary>목표 용량은 어떻게 맞춰지나요?</summary>
+        <p>목표 용량을 고르면 결과가 그 용량 이하가 될 때까지 품질을 단계적으로 낮추며 다시 압축해요. PNG처럼 무손실 형식은 목표 용량 맞춤에 한계가 있으니 WebP나 JPEG를 골라 주세요.</p>
+      </details>
+      <details>
+        <summary>PNG를 압축하면 용량이 잘 안 줄어요.</summary>
+        <p>PNG는 무손실 형식이라 화질을 낮추는 압축이 통하지 않아요. ‘최대 가로·세로’로 크기를 줄이거나 WebP·JPEG로 바꾸면 용량이 크게 줄어요.</p>
+      </details>
+      <details>
+        <summary>결과 파일은 어디에 저장되나요?</summary>
+        <p>‘저장’을 누르면 기기의 다운로드 폴더나 공유 시트로 저장돼요. ‘전체 ZIP 받기’는 모든 결과를 ZIP 파일 하나로 묶어 저장해요. 파일은 어디에도 자동 전송되지 않아요.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="sec" id="sources" aria-labelledby="hSources">
+    <div class="sec-head">
+      <span class="sec-no">§</span>
+      <h2 id="hSources">오픈소스 출처 · 라이선스</h2>
+    </div>
+    <div class="panel">
+      <p class="license" style="margin-top:0">
+        <b>browser-image-compression</b> v2.0.2 · MIT License · Copyright (c) 2019 Donald Chan · <a href="https://github.com/Donaldcwl/browser-image-compression" target="_blank" rel="noopener noreferrer">github.com/Donaldcwl/browser-image-compression</a> — 브라우저에서 이미지를 목표 용량·크기에 맞춰 압축하는 엔진.<br>
+        <b>Pretendard</b> · <b>Noto Serif KR</b> — SIL Open Font License 1.1 (fonts/ 폴더에 라이선스 원문 포함).<br>
+        라이선스 원문은 저장소의 <code>image-squish/vendor/browser-image-compression.LICENSE</code>, <code>image-squish/fonts/OFL-LICENSE.txt</code>에 함께 있습니다. MIT 라이선스는 저작권 고지와 허가 고지를 포함하는 한 자유롭게 사용·복제·수정·배포할 수 있습니다.
+      </p>
+    </div>
+  </section>
+
+  <div class="voc-foot" id="vocFoot">
+    <button type="button" class="vocw-trigger" data-voc-open aria-label="의견·불만 남기기 — 마음·불만 소리함 열기">💜 의견·불만 남기기</button>
+    <p class="voc-foot-note">쓰다가 불편했던 점·바라는 점을 남겨 주시면 다음 업데이트에 반영해요. 이 기기에만 저장돼요.</p>
+  </div>
+
+  <div class="app-foot">
+    <span>무료 · 광고·결제·로그인 없음 · 이미지는 이 기기 밖으로 나가지 않아요</span>
+    <a class="hub-link" href="../hub/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+      전체 도구 허브 보기
+    </a>
+  </div>
+  <p class="page-foot">이미지 스퀴시 — 일괄 이미지 압축 · WebP/JPG/PNG 변환 · 100% 브라우저 로컬 처리</p>
+</main>
+
+<nav class="handbar" id="handbar" aria-label="빠른 작업">
+  <div class="handbar-in">
+    <button type="button" class="hand-btn" id="handAdd">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      이미지 추가
+    </button>
+    <button type="button" class="hand-btn primary" id="handZip" disabled>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+      전체 ZIP 받기
+    </button>
+  </div>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <p style="max-width:640px;margin:40px auto;padding:0 20px;font-family:sans-serif">
+    이미지 스퀴시를 쓰려면 브라우저에서 JavaScript를 켜 주세요. 모든 처리는 이 기기 안에서만 이뤄지고 광고·로그인은 없어요.
+  </p>
+</noscript>
+
+<script src="voc-widget.js" data-voc-app="image-squish" data-voc-app-name="이미지 스퀴시"></script>
+<script src="vendor/browser-image-compression.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

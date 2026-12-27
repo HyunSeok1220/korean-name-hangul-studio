@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ko" data-voc-app="qr-studio" data-voc-app-name="QR 스튜디오">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5F1E8">
+<title>QR 코드 만들기 무료 — 디자인 커스텀 QR 스튜디오 (PNG·SVG)</title>
+<meta name="description" content="URL·와이파이·명함(vCard)·텍스트를 담은 QR 코드를 브라우저에서 바로 만들어요. 색상·도트 모양·코너 모양·중앙 로고를 자유롭게 꾸미고 PNG(1024px)·SVG 고해상도로 저장. 서버 업로드·회원가입·광고 없음.">
+<meta name="keywords" content="QR 코드 만들기, QR 코드 생성기, 무료 QR 코드, 와이파이 QR 코드, 명함 QR 코드, vCard QR, 디자인 QR 코드, 로고 QR 코드, QR 코드 PNG, QR 코드 SVG">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hyunseok1220.github.io/korean-name-hangul-studio/qr-studio/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QR 스튜디오">
+<meta property="og:title" content="QR 코드 만들기 무료 — 디자인 커스텀 QR 스튜디오">
+<meta property="og:description" content="URL·와이파이·명함·텍스트를 QR로. 색상·도트·코너·중앙 로고를 꾸미고 PNG·SVG로 저장. 100% 브라우저 로컬.">
+<meta property="og:url" content="https://hyunseok1220.github.io/korean-name-hangul-studio/qr-studio/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="QR 코드 만들기 무료 — QR 스튜디오">
+<meta name="twitter:description" content="디자인 커스텀 QR 코드 생성 · PNG·SVG 고해상도 저장 · 서버 업로드 0건.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234B3FD6'/%3E%3Cg fill='%23FFFFFF'%3E%3Crect x='13' y='13' width='15' height='15' rx='3' fill='none' stroke='%23FFFFFF' stroke-width='4'/%3E%3Crect x='18' y='18' width='5' height='5' rx='1'/%3E%3Crect x='36' y='13' width='15' height='15' rx='3' fill='none' stroke='%23FFFFFF' stroke-width='4'/%3E%3Crect x='41' y='18' width='5' height='5' rx='1'/%3E%3Crect x='13' y='36' width='15' height='15' rx='3' fill='none' stroke='%23FFFFFF' stroke-width='4'/%3E%3Crect x='18' y='41' width='5' height='5' rx='1'/%3E%3Crect x='36' y='36' width='6' height='6' rx='1'/%3E%3Crect x='45' y='36' width='6' height='6' rx='1'/%3E%3Crect x='36' y='45' width='6' height='6' rx='1'/%3E%3Crect x='45' y='45' width='6' height='6' rx='1'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Pretendard-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://hyunseok1220.github.io/korean-name-hangul-studio/qr-studio/#app",
+      "name": "QR 스튜디오 — 디자인 QR 코드 생성기",
+      "url": "https://hyunseok1220.github.io/korean-name-hangul-studio/qr-studio/",
+      "description": "URL·와이파이·명함(vCard)·텍스트를 담은 QR 코드를 색상·도트 스타일·코너 스타일·중앙 로고로 꾸미고 실시간 미리보기로 확인해 PNG(1024px)·SVG로 저장하는 무료 브라우저 도구.",
+      "applicationCategory": "UtilitiesApplication",
+      "applicationSubCategory": "QR Code Generator",
+      "operatingSystem": "최신 웹 브라우저 (Chrome, Edge, Safari, Firefox)",
+      "browserRequirements": "Canvas와 SVG를 지원하는 최신 브라우저",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "URL · 와이파이 · 명함(vCard) · 텍스트 QR",
+        "실시간 미리보기",
+        "색상 · 도트 스타일 · 코너 스타일 커스텀",
+        "중앙 로고 (이모지 · 글자 · 이미지)",
+        "PNG 1024px · SVG 고해상도 저장",
+        "100% 브라우저 로컬 처리 (서버 업로드 없음, QR 만료 없음)"
+      ],
+      "publisher": { "@type": "Organization", "name": "HyunSeok1220", "url": "https://github.com/HyunSeok1220" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://hyunseok1220.github.io/korean-name-hangul-studio/qr-studio/#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "정말 무료인가요? 워터마크나 만료가 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "완전 무료이고 워터마크가 없습니다. QR 내용이 이 브라우저 안에서 만들어지기 때문에 링크 만료나 추적이 없고, 한 번 저장한 QR은 영원히 그대로 동작합니다." } },
+        { "@type": "Question", "name": "QR 코드 내용이 서버로 전송되나요?", "acceptedAnswer": { "@type": "Answer", "text": "아니요. 입력한 내용과 로고 이미지는 이 기기 안에서만 처리합니다. 서버로 보내는 요청이 없어 와이파이 비밀번호나 명함 정보도 안심하고 담을 수 있습니다." } },
+        { "@type": "Question", "name": "와이파이 QR은 어떻게 쓰나요?", "acceptedAnswer": { "@type": "Answer", "text": "와이파이 이름과 비밀번호를 입력해 QR을 만들고 카페·매장·집에 붙여 두면, 손님이 카메라로 비추기만 해도 비밀번호 입력 없이 자동으로 접속됩니다. 아이폰·안드로이드 기본 카메라 모두 지원합니다." } },
+        { "@type": "Question", "name": "명함(vCard) QR은 어떤 정보를 담나요?", "acceptedAnswer": { "@type": "Answer", "text": "이름, 회사, 직함, 전화, 이메일, 웹사이트, 주소를 표준 vCard 3.0 형식으로 담습니다. 스캔하면 연락처에 바로 저장할 수 있습니다." } },
+        { "@type": "Question", "name": "중앙에 로고를 넣어도 스캔이 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "로고를 넣으면 오류 복원 수준이 자동으로 최대로 올라가고 가려지는 부분을 메워 다시 계산합니다. 다만 로고가 너무 크거나 주변과 대비가 약하면 인식이 어려울 수 있으니 QR을 조금 크게 인쇄하고 스캔 테스트를 해 보세요." } },
+        { "@type": "Question", "name": "PNG와 SVG는 어떤 것을 받아야 하나요?", "acceptedAnswer": { "@type": "Answer", "text": "PNG는 1024×1024 픽셀로 SNS·슬라이드·간판·명함에 바로 쓰기 좋습니다. SVG는 벡터 형식이라 현수막·포스터처럼 아무리 크게 인쇄해도 깨지지 않습니다." } },
+        { "@type": "Question", "name": "스캔이 안 될 때는 어떻게 하나요?", "acceptedAnswer": { "@type": "Answer", "text": "QR 주변에 흰 여백을 두고, 도트와 배경 색의 명암 차이를 크게 해 주세요. 내용이 너무 길면 QR이 촘촘해지므로 URL 단축이나 문구 축약이 도움이 됩니다." } }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://hyunseok1220.github.io/korean-name-hangul-studio/qr-studio/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "전체 도구 허브", "item": "https://hyunseok1220.github.io/korean-name-hangul-studio/hub/" },
+        { "@type": "ListItem", "position": 2, "name": "QR 스튜디오", "item": "https://hyunseok1220.github.io/korean-name-hangul-studio/qr-studio/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#content">본문 바로가기</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="./" aria-label="QR 스튜디오 처음으로">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><path d="M14 14h3v3h-3zM20 14v.01M20 20v.01M17 20v.01M14 20v.01M20 17h.01"/></svg>
+      </span>
+      <span class="brand-text"><span class="brand-name">QR 스튜디오</span><span class="brand-sub">디자인 QR · Wi-Fi · 명함 · 텍스트</span></span>
+    </a>
+    <div class="top-actions">
+      <span class="pill"><i></i>100% 로컬 · 만료 없음</span>
+      <button type="button" class="icon-btn" id="btnShare" aria-label="이 도구 주소 공유하기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+        <span class="ico-label">공유</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-copy">
+      <p class="hero-eyebrow">QR Studio · 무료 유틸리티</p>
+      <h1 id="heroTitle">내 브랜드로 꾸민<br><em>QR 코드</em>를 바로.</h1>
+      <p class="hero-sub">링크·와이파이·명함·글자를 QR에 담고 색상과 모양, 가운데 로고까지 내 마음대로. 입력하는 즉시 미리보기가 바뀌고 PNG·SVG로 저장해요. 만료도 워터마크도 없어요.</p>
+      <ul class="facts" aria-label="주요 특징">
+        <li><b>4가지</b> URL·Wi-Fi·명함·텍스트</li>
+        <li><b>1024px</b> PNG · SVG 벡터</li>
+        <li><b>만료 0</b> 100% 로컬 생성</li>
+      </ul>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="qr-mock">
+        <svg class="qr-mock-svg" viewBox="0 0 29 29" shape-rendering="crispEdges"><path d="M0 0h7v1h-7zM9 0h3v1h-3zM15 0h4v1h-4zM20 0h1v1h-1zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM11 1h1v1h-1zM14 1h1v1h-1zM17 1h2v1h-2zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h2v1h-2zM16 2h1v1h-1zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM10 3h7v1h-7zM18 3h3v1h-3zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM12 4h1v1h-1zM14 4h2v1h-2zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h5v1h-5zM16 5h1v1h-1zM18 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h5v1h-5zM14 6h3v1h-3zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM8 7h2v1h-2zM12 7h3v1h-3zM17 7h3v1h-3zM3 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM10 8h3v1h-3zM15 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM23 8h1v1h-1zM28 8h1v1h-1zM0 9h2v1h-2zM5 9h2v1h-2zM9 9h1v1h-1zM11 9h1v1h-1zM14 9h2v1h-2zM17 9h1v1h-1zM19 9h2v1h-2zM23 9h2v1h-2zM27 9h1v1h-1zM0 10h3v1h-3zM4 10h4v1h-4zM9 10h1v1h-1zM21 10h2v1h-2zM24 10h2v1h-2zM28 10h1v1h-1zM2 11h5v1h-5zM19 11h3v1h-3zM23 11h6v1h-6zM1 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM20 12h1v1h-1zM22 12h4v1h-4zM27 12h1v1h-1zM0 13h2v1h-2zM6 13h2v1h-2zM21 13h1v1h-1zM25 13h1v1h-1zM27 13h2v1h-2zM2 14h2v1h-2zM5 14h2v1h-2zM9 14h1v1h-1zM22 14h1v1h-1zM24 14h2v1h-2zM27 14h2v1h-2zM1 15h2v1h-2zM5 15h3v1h-3zM20 15h2v1h-2zM27 15h1v1h-1zM0 16h1v1h-1zM3 16h4v1h-4zM8 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM26 16h3v1h-3zM0 17h1v1h-1zM3 17h1v1h-1zM6 17h3v1h-3zM23 17h3v1h-3zM1 18h3v1h-3zM6 18h2v1h-2zM9 18h1v1h-1zM3 19h1v1h-1zM5 19h1v1h-1zM10 19h1v1h-1zM12 19h1v1h-1zM15 19h1v1h-1zM17 19h1v1h-1zM27 19h1v1h-1zM0 20h4v1h-4zM6 20h2v1h-2zM9 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM17 20h1v1h-1zM20 20h5v1h-5zM27 20h2v1h-2zM9 21h1v1h-1zM12 21h1v1h-1zM14 21h1v1h-1zM16 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM0 22h7v1h-7zM10 22h2v1h-2zM13 22h2v1h-2zM17 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM27 22h2v1h-2zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h4v1h-4zM16 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM27 23h2v1h-2zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM8 24h1v1h-1zM11 24h4v1h-4zM17 24h1v1h-1zM20 24h5v1h-5zM27 24h1v1h-1zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM9 25h1v1h-1zM13 25h5v1h-5zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM13 26h1v1h-1zM15 26h1v1h-1zM27 26h2v1h-2zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM11 27h2v1h-2zM14 27h1v1h-1zM28 27h1v1h-1zM0 28h7v1h-7zM8 28h2v1h-2zM14 28h5v1h-5zM20 28h2v1h-2zM24 28h2v1h-2zM27 28h2v1h-2z" fill="currentColor"/></svg>
+        <span class="qr-mock-logo">QR</span>
+        <span class="qr-chip c1">Wi‑Fi</span>
+        <span class="qr-chip c2">vCard</span>
+        <span class="qr-chip acc c3">PNG · SVG</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="content" aria-labelledby="hContent">
+    <div class="sec-head">
+      <span class="sec-no">01</span>
+      <h2 id="hContent">무엇을 담을까요?</h2>
+      <p>유형을 고르고 내용을 입력하세요</p>
+    </div>
+    <div class="panel">
+      <div class="seg accent tabs" id="typeTabs" role="tablist" aria-label="QR 유형">
+        <button type="button" role="tab" id="tab-url" aria-selected="true" aria-controls="panel-url" data-type="url">URL</button>
+        <button type="button" role="tab" id="tab-wifi" aria-selected="false" aria-controls="panel-wifi" data-type="wifi" tabindex="-1">와이파이</button>
+        <button type="button" role="tab" id="tab-vcard" aria-selected="false" aria-controls="panel-vcard" data-type="vcard" tabindex="-1">명함</button>
+        <button type="button" role="tab" id="tab-text" aria-selected="false" aria-controls="panel-text" data-type="text" tabindex="-1">텍스트</button>
+      </div>
+
+      <div class="tab-panel" id="panel-url" role="tabpanel" aria-labelledby="tab-url">
+        <label class="label" for="urlInput">연결할 주소</label>
+        <input class="input" id="urlInput" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://example.com" value="https://hyunseok1220.github.io/korean-name-hangul-studio/">
+        <p class="form-note">주소를 그대로 입력해도 되고, <b>example.com</b>처럼만 넣어도 https://를 자동으로 붙여요.</p>
+      </div>
+
+      <div class="tab-panel" id="panel-wifi" role="tabpanel" aria-labelledby="tab-wifi" hidden>
+        <div class="field-grid">
+          <div class="full">
+            <label class="label" for="wifiSsid">와이파이 이름 (SSID)</label>
+            <input class="input" id="wifiSsid" type="text" autocomplete="off" spellcheck="false" placeholder="예: Cafe_Jazz_5G">
+          </div>
+          <div>
+            <label class="label" for="wifiPass">비밀번호</label>
+            <input class="input" id="wifiPass" type="text" autocomplete="off" spellcheck="false" placeholder="비밀번호 (없으면 비워 두세요)">
+          </div>
+          <div>
+            <label class="label" for="wifiSec">보안 방식</label>
+            <select class="select" id="wifiSec">
+              <option value="WPA" selected>WPA / WPA2 / WPA3 (보통)</option>
+              <option value="WEP">WEP (오래된 공유기)</option>
+              <option value="nopass">비밀번호 없음</option>
+            </select>
+          </div>
+          <div class="full">
+            <label class="check"><input type="checkbox" id="wifiHidden"> 숨겨진 네트워크(SSID 숨김)</label>
+          </div>
+        </div>
+        <p class="form-note">카메라로 비추면 비밀번호 입력 없이 바로 연결돼요. 비밀번호는 이 기기 밖으로 나가지 않고 QR 안에만 담겨요.</p>
+      </div>
+
+      <div class="tab-panel" id="panel-vcard" role="tabpanel" aria-labelledby="tab-vcard" hidden>
+        <div class="field-grid">
+          <div>
+            <label class="label" for="vcName">이름 *</label>
+            <input class="input" id="vcName" type="text" autocomplete="off" placeholder="홍길동">
+          </div>
+          <div>
+            <label class="label" for="vcOrg">회사 · 소속</label>
+            <input class="input" id="vcOrg" type="text" autocomplete="off" placeholder="주식회사 한글">
+          </div>
+          <div>
+            <label class="label" for="vcTitle">직함</label>
+            <input class="input" id="vcTitle" type="text" autocomplete="off" placeholder="대표 / 마케터">
+          </div>
+          <div>
+            <label class="label" for="vcTel">전화</label>
+            <input class="input" id="vcTel" type="tel" autocomplete="off" placeholder="010-0000-0000">
+          </div>
+          <div>
+            <label class="label" for="vcEmail">이메일</label>
+            <input class="input" id="vcEmail" type="email" autocomplete="off" spellcheck="false" placeholder="hello@example.com">
+          </div>
+          <div>
+            <label class="label" for="vcUrl">웹사이트</label>
+            <input class="input" id="vcUrl" type="url" autocomplete="off" spellcheck="false" placeholder="https://example.com">
+          </div>
+          <div class="full">
+            <label class="label" for="vcAddr">주소</label>
+            <input class="input" id="vcAddr" type="text" autocomplete="off" placeholder="서울시 …">
+          </div>
+        </div>
+        <p class="form-note">표준 vCard 3.0 형식으로 담아요. 스캔하면 연락처 앱에 바로 저장할 수 있어요.</p>
+      </div>
+
+      <div class="tab-panel" id="panel-text" role="tabpanel" aria-labelledby="tab-text" hidden>
+        <label class="label" for="textInput">QR에 담을 글자</label>
+        <textarea class="textarea" id="textInput" maxlength="1200" placeholder="예: 오늘의 문장 — 작게 시작해서 꾸준히."></textarea>
+        <p class="form-note">짧을수록 스캔이 빨라요. 줄바꿈과 이모지도 그대로 담겨요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="design" aria-labelledby="hDesign">
+    <div class="sec-head">
+      <span class="sec-no">02</span>
+      <h2 id="hDesign">디자인 꾸미기</h2>
+      <p>바꾸는 즉시 미리보기에 반영돼요</p>
+    </div>
+    <div class="panel">
+      <div class="design-grid">
+        <div class="opt-block">
+          <div class="opt-head"><span class="label" id="swLabel">추천 색 조합</span><span class="opt-val" id="swVal">잉크</span></div>
+          <div class="swatches" id="swatches" role="group" aria-labelledby="swLabel">
+            <button type="button" class="swatch" aria-pressed="true" aria-label="잉크 — 짙은 먹색과 흰 배경" title="잉크" data-name="잉크" data-dots="#1B1A16" data-bg="#FFFFFF" style="--sw-dots:#1B1A16;--sw-bg:#FFFFFF"></button>
+            <button type="button" class="swatch" aria-pressed="false" aria-label="바이올렛 — 보라와 흰 배경" title="바이올렛" data-name="바이올렛" data-dots="#4B3FD6" data-bg="#FFFFFF" style="--sw-dots:#4B3FD6;--sw-bg:#FFFFFF"></button>
+            <button type="button" class="swatch" aria-pressed="false" aria-label="포레스트 — 딥그린과 미색 배경" title="포레스트" data-name="포레스트" data-dots="#0E6B57" data-bg="#F4FBF7" style="--sw-dots:#0E6B57;--sw-bg:#F4FBF7"></button>
+            <button type="button" class="swatch" aria-pressed="false" aria-label="선셋 — 주홍과 크림 배경" title="선셋" data-name="선셋" data-dots="#C2402A" data-bg="#FFF6EE" style="--sw-dots:#C2402A;--sw-bg:#FFF6EE"></button>
+            <button type="button" class="swatch" aria-pressed="false" aria-label="민트 — 초록과 연민트 배경" title="민트" data-name="민트" data-dots="#0A5B48" data-bg="#DDF4EC" style="--sw-dots:#0A5B48;--sw-bg:#DDF4EC"></button>
+            <button type="button" class="swatch" aria-pressed="false" aria-label="골드 — 갈색과 연노랑 배경" title="골드" data-name="골드" data-dots="#6E4E0C" data-bg="#FFF7DC" style="--sw-dots:#6E4E0C;--sw-bg:#FFF7DC"></button>
+            <button type="button" class="swatch" aria-pressed="false" aria-label="미드나잇 — 흰 도트와 짙은 남색 배경" title="미드나잇" data-name="미드나잇" data-dots="#F4F1FF" data-bg="#1B1A2E" style="--sw-dots:#F4F1FF;--sw-bg:#1B1A2E"></button>
+            <button type="button" class="swatch" aria-pressed="false" aria-label="블랙 — 흰 도트와 검정 배경" title="블랙" data-name="블랙" data-dots="#FFFFFF" data-bg="#111111" style="--sw-dots:#FFFFFF;--sw-bg:#111111"></button>
+          </div>
+          <div class="color-pair">
+            <label class="color-field"><input type="color" id="dotColor" value="#1B1A16" aria-label="도트 색상"><span>도트</span><code id="dotHex">#1B1A16</code></label>
+            <label class="color-field"><input type="color" id="bgColor" value="#FFFFFF" aria-label="배경 색상"><span>배경</span><code id="bgHex">#FFFFFF</code></label>
+          </div>
+        </div>
+
+        <div class="opt-block">
+          <div class="opt-head"><span class="label" id="dotLabel">도트 모양</span><span class="opt-val" id="dotVal">둥근</span></div>
+          <div class="seg" id="dotType" role="radiogroup" aria-labelledby="dotLabel">
+            <button type="button" role="radio" aria-checked="false" data-value="square">사각</button>
+            <button type="button" role="radio" aria-checked="true" data-value="rounded">둥근</button>
+            <button type="button" role="radio" aria-checked="false" data-value="dots">점</button>
+            <button type="button" role="radio" aria-checked="false" data-value="classy">클래식</button>
+            <button type="button" role="radio" aria-checked="false" data-value="extra-rounded">더 둥글게</button>
+          </div>
+          <div class="opt-head" style="margin-top:16px"><span class="label" id="cornerLabel">코너 모양</span><span class="opt-val" id="cornerVal">둥근</span></div>
+          <div class="seg" id="cornerType" role="radiogroup" aria-labelledby="cornerLabel">
+            <button type="button" role="radio" aria-checked="false" data-value="square">사각</button>
+            <button type="button" role="radio" aria-checked="true" data-value="extra-rounded">둥근</button>
+            <button type="button" role="radio" aria-checked="false" data-value="dot">점</button>
+          </div>
+        </div>
+
+        <div class="opt-block" style="grid-column:1/-1">
+          <div class="opt-head"><span class="label" id="logoLabel">중앙 로고</span><span class="opt-val" id="logoVal">없음</span></div>
+          <div class="seg" id="logoMode" role="radiogroup" aria-labelledby="logoLabel">
+            <button type="button" role="radio" aria-checked="true" data-value="none">없음</button>
+            <button type="button" role="radio" aria-checked="false" data-value="emoji">이모지 · 글자</button>
+            <button type="button" role="radio" aria-checked="false" data-value="image">이미지</button>
+          </div>
+          <div class="logo-row" id="logoTextRow" hidden>
+            <input class="input" id="logoText" type="text" maxlength="4" autocomplete="off" placeholder="예: 💜 또는 A / 한 글자">
+            <span class="logo-preview" id="logoTextPreview" aria-hidden="true">A</span>
+          </div>
+          <div class="logo-row" id="logoImageRow" hidden>
+            <label class="btn ghost sm logo-file-btn" for="logoFile">
+              이미지 고르기
+              <input type="file" id="logoFile" accept="image/*" aria-label="로고 이미지 선택">
+            </label>
+            <span class="logo-preview" id="logoImagePreview" aria-hidden="true"></span>
+            <button type="button" class="btn ghost sm" id="logoClear">빼기</button>
+          </div>
+          <p class="form-note">로고를 넣으면 오류 복원 수준이 자동으로 H(최대)로 올라가요. 이미지는 2MB 이하를 권해요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="result" aria-labelledby="hResult">
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <h2 id="hResult">미리보기 · 저장</h2>
+      <p>스캔해 보기 전에 모양을 확인하세요</p>
+    </div>
+    <div class="panel">
+      <div class="qr-layout">
+        <div class="qr-stage" id="qrStage">
+          <div id="qrPreview" aria-label="QR 코드 미리보기"></div>
+          <div class="qr-empty" id="qrEmpty" hidden><span id="qrEmptyText">내용을 입력하면 QR이 만들어져요.</span></div>
+        </div>
+        <div class="qr-side">
+          <div class="qr-badges">
+            <span class="badge accent" id="badgeType">URL</span>
+            <span class="badge" id="badgeEcc">오류 복원 M</span>
+            <span class="badge" id="badgeLen">0자</span>
+          </div>
+          <pre class="payload-box" id="payloadBox" aria-label="QR에 담기는 내용"></pre>
+          <p class="payload-note" id="payloadNote">QR에 담기는 실제 내용이에요. 스캔하면 이 내용이 열려요.</p>
+          <div class="qr-actions">
+            <button type="button" class="btn primary" id="btnPng" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+              PNG 저장 · 1024px
+            </button>
+            <button type="button" class="btn ghost" id="btnSvg" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+              SVG 저장 · 벡터
+            </button>
+          </div>
+          <p class="qr-tip">SVG는 현수막·포스터처럼 크게 인쇄해도 깨지지 않아요. 스캔이 안 되면 도트와 배경의 명암 차이를 키우고 흰 여백을 남겨 주세요.</p>
+        </div>
+      </div>
+    </div>
+    <div class="trust-row" aria-label="안심 안내">
+      <span class="badge ok">서버 업로드 0건</span>
+      <span class="badge ok">워터마크 없음</span>
+      <span class="badge ok">만료 없음</span>
+      <span class="badge ok">광고·결제·로그인 없음</span>
+    </div>
+  </section>
+
+  <section class="sec" id="tips" aria-labelledby="hTips">
+    <div class="sec-head">
+      <span class="sec-no">＋</span>
+      <h2 id="hTips">이렇게 쓰면 좋아요</h2>
+    </div>
+    <div class="tips">
+      <div class="tip"><b><i>01</i>카페 · 매장 와이파이</b><p>‘와이파이’ 탭에 이름과 비밀번호를 넣고 테이블 스티커에 인쇄하세요. 손님이 카메라로 비추면 바로 접속돼요.</p></div>
+      <div class="tip"><b><i>02</i>명함 · 포스터 연락처</b><p>‘명함’ 탭으로 vCard를 만들면 스캔 한 번에 연락처에 저장돼요. 로고 이미지를 넣으면 브랜드 명함이 돼요.</p></div>
+      <div class="tip"><b><i>03</i>인쇄용은 SVG로</b><p>현수막·포스터는 SVG(벡터), SNS·슬라이드는 PNG 1024px를 고르면 깨지지 않아요.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="more" aria-labelledby="hMore">
+    <div class="sec-head">
+      <span class="sec-no">＋</span>
+      <h2 id="hMore">함께 쓰면 좋은 무료 도구</h2>
+    </div>
+    <div class="siblings">
+      <a class="sib" href="../pdf-studio/">
+        <span class="sib-ico" aria-hidden="true">PDF</span>
+        <span><b>PDF 스튜디오</b><span>합치기 · 분할 · 회전 · 페이지 추출</span></span>
+        <svg class="sib-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+      <a class="sib" href="../image-squish/">
+        <span class="sib-ico" aria-hidden="true">IMG</span>
+        <span><b>이미지 스퀴시</b><span>사진 압축 · WebP/JPG/PNG 변환</span></span>
+        <svg class="sib-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <section class="sec" id="faq" aria-labelledby="hFaq">
+    <div class="sec-head">
+      <span class="sec-no">?</span>
+      <h2 id="hFaq">자주 묻는 질문</h2>
+    </div>
+    <div class="panel faq">
+      <details open>
+        <summary>정말 무료인가요? 워터마크나 만료가 있나요?</summary>
+        <p>완전 무료이고 워터마크가 없어요. QR 내용이 이 브라우저 안에서 만들어지기 때문에 링크 만료나 추적이 없고, 한 번 저장한 QR은 영원히 그대로 동작해요.</p>
+      </details>
+      <details>
+        <summary>QR 코드 내용이 서버로 전송되나요?</summary>
+        <p>아니요. 입력한 내용과 로고 이미지는 이 기기 안에서만 처리해요. 서버로 보내는 요청이 없어 와이파이 비밀번호나 명함 정보도 안심하고 담을 수 있어요.</p>
+      </details>
+      <details>
+        <summary>와이파이 QR은 어떻게 쓰나요?</summary>
+        <p>와이파이 이름과 비밀번호를 입력해 QR을 만들고 카페·매장·집에 붙여 두면, 손님이 카메라로 비추기만 해도 비밀번호 입력 없이 자동으로 접속돼요. 아이폰·안드로이드 기본 카메라 모두 지원해요.</p>
+      </details>
+      <details>
+        <summary>명함(vCard) QR은 어떤 정보를 담나요?</summary>
+        <p>이름, 회사, 직함, 전화, 이메일, 웹사이트, 주소를 표준 vCard 3.0 형식으로 담아요. 스캔하면 연락처에 바로 저장할 수 있어요.</p>
+      </details>
+      <details>
+        <summary>중앙에 로고를 넣어도 스캔이 되나요?</summary>
+        <p>로고를 넣으면 오류 복원 수준이 자동으로 최대로 올라가고 가려지는 부분을 메워 다시 계산해요. 다만 로고가 너무 크거나 주변과 대비가 약하면 인식이 어려울 수 있으니 QR을 조금 크게 인쇄하고 스캔 테스트를 해 보세요.</p>
+      </details>
+      <details>
+        <summary>PNG와 SVG는 어떤 것을 받아야 하나요?</summary>
+        <p>PNG는 1024×1024 픽셀로 SNS·슬라이드·간판·명함에 바로 쓰기 좋아요. SVG는 벡터 형식이라 현수막·포스터처럼 아무리 크게 인쇄해도 깨지지 않아요.</p>
+      </details>
+      <details>
+        <summary>스캔이 안 될 때는 어떻게 하나요?</summary>
+        <p>QR 주변에 흰 여백을 두고, 도트와 배경 색의 명암 차이를 크게 해 주세요. 내용이 너무 길면 QR이 촘촘해지므로 URL 단축이나 문구 축약이 도움이 돼요.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="sec" id="sources" aria-labelledby="hSources">
+    <div class="sec-head">
+      <span class="sec-no">§</span>
+      <h2 id="hSources">오픈소스 출처 · 라이선스</h2>
+    </div>
+    <div class="panel">
+      <p class="license" style="margin-top:0">
+        <b>qr-code-styling</b> v1.9.2 · MIT License · Copyright (c) 2019 Denys Kozak · <a href="https://github.com/kozakdenys/qr-code-styling" target="_blank" rel="noopener noreferrer">github.com/kozakdenys/qr-code-styling</a> — 색상·도트·코너·로고를 꾸민 QR을 Canvas·SVG로 그리는 엔진.<br>
+        <b>Pretendard</b> · <b>Noto Serif KR</b> — SIL Open Font License 1.1 (fonts/ 폴더에 라이선스 원문 포함).<br>
+        라이선스 원문은 저장소의 <code>qr-studio/vendor/qr-code-styling.LICENSE</code>, <code>qr-studio/fonts/OFL-LICENSE.txt</code>에 함께 있습니다. MIT 라이선스는 저작권 고지와 허가 고지를 포함하는 한 자유롭게 사용·복제·수정·배포할 수 있습니다.
+      </p>
+    </div>
+  </section>
+
+  <div class="voc-foot" id="vocFoot">
+    <button type="button" class="vocw-trigger" data-voc-open aria-label="의견·불만 남기기 — 마음·불만 소리함 열기">💜 의견·불만 남기기</button>
+    <p class="voc-foot-note">쓰다가 불편했던 점·바라는 점을 남겨 주시면 다음 업데이트에 반영해요. 이 기기에만 저장돼요.</p>
+  </div>
+
+  <div class="app-foot">
+    <span>무료 · 광고·결제·로그인 없음 · 입력한 내용은 이 기기 밖으로 나가지 않아요</span>
+    <a class="hub-link" href="../hub/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+      전체 도구 허브 보기
+    </a>
+  </div>
+  <p class="page-foot">QR 스튜디오 — 디자인 커스텀 QR 코드 생성기 · 100% 브라우저 로컬 처리</p>
+</main>
+
+<nav class="handbar" id="handbar" aria-label="빠른 작업">
+  <div class="handbar-in">
+    <button type="button" class="hand-btn" id="handPng" disabled>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+      PNG 저장
+    </button>
+    <button type="button" class="hand-btn primary" id="handSvg" disabled>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+      SVG 저장
+    </button>
+  </div>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <p style="max-width:640px;margin:40px auto;padding:0 20px;font-family:sans-serif">
+    QR 스튜디오를 쓰려면 브라우저에서 JavaScript를 켜 주세요. 모든 처리는 이 기기 안에서만 이뤄지고 광고·로그인은 없어요.
+  </p>
+</noscript>
+
+<script src="voc-widget.js" data-voc-app="qr-studio" data-voc-app-name="QR 스튜디오"></script>
+<script src="vendor/qr-code-styling.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
