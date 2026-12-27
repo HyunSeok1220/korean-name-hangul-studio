@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ko" data-voc-app="biz-validator" data-voc-app-name="사업검증·인세수입 시뮬레이터">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F3EFE5">
+<title>사업검증 · 인세수입 &amp; 수익성 시뮬레이터 — 근원사고 비즈니스 엔진</title>
+<meta name="description" content="아이디어를 근원사고 5문·10지표로 검증하고, 음원·전자책·템플릿·미니앱·허브 자산의 1·6·12개월 인세수입과 손익분기를 시뮬레이션하는 무료 도구. 100% 브라우저 로컬, 광고·회원가입·서버 없음.">
+<meta name="keywords" content="사업검증, 사업 아이디어 검증, 근원사고, first principles, 인세수입, 수익성 시뮬레이터, 손익분기점 계산, 유닛 이코노믹스, 1인 사업, 무자본 창업, 사이드 프로젝트 검증">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hyunseok1220.github.io/korean-name-hangul-studio/biz-validator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="근원사고 비즈니스 엔진">
+<meta property="og:title" content="사업검증 · 인세수입 &amp; 수익성 시뮬레이터 — 근원사고 비즈니스 엔진">
+<meta property="og:description" content="10지표 근원사고 사업검증 → Go/보완/보물창고 게이트 → 인세 자산 1·6·12개월 복리 시뮬레이션. 100% 이 브라우저에서 계산, 광고·로그인 0원.">
+<meta property="og:url" content="https://hyunseok1220.github.io/korean-name-hangul-studio/biz-validator/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="사업검증 · 인세수입 &amp; 수익성 시뮬레이터">
+<meta name="twitter:description" content="근원사고 10지표 사업검증 + 인세 자산 1·6·12개월 복리 시뮬레이터. 무료 · 로컬 · 광고 0.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E6B55'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23F6F1E4' stroke-width='5'/%3E%3Cpath d='M32 15a17 17 0 0 1 16 11.4' fill='none' stroke='%23E9964B' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23F6F1E4'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Pretendard-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<script>
+(function(){try{var k='biz-validator-theme',s=localStorage.getItem(k);var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',s||(d?'dark':'light'));}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://hyunseok1220.github.io/korean-name-hangul-studio/biz-validator/#app",
+      "name": "사업검증 · 인세수입 & 수익성 시뮬레이터 — 근원사고 비즈니스 엔진",
+      "url": "https://hyunseok1220.github.io/korean-name-hangul-studio/biz-validator/",
+      "description": "아이디어를 근원사고 5문·10지표로 자가 진단하고 Go/보완/보물창고 보류를 판정하며, 음원·전자책·템플릿·미니앱·허브 자산의 1·6·12개월 인세수입과 손익분기를 시뮬레이션하는 무료 웹앱. 모든 계산은 브라우저에서 로컬로 처리합니다.",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "Business Validation & Revenue Simulator",
+      "operatingSystem": "최신 웹 브라우저 (Chrome, Safari, Edge, Firefox)",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "근원사고 5문 10지표 사업검증 (종합 100점·S~D 등급)",
+        "필수 통과 게이트 4개와 Go / 보완 / 보물창고 보류 판정",
+        "병목 지표 2개 자동 처방과 다음 30일 실험 제안",
+        "인세 자산 5종(음원·전자책·템플릿·미니앱·허브) 복리 시뮬레이터",
+        "1개월·6개월·12개월 월 수익·누적 수익·손익분기·민감도(±30%)",
+        "연계성·확장 로드맵 12단계 체크리스트 (이 기기에 저장)",
+        "결과 카드 복사·공유·Markdown 저장 · 100% 브라우저 로컬"
+      ],
+      "publisher": { "@type": "Organization", "name": "HyunSeok1220", "url": "https://github.com/HyunSeok1220" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://hyunseok1220.github.io/korean-name-hangul-studio/biz-validator/#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "이 도구는 무료인가요? 광고나 회원가입이 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "완전 무료입니다. 광고·제휴 링크·회원가입·로그인·결제·추적이 없고, 입력한 내용은 서버로 전송되지 않으며 이 기기의 브라우저 저장소에만 남습니다." } },
+        { "@type": "Question", "name": "점수는 어떻게 매기나요?", "acceptedAnswer": { "@type": "Answer", "text": "근원사고 5문을 10개 지표로 나눠 각각 0~10점으로 자기 진단합니다. 10지표 합계가 100점 만점이며, 여기에 필수 게이트 4개(법·규정, 면책 확정 전 무수익, 0원 인프라, 증거 1건)를 함께 확인합니다. 점수는 자기진단 [Opinion]이며 사실 판정이 아닙니다." } },
+        { "@type": "Question", "name": "Go / 보완 / 보물창고 보류는 어떤 기준인가요?", "acceptedAnswer": { "@type": "Answer", "text": "종합 75점 이상이면서 근원 문제 6점 이상, 0원 유입성 6점 이상, 인세·반복수입성 5점 이상, 필수 게이트 4개를 모두 통과하면 GO입니다. 종합 55~74점이거나 핵심 조건이 남아 있으면 보완(병목 1~2개를 30일 실험), 종합 55점 미만이거나 법·규정 게이트를 통과하지 못하면 보물창고 보류입니다." } },
+        { "@type": "Question", "name": "인세수입 시뮬레이터의 숫자는 실제 수익인가요?", "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 유입·성장률·전환율·단가·인세율은 모두 사용자가 넣은 가정 [Assumption]으로 계산한 추정 [Estimate]입니다. 실제 데이터(방문자 수, 판매 건수, 정산서)가 생기면 같은 칸에 바꿔 넣어 다시 계산하세요." } },
+        { "@type": "Question", "name": "면책 확정 전에도 써도 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 수익화 시작 시점(개월차)을 6~9로 두면 면책 확정 전에는 수익 0원으로 두고 유입·구독자·자산만 복리로 쌓이는 모습을 확인할 수 있습니다. 면책 확정 전에는 광고·결제·제휴를 켜지 않는 것이 기본 원칙입니다." } },
+        { "@type": "Question", "name": "내 입력 데이터는 어디에 저장되나요?", "acceptedAnswer": { "@type": "Answer", "text": "이 브라우저의 localStorage에만 저장됩니다. 서버·클라우드로 보내는 요청이 없고, 브라우저 기록을 지우면 함께 삭제됩니다." } },
+        { "@type": "Question", "name": "어떤 오픈소스를 참고했나요?", "acceptedAnswer": { "@type": "Answer", "text": "MIT 라이선스인 ferdinandobons/startup-skill의 검증·재무 프레임워크, initPM/fintech-pricing-packaging-simulator의 실시간 가격·단위경제 계산 구조, chriswokral/book-royalty-calculator의 인세 구간·유보·선급 회수 개념을 우리 사업 현실에 맞게 재구현했습니다. 출처와 라이선스 고지는 페이지 하단과 저장소의 THIRD-PARTY-NOTICES.md에 있습니다." } }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://hyunseok1220.github.io/korean-name-hangul-studio/biz-validator/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "생태계 허브", "item": "https://hyunseok1220.github.io/korean-name-hangul-studio/hub/" },
+        { "@type": "ListItem", "position": 2, "name": "사업검증 · 인세수입 & 수익성 시뮬레이터", "item": "https://hyunseok1220.github.io/korean-name-hangul-studio/biz-validator/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../hub/" aria-label="생태계 허브로 이동">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10.5" stroke="currentColor" stroke-width="3"/><path d="M16 5.5a10.5 10.5 0 0 1 9.9 7" stroke="var(--tick)" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="16" r="3.2" fill="currentColor"/></svg>
+      </span>
+      <span class="brand-text"><span class="brand-name">근원사고 비즈니스 엔진</span><span class="brand-sub">사업검증 · 인세수입 시뮬레이터</span></span>
+    </a>
+    <div class="topbar-actions">
+      <a class="pill-link" href="../hub/">← 생태계 허브</a>
+      <button type="button" class="icon-btn" id="themeToggle" aria-label="다크·라이트 테마 전환" title="테마 전환">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="page">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-copy">
+      <p class="eyebrow">FIRST PRINCIPLES <span>·</span> ROYALTY ENGINE</p>
+      <h1 id="heroTitle">사업은 감이 아니라,<br><em>근원사고</em>에서 시작합니다.</h1>
+      <p class="hero-sub">아이디어를 10개 지표로 해부하고, 인세 자산이 1·6·12개월 뒤 얼마를 벌어주는지 시뮬레이션하세요. 100% 이 브라우저에서 계산하고, 적은 내용은 이 기기를 떠나지 않아요.</p>
+      <ul class="facts" aria-label="주요 특징">
+        <li><b>10</b> 근원사고 지표</li>
+        <li><b>12개월</b> 복리 시뮬레이션</li>
+        <li><b>0원</b> 광고·로그인·서버</li>
+      </ul>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="ha-card ha-score">
+        <p class="ha-eyebrow">VALIDATION SCORE</p>
+        <div class="ha-ring"><span><b>79</b><small>/100</small></span></div>
+        <p class="ha-verdict">GO · 즉시 실행</p>
+      </div>
+      <div class="ha-card ha-bars">
+        <p class="ha-eyebrow">ROYALTY · 12 MONTHS</p>
+        <div class="ha-bar-row"><i>1M</i><span style="--w:40%"></span></div>
+        <div class="ha-bar-row"><i>6M</i><span style="--w:64%"></span></div>
+        <div class="ha-bar-row"><i>12M</i><span style="--w:100%"></span></div>
+        <p class="ha-foot">월 ₩576,576 → ₩1,435,191</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TABS ============ -->
+  <div class="tabs-wrap">
+    <div class="tabs" role="tablist" aria-label="사업검증 도구 탭">
+      <button type="button" role="tab" id="tab-validate" aria-controls="panel-validate" aria-selected="true" class="tab is-active" data-tab="validate">
+        <span class="tab-num">01</span><span class="tab-main"><span class="long">근원사고 </span><span class="short">근원사고 </span>사업검증</span><small>10지표 진단</small>
+      </button>
+      <button type="button" role="tab" id="tab-simulate" aria-controls="panel-simulate" aria-selected="false" class="tab" data-tab="simulate" tabindex="-1">
+        <span class="tab-num">02</span><span class="tab-main"><span class="long">인세수입 </span><span class="short">인세 </span>시뮬레이터</span><small>1·6·12개월</small>
+      </button>
+      <button type="button" role="tab" id="tab-roadmap" aria-controls="panel-roadmap" aria-selected="false" class="tab" data-tab="roadmap" tabindex="-1">
+        <span class="tab-num">03</span><span class="tab-main"><span class="long">연계성 </span><span class="short">연계 </span>로드맵</span><small>12단계 체크</small>
+      </button>
+    </div>
+  </div>
+
+  <!-- ============ PANEL 1 : VALIDATE ============ -->
+  <section id="panel-validate" role="tabpanel" aria-labelledby="tab-validate" class="panel is-active" data-panel="validate">
+
+    <div class="validate-grid">
+
+      <!-- INPUTS -->
+      <div class="stack inputs-col">
+
+        <article class="card setup-card">
+          <header class="card-head">
+            <h2>① 아이디어 정의</h2>
+            <p>검증할 아이디어나 트랙 이름을 적어주세요. 예시를 눌러 점수가 어떻게 움직이는지 먼저 볼 수도 있어요.</p>
+          </header>
+          <div class="field-grid">
+            <label class="field">
+              <span>아이디어 / 트랙 이름</span>
+              <input id="ideaName" type="text" maxlength="60" autocomplete="off" placeholder="예: 제철 농수산물 마진 계산기">
+            </label>
+            <label class="field">
+              <span>유형</span>
+              <select id="ideaType">
+                <option value="허브">허브 (비교·목록·생태계)</option>
+                <option value="미니앱">미니앱 · 웹앱</option>
+                <option value="음원">음원 · 음악</option>
+                <option value="전자책">전자책 · 가이드</option>
+                <option value="템플릿">템플릿 · 디자인 자산</option>
+                <option value="콘텐츠 채널">콘텐츠 채널 (숏폼·블로그)</option>
+                <option value="기타">기타</option>
+              </select>
+            </label>
+          </div>
+          <div class="preset-row" role="group" aria-label="예시 아이디어 불러오기">
+            <span class="preset-label">예시</span>
+            <button type="button" class="chip-btn" data-idea-preset="hub">유용한 도구 허브</button>
+            <button type="button" class="chip-btn" data-idea-preset="agro">제철 마진 계산기</button>
+            <button type="button" class="chip-btn" data-idea-preset="royalty">인세 복리 루프</button>
+            <button type="button" class="chip-btn" data-idea-preset="ugc">AI UGC 바운티</button>
+          </div>
+        </article>
+
+        <article class="card gates-card">
+          <header class="card-head">
+            <h2>② 필수 통과 게이트 <span class="head-chip" id="gateChip">4/4</span></h2>
+            <p>하나라도 '아니오'면 GO가 될 수 없어요. 법·규정 게이트를 통과하지 못하면 점수와 무관하게 보물창고 보류입니다.</p>
+          </header>
+          <div class="gate-list">
+            <label class="gate">
+              <input type="checkbox" id="gateLegal" data-gate="gateLegal">
+              <span class="gate-box" aria-hidden="true"></span>
+              <span class="gate-text"><b>법·플랫폼 규정·저작권 위반이 없다</b><small>토스·앱스토어·저작권·개인정보·금융 규정을 확인했어요.</small></span>
+            </label>
+            <label class="gate">
+              <input type="checkbox" id="gateNoRevenue" data-gate="gateNoRevenue">
+              <span class="gate-box" aria-hidden="true"></span>
+              <span class="gate-text"><b>면책 확정 전에는 수익화를 켜지 않는다</b><small>광고·판매·제휴 0원. 유입·구독자·자산만 쌓고 전환은 면책 확정 후에 해요.</small></span>
+            </label>
+            <label class="gate">
+              <input type="checkbox" id="gateZeroCost" data-gate="gateZeroCost">
+              <span class="gate-box" aria-hidden="true"></span>
+              <span class="gate-text"><b>자본 0원·무료 인프라로 시작할 수 있다</b><small>GitHub Pages·브라우저 로컬 처리·무료 티어만 써요.</small></span>
+            </label>
+            <label class="gate">
+              <input type="checkbox" id="gateEvidence" data-gate="gateEvidence">
+              <span class="gate-box" aria-hidden="true"></span>
+              <span class="gate-text"><b>실제 증거를 1건 이상 확인했다</b><small>검색량·댓글·민원·인터뷰·사용 기록·판매서 중 하나라도 있어요.</small></span>
+            </label>
+          </div>
+        </article>
+
+        <article class="card metrics-card">
+          <header class="card-head">
+            <h2>③ 근원사고 10지표 <span class="head-chip" id="metricSumChip">0/100</span></h2>
+            <p>0 = 전혀 아님, 10 = 완벽히 준비됨. 슬라이더를 움직이면 결과가 바로 바뀝니다. 점수는 정직하게 매길수록 쓸모가 커요.</p>
+          </header>
+
+          <!-- Q1 -->
+          <div class="metric-group">
+            <div class="group-head"><span class="q-badge">Q1</span><div><h3>문제의 뿌리</h3><p>왜 이 문제가 존재하는가</p></div><span class="group-score" id="q1Score">0/20</span></div>
+            <div class="metric">
+              <div class="metric-top">
+                <label class="metric-name" for="m-root"><b>근원 문제</b><small>누구의 어떤 불편이, 왜 아직 해결되지 않았나요?</small></label>
+                <output class="metric-val" for="m-root" data-metric-out="root">0</output>
+              </div>
+              <input type="range" id="m-root" data-metric-input="root" min="0" max="10" step="1" value="0" aria-describedby="anchor-root">
+              <div class="metric-anchors" id="anchor-root"><span>0 · 막연한 생각</span><span>10 · 반복 확인된 고통 + 증거 3건</span></div>
+            </div>
+            <div class="metric">
+              <div class="metric-top">
+                <label class="metric-name" for="m-evidence"><b>증거·수요 신호</b><small>실제 증거(검색·댓글·민원·인터뷰)가 있나요?</small></label>
+                <output class="metric-val" for="m-evidence" data-metric-out="evidence">0</output>
+              </div>
+              <input type="range" id="m-evidence" data-metric-input="evidence" min="0" max="10" step="1" value="0" aria-describedby="anchor-evidence">
+              <div class="metric-anchors" id="anchor-evidence"><span>0 · 증거 없음</span><span>10 · 지금 돈·시간 쓰는 대체재 확인</span></div>
+            </div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="metric-group">
+            <div class="group-head"><span class="q-badge">Q2</span><div><h3>대체재 대비 10배 실용성</h3><p>지금 쓰는 방법보다 10배 빠르고 쉬운가</p></div><span class="group-score" id="q2Score">0/20</span></div>
+            <div class="metric">
+              <div class="metric-top">
+                <label class="metric-name" for="m-practicality"><b>10배 실용성</b><small>지금 쓰는 방법보다 10배 빠르고 쉽고 싼가요?</small></label>
+                <output class="metric-val" for="m-practicality" data-metric-out="practicality">0</output>
+              </div>
+              <input type="range" id="m-practicality" data-metric-input="practicality" min="0" max="10" step="1" value="0" aria-describedby="anchor-practicality">
+              <div class="metric-anchors" id="anchor-practicality"><span>0 · 기존과 비슷</span><span>10 · 시간·비용 10배 절감</span></div>
+            </div>
+            <div class="metric">
+              <div class="metric-top">
+                <label class="metric-name" for="m-firstValue"><b>30초 첫 가치</b><small>설치·로그인 없이 30초 안에 가치를 주나요?</small></label>
+                <output class="metric-val" for="m-firstValue" data-metric-out="firstValue">0</output>
+              </div>
+              <input type="range" id="m-firstValue" data-metric-input="firstValue" min="0" max="10" step="1" value="0" aria-describedby="anchor-firstValue">
+              <div class="metric-anchors" id="anchor-firstValue"><span>0 · 설치·로그인 장벽</span><span>10 · 30초·1탭 첫 결과</span></div>
+            </div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="metric-group">
+            <div class="group-head"><span class="q-badge">Q3</span><div><h3>0원 오가닉 유입 경로</h3><p>돈을 쓰지 않고 찾아오게 하는 길이 있는가</p></div><span class="group-score" id="q3Score">0/20</span></div>
+            <div class="metric">
+              <div class="metric-top">
+                <label class="metric-name" for="m-organic"><b>0원 오가닉 유입성</b><small>돈 없이 찾아오게 할 검색·숏폼·커뮤니티 경로가 있나요?</small></label>
+                <output class="metric-val" for="m-organic" data-metric-out="organic">0</output>
+              </div>
+              <input type="range" id="m-organic" data-metric-input="organic" min="0" max="10" step="1" value="0" aria-describedby="anchor-organic">
+              <div class="metric-anchors" id="anchor-organic"><span>0 · 유료 광고 뿐</span><span>10 · 0원 채널 2개+ 구체 경로</span></div>
+            </div>
+            <div class="metric">
+              <div class="metric-top">
+                <label class="metric-name" for="m-shareability"><b>공유·확산성</b><small>결과를 남에게 보여주고 싶어지나요?</small></label>
+                <output class="metric-val" for="m-shareability" data-metric-out="shareability">0</output>
+              </div>
+              <input type="range" id="m-shareability" data-metric-input="shareability" min="0" max="10" step="1" value="0" aria-describedby="anchor-shareability">
+              <div class="metric-anchors" id="anchor-shareability"><span>0 · 공유할 이유 없음</span><span>10 · 결과 카드가 링크로 퍼짐</span></div>
+            </div>
+          </div>
+
+          <!-- Q4 -->
+          <div class="metric-group">
+            <div class="group-head"><span class="q-badge">Q4</span><div><h3>네트워크·연계성 해자</h3><p>하나로 끝나지 않고 서로 잠그는가</p></div><span class="group-score" id="q4Score">0/20</span></div>
+            <div class="metric">
+              <div class="metric-top">
+                <label class="metric-name" for="m-linkage"><b>생태계 연계성</b><small>허브·기존 앱·VoC와 양방향으로 연결되나요?</small></label>
+                <output class="metric-val" for="m-linkage" data-metric-out="linkage">0</output>
+              </div>
+              <input type="range" id="m-linkage" data-metric-input="linkage" min="0" max="10" step="1" value="0" aria-describedby="anchor-linkage">
+              <div class="metric-anchors" id="anchor-linkage"><span>0 · 고립된 앱</span><span>10 · 허브·역링크·VoC 연결</span></div>
+            </div>
+            <div class="metric">
+              <div class="metric-top">
+                <label class="metric-name" for="m-moat"><b>확장성·해자</b><small>복제하기 어려운 자산과 다음 2·3단계 확장이 있나요?</small></label>
+                <output class="metric-val" for="m-moat" data-metric-out="moat">0</output>
+              </div>
+              <input type="range" id="m-moat" data-metric-input="moat" min="0" max="10" step="1" value="0" aria-describedby="anchor-moat">
+              <div class="metric-anchors" id="anchor-moat"><span>0 · 누구나 복제</span><span>10 · 데이터·엔진·네트워크 해자</span></div>
+            </div>
+          </div>
+
+          <!-- Q5 -->
+          <div class="metric-group">
+            <div class="group-head"><span class="q-badge">Q5</span><div><h3>인세·반복수입 구조</h3><p>한 번 만들고 계속 들어오는가</p></div><span class="group-score" id="q5Score">0/20</span></div>
+            <div class="metric">
+              <div class="metric-top">
+                <label class="metric-name" for="m-royalty"><b>인세·반복수입성</b><small>음원·전자책·템플릿·앱·제휴 중 반복 수입 축이 있나요?</small></label>
+                <output class="metric-val" for="m-royalty" data-metric-out="royalty">0</output>
+              </div>
+              <input type="range" id="m-royalty" data-metric-input="royalty" min="0" max="10" step="1" value="0" aria-describedby="anchor-royalty">
+              <div class="metric-anchors" id="anchor-royalty"><span>0 · 단발 수익</span><span>10 · 반복·누적 인세 축 2개+</span></div>
+            </div>
+            <div class="metric">
+              <div class="metric-top">
+                <label class="metric-name" for="m-unitEconomics"><b>수익성·단위경제</b><small>건당 단가·인세율·전환율로 손익분기와 0원 운영이 되나요?</small></label>
+                <output class="metric-val" for="m-unitEconomics" data-metric-out="unitEconomics">0</output>
+              </div>
+              <input type="range" id="m-unitEconomics" data-metric-input="unitEconomics" min="0" max="10" step="1" value="0" aria-describedby="anchor-unitEconomics">
+              <div class="metric-anchors" id="anchor-unitEconomics"><span>0 · 손익 불명</span><span>10 · 무자본·손익분기 검증</span></div>
+            </div>
+          </div>
+
+          <div class="metrics-foot">
+            <button type="button" class="btn btn-ghost btn-sm" id="resetIdeaBtn">초기화</button>
+            <span class="metrics-foot-note">입력 내용은 이 기기에만 자동 저장돼요.</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- RESULT -->
+      <aside class="stack result-col" aria-label="사업검증 결과">
+        <article class="card result-card" id="resultCard" aria-live="polite">
+          <header class="result-head">
+            <p class="eyebrow">VALIDATION VERDICT</p>
+            <span class="verdict-badge" id="verdictBadge" data-verdict="fix">보완</span>
+          </header>
+
+          <div class="gauge-wrap">
+            <div class="gauge" id="scoreGauge" style="--score:0">
+              <div class="gauge-in"><span class="gauge-num" id="scoreNum">0</span><span class="gauge-den">/ 100</span></div>
+            </div>
+            <div class="gauge-meta">
+              <p class="grade-line"><span class="grade-letter" id="gradeLetter">D</span> 등급</p>
+              <p class="grade-desc" id="verdictDesc">10지표를 입력하면 여기에 판정이 나와요.</p>
+            </div>
+          </div>
+
+          <p class="result-idea" id="resultIdea">아이디어를 입력해 주세요.</p>
+
+          <div class="q-bars" id="qBars" aria-label="5문 점수"></div>
+
+          <div class="bottleneck-box">
+            <h3>병목 처방 <small>가장 약한 지표 2개</small></h3>
+            <ol id="bottleneckList"></ol>
+          </div>
+
+          <div class="gate-result" id="gateResult" aria-label="필수 게이트 결과"></div>
+
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary" id="copyResultBtn">📋 결과 카드 복사</button>
+            <button type="button" class="btn btn-ghost" id="shareResultBtn">🔗 공유</button>
+            <button type="button" class="btn btn-ghost" id="saveMdBtn">⬇️ MD 저장</button>
+          </div>
+          <p class="result-note">점수는 자기진단 [Opinion]이며 사실 판정이 아니에요. 결과 카드에는 가정과 처방이 함께 담깁니다.</p>
+        </article>
+
+        <article class="card rubric-card">
+          <h2>통과 기준 한눈에</h2>
+          <ul class="rubric-list">
+            <li><span class="dot go" aria-hidden="true"></span><div><b>GO · 즉시 실행</b><p>종합 75+ · 근원 문제 6+ · 0원 유입성 6+ · 인세 5+ · 게이트 4/4</p></div></li>
+            <li><span class="dot fix" aria-hidden="true"></span><div><b>보완</b><p>종합 55~74 또는 핵심 조건 미달 — 병목 1~2개를 30일 실험</p></div></li>
+            <li><span class="dot hold" aria-hidden="true"></span><div><b>보물창고 보류</b><p>종합 55 미만 또는 법·규정 게이트 미통과 — 재평가 트리거가 생기면 다시</p></div></li>
+          </ul>
+          <p class="rubric-note">등급은 S(90+) · A(75+) · B(60+) · C(45+) · D(45 미만). 판정은 등급과 별개로 위 조건으로 정해져요.</p>
+        </article>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ PANEL 2 : SIMULATE ============ -->
+  <section id="panel-simulate" role="tabpanel" aria-labelledby="tab-simulate" class="panel" data-panel="simulate" hidden>
+
+    <div class="sim-grid">
+
+      <!-- SIM INPUTS -->
+      <div class="stack sim-inputs">
+        <article class="card">
+          <header class="card-head">
+            <h2>① 유입·전환 가정</h2>
+            <p>모든 숫자는 [Assumption] 가정치예요. 내 사업에 맞게 바꾸면 결과가 실시간으로 다시 계산됩니다.</p>
+          </header>
+          <div class="preset-row" role="group" aria-label="시나리오 불러오기">
+            <span class="preset-label">시나리오</span>
+            <button type="button" class="chip-btn" data-sim-preset="conservative">보수적</button>
+            <button type="button" class="chip-btn is-active" data-sim-preset="base">기본</button>
+            <button type="button" class="chip-btn" data-sim-preset="aggressive">공격적</button>
+          </div>
+
+          <div class="sim-fields">
+            <label class="field">
+              <span>기초 월 유입 (명) <small>지금 한 달에 방문하는 사람 수</small></span>
+              <input id="sim-traffic" data-sim="traffic" type="number" min="0" max="10000000" step="100" inputmode="numeric" value="3000">
+            </label>
+
+            <div class="field field-range">
+              <label for="sim-growth"><span>월 유입 성장률 (%) <small>검색·숏폼·허브 유입의 월 성장</small></span><output class="range-out" for="sim-growth" id="out-growth">8%</output></label>
+              <input id="sim-growth" data-sim="growth" type="range" min="0" max="30" step="0.5" value="8">
+            </div>
+
+            <div class="field field-range">
+              <label for="sim-conversion"><span>무료 → 유료 전환율 (%) <small>방문자 중 구매·구독하는 비율</small></span><output class="range-out" for="sim-conversion" id="out-conversion">2.0%</output></label>
+              <input id="sim-conversion" data-sim="conversion" type="range" min="0" max="15" step="0.1" value="2">
+              <div class="range-hint"><span>0%</span><span>일반 무료 앱 1~3% · 뉴스레터 2~5%</span><span>15%</span></div>
+            </div>
+
+            <label class="field">
+              <span>건당 단가 (원) <small>전자책·템플릿 판매가 또는 월 구독료</small></span>
+              <input id="sim-price" data-sim="price" type="number" min="0" max="100000000" step="500" inputmode="numeric" value="9900">
+            </label>
+
+            <div class="field field-range">
+              <label for="sim-royalty"><span>인세율 · 내 몫 (%) <small>판매가 중 창작자(나)에게 귀속되는 비율</small></span><output class="range-out" for="sim-royalty" id="out-royalty">70%</output></label>
+              <input id="sim-royalty" data-sim="royalty" type="range" min="10" max="100" step="5" value="70">
+              <div class="range-hint"><span>10%</span><span>예: KDP 셀렉트 70% · 앱스토어 IAP 70% · 제휴 30~50%</span><span>100%</span></div>
+            </div>
+
+            <label class="field">
+              <span>자산 1개당 월 유입 기여 (명) <small>음원 1곡·전자책 1권·앱 1개가 매달 데려오는 유입</small></span>
+              <input id="sim-assetTraffic" data-sim="assetTraffic" type="number" min="0" max="10000" step="5" inputmode="numeric" value="40">
+            </label>
+
+            <label class="field">
+              <span>월 고정비 (원) <small>도메인·유료 도구 등. 무자본이면 0원</small></span>
+              <input id="sim-fixedCost" data-sim="fixedCost" type="number" min="0" max="100000000" step="10000" inputmode="numeric" value="0">
+            </label>
+
+            <label class="field">
+              <span>수익화 시작 시점 (개월차) <small>면책 확정 전이면 6~9로 두고 유입·자산만 축적해 보세요</small></span>
+              <select id="sim-startMonth" data-sim="startMonth">
+                <option value="1" selected>1개월차 · 바로 수익화</option>
+                <option value="2">2개월차</option>
+                <option value="3">3개월차</option>
+                <option value="4">4개월차</option>
+                <option value="5">5개월차</option>
+                <option value="6">6개월차</option>
+                <option value="7">7개월차</option>
+                <option value="8">8개월차</option>
+                <option value="9">9개월차</option>
+                <option value="10">10개월차</option>
+                <option value="11">11개월차</option>
+                <option value="12">12개월차</option>
+              </select>
+            </label>
+          </div>
+        </article>
+
+        <article class="card">
+          <header class="card-head">
+            <h2>② 인세 자산 포트폴리오</h2>
+            <p>한 번 만들면 24시간 일하는 자산들이에요. 현재 가진 수와 매월 새로 내놓는 수를 적어주세요.</p>
+          </header>
+          <div class="asset-table" role="table" aria-label="자산 유형별 현재 수와 매월 신규 수">
+            <div class="asset-row asset-head" role="row">
+              <span role="columnheader">자산 유형</span><span role="columnheader">현재 수</span><span role="columnheader">매월 +신규</span>
+            </div>
+            <div class="asset-row" role="row">
+              <span class="asset-name" role="cell"><i>🎵</i>음원</span>
+              <input type="number" data-asset-now="music" aria-label="음원 현재 수" min="0" max="9999" step="1" inputmode="numeric" value="12">
+              <input type="number" data-asset-new="music" aria-label="음원 매월 신규 수" min="0" max="999" step="1" inputmode="numeric" value="2">
+            </div>
+            <div class="asset-row" role="row">
+              <span class="asset-name" role="cell"><i>📚</i>전자책</span>
+              <input type="number" data-asset-now="ebook" aria-label="전자책 현재 수" min="0" max="9999" step="1" inputmode="numeric" value="2">
+              <input type="number" data-asset-new="ebook" aria-label="전자책 매월 신규 수" min="0" max="999" step="1" inputmode="numeric" value="0">
+            </div>
+            <div class="asset-row" role="row">
+              <span class="asset-name" role="cell"><i>🧩</i>템플릿</span>
+              <input type="number" data-asset-now="template" aria-label="템플릿 현재 수" min="0" max="9999" step="1" inputmode="numeric" value="4">
+              <input type="number" data-asset-new="template" aria-label="템플릿 매월 신규 수" min="0" max="999" step="1" inputmode="numeric" value="1">
+            </div>
+            <div class="asset-row" role="row">
+              <span class="asset-name" role="cell"><i>📱</i>미니앱</span>
+              <input type="number" data-asset-now="app" aria-label="미니앱 현재 수" min="0" max="9999" step="1" inputmode="numeric" value="10">
+              <input type="number" data-asset-new="app" aria-label="미니앱 매월 신규 수" min="0" max="999" step="1" inputmode="numeric" value="2">
+            </div>
+            <div class="asset-row" role="row">
+              <span class="asset-name" role="cell"><i>🏠</i>허브</span>
+              <input type="number" data-asset-now="hub" aria-label="허브 현재 수" min="0" max="9999" step="1" inputmode="numeric" value="1">
+              <input type="number" data-asset-new="hub" aria-label="허브 매월 신규 수" min="0" max="999" step="1" inputmode="numeric" value="0">
+            </div>
+          </div>
+          <div class="asset-summary">
+            현재 <b id="assetNowSum">29</b>개 · 매월 <b id="assetNewSum">5</b>개 신규 · 1개당 월 유입 <b id="assetTrafficShow">40</b>명
+          </div>
+        </article>
+      </div>
+
+      <!-- SIM OUTPUTS -->
+      <div class="stack sim-outputs">
+        <article class="card kpi-card">
+          <div class="kpi-grid">
+            <div class="kpi">
+              <span>1개월 차 월 수익</span>
+              <b id="kpiM1">₩0</b>
+              <small id="kpiM1Sub"></small>
+            </div>
+            <div class="kpi">
+              <span>6개월 차 월 수익</span>
+              <b id="kpiM6">₩0</b>
+              <small id="kpiM6Sub"></small>
+            </div>
+            <div class="kpi kpi-hero">
+              <span>12개월 차 월 수익</span>
+              <b id="kpiM12">₩0</b>
+              <small id="kpiM12Sub"></small>
+            </div>
+            <div class="kpi kpi-wide">
+              <span>12개월 누적 수익</span>
+              <b id="kpiCum12">₩0</b>
+              <small id="kpiCum12Sub"></small>
+            </div>
+            <div class="kpi">
+              <span>손익분기점</span>
+              <b id="kpiBreakEven">1개월</b>
+              <small id="kpiBreakEvenSub"></small>
+            </div>
+            <div class="kpi">
+              <span>12개월 후 자산</span>
+              <b id="kpiAssets">0개</b>
+              <small id="kpiAssetsSub"></small>
+            </div>
+          </div>
+          <p class="kpi-note" id="simNote">모든 수치는 가정 기반 추정 [Estimate]입니다.</p>
+        </article>
+
+        <article class="card chart-card">
+          <header class="card-head-row">
+            <h2>월 수익 성장 곡선</h2>
+            <span class="legend"><i class="lg-bar" aria-hidden="true"></i>월 수익 <span class="lg-sub">(막대를 눌러 값 보기)</span></span>
+          </header>
+          <div class="chart-wrap">
+            <div class="bars" id="simBars" role="group" aria-label="월별 예상 수익 막대 차트"></div>
+          </div>
+          <p class="bar-detail" id="barDetail" aria-live="polite"></p>
+          <p class="chart-note" id="chartNote"></p>
+        </article>
+
+        <article class="card table-card">
+          <h2>12개월 상세 테이블</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="12개월 시뮬레이션 상세 표">
+            <table>
+              <thead>
+                <tr><th scope="col">월</th><th scope="col">유입(명)</th><th scope="col">자산(개)</th><th scope="col">유료 건</th><th scope="col">월 수익</th><th scope="col">누적 수익</th></tr>
+              </thead>
+              <tbody id="simTableBody"></tbody>
+            </table>
+          </div>
+          <p class="chart-note">수식: 유입 = 기초 유입 × (1+성장률)^(월−1) + 자산 수 × 자산 1개당 월 유입 · 월 수익 = 유입 × 전환율 × 단가 × 인세율 (수익화 시작 개월차부터)</p>
+        </article>
+
+        <article class="card sensitivity-card">
+          <h2>민감도 분석 <small>전환율 ±30%일 때 12개월 누적 수익</small></h2>
+          <div class="sens-grid" id="sensitivity"></div>
+          <p class="chart-note">가장 민감한 가정이 흔들릴 때 결과가 얼마나 달라지는지 먼저 보세요. 전환율이 30% 낮아도 버틸 수 있으면 Good, 30%만 줄어도 무너지면 가정을 다시 실측해야 해요.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PANEL 3 : ROADMAP ============ -->
+  <section id="panel-roadmap" role="tabpanel" aria-labelledby="tab-roadmap" class="panel" data-panel="roadmap" hidden>
+    <div class="roadmap-grid">
+
+      <article class="card eco-card">
+        <header class="card-head">
+          <h2>우리 생태계 연결 지도</h2>
+          <p>새 자산이 만들어지면 허브와 기존 앱에 연결해 서로 유입을 주고받아요. 1탭으로 열어 연결 상태를 확인하세요.</p>
+        </header>
+        <div class="eco-grid">
+          <a class="eco-link" href="../hub/" target="_blank" rel="noopener">
+            <span class="eco-ico" aria-hidden="true">🏠</span>
+            <span class="eco-text"><b>생태계 허브</b><small>전체 앱 목록·검색·카테고리</small></span>
+            <span class="eco-go" aria-hidden="true">→</span>
+          </a>
+          <a class="eco-link" href="../useful-tools/" target="_blank" rel="noopener">
+            <span class="eco-ico" aria-hidden="true">🧰</span>
+            <span class="eco-text"><b>유용한 도구 허브</b><small>무료 계산기·변환기 21선</small></span>
+            <span class="eco-go" aria-hidden="true">→</span>
+          </a>
+          <a class="eco-link" href="../office-toolkit/" target="_blank" rel="noopener">
+            <span class="eco-ico" aria-hidden="true">💼</span>
+            <span class="eco-text"><b>오피스 툴킷</b><small>직장인 8종 통합</small></span>
+            <span class="eco-go" aria-hidden="true">→</span>
+          </a>
+          <a class="eco-link" href="../creator-fee-calculator/" target="_blank" rel="noopener">
+            <span class="eco-ico" aria-hidden="true">💸</span>
+            <span class="eco-text"><b>크리에이터 수수료 계산기</b><small>Etsy · Gumroad · Fiverr 실수령액</small></span>
+            <span class="eco-go" aria-hidden="true">→</span>
+          </a>
+          <a class="eco-link" href="../agro-margin/" target="_blank" rel="noopener">
+            <span class="eco-ico" aria-hidden="true">🌾</span>
+            <span class="eco-text"><b>제철 농수산물 마진 계산기</b><small>면세·과세·운전자금 계산</small></span>
+            <span class="eco-go" aria-hidden="true">→</span>
+          </a>
+        </div>
+        <details class="eco-more">
+          <summary>더 많은 생태계 앱 보기 <span aria-hidden="true">+</span></summary>
+          <div class="eco-mini-grid">
+            <a href="../audio-noise-cleaner/" target="_blank" rel="noopener">🎙️ 말소리 클리너</a>
+            <a href="../video-editor-guide/" target="_blank" rel="noopener">🎬 영상편집 비교실</a>
+            <a href="../jodal-brief/" target="_blank" rel="noopener">🏛️ 조달 브리프</a>
+            <a href="../gov-benefits/" target="_blank" rel="noopener">🍼 전국 정부혜택</a>
+            <a href="../sugup-radar/" target="_blank" rel="noopener">📡 수급레이더</a>
+            <a href="../recycle-guide/" target="_blank" rel="noopener">♻️ 분리수거 판별기</a>
+            <a href="../healing-music/" target="_blank" rel="noopener">🎵 마음쉼 처방전</a>
+            <a href="../voc-mind-radar/" target="_blank" rel="noopener">💜 VoC 마음 레이더</a>
+          </div>
+        </details>
+        <p class="chart-note">모든 링크는 광고·제휴·추적 파라미터가 없는 순수 주소예요.</p>
+      </article>
+
+      <article class="card roadmap-card">
+        <header class="roadmap-head">
+          <div>
+            <p class="eyebrow">GROWTH ROADMAP</p>
+            <h2>연계성·확장 로드맵 체크리스트</h2>
+            <p>한 항목씩 끝낼 때마다 체크하세요. 체크 상태는 이 기기에 저장돼요.</p>
+          </div>
+          <div class="roadmap-progress" aria-label="로드맵 진행률">
+            <div class="ring" id="roadmapRing" style="--p:0"><span id="roadmapPct">0%</span></div>
+            <small><b id="roadmapDone">0</b>/12 완료</small>
+          </div>
+        </header>
+
+        <div class="roadmap-stages" id="roadmapList">
+
+          <section class="stage">
+            <header><span class="stage-num">A</span><div><h3>생태계 연결</h3><p>연계성 — 서로 유입을 주고받는 구조</p></div></header>
+            <label class="check-item"><input type="checkbox" data-roadmap="a1"><span class="checkmark" aria-hidden="true"></span><span class="check-text"><b>hub/ 허브에 새 자산을 등재하고 1탭으로 열리게 한다</b><small>카테고리·설명·링크가 최신인지 확인</small></span></label>
+            <label class="check-item"><input type="checkbox" data-roadmap="a2"><span class="checkmark" aria-hidden="true"></span><span class="check-text"><b>기존 앱과 양방향 역링크를 건다</b><small>useful-tools · office-toolkit · creator-fee-calculator · agro-margin ↔ 새 앱</small></span></label>
+            <label class="check-item"><input type="checkbox" data-roadmap="a3"><span class="checkmark" aria-hidden="true"></span><span class="check-text"><b>모든 앱에 VoC 소리함 · 원핸드 바 · 퀵쉐어를 넣는다</b><small>voc-widget.js + data-voc-open + Web Share</small></span></label>
+          </section>
+
+          <section class="stage">
+            <header><span class="stage-num">B</span><div><h3>0원 유입</h3><p>유입 — 돈을 쓰지 않고 찾아오게</p></div></header>
+            <label class="check-item"><input type="checkbox" data-roadmap="b1"><span class="checkmark" aria-hidden="true"></span><span class="check-text"><b>검색 키워드 제목·설명·FAQ·JSON-LD를 넣는다</b><small>SEO + GEO(생성형 AI 인용) 대응</small></span></label>
+            <label class="check-item"><input type="checkbox" data-roadmap="b2"><span class="checkmark" aria-hidden="true"></span><span class="check-text"><b>주 1회 숏폼·블로그·커뮤니티 중 1곳에 새 자산을 소개한다</b><small>0원 채널, 같은 내용을 3곳으로 재활용</small></span></label>
+            <label class="check-item"><input type="checkbox" data-roadmap="b3"><span class="checkmark" aria-hidden="true"></span><span class="check-text"><b>결과 카드 공유 링크에 숫자가 담긴다</b><small>공유할 때 결과가 문장으로 보여야 사람들이 퍼뜨린다</small></span></label>
+          </section>
+
+          <section class="stage">
+            <header><span class="stage-num">C</span><div><h3>자산화</h3><p>실용성·확장성 — 복제하기 어려운 것만 남긴다</p></div></header>
+            <label class="check-item"><input type="checkbox" data-roadmap="c1"><span class="checkmark" aria-hidden="true"></span><span class="check-text"><b>공공데이터·실측 데이터·오픈소스 엔진을 이식한 앱이 1개 이상 있다</b><small>기능만 베낀 앱은 복제되지만 데이터·엔진은 오래간다</small></span></label>
+            <label class="check-item"><input type="checkbox" data-roadmap="c2"><span class="checkmark" aria-hidden="true"></span><span class="check-text"><b>앱마다 2회 테스트 기록(데스크톱 + 모바일 390px)이 남아 있다</b><small>콘솔 에러 0 · 가로 넘침 0 · PASS 기록</small></span></label>
+            <label class="check-item"><input type="checkbox" data-roadmap="c3"><span class="checkmark" aria-hidden="true"></span><span class="check-text"><b>다음 자산 아이디어 3개를 근원사고 5문으로 검증하고 순위를 정한다</b><small>탭 1의 결과 카드로 나란히 비교</small></span></label>
+          </section>
+
+          <section class="stage">
+            <header><span class="stage-num">D</span><div><h3>인세화</h3><p>수익성 — 면책 확정 후 반복수입으로 전환</p></div></header>
+            <label class="check-item"><input type="checkbox" data-roadmap="d1"><span class="checkmark" aria-hidden="true"></span><span class="check-text"><b>면책 확정 전에는 광고·결제·제휴 0원을 유지하고 유입·구독자만 쌓는다</b><small>수익화 시작 시점은 면책 확정 후로</small></span></label>
+            <label class="check-item"><input type="checkbox" data-roadmap="d2"><span class="checkmark" aria-hidden="true"></span><span class="check-text"><b>면책 후 전환할 수익 축 5종을 정리해 둔다</b><small>음원 인세 · 전자책 · 템플릿 · 미니앱 IAA/IAP · 허브 제휴</small></span></label>
+            <label class="check-item"><input type="checkbox" data-roadmap="d3"><span class="checkmark" aria-hidden="true"></span><span class="check-text"><b>탭 2 시뮬레이터로 1·6·12개월 수익·손익분기를 분기마다 다시 계산한다</b><small>가정이 바뀌면 숫자도 바뀐다 — 실측으로 보정</small></span></label>
+          </section>
+        </div>
+
+        <div class="roadmap-foot">
+          <button type="button" class="btn btn-ghost btn-sm" id="roadmapResetBtn">체크 초기화</button>
+          <p class="result-note">면책 확정 전에는 D-1(무수익 유지)을 반드시 지켜요. 체크는 이 브라우저에만 저장됩니다.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ SOURCES ============ -->
+  <section class="card sources-card" aria-labelledby="srcTitle">
+    <header class="card-head">
+      <h2 id="srcTitle">이식한 MIT 오픈소스와 출처</h2>
+      <p>프레임워크와 계산 구조를 실제 저장소에서 확인해 우리 사업 현실(무자본 1인 · 면책 전 무수익 · 면책 후 인세 전환)에 맞게 재구현했어요.</p>
+    </header>
+    <div class="source-grid">
+      <article class="source-item">
+        <h3>ferdinandobons/startup-skill <span class="src-badge">MIT · ★1,382</span></h3>
+        <p>8단계 사업설계, Pre-Flight 3검사, 리서치 게이트(Go/No-Go), Radical Honesty Protocol(증거 라벨·안티패턴), 2단계 재무모델(Stage A/B), 가정 민감도 ±30%, 스코어카드·킬 크라이테리아를 10지표·4게이트·보물창고 재평가 트리거로 이식.</p>
+        <a href="https://github.com/ferdinandobons/startup-skill" target="_blank" rel="noopener noreferrer">GitHub에서 보기 →</a>
+      </article>
+      <article class="source-item">
+        <h3>initPM/fintech-pricing-packaging-simulator <span class="src-badge">MIT · ★17</span></h3>
+        <p>실시간 계산(useMemo) 기반 가격·패키징 시뮬레이터의 수익·COGS·총이익·총이익률·유효요율·티어 비교 구조를, 인세수입 = 유입×전환율×단가×인세율, 비용=고정비, 월 수익·누적 수익·손익분기·민감도 계산으로 이식.</p>
+        <a href="https://github.com/initPM/fintech-pricing-packaging-simulator" target="_blank" rel="noopener noreferrer">GitHub에서 보기 →</a>
+      </article>
+      <article class="source-item">
+        <h3>chriswokral/book-royalty-calculator <span class="src-badge">MIT</span></h3>
+        <p>인세 구간(escalator), 정산 유보(reserve), 선급 회수(advance recoupment), 공동저자 분배, 센트 단위 반올림 개념을 인세수입 복리 루프 설계와 기획서에 적용. 시뮬레이터는 단일 인세율로 단순화했어요.</p>
+        <a href="https://github.com/chriswokral/book-royalty-calculator" target="_blank" rel="noopener noreferrer">GitHub에서 보기 →</a>
+      </article>
+    </div>
+    <p class="source-note">원 코드를 그대로 복사한 것이 아니라 아이디어·계산 구조·평가 규칙을 재구현했습니다. MIT 라이선스 고지 전문은 <code>THIRD-PARTY-NOTICES.md</code>와 <code>README.md</code>에 담았어요. 글꼴은 Pretendard·Noto Serif KR(OFL 1.1)이며 <code>fonts/OFL-LICENSE.txt</code>에 라이선스가 있습니다.</p>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="card faq-card" id="faq" aria-labelledby="faqTitle">
+    <header class="card-head">
+      <h2 id="faqTitle">자주 묻는 질문</h2>
+    </header>
+    <div class="faq-list">
+      <details>
+        <summary>이 도구는 무료인가요? 광고나 회원가입이 있나요?</summary>
+        <p>완전 무료예요. 광고·제휴 링크·회원가입·로그인·결제·추적이 없고, 입력한 내용은 서버로 전송되지 않으며 이 기기의 브라우저 저장소에만 남아요.</p>
+      </details>
+      <details>
+        <summary>점수는 어떻게 매기나요?</summary>
+        <p>근원사고 5문을 10개 지표로 나눠 각각 0~10점으로 자기 진단해요. 10지표 합계가 100점 만점이고, 여기에 필수 게이트 4개(법·규정, 면책 확정 전 무수익, 0원 인프라, 증거 1건)를 함께 확인해요. 점수는 자기진단 [Opinion]이며 사실 판정이 아니에요.</p>
+      </details>
+      <details>
+        <summary>Go / 보완 / 보물창고 보류는 어떤 기준인가요?</summary>
+        <p>종합 75점 이상이면서 근원 문제 6점 이상, 0원 유입성 6점 이상, 인세·반복수입성 5점 이상, 필수 게이트 4개를 모두 통과하면 GO예요. 종합 55~74점이거나 핵심 조건이 남아 있으면 보완(병목 1~2개를 30일 실험), 종합 55점 미만이거나 법·규정 게이트를 통과하지 못하면 보물창고 보류예요.</p>
+      </details>
+      <details>
+        <summary>인세수입 시뮬레이터의 숫자는 실제 수익인가요?</summary>
+        <p>아니에요. 유입·성장률·전환율·단가·인세율은 모두 사용자가 넣은 가정 [Assumption]으로 계산한 추정 [Estimate]예요. 실제 데이터(방문자 수, 판매 건수, 정산서)가 생기면 같은 칸에 바꿔 넣어 다시 계산하세요.</p>
+      </details>
+      <details>
+        <summary>면책 확정 전에도 써도 되나요?</summary>
+        <p>네. 수익화 시작 시점(개월차)을 6~9로 두면 면책 확정 전에는 수익 0원으로 두고 유입·구독자·자산만 복리로 쌓이는 모습을 확인할 수 있어요. 면책 확정 전에는 광고·결제·제휴를 켜지 않는 게 기본 원칙이에요.</p>
+      </details>
+      <details>
+        <summary>내 입력 데이터는 어디에 저장되나요?</summary>
+        <p>이 브라우저의 localStorage에만 저장돼요. 서버·클라우드로 보내는 요청이 없고, 브라우저 기록을 지우면 함께 삭제돼요.</p>
+      </details>
+      <details>
+        <summary>어떤 오픈소스를 참고했나요?</summary>
+        <p>MIT 라이선스인 <b>ferdinandobons/startup-skill</b>의 검증·재무 프레임워크, <b>initPM/fintech-pricing-packaging-simulator</b>의 실시간 가격·단위경제 계산 구조, <b>chriswokral/book-royalty-calculator</b>의 인세 구간·유보·선급 회수 개념을 우리 사업 현실에 맞게 재구현했어요. 출처와 라이선스 고지는 위 출처 섹션과 저장소의 THIRD-PARTY-NOTICES.md에 있어요.</p>
+      </details>
+    </div>
+  </section>
+
+  <div class="voc-foot">
+    <button type="button" class="vocw-trigger" data-voc-open aria-label="의견·불만 남기기 — 마음·불만 소리함 열기">💜 의견·불만 남기기</button>
+    <p class="voc-foot-note">쓰다가 불편했던 점·추가하고 싶은 지표를 남겨 주시면 다음 업데이트에 반영해요. 이 기기에만 저장돼요.</p>
+  </div>
+
+  <p class="page-foot">무료 · 광고·결제·로그인 없음 · 입력한 내용은 이 기기 밖으로 나가지 않아요</p>
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <div class="foot-brand">
+      <span class="brand-mark small" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10.5" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="16" r="3.2" fill="currentColor"/></svg></span>
+      <b>근원사고 비즈니스 엔진</b>
+    </div>
+    <p class="foot-note">사업검증 결과는 자기진단 [Opinion], 시뮬레이션 수치는 가정 기반 추정 [Estimate]이에요. 실제 투자·법률·세무 판단은 전문가와 확인하세요. 이 페이지에는 <b>광고·제휴·추적 링크가 0건</b>이에요.</p>
+    <p class="foot-links">
+      <a href="../hub/" rel="noopener">← 생태계 허브</a>
+      <a href="../useful-tools/" rel="noopener">유용한 도구 허브</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="#srcTitle">오픈소스 출처</a>
+    </p>
+  </div>
+</footer>
+
+<!-- 한 손 이동 바 -->
+<nav class="handbar" id="handbar" aria-label="한 손 이동 바">
+  <div class="hand-row">
+    <button type="button" data-tab-jump="validate"><span aria-hidden="true">🎯</span><small>검증</small></button>
+    <button type="button" data-tab-jump="simulate"><span aria-hidden="true">📈</span><small>시뮬</small></button>
+    <button type="button" data-tab-jump="roadmap"><span aria-hidden="true">🧭</span><small>로드맵</small></button>
+    <button type="button" id="handShare"><span aria-hidden="true">🔗</span><small>공유</small></button>
+    <button type="button" data-voc-open aria-label="의견 보내기"><span aria-hidden="true">💬</span><small>의견</small></button>
+    <button type="button" id="topBtn" aria-label="맨 위로"><span aria-hidden="true">⬆️</span><small>위로</small></button>
+  </div>
+</nav>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <p style="max-width:640px;margin:40px auto;padding:0 20px;font-family:sans-serif;color:#15201B">
+    사업검증·인세수입 시뮬레이터를 쓰려면 브라우저에서 JavaScript를 켜 주세요. 모든 계산은 이 기기 안에서만 이뤄지고 광고·로그인은 없어요.
+  </p>
+</noscript>
+
+<script src="voc-widget.js" data-voc-app="biz-validator" data-voc-app-name="사업검증·인세수입 시뮬레이터"></script>
+<script src="app.js"></script>
+</body>
+</html>
