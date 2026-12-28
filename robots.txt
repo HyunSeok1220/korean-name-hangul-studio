@@ -5,5 +5,6 @@ Allow: /
 
 # 현석님 개인용 앱 — 허브·sitemap 미수록, 검색엔진 색인 제외
 Disallow: /korean-name-hangul-studio/rev10-exam/
+Disallow: /korean-name-hangul-studio/revelation-coach/
 
 Sitemap: https://hyunseok1220.github.io/korean-name-hangul-studio/sitemap.xml
