@@ -251,6 +251,28 @@ main{padding-bottom:calc(104px + env(safe-area-inset-bottom));}
 .voice-err{font-size:.82rem; font-weight:600; color:var(--accent-strong); background:var(--accent-soft); border-radius:10px; padding:8px 10px; margin-top:8px; line-height:1.5;}
 .del-confirm{display:inline-flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:.8rem; font-weight:600; color:var(--accent-strong); background:var(--accent-soft); padding:6px 8px; border-radius:10px; width:100%; justify-content:space-between;}
 .del-confirm .btn{flex:0 0 auto;}
+.voice-notice{font-size:.8rem; color:var(--ink-2); background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:9px 11px; margin-top:8px; line-height:1.55;}
+label.btn{cursor:pointer; -webkit-tap-highlight-color:transparent;}
+.voice-tts-status{font-size:.8rem; font-weight:700; color:var(--accent-strong); margin-top:8px; line-height:1.45; font-variant-numeric:tabular-nums;}
+.voice-tts-status.is-error{background:var(--accent-soft); border-radius:9px; padding:6px 8px; font-weight:600;}
+.sr-file{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;}
+
+/* 원어 오디오 재생 바 */
+.bible-audio-el{display:block; position:fixed; left:0; bottom:0; width:1px; height:1px; opacity:0; pointer-events:none; overflow:hidden;}
+.audio-bar{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(64px + env(safe-area-inset-bottom)); z-index:55;
+  width:min(100% - 16px, 704px); background:var(--surface); border:1px solid var(--line-strong); border-radius:16px;
+  padding:10px 12px 12px; box-shadow:0 8px 24px rgba(30,41,59,.20);}
+.audio-bar-head{display:flex; align-items:flex-start; gap:8px; justify-content:space-between;}
+.audio-bar-info{flex:1; min-width:0;}
+.audio-bar-title{font-size:.86rem; font-weight:700; color:var(--ink); line-height:1.35;}
+.audio-bar-status{font-size:.84rem; font-weight:600; color:var(--ink-2); line-height:1.45; margin-top:2px; font-variant-numeric:tabular-nums;}
+.audio-bar-status.is-error{color:var(--accent-strong); background:var(--accent-soft); border-radius:9px; padding:6px 8px; font-size:.8rem;}
+.audio-bar-btns{display:flex; flex-wrap:wrap; gap:6px; justify-content:flex-end; flex:none;}
+.audio-bar-btns .btn{flex:0 0 auto;}
+.audio-bar-progress{height:6px; border-radius:999px; background:var(--ring-track); overflow:hidden; margin-top:8px;}
+.audio-bar-progress > span{display:block; height:100%; width:0; border-radius:999px; background:var(--accent); transition:width .25s linear;}
+body.has-audio-bar main{padding-bottom:calc(220px + env(safe-area-inset-bottom));}
+body.has-audio-bar .toast{bottom:calc(210px + env(safe-area-inset-bottom));}
 
 /* FLOW */
 .flow-intro{padding:16px;}
@@ -412,8 +434,22 @@ main{padding-bottom:calc(104px + env(safe-area-inset-bottom));}
 </nav>
 
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-<audio id="ttsAudio" preload="none" playsinline webkit-playsinline hidden></audio>
-<audio id="voiceAudio" preload="none" playsinline webkit-playsinline hidden></audio>
+<input type="file" id="voiceFileInput" class="sr-file" accept="audio/*" tabindex="-1" aria-label="녹음 파일 고르기">
+<audio id="bible-audio" class="bible-audio-el" preload="metadata" playsinline webkit-playsinline controls tabindex="-1" aria-hidden="true"></audio>
+<section id="audioBar" class="audio-bar" aria-label="원어 오디오 재생" hidden>
+  <div class="audio-bar-head">
+    <div class="audio-bar-info">
+      <p class="audio-bar-title" id="audioBarTitle">원어 오디오</p>
+      <p class="audio-bar-status" id="audioBarStatus" data-audio-status data-error="" data-status="idle" role="status" aria-live="polite"></p>
+    </div>
+    <div class="audio-bar-btns">
+      <button type="button" class="btn small" id="audioToggle" data-act="audio-toggle">멈춤</button>
+      <button type="button" class="btn small danger-soft" id="audioRetry" data-act="audio-retry" hidden>다시 시도</button>
+      <button type="button" class="btn small" data-act="audio-close" aria-label="오디오 바 닫기">닫기</button>
+    </div>
+  </div>
+  <div class="audio-bar-progress" aria-hidden="true"><span id="audioBarFill"></span></div>
+</section>
 
 <script>
 /* ── 데이터 (build.py가 주입) ── */
@@ -803,7 +839,7 @@ function addVoiceToCache(entry){
   if(old && old.url){ try{ URL.revokeObjectURL(old.url); }catch(e){} }
   let url = '';
   try{ url = URL.createObjectURL(entry.blob); }catch(e){ url = ''; }
-  voiceCache.set(entry.key, { key:entry.key, ch:entry.ch, v:entry.v, blob:entry.blob, url:url, dur:entry.dur || 0, updatedAt:entry.updatedAt || Date.now() });
+  voiceCache.set(entry.key, { key:entry.key, ch:entry.ch, v:entry.v, blob:entry.blob, url:url, dur:entry.dur || 0, name:entry.name || '', updatedAt:entry.updatedAt || Date.now() });
 }
 function loadVoices(){
   return idbGetAll().then(function(list){
@@ -811,9 +847,11 @@ function loadVoices(){
     renderAll();
   }).catch(function(){});
 }
+let voiceRecBlocked = false;
 function voiceSupported(){
   return !!(navigator.mediaDevices && typeof navigator.mediaDevices.getUserMedia === 'function' && typeof window.MediaRecorder !== 'undefined');
 }
+function voiceCanRecord(){ return !voiceRecBlocked && voiceSupported(); }
 function voiceErrFor(name){
   if(name === 'NotAllowedError' || name === 'SecurityError' || name === 'PermissionDeniedError')
     return '마이크 권한이 허용되지 않았어요. 이 기기 설정에서 마이크 권한을 허용해 주세요.';
@@ -825,8 +863,9 @@ function voiceErrFor(name){
 }
 function startVoiceRec(key, ch, v){
   voiceErr[key] = '';
-  if(!voiceSupported()){
-    voiceErr[key] = '이 기기에서는 녹음 기능을 지원하지 않아요. 휴대폰 기본 녹음기를 쓸 수 있어요.';
+  if(!voiceCanRecord()){
+    voiceErr[key] = '';
+    voiceRecBlocked = true;
     renderAll();
     return;
   }
@@ -893,7 +932,15 @@ function startVoiceRec(key, ch, v){
     showToast('녹음을 시작했어요 — 다 읽으면 정지를 눌러 주세요');
   }).catch(function(err){
     if(voiceRec && voiceRec.token === myToken) voiceRec = null;
-    voiceErr[key] = voiceErrFor(err && err.name);
+    const nm = err && err.name;
+    if(nm === 'NotAllowedError' || nm === 'SecurityError' || nm === 'PermissionDeniedError' || nm === 'NotSupportedError' || nm === 'TypeError'){
+      voiceRecBlocked = true;
+      voiceErr[key] = '';
+      showToast('이 화면에서는 직접 녹음이 막혀 있어요 — 녹음 파일 불러오기를 써 보세요');
+      renderAll();
+      return;
+    }
+    voiceErr[key] = voiceErrFor(nm);
     renderAll();
   });
 }
@@ -918,22 +965,81 @@ function cancelVoiceRec(){
   voiceRec = null;
   renderAll();
 }
+let voiceUpload = null;
+
 function playVoiceKey(key){
   const v = voiceCache.get(key);
-  if(!v) return;
-  stopTts();
-  const a = document.getElementById('voiceAudio');
+  if(!v || !v.url){ showToast('녹음을 찾지 못했어요. 다시 불러와 주세요.'); return; }
+  const a = bibleAudioEl();
   if(!a) return;
+  const parts = String(key).split(':');
+  const ch = +parts[0] || 0, vv = +parts[1] || 0;
+  cancelAudioRaf();
+  const token = ++au.token;
+  au.mode = 'voice'; au.ch = ch; au.v = vv; au.from = vv; au.to = vv;
+  au.targetT = 0; au.endT = Infinity;
+  au.err = ''; au.errCode = ''; au.retry = { type:'voice', key:key };
+  au.ffing = false; au.srcKey = 'voice:' + key;
+  au.status = 'loading'; au.cur = 0; au.dur = v.dur || 0;
   try{ a.pause(); }catch(e){}
-  try{ a.src = v.url; a.currentTime = 0; }catch(e){}
-  try{
-    const p = a.play();
-    if(p && typeof p.catch === 'function') p.catch(function(){ showToast('녹음을 재생하지 못했어요. 한 번 더 눌러 주세요.'); });
-  }catch(e){}
+  try{ a.muted = false; a.playbackRate = 1; }catch(e){}
+  try{ a.src = v.url; }catch(e){}
+  try{ a.load(); }catch(e){}
+  syncAudioUi();
+  audioPlayNow(token);   // 탭(제스처) 안에서 바로 play()
+  watchAudioTimeout(token);
   showToast('내 목소리로 들려드려요');
+}
+function probeAudioDuration(file){
+  return new Promise(function(resolve){
+    let url = '', settled = false;
+    const finish = function(d){
+      if(settled) return; settled = true;
+      try{ URL.revokeObjectURL(url); }catch(e){}
+      resolve(d || 0);
+    };
+    try{ url = URL.createObjectURL(file); }catch(e){ resolve(0); return; }
+    let a;
+    try{ a = document.createElement('audio'); a.preload = 'metadata'; }catch(e){ finish(0); return; }
+    a.addEventListener('loadedmetadata', function(){ finish(isFinite(a.duration) ? a.duration : 0); });
+    a.addEventListener('error', function(){ finish(0); });
+    setTimeout(function(){ finish(0); }, 1500);
+    try{ a.src = url; }catch(e){ finish(0); }
+  });
+}
+/* 녹음 파일 불러오기(휴대폰 기본 녹음기 파일 등) → IndexedDB rev_mem_voice_db/voices 에 저장 */
+function importVoiceFile(file, key, ch, v){
+  voiceErr[key] = '';
+  const name = (file && file.name) ? String(file.name) : '';
+  const type = (file && file.type) || '';
+  const isAudio = (type.indexOf('audio') === 0) || /\.(mp3|m4a|mp4|aac|wav|ogg|oga|opus|3gp|amr|flac|weba|webm)$/i.test(name);
+  if(!isAudio){
+    voiceErr[key] = '오디오 파일이 아니라 불러올 수 없어요. 휴대폰 녹음기로 만든 .m4a · .mp3 파일을 골라 주세요.';
+    renderAll(); return;
+  }
+  if(file.size > 30 * 1024 * 1024){
+    voiceErr[key] = '파일이 너무 커요(30MB까지). 짧게 녹음한 파일을 골라 주세요.';
+    renderAll(); return;
+  }
+  if(file.size < 100){
+    voiceErr[key] = '빈 파일이라 불러올 수 없어요. 다시 녹음해 주세요.';
+    renderAll(); return;
+  }
+  probeAudioDuration(file).then(function(dur){
+    const entry = { key:key, ch:ch, v:v, blob:file, dur:Math.round(dur) || 0, mime:type || 'audio/*', name:name, updatedAt:Date.now() };
+    addVoiceToCache(entry);
+    renderAll();
+    voicePut({ key:key, ch:ch, v:v, blob:file, dur:entry.dur, mime:entry.mime, name:name, updatedAt:entry.updatedAt }).then(function(){
+      showToast('녹음 파일을 불러왔어요 · 이 기기에만 저장돼요');
+    }).catch(function(){
+      voiceErr[key] = '파일은 이번 화면에만 있어요 — 이 기기 저장소에 넣지 못했어요.';
+      renderAll();
+    });
+  });
 }
 function deleteVoice(key){
   const v = voiceCache.get(key);
+  if(au.mode === 'voice' && au.ch + ':' + au.v === key) stopAudio();
   if(v && v.url){ try{ URL.revokeObjectURL(v.url); }catch(e){} }
   voiceCache.delete(key);
   voiceDelete(key);
@@ -943,75 +1049,368 @@ function deleteVoice(key){
 }
 function voiceDelete(key){ return voiceRemove(key).catch(function(){}); }
 
-/* ── 내장 오디오 재생 (기존 장별 MP3 + 절 타임맵, 외부 요청 0) ── */
-const tts = { token:0, end:0, raf:0, ffing:false };
-function ttsAudioEl(){ return document.getElementById('ttsAudio'); }
+/* ── 내장 오디오 재생 (단일 <audio id="bible-audio"> · 절 구간 재생) ──
+   · DOM에 붙인 <audio id="bible-audio" preload="metadata" playsinline> 하나만 쓴다(display:none 아님).
+   · src를 바꾼 직후에는 currentTime을 만지지 않고, 재생이 시작된(loadedmetadata 이후) 뒤에만 이동한다.
+   · 사용자가 누른 탭(제스처) 안에서 곧바로 play()를 호출해 제스처를 요구하는 Android WebView에서도 막히지 않게 한다.
+   · 탐색(seek)이 안 먹히는 WebView에서는 무음 빠른감기로 절 위치까지 이동한다.
+   · 로드 실패(error)나 play() 거부는 조용히 넘기지 않고 하단 오디오 바에 오류 코드와 '다시 시도'를 띄운다. */
+const au = {
+  token:0, mode:'', ch:0, v:0, from:0, to:0,
+  targetT:0, endT:Infinity, srcKey:'', status:'idle',
+  err:'', errCode:'', retry:null, cur:0, dur:0, ffing:false, raf:0
+};
+function bibleAudioEl(){ return document.getElementById('bible-audio'); }
 function ttsRateOf(){ const r = +settings.ttsRate; return [0.9,1,1.2].indexOf(r) === -1 ? 1 : r; }
 function audioMapOf(ch){ const m = AUDIO_CFG && AUDIO_CFG.map; return (m && m[ch-1] && m[ch-1].v) ? m[ch-1].v : null; }
 function verseStart(ch, v){ const m = audioMapOf(ch); return (m && m[v-1]) ? m[v-1][0] : 0; }
 function verseEnd(ch, v){ const m = audioMapOf(ch); return (m && m[v-1]) ? m[v-1][1] : 0; }
-function stopTts(){
-  tts.token++;
-  if(tts.raf){ try{ cancelAnimationFrame(tts.raf); }catch(e){} tts.raf = 0; }
-  tts.ffing = false;
-  const a = ttsAudioEl();
-  if(a){ try{ a.muted = false; a.pause(); }catch(e){} }
-  const va = document.getElementById('voiceAudio');
-  if(va){ try{ va.pause(); }catch(e){} }
+function ttsChapterFile(ch){ return 'audio/ch' + pad2(ch) + '.mp3'; }
+function cancelAudioRaf(){ if(au.raf){ try{ cancelAnimationFrame(au.raf); }catch(e){} au.raf = 0; } }
+function audioSubject(){ return au.mode === 'voice' ? '내 목소리 녹음' : '원어 오디오'; }
+
+function audioTitle(){
+  if(au.mode === 'voice') return '내 목소리 · 계시록 ' + au.ch + '장 ' + au.v + '절';
+  if(au.mode === 'tts'){
+    if(au.from === au.to) return '원어 오디오 · 계시록 ' + au.ch + '장 ' + au.from + '절';
+    if(au.ch && au.from === 1 && au.to === CH_LEN[au.ch-1]) return '원어 오디오 · 계시록 ' + au.ch + '장 전체';
+    return '원어 오디오 · 계시록 ' + au.ch + '장 ' + au.from + '~' + au.to + '절';
+  }
+  return '원어 오디오';
+}
+function audioElapsed(){
+  if(au.mode === 'voice') return Math.max(0, au.cur || 0);
+  return Math.max(0, (au.cur || 0) - au.targetT);
+}
+function audioSpan(){
+  if(au.mode === 'voice') return Math.max(0, au.dur || 0);
+  if(!isFinite(au.endT)) return 0;
+  return Math.max(0, au.endT - au.targetT);
+}
+function audioStatusText(){
+  if(au.status === 'error') return au.err || (audioSubject() + '를 재생하지 못했어요.');
+  if(au.status === 'loading') return '불러오는 중…';
+  if(au.status === 'moving') return au.ch + '장 ' + au.from + '절로 이동 중… ' + clock(audioElapsed());
+  if(au.status === 'playing') return '재생 중 · ' + clock(audioElapsed()) + ' / ' + clock(audioSpan());
+  if(au.status === 'paused') return '정지 · ' + clock(audioElapsed()) + ' / ' + clock(audioSpan());
+  if(au.status === 'ended') return '정지 · 다 들었어요 (' + clock(audioSpan()) + ')';
+  return '';
+}
+function syncAudioUi(){
+  const bar = document.getElementById('audioBar');
+  const active = !!au.status && au.status !== 'idle';
+  if(bar){
+    bar.hidden = !active;
+    document.body.classList.toggle('has-audio-bar', active);
+    const t = document.getElementById('audioBarTitle');
+    if(t) t.textContent = audioTitle();
+    const st = document.getElementById('audioBarStatus');
+    if(st){
+      st.textContent = active ? audioStatusText() : '';
+      st.setAttribute('data-error', au.status === 'error' ? (au.errCode || 'error') : '');
+      st.setAttribute('data-status', au.status || 'idle');
+      st.classList.toggle('is-error', au.status === 'error');
+    }
+    const span = audioSpan();
+    const pct = span > 0 ? Math.max(0, Math.min(100, (audioElapsed() / span) * 100)) : 0;
+    const fill = document.getElementById('audioBarFill');
+    if(fill) fill.style.width = pct.toFixed(1) + '%';
+    const tog = document.getElementById('audioToggle');
+    if(tog){
+      const running = au.status === 'playing' || au.status === 'loading' || au.status === 'moving';
+      tog.textContent = running ? '멈춤' : '다시 재생';
+      tog.setAttribute('aria-pressed', String(running));
+    }
+    const retry = document.getElementById('audioRetry');
+    if(retry) retry.hidden = (au.status !== 'error');
+  }
+  const inline = document.querySelectorAll('[data-audio-inline]');
+  for(let i = 0; i < inline.length; i++){
+    const el = inline[i];
+    const key = el.getAttribute('data-audio-inline');
+    const mine = active && au.mode === 'tts' && au.from === au.to && (au.ch + ':' + au.from) === key;
+    el.hidden = !mine;
+    if(mine){
+      el.textContent = audioStatusText();
+      el.setAttribute('data-error', au.status === 'error' ? (au.errCode || 'error') : '');
+      el.classList.toggle('is-error', au.status === 'error');
+    }
+  }
+}
+function audioErrorText(code, detail){
+  let base = '원어 오디오를 불러오지 못했어요';
+  if(code === 4) base = '원어 오디오 파일을 열지 못했어요 (오류 4 · 파일 없음/지원 안 됨)';
+  else if(code === 3) base = '원어 오디오를 읽지 못했어요 (오류 3 · DECODE)';
+  else if(code === 2) base = '원어 오디오를 내려받지 못했어요 (오류 2 · NETWORK)';
+  else if(code === 1) base = '원어 오디오 재생이 중단됐어요 (오류 1 · ABORTED)';
+  else if(code) base = '원어 오디오 오류 (코드 ' + code + ')';
+  if(audioSubject() === '내 목소리 녹음') base = base.replace('원어 오디오', '내 목소리 녹음');
+  if(detail) base += ' · ' + detail;
+  return base + ' — 다시 시도 버튼을 눌러 주세요.';
+}
+function audioFail(code, msg){
+  cancelAudioRaf();
+  au.ffing = false;
+  au.status = 'error';
+  au.errCode = code || 'error';
+  au.err = msg || (audioSubject() + '를 재생하지 못했어요 — 다시 시도 버튼을 눌러 주세요.');
+  const a = bibleAudioEl();
+  if(a){ try{ a.pause(); }catch(e){} try{ a.muted = false; }catch(e){} }
+  syncAudioUi();
+}
+function handlePlayReject(token, err){
+  if(token !== au.token) return;
+  if(err && err.name === 'AbortError') return;
+  const name = (err && err.name) || 'Error';
+  const detail = (err && err.message) ? String(err.message).slice(0, 80) : '';
+  if(name === 'NotAllowedError'){
+    audioFail('not-allowed', audioSubject() + ' 재생 시작이 막혔어요 (NotAllowedError · 재생 권한)' + (detail ? ' · ' + detail : '') + ' — 다시 시도 버튼을 눌러 주세요.');
+  } else if(name === 'NotSupportedError'){
+    audioFail('not-supported', audioSubject() + '를 열지 못했어요 (NotSupportedError · 파일 없음/형식 미지원)' + (detail ? ' · ' + detail : '') + ' — 다시 시도 버튼을 눌러 주세요.');
+  } else {
+    audioFail('play-rejected', audioSubject() + ' 재생을 시작하지 못했어요 (' + name + ')' + (detail ? ' · ' + detail : '') + ' — 다시 시도 버튼을 눌러 주세요.');
+  }
 }
 function playRangeTts(ch, from, to){
-  const a = ttsAudioEl();
-  if(!a || !AUDIO_CFG){ return; }
-  stopTts();
-  const token = tts.token;
+  const a = bibleAudioEl();
+  if(!a || !AUDIO_CFG) return;
   const len = CH_LEN[ch-1];
   from = Math.max(1, Math.min(len, from|0));
   to = Math.max(from, Math.min(len, to|0));
-  const fromT = verseStart(ch, from), toT = verseEnd(ch, to) || 1e9;
-  tts.end = toT;
-  const file = 'audio/ch' + pad2(ch) + '.mp3';
-  const begin = function(){
-    if(token !== tts.token) return;
-    try{ a.muted = false; a.playbackRate = ttsRateOf(); }catch(e){}
-    const target = Math.max(0, fromT - 0.02);
-    const start = function(){ const p = a.play(); if(p && typeof p.catch === 'function') p.catch(function(){ if(token === tts.token) showToast('음성을 재생하지 못했어요. 기기 소리를 확인하고 한 번 더 눌러 주세요.'); }); };
-    if(target <= 0.2){ try{ a.currentTime = 0; }catch(e){} start(); return; }
-    let settled = false;
-    const verify = function(){
-      if(settled || token !== tts.token) return;
-      settled = true;
-      a.removeEventListener('seeked', verify);
-      if(Math.abs(a.currentTime - target) < 0.8){ start(); }
-      else {
-        tts.ffing = true;
-        try{ a.muted = true; a.currentTime = 0; a.playbackRate = 8; }catch(e){}
-        const loop = function(){
-          if(token !== tts.token) return;
-          if(a.currentTime >= Math.max(0, target - 0.35)){
-            tts.ffing = false;
-            try{ a.muted = false; a.playbackRate = ttsRateOf(); }catch(e){}
-            return;
-          }
-          tts.raf = requestAnimationFrame(loop);
-        };
-        tts.raf = requestAnimationFrame(loop);
-        start();
-      }
-    };
-    a.addEventListener('seeked', verify);
-    try{ a.currentTime = target; }catch(e){}
-    setTimeout(verify, 350);
-  };
-  if((a.getAttribute('src') || '') !== file){
+  const fromT = verseStart(ch, from);
+  const toT = verseEnd(ch, to) || verseEnd(ch, len) || Infinity;
+  cancelAudioRaf();
+  const token = ++au.token;
+  au.mode = 'tts'; au.ch = ch; au.from = from; au.to = to; au.v = from;
+  au.targetT = Math.max(0, fromT - 0.02);
+  au.endT = toT;
+  au.err = ''; au.errCode = '';
+  au.retry = { type:'tts', ch:ch, from:from, to:to };
+  au.ffing = false;
+  au.cur = au.targetT; au.dur = 0;
+  au.status = 'loading';
+  const file = ttsChapterFile(ch);
+  const sameSrc = (au.srcKey === ('ch' + ch)) && a.readyState >= 1 && !a.error;
+  if(!sameSrc){
+    au.srcKey = 'ch' + ch;
     try{ a.pause(); }catch(e){}
+    try{ a.muted = true; a.playbackRate = 1; }catch(e){}
     try{ a.src = file; }catch(e){}
-    const onMeta = function(){ a.removeEventListener('loadedmetadata', onMeta); begin(); };
-    a.addEventListener('loadedmetadata', onMeta);
     try{ a.load(); }catch(e){}
-    if(a.readyState >= 1){ a.removeEventListener('loadedmetadata', onMeta); begin(); }
   } else {
-    begin();
+    try{ a.muted = true; }catch(e){}
   }
+  syncAudioUi();
+  audioPlayNow(token);   /* ★ 탭(사용자 제스처) 안에서 곧바로 play() */
+  watchAudioTimeout(token);
+}
+function watchAudioTimeout(token){
+  setTimeout(function(){
+    if(token !== au.token) return;
+    if(au.status === 'loading'){
+      audioFail('timeout', audioSubject() + '를 불러오는 데 시간이 너무 걸려요 (시간 초과) — 다시 시도 버튼을 눌러 주세요.');
+    }
+  }, 8000);
+}
+function audioPlayNow(token){
+  const a = bibleAudioEl();
+  if(!a || token !== au.token) return;
+  let p = null;
+  try{ p = a.play(); }catch(e){ p = null; }
+  if(p && typeof p.then === 'function'){
+    p.then(function(){
+      if(token !== au.token) return;
+      onAudioStarted(token);
+    }).catch(function(err){
+      if(token !== au.token) return;
+      if(err && err.name === 'AbortError') return;
+      handlePlayReject(token, err);
+    });
+  } else {
+    onAudioStarted(token);
+  }
+}
+function onAudioStarted(token){
+  const a = bibleAudioEl();
+  if(!a || token !== au.token) return;
+  if(au.mode === 'voice'){
+    try{ a.muted = false; a.playbackRate = 1; }catch(e){}
+    au.dur = isFinite(a.duration) ? a.duration : (au.dur || 0);
+    au.cur = a.currentTime || 0;
+    au.status = 'playing';
+    syncAudioUi();
+    return;
+  }
+  positionToTarget(token);
+}
+function positionToTarget(token){
+  const a = bibleAudioEl();
+  if(!a || token !== au.token) return;
+  const target = au.targetT;
+  if(target <= 0.15){
+    try{ a.currentTime = 0; }catch(e){}
+    finishPositioning(token);
+    return;
+  }
+  if(Math.abs((a.currentTime || 0) - target) <= 0.7){
+    try{ a.currentTime = target; }catch(e){}
+    finishPositioning(token);
+    return;
+  }
+  /* 재생이 시작된(loadedmetadata 이후) 지금에야 currentTime을 옮겨 본다 */
+  let done = false;
+  const check = function(){
+    if(done || token !== au.token) return;
+    done = true;
+    try{ a.removeEventListener('seeked', check); }catch(e){}
+    if(Math.abs((a.currentTime || 0) - target) <= 0.8){
+      finishPositioning(token);
+    } else if((a.currentTime || 0) > target + 0.8){
+      reloadChapterFromStart(token);   /* 이미 목표보다 뒤 — 장을 처음부터 다시 불러온다 */
+    } else {
+      fastForwardTo(token);            /* 탐색이 안 먹힘 — 무음 빠른감기 */
+    }
+  };
+  try{ a.addEventListener('seeked', check); }catch(e){}
+  try{ a.currentTime = target; }catch(e){}
+  setTimeout(check, 450);
+}
+function finishPositioning(token){
+  const a = bibleAudioEl();
+  if(!a || token !== au.token) return;
+  cancelAudioRaf();
+  au.ffing = false;
+  try{ a.muted = false; a.playbackRate = ttsRateOf(); }catch(e){}
+  au.status = 'playing';
+  au.cur = a.currentTime || au.targetT;
+  syncAudioUi();
+  if(a.paused){
+    let p = null;
+    try{ p = a.play(); }catch(e){ p = null; }
+    if(p && typeof p.then === 'function') p.catch(function(err){ handlePlayReject(token, err); });
+  }
+}
+function fastForwardTo(token){
+  const a = bibleAudioEl();
+  if(!a || token !== au.token) return;
+  const target = au.targetT;
+  au.ffing = true;
+  au.status = 'moving';
+  syncAudioUi();
+  try{
+    a.muted = true;
+    a.playbackRate = 16;
+    if((a.playbackRate || 1) < 8) a.playbackRate = 8;
+  }catch(e){ try{ a.playbackRate = 8; }catch(_e){} }
+  if(a.paused){
+    let p = null;
+    try{ p = a.play(); }catch(e){ p = null; }
+    if(p && typeof p.then === 'function') p.catch(function(err){ if(token === au.token) handlePlayReject(token, err); });
+  }
+  let lastPaint = 0;
+  const loop = function(){
+    if(token !== au.token) return;
+    au.cur = a.currentTime || 0;
+    if(au.cur >= Math.max(0, target - 0.3)){
+      finishPositioning(token);
+      return;
+    }
+    if(a.ended){
+      reloadChapterFromStart(token);
+      return;
+    }
+    const now = Date.now();
+    if(now - lastPaint > 150){ lastPaint = now; syncAudioUi(); }
+    au.raf = requestAnimationFrame(loop);
+  };
+  au.raf = requestAnimationFrame(loop);
+}
+function reloadChapterFromStart(token){
+  const a = bibleAudioEl();
+  if(!a || token !== au.token) return;
+  cancelAudioRaf();
+  au.ffing = false;
+  try{ a.pause(); }catch(e){}
+  try{ a.muted = true; a.playbackRate = 1; }catch(e){}
+  au.srcKey = 'ch' + au.ch;
+  try{ a.src = ttsChapterFile(au.ch); }catch(e){}
+  try{ a.load(); }catch(e){}
+  au.status = 'loading';
+  syncAudioUi();
+  audioPlayNow(token);
+  watchAudioTimeout(token);
+}
+function pauseAudio(){
+  const a = bibleAudioEl();
+  if(!a) return;
+  au.token++;
+  cancelAudioRaf();
+  au.ffing = false;
+  try{ a.pause(); }catch(e){}
+  if(au.status === 'playing' || au.status === 'loading' || au.status === 'moving'){
+    au.status = 'paused';
+    au.cur = a.currentTime || au.cur;
+  }
+  syncAudioUi();
+}
+function stopAudio(){
+  au.token++;
+  cancelAudioRaf();
+  au.ffing = false;
+  const a = bibleAudioEl();
+  if(a){ try{ a.muted = false; a.pause(); }catch(e){} }
+  au.mode = ''; au.ch = 0; au.v = 0; au.from = 0; au.to = 0;
+  au.targetT = 0; au.endT = Infinity; au.cur = 0; au.dur = 0;
+  au.err = ''; au.errCode = ''; au.retry = null;
+  au.status = 'idle';
+  syncAudioUi();
+}
+function retryAudio(){
+  const r = au.retry;
+  if(!r) return;
+  if(r.type === 'voice'){ playVoiceKey(r.key); return; }
+  au.srcKey = '';   /* 오류 뒤에는 새로 불러오기 */
+  playRangeTts(r.ch, r.from, r.to);
+}
+function onBibleAudioTime(){
+  const a = bibleAudioEl();
+  if(!a) return;
+  if(au.status !== 'playing' && au.status !== 'moving' && au.status !== 'loading') return;
+  au.cur = a.currentTime || 0;
+  if(au.mode === 'tts' && !au.ffing){
+    if(au.cur >= au.endT - 0.03){
+      try{ a.pause(); }catch(e){}
+      au.status = 'ended';
+      au.cur = au.endT;
+      au.ffing = false;
+      cancelAudioRaf();
+      syncAudioUi();
+      return;
+    }
+    if(au.status === 'loading') au.status = 'playing';
+  }
+  if(au.mode === 'voice' && au.status === 'loading') au.status = 'playing';
+  syncAudioUi();
+}
+function onBibleAudioEnded(){
+  const a = bibleAudioEl();
+  if(!a) return;
+  if(au.status !== 'playing' && au.status !== 'moving') return;
+  cancelAudioRaf();
+  au.ffing = false;
+  au.status = 'ended';
+  au.cur = (au.mode === 'tts') ? au.endT : (isFinite(a.duration) ? a.duration : (au.dur || 0));
+  syncAudioUi();
+}
+function onBibleAudioError(){
+  const a = bibleAudioEl();
+  if(!a) return;
+  if(au.status === 'idle') return;
+  if(!a.getAttribute('src')) return;
+  const err = a.error;
+  const code = (err && err.code) ? err.code : 0;
+  const detail = (err && err.message) ? String(err.message).slice(0, 100) : '';
+  audioFail(code ? ('error-' + code) : 'error', audioErrorText(code, detail));
 }
 function playVerseTts(ch, v){ playRangeTts(ch, v, v); }
 function playListen(ch, v){
@@ -1020,14 +1419,13 @@ function playListen(ch, v){
   playVerseTts(ch, v);
 }
 function initAudio(){
-  const a = ttsAudioEl();
+  const a = bibleAudioEl();
   if(!a) return;
-  a.addEventListener('timeupdate', function(){
-    if(!a.paused && tts.end && a.currentTime >= tts.end - 0.02){ try{ a.pause(); }catch(e){} }
-  });
-  a.addEventListener('error', function(){ /* 내장 오디오를 못 읽어도 앱은 그대로 동작 */ });
-  try{ a.playbackRate = ttsRateOf(); }catch(e){}
+  a.addEventListener('timeupdate', onBibleAudioTime);
+  a.addEventListener('ended', onBibleAudioEnded);
+  a.addEventListener('error', onBibleAudioError);
   window.addEventListener('pagehide', function(){ try{ a.pause(); }catch(e){} });
+  syncAudioUi();
 }
 
 /* ── 세션(5분/10분 집중) ── */
@@ -1080,7 +1478,7 @@ function finishSession(reason){
   session.paused = true;
   session.finishedReason = reason || 'done';
   if(sessionTimer){ clearInterval(sessionTimer); sessionTimer = null; }
-  stopTts();
+  stopAudio();
   renderAll();
   window.scrollTo({ top:0, behavior:'auto' });
 }
@@ -1288,6 +1686,10 @@ function voiceHtml(ch, v){
   const rec = voiceCache.get(key);
   const isRec = voiceRec && voiceRec.key === key && !voiceRec.starting;
   const busy = voiceRec && voiceRec.key === key && voiceRec.starting;
+  const canRec = voiceCanRecord();
+  const uploadLbl = function(cls, text){
+    return '<label class="btn' + (cls ? ' ' + cls : '') + ' voice-upload" for="voiceFileInput" data-act="voice-upload" data-key="' + key + '" data-ch="' + ch + '" data-v="' + v + '">' + text + '</label>';
+  };
   let body = '';
   if(isRec){
     body = '<div class="voice-rec-row"><span class="rec-dot" aria-hidden="true"></span>' +
@@ -1304,19 +1706,28 @@ function voiceHtml(ch, v){
       : '<button type="button" class="btn" data-act="voice-del" data-key="' + key + '">삭제</button>';
     body = '<div class="voice-btns">' +
       '<button type="button" class="btn primary voice-play" data-act="voice-play" data-key="' + key + '">내 목소리 듣기</button>' +
-      '<button type="button" class="btn" data-act="voice-rerecord" data-key="' + key + '" data-ch="' + ch + '" data-v="' + v + '">다시 녹음</button>' +
+      (canRec ? '<button type="button" class="btn" data-act="voice-rerecord" data-key="' + key + '" data-ch="' + ch + '" data-v="' + v + '">다시 녹음</button>' : '') +
+      uploadLbl('', canRec ? '다른 파일' : '다른 녹음 파일') +
       '<button type="button" class="btn" data-act="tts-verse" data-ch="' + ch + '" data-v="' + v + '">원어 오디오</button>' +
       del + '</div>' +
       '<p class="voice-hint">' + (rec.dur ? fmtClockSec(rec.dur) + ' 녹음 · ' : '') + '이 기기에만 저장돼요. 밖으로 보내지 않아요.</p>';
-  } else {
+  } else if(canRec){
     body = '<div class="voice-btns">' +
-      '<button type="button" class="btn voice-rec" data-act="voice-record" data-key="' + key + '" data-ch="' + ch + '" data-v="' + v + '">내 목소리로 녹음</button>' +
+      '<button type="button" class="btn primary voice-rec" data-act="voice-record" data-key="' + key + '" data-ch="' + ch + '" data-v="' + v + '">내 목소리로 녹음</button>' +
+      uploadLbl('', '녹음 파일 불러오기') +
       '<button type="button" class="btn" data-act="tts-verse" data-ch="' + ch + '" data-v="' + v + '">원어 오디오</button>' +
       '</div><p class="voice-hint">내 목소리로 직접 읽어 녹음해 두면 다시 들으며 외울 수 있어요. 녹음은 이 기기에만 저장돼요.</p>';
+  } else {
+    body = '<div class="voice-btns">' +
+      uploadLbl('primary voice-upload-main', '녹음 파일 불러오기') +
+      '<button type="button" class="btn" data-act="tts-verse" data-ch="' + ch + '" data-v="' + v + '">원어 오디오</button>' +
+      '</div><p class="voice-notice">피클 앱 안에서는 직접 녹음이 막혀 있어요. 휴대폰 기본 녹음기로 녹음한 파일을 위 버튼으로 불러와 주세요. 웹 주소(브라우저)에서 열면 여기서 바로 녹음할 수도 있어요.</p>';
   }
   const err = voiceErr[key] ? '<p class="voice-err" role="status">' + esc(voiceErr[key]) + '</p>' : '';
   return '<section class="voice-panel" data-voice-key="' + key + '" aria-label="내 목소리 녹음">' +
-    '<div class="voice-head"><h4>내 목소리</h4><span class="voice-flag">' + (rec ? '녹음 있음' : '기기 저장') + '</span></div>' + body + err + '</section>';
+    '<div class="voice-head"><h4>내 목소리</h4><span class="voice-flag">' + (rec ? '녹음 있음' : '기기 저장') + '</span></div>' + body + err +
+    '<p class="voice-tts-status" data-audio-inline="' + key + '" role="status" hidden></p>' +
+    '</section>';
 }
 function step1Html(ch, v){
   const key = ch + ':' + v;
@@ -1660,6 +2071,7 @@ function renderAll(){
   renderGrowth();
   updateTabbar();
   saveUI();
+  syncAudioUi();
 }
 function renderActive(){
   renderAll();
@@ -1746,6 +2158,7 @@ function resetAllData(){
     }
     keys.forEach(function(k){ localStorage.removeItem(k); });
   }catch(e){}
+  stopAudio();
   voiceClearAll().catch(function(){});
   voiceCache.forEach(function(v){ try{ URL.revokeObjectURL(v.url); }catch(e){} });
   voiceCache.clear();
@@ -1839,6 +2252,19 @@ document.addEventListener('click', function(e){
   if(act === 'voice-del'){ ui.delVoiceKey = el.dataset.key; renderAll(); return; }
   if(act === 'voice-del-cancel'){ ui.delVoiceKey = ''; renderAll(); return; }
   if(act === 'voice-del-confirm'){ deleteVoice(el.dataset.key); return; }
+  if(act === 'voice-upload'){
+    const key = el.dataset.key || '';
+    const p = key.split(':');
+    voiceUpload = { key:key, ch:+p[0] || 0, v:+p[1] || 0 };
+    return;
+  }
+  if(act === 'audio-toggle'){
+    if(au.status === 'playing' || au.status === 'loading' || au.status === 'moving'){ pauseAudio(); }
+    else { retryAudio(); }
+    return;
+  }
+  if(act === 'audio-retry'){ retryAudio(); return; }
+  if(act === 'audio-close'){ stopAudio(); return; }
   if(act === 'flow-ch'){
     const ch = +el.dataset.ch;
     ui.flowOpenCh = (ui.flowOpenCh === ch) ? 0 : ch;
@@ -1914,6 +2340,13 @@ document.addEventListener('change', function(e){
     };
     try{ reader.readAsText(file); }catch(err){ showToast('파일을 읽지 못했어요'); }
   }
+  if(el && el.id === 'voiceFileInput'){
+    const file = el.files && el.files[0];
+    const tgt = voiceUpload;
+    try{ el.value = ''; }catch(_e){}
+    voiceUpload = null;
+    if(file && tgt && tgt.key) importVoiceFile(file, tgt.key, tgt.ch, tgt.v);
+  }
 });
 window.addEventListener('pagehide', function(){ flushSessionSeconds(); });
 document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'hidden') flushSessionSeconds(); });
@@ -1928,7 +2361,11 @@ window.__revCoach = {
   rateVerse:rateVerse, planFor:planFor, dueList:dueList, computeStats:computeStats,
   allRecs:allRecs, recOf:recOf, heatLevel:heatLevel, buildBackup:backupJson,
   getUi:function(){ return ui; }, getTr:function(){ return tr; }, getSession:function(){ return session; },
-  voiceCache:voiceCache, voiceRec:function(){ return voiceRec; }
+  voiceCache:voiceCache, voiceRec:function(){ return voiceRec; },
+  au:au, audioState:function(){ return au; }, bibleAudioEl:bibleAudioEl,
+  playRangeTts:playRangeTts, playVerseTts:playVerseTts, playVoiceKey:playVoiceKey,
+  pauseAudio:pauseAudio, stopAudio:stopAudio, retryAudio:retryAudio,
+  importVoiceFile:importVoiceFile, voiceCanRecord:voiceCanRecord
 };
 </script>
 </body>
