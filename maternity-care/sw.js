@@ -1,5 +1,5 @@
 /* 산모 수첩 · 임신·출산 준비함 — 오프라인 지원 서비스 워커 (정적 자산만 캐시, 외부 요청은 건드리지 않음) */
-const VERSION = "maternity-care-v1.0.0";
+const VERSION = "maternity-care-v1.1.0";
 const ASSETS = [
   "./",
   "./index.html",

@@ -1,5 +1,5 @@
 /* 육아 수첩 · 영유아 엄마 도우미 — 오프라인 지원 서비스 워커 (정적 자산만 캐시, 외부 요청은 건드리지 않음) */
-const VERSION = "infant-mom-care-v1.0.0";
+const VERSION = "infant-mom-care-v1.1.0";
 const ASSETS = [
   "./",
   "./index.html",
