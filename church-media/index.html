@@ -1,0 +1,1268 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F3ECDD" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12171C" media="(prefers-color-scheme: dark)">
+<title>교회 미디어 · 설교쇼츠·예배 준비함</title>
+<meta name="description" content="교회 미디어팀을 위한 주간 예배 준비 보드 — 설교를 1분 쇼츠 3편·유튜브 제목 5종·썸네일 카피·설명란으로 바꾸고, 주일학교 5컷 영상 대본과 한·영·일 자막·음성 동의 체크리스트, 업로드 전 12항목 점검표와 주간 작업 기록까지 한 곳에서. 서버 없이 브라우저 안에서만 동작하며 홈 화면에 추가해 오프라인에서도 쓸 수 있습니다.">
+<link rel="canonical" href="https://hyunseok1220.github.io/korean-name-hangul-studio/church-media/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="교회 미디어">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="교회 미디어">
+<meta property="og:title" content="교회 미디어 · 설교쇼츠·예배 준비함">
+<meta property="og:description" content="교회 미디어팀을 위한 주간 예배 준비 보드 — 설교를 1분 쇼츠 3편·유튜브 제목 5종·썸네일 카피·설명란으로 바꾸고, 주일학교 5컷 영상 대본과 한·영·일 자막·음성 동의 체크리스트, 업로드 전 12항목 점검표와 주간 작업 기록까지 한 곳에서. 서버 없이 브라우저 안에서만 동작합니다.">
+<meta property="og:url" content="https://hyunseok1220.github.io/korean-name-hangul-studio/church-media/">
+<meta name="twitter:card" content="summary">
+<style>
+/* ============================================================
+   한지 위에 놓인 교회 미디어팀의 작업 보드.
+   바탕 한지(#F3ECDD) · 올리브 잉크(#3D5530) · 짙은 남색 보드(#1B3350) · 금빛(#F2D792)
+   카드는 한 단계 밝은 한지(#FBF7EE), 카드 안의 칸은 한 단계 깊은 한지(#EFE6D2).
+   제목은 책 같은 활자(Hahmlet), 본문은 또렷한 고딕(Pretendard).
+   ============================================================ */
+:root{
+  color-scheme: light;
+  --bg:#F3ECDD;
+  --bg-tex:rgba(120,96,48,.08);
+  --card:#FBF7EE;
+  --fill:#EFE6D2;
+  --fill2:#E4D8BB;
+  --text:#1C2936;
+  --quiet:#565B60;
+  --faint:#6E695C;
+  --accent:#3D5530;
+  --on-accent:#FBF7EE;
+  --accent-bg:#E2E8CF;
+  --danger:#8F3328;
+  --on-danger:#FBF7EE;
+  --danger-bg:#F6E2DD;
+  --box:#7B7363;
+  --focus:#1F5FBF;
+  --shadow:0 10px 28px rgba(72,52,22,.10);
+  --tab-shadow:0 -8px 26px rgba(72,52,22,.10);
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#12171C;
+  --bg-tex:rgba(255,255,255,.04);
+  --card:#1B222A;
+  --fill:#242D37;
+  --fill2:#2D3945;
+  --text:#F2EDE0;
+  --quiet:#B5BDC6;
+  --faint:#858E9A;
+  --accent:#B3C992;
+  --on-accent:#12170F;
+  --accent-bg:#2A3524;
+  --danger:#F2A79B;
+  --on-danger:#2A0D08;
+  --danger-bg:#3B1E19;
+  --box:#6C7684;
+  --focus:#8FBEFF;
+  --shadow:0 10px 28px rgba(0,0,0,.35);
+  --tab-shadow:0 -8px 26px rgba(0,0,0,.35);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#12171C;
+    --bg-tex:rgba(255,255,255,.04);
+    --card:#1B222A;
+    --fill:#242D37;
+    --fill2:#2D3945;
+    --text:#F2EDE0;
+    --quiet:#B5BDC6;
+    --faint:#858E9A;
+    --accent:#B3C992;
+    --on-accent:#12170F;
+    --accent-bg:#2A3524;
+    --danger:#F2A79B;
+    --on-danger:#2A0D08;
+    --danger-bg:#3B1E19;
+    --box:#6C7684;
+    --focus:#8FBEFF;
+    --shadow:0 10px 28px rgba(0,0,0,.35);
+    --tab-shadow:0 -8px 26px rgba(0,0,0,.35);
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{margin:0;padding:0}
+body{
+  background-color:var(--bg);
+  background-image:radial-gradient(var(--bg-tex) 1px, transparent 1.4px), radial-gradient(var(--bg-tex) 1px, transparent 1.4px);
+  background-size:26px 26px, 40px 20px;
+  background-position:0 0, 13px 19px;
+  color:var(--text);
+  font-family:Pretendard, system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  font-size:17px;
+  line-height:1.55;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent;
+  min-height:100vh;
+}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;transition:transform .12s ease-out, background-color .12s ease-out, color .12s ease-out}
+button:active{transform:scale(.97)}
+input,textarea,select{font:inherit;color:inherit;font-family:inherit}
+h1,h2,h3,p,ol,ul{margin:0}
+ol,ul{padding:0;list-style:none}
+[hidden]{display:none !important}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+.app{max-width:560px;margin:0 auto;padding:0 16px calc(108px + env(safe-area-inset-bottom))}
+
+/* 상단 */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{width:44px;height:44px;border-radius:14px;background-color:#1B3350;color:#F2D792;display:flex;align-items:center;justify-content:center;font-family:Hahmlet, 'Nanum Myeongjo', serif;font-weight:800;font-size:20px;flex:none}
+.brand-text{min-width:0}
+.brand-title{font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1.25;white-space:nowrap}
+.brand-sub{font-size:12.5px;color:var(--quiet);line-height:1.35;white-space:nowrap;font-weight:600}
+.theme-btn{min-height:44px;padding:0 14px;border-radius:999px;background:var(--card);color:var(--text);font-size:14.5px;font-weight:800;box-shadow:var(--shadow);flex:none;white-space:nowrap}
+
+/* 페이지 머리 */
+.lead{padding:6px 4px 12px}
+.page-title{font-family:Hahmlet, 'Nanum Myeongjo', serif;font-size:24px;font-weight:800;line-height:1.3;letter-spacing:-.02em;text-wrap:balance}
+.page-sub{font-size:14.5px;color:var(--quiet);margin-top:4px;line-height:1.5;font-weight:600}
+
+/* 남색 보드 */
+.board{
+  position:relative;overflow:hidden;
+  background-color:#1B3350;
+  background-image:linear-gradient(150deg, #1B3350 0%, #24425F 62%, #1B3350 100%);
+  color:#FFFFFF;border-radius:26px;padding:20px 20px 18px;margin:4px 0 14px;box-shadow:var(--shadow);
+}
+.board::after{content:'';position:absolute;right:-52px;top:-64px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle, rgba(242,215,146,.20), transparent 66%);pointer-events:none}
+.board-top{display:flex;align-items:center;justify-content:space-between;gap:6px 10px;flex-wrap:wrap;position:relative;z-index:1}
+.board-kicker{font-size:14px;font-weight:800;color:#F2D792;letter-spacing:.01em}
+.board-week{font-size:13px;color:#C9D3DE;font-weight:600}
+.board-title{font-family:Hahmlet, 'Nanum Myeongjo', serif;font-size:28px;font-weight:800;line-height:1.25;letter-spacing:-.02em;margin-top:10px;color:#FFFFFF;text-wrap:balance;position:relative;z-index:1}
+.board-sub{font-size:14.5px;color:#C9D3DE;margin-top:2px;font-weight:600;position:relative;z-index:1}
+.board-rate{display:flex;align-items:center;gap:14px;margin-top:12px;position:relative;z-index:1}
+.rate-num{font-size:44px;font-weight:800;line-height:1;letter-spacing:-.02em;color:#F2D792;font-variant-numeric:tabular-nums;flex:none}
+.rate-unit{font-size:22px;font-weight:700;margin-left:1px}
+.rate-info{min-width:0}
+.rate-label{font-size:13.5px;color:#C9D3DE;font-weight:600}
+.rate-count{font-size:16px;font-weight:800;color:#FFFFFF;margin-top:2px}
+.bar{height:10px;border-radius:999px;background-color:rgba(255,255,255,.18);margin-top:12px;overflow:hidden;position:relative;z-index:1}
+.bar>span{display:block;height:100%;border-radius:999px;background-color:#F2D792;transition:width .25s ease-out}
+.board-today{font-size:13px;color:#C9D3DE;margin-top:10px;position:relative;z-index:1;font-weight:600}
+
+/* 빠른 실행 */
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.quick-btn{min-height:78px;background:var(--card);border-radius:18px;padding:12px 14px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:2px;box-shadow:var(--shadow);min-width:0}
+.quick-btn b{font-size:16px;font-weight:800;color:var(--text);line-height:1.3}
+.quick-btn span{font-size:13px;color:var(--quiet);font-weight:600;line-height:1.35}
+
+/* 카드 */
+.card{background:var(--card);border-radius:22px;padding:18px 18px 16px;box-shadow:var(--shadow);margin-bottom:14px}
+.card-head{display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;margin-bottom:10px;flex-wrap:wrap}
+.card-title{font-family:Hahmlet, 'Nanum Myeongjo', serif;font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.3;text-wrap:balance}
+.card-hint{font-size:13px;color:var(--quiet);font-weight:700}
+.hint{font-size:13.5px;color:var(--quiet);margin:8px 0 0;line-height:1.5;font-weight:600}
+
+/* 입력 칸 */
+.field{display:block;margin-top:12px}
+.field-label{display:block;font-size:14px;font-weight:800;color:var(--quiet);margin-bottom:6px}
+input[type="text"], input[type="number"], textarea{
+  display:block;width:100%;min-height:50px;background:var(--fill);border:0;border-radius:14px;
+  padding:12px 14px;font-size:17px;font-weight:600;color:var(--text);line-height:1.45;
+  appearance:none;-webkit-appearance:none;
+}
+textarea{resize:none;min-height:50px;overflow:hidden}
+input::placeholder, textarea::placeholder{color:var(--faint);opacity:1}
+input:focus, textarea:focus{outline:none;box-shadow:0 0 0 2px var(--accent)}
+input.cut-sub, input.cut-sec{padding:11px 14px}
+
+/* 버튼 */
+.btn-main{width:100%;min-height:54px;border-radius:16px;background:var(--accent);color:var(--on-accent);font-size:17px;font-weight:800;padding:0 16px;margin-top:14px;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn-soft{min-height:48px;border-radius:14px;background:var(--fill);color:var(--text);font-size:15.5px;font-weight:800;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn-danger{color:var(--danger)}
+.btn-danger-solid{min-height:48px;border-radius:14px;background:var(--danger);color:var(--on-danger);font-size:15.5px;font-weight:800;padding:0 16px;display:inline-flex;align-items:center;justify-content:center}
+.btn-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn-row > *{flex:1;min-width:120px}
+.form-msg{font-size:14.5px;font-weight:700;color:var(--danger);margin-top:10px;line-height:1.45}
+.confirm{margin-top:12px;background:var(--danger-bg);border-radius:14px;padding:14px}
+.confirm-msg{font-size:15.5px;font-weight:700;color:var(--text);line-height:1.45}
+
+/* 칩 */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:46px;min-width:64px;padding:0 16px;border-radius:999px;background:var(--fill);color:var(--text);font-size:15.5px;font-weight:800}
+.chip.active{background:var(--accent);color:var(--on-accent)}
+
+/* 체크 목록 */
+.stage{margin-top:8px}
+.stage + .stage{margin-top:14px}
+.stage-head{display:flex;align-items:center;gap:8px;margin:2px 2px 2px;flex-wrap:wrap}
+.stage-name{font-size:14.5px;font-weight:800;color:var(--accent);letter-spacing:.01em}
+.stage-count{font-size:13px;font-weight:700;color:var(--quiet)}
+.stage-state{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:3px 10px}
+.stage-state.done{background:var(--accent-bg);color:var(--accent)}
+.chk-row{display:flex;align-items:flex-start;gap:12px;width:100%;min-height:52px;padding:11px 8px;border-radius:14px;text-align:left;background:transparent;color:var(--text)}
+.chk-row:active{background:var(--fill)}
+.chk-row .box{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--box);margin-top:1px;position:relative;background:var(--card);transition:background-color .12s ease-out, border-color .12s ease-out}
+.chk-row[aria-checked="true"] .box{background:var(--accent);border-color:var(--accent)}
+.chk-row[aria-checked="true"] .box::after{content:'';position:absolute;left:8px;top:3px;width:6px;height:12px;border:solid var(--on-accent);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.chk-row[aria-checked="true"] .chk-text{color:var(--quiet)}
+.chk-text{font-size:15.5px;font-weight:600;line-height:1.45;min-width:0;overflow-wrap:anywhere}
+
+/* 쇼츠·제목 결과 */
+.short-card{background:var(--fill);border-radius:18px;padding:14px 14px 12px;margin-top:12px}
+.short-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.short-no{font-size:16px;font-weight:800;color:var(--text)}
+.short-type{font-size:13px;font-weight:800;color:var(--accent);background:var(--accent-bg);border-radius:999px;padding:3px 10px}
+.short-len{font-size:13px;font-weight:700;color:var(--quiet);margin-left:auto}
+.part{margin-top:10px}
+.part-tag{display:block;font-size:13px;font-weight:800;color:var(--accent);margin-bottom:2px}
+.part-text{font-size:15.5px;font-weight:600;line-height:1.62;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere}
+.copy-wrap{margin-top:12px}
+.copy-wrap summary{display:flex;align-items:center;justify-content:center;gap:4px;min-height:46px;border-radius:14px;background:var(--fill);color:var(--text);font-size:15px;font-weight:800;cursor:pointer;list-style:none;text-align:center}
+.copy-wrap summary::-webkit-details-marker{display:none}
+.copy-wrap summary::before{content:'＋';font-weight:800}
+.copy-wrap[open] summary::before{content:'－'}
+.short-card summary{background:var(--card)}
+.copy-ta{width:100%;min-height:48px;margin-top:8px;background:var(--fill);border:0;border-radius:12px;padding:11px 12px;font-size:14px;font-weight:600;line-height:1.55;color:var(--text);resize:none;overflow:hidden}
+.short-card .copy-ta{background:var(--card)}
+.copy-wrap .btn-select{width:100%;margin-top:8px;min-height:46px}
+.pick-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.pick-list li{display:flex;gap:10px;align-items:flex-start;background:var(--fill);border-radius:14px;padding:10px 12px;min-height:46px}
+.pick-no{flex:none;width:24px;height:24px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.pick-text{font-size:15.5px;font-weight:700;line-height:1.45;min-width:0;overflow-wrap:anywhere}
+
+/* 주일학교 5컷 */
+.cut-card{background:var(--fill);border-radius:18px;padding:14px;margin-top:12px}
+.cut-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
+.cut-no{font-size:16px;font-weight:800;color:var(--text)}
+.cut-sec-tag{font-size:13px;font-weight:800;color:var(--accent);background:var(--accent-bg);border-radius:999px;padding:3px 10px}
+.cut-card .field{margin-top:10px}
+.cut-card input, .cut-card textarea{background:var(--card)}
+.cut-card .cut-sub{padding:11px 14px}
+.field-sec input{width:96px;text-align:center;font-weight:800}
+.time-note{font-size:14px;font-weight:700;color:var(--quiet);margin-top:12px;line-height:1.45}
+
+/* 기록 */
+.log-form{margin-top:2px}
+.log-item{display:flex;align-items:flex-start;gap:10px;background:var(--fill);border-radius:14px;padding:10px 12px;margin-top:8px;min-height:52px}
+.log-main{flex:1;min-width:0}
+.log-date{display:inline-block;font-size:12.5px;font-weight:800;color:var(--accent);background:var(--accent-bg);border-radius:999px;padding:2px 9px;margin-bottom:3px}
+.log-text{display:block;font-size:15.5px;font-weight:600;line-height:1.5;color:var(--text);overflow-wrap:anywhere;white-space:pre-wrap}
+.log-del{flex:none;min-width:56px;min-height:44px;border-radius:12px;background:var(--card);color:var(--danger);font-size:14px;font-weight:800;padding:0 10px}
+.empty{font-size:14.5px;color:var(--quiet);padding:10px 2px;line-height:1.5;font-weight:600}
+
+/* 하단 탭 */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:6px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--card);box-shadow:var(--tab-shadow);max-width:560px;margin:0 auto;border-radius:22px 22px 0 0}
+.tab-btn{flex:1;min-height:52px;border-radius:14px;font-size:15.5px;font-weight:800;color:var(--quiet);padding:0 4px;white-space:nowrap;min-width:0}
+.tab-btn.active{background:var(--accent);color:var(--on-accent)}
+
+/* 토스트 */
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(8px);background:var(--text);color:var(--bg);font-size:15px;font-weight:800;padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s ease-out, transform .2s ease-out;z-index:40;white-space:nowrap;max-width:88vw;overflow:hidden;text-overflow:ellipsis}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">교</div>
+      <div class="brand-text">
+        <div class="brand-title">교회 미디어</div>
+        <div class="brand-sub">설교쇼츠·예배 준비함</div>
+      </div>
+    </div>
+    <button id="themeBtn" class="theme-btn" type="button" aria-label="야간 모드로 전환">야간 모드</button>
+  </header>
+
+  <main>
+    <!-- ================= 홈 ================= -->
+    <section id="page-home" class="page" aria-label="이번 주 예배 보드">
+      <div class="board" id="board">
+        <div class="board-top">
+          <span class="board-kicker">이번 주 예배 보드</span>
+          <span class="board-week" id="weekRange"></span>
+        </div>
+        <h1 class="board-title" id="boardChurch">우리 교회</h1>
+        <p class="board-sub" id="boardPreacher">설교자를 설정해 보세요</p>
+        <div class="board-rate">
+          <div class="rate-num" id="ratePct">0<span class="rate-unit">%</span></div>
+          <div class="rate-info">
+            <div class="rate-label">이번 주 준비 완료율</div>
+            <div class="rate-count" id="rateCount">0 / 8 항목 완료</div>
+          </div>
+        </div>
+        <div class="bar" id="rateBar" role="progressbar" aria-label="준비 완료율" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="rateFill" style="width:0%"></span></div>
+        <div class="board-today" id="boardToday"></div>
+      </div>
+
+      <div class="quick" role="group" aria-label="빠른 실행">
+        <button class="quick-btn" type="button" data-go="plan"><b>설교 → 쇼츠</b><span>쇼츠 3편·제목 5종 뽑기</span></button>
+        <button class="quick-btn" type="button" data-go="kids"><b>주일학교 5컷</b><span>대본·다국어 준비</span></button>
+        <button class="quick-btn" type="button" data-go="check"><b>점검표 12항목</b><span>업로드 전 최종 확인</span></button>
+        <button class="quick-btn" type="button" data-go="check" data-focus="logInput"><b>작업 기록</b><span>오늘 한 일 한 줄 남기기</span></button>
+      </div>
+
+      <section class="card" aria-labelledby="h-set">
+        <div class="card-head"><h2 id="h-set" class="card-title">우리 교회 설정</h2><span class="card-hint">입력하면 바로 저장돼요</span></div>
+        <label class="field"><span class="field-label">교회 이름</span><input id="churchInput" type="text" maxlength="30" autocomplete="off" placeholder="예: 우리 교회"></label>
+        <label class="field"><span class="field-label">설교자</span><input id="preacherInput" type="text" maxlength="20" autocomplete="off" placeholder="예: 담당 목사님"></label>
+      </section>
+
+      <section class="card" aria-labelledby="h-week">
+        <div class="card-head"><h2 id="h-week" class="card-title">이번 주 예배 준비</h2><span class="card-hint">촬영 → 자막 → 쇼츠 → 업로드</span></div>
+        <div id="weekList"></div>
+      </section>
+    </section>
+
+    <!-- ================= 설교 → 쇼츠 ================= -->
+    <section id="page-plan" class="page" hidden aria-label="설교를 쇼츠와 제목으로">
+      <div class="lead">
+        <h1 class="page-title">설교 → 쇼츠·제목 기획기</h1>
+        <p class="page-sub">제목·본문·핵심 문장을 넣고 버튼을 누르면 1분 쇼츠 3편과 유튜브 제목·썸네일 카피·설명란이 한 번에 나와요.</p>
+      </div>
+
+      <section class="card" aria-label="설교 정보 입력">
+        <label class="field"><span class="field-label">설교 제목</span><input id="planTitle" type="text" maxlength="60" autocomplete="off" placeholder="예: 광야를 지나는 은혜"></label>
+        <label class="field"><span class="field-label">본문</span><input id="planPassage" type="text" maxlength="40" autocomplete="off" placeholder="예: 출애굽기 16:1-12"></label>
+        <label class="field"><span class="field-label">핵심 문장 (한 문장)</span><textarea id="planKey" class="auto-ta" rows="2" maxlength="160" placeholder="예: 우리는 매일 하늘에서 내려오는 은혜를 먹고 삽니다."></textarea></label>
+        <div class="field">
+          <span class="field-label" id="targetLbl">대상</span>
+          <div class="chips" id="targetChips" role="group" aria-labelledby="targetLbl">
+            <button class="chip" type="button" data-target="청년" aria-pressed="false">청년</button>
+            <button class="chip" type="button" data-target="장년" aria-pressed="false">장년</button>
+            <button class="chip" type="button" data-target="새신자" aria-pressed="false">새신자</button>
+            <button class="chip" type="button" data-target="주일학교" aria-pressed="false">주일학교</button>
+          </div>
+        </div>
+        <p class="hint">예시가 들어 있어요 — 우리 교회 설교로 바꿔 보세요. 핵심 문장을 비우면 제목으로 대신 채워요.</p>
+        <button id="genBtn" class="btn-main" type="button">쇼츠 3편·제목 5종 만들기</button>
+        <p id="genMsg" class="form-msg" role="alert" hidden></p>
+      </section>
+
+      <div id="planOut" hidden></div>
+    </section>
+
+    <!-- ================= 주일학교·다국어 ================= -->
+    <section id="page-kids" class="page" hidden aria-label="주일학교와 다국어 준비함">
+      <div class="lead">
+        <h1 class="page-title">주일학교 · 다국어 준비함</h1>
+        <p class="page-sub">성경 이야기를 5컷 영상 대본으로 만들고, 한·영·일 자막과 음성 동의까지 챙겨요.</p>
+      </div>
+
+      <section class="card" aria-labelledby="h-cuts">
+        <div class="card-head"><h2 id="h-cuts" class="card-title">성경 이야기 5컷 대본 보드</h2><span class="card-hint" id="cutSummary">5컷 · 48초</span></div>
+        <label class="field"><span class="field-label">이야기 제목</span><input id="storyTitle" type="text" maxlength="50" autocomplete="off" placeholder="예: 다섯 개의 빵과 두 마리 물고기"></label>
+        <p class="hint">예시 이야기가 들어 있어요. 장면·자막·프롬프트·초를 고치고 컷을 더해 보세요.</p>
+        <div id="cutsList"></div>
+        <div class="btn-row">
+          <button id="addCut" class="btn-soft" type="button">+ 컷 추가</button>
+          <button id="delCut" class="btn-soft btn-danger" type="button" hidden>마지막 컷 삭제</button>
+        </div>
+        <p class="time-note" id="timeNote">내레이션 합계 48초 · 60초 이내라 딱 좋아요</p>
+      </section>
+
+      <section class="card" aria-labelledby="h-lang">
+        <div class="card-head"><h2 id="h-lang" class="card-title">다국어 자막·음성 동의 체크리스트</h2><span class="card-hint" id="langCount">0 / 10</span></div>
+        <div id="langList"></div>
+      </section>
+    </section>
+
+    <!-- ================= 점검표·기록 ================= -->
+    <section id="page-check" class="page" hidden aria-label="미디어팀 점검표와 기록">
+      <div class="lead">
+        <h1 class="page-title">미디어팀 점검표 &amp; 기록</h1>
+        <p class="page-sub">촬영·편집·업로드 전에 12항목을 하나씩 확인하고, 이번 주 한 일을 남겨요.</p>
+      </div>
+
+      <section class="card" aria-labelledby="h-check">
+        <div class="card-head"><h2 id="h-check" class="card-title">예배 영상 필수 점검표 12</h2><span class="card-hint" id="checkCount">0 / 12</span></div>
+        <div id="checkList"></div>
+      </section>
+
+      <section class="card" aria-labelledby="h-log">
+        <div class="card-head"><h2 id="h-log" class="card-title">주간 작업 히스토리</h2><span class="card-hint" id="logCount">이번 주 0건 · 전체 0건</span></div>
+        <div class="log-form">
+          <label class="field"><span class="field-label">오늘 한 일</span><input id="logInput" type="text" maxlength="80" autocomplete="off" placeholder="예: 주일 설교 본편 1편 · 쇼츠 3편 업로드"></label>
+          <button id="logAdd" class="btn-main" type="button">기록 추가</button>
+          <p id="logMsg" class="form-msg" role="alert" hidden></p>
+        </div>
+        <div id="logList"></div>
+        <div class="btn-row">
+          <button id="logClear" class="btn-soft btn-danger" type="button">기록 모두 지우기</button>
+        </div>
+        <div id="logConfirm" class="confirm" hidden>
+          <p class="confirm-msg">작업 기록을 모두 지울까요? 되돌릴 수 없어요.</p>
+          <div class="btn-row">
+            <button id="logCancel" class="btn-soft" type="button">취소</button>
+            <button id="logClearOk" class="btn-danger-solid" type="button">기록 지우기</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="h-reset">
+        <h2 id="h-reset" class="card-title">전체 초기화</h2>
+        <p class="hint">교회 설정·기획 결과·주일학교 대본·점검표·기록을 모두 지워요. 야간 모드 설정은 남아요.</p>
+        <div class="btn-row">
+          <button id="askReset" class="btn-soft btn-danger" type="button">전체 초기화</button>
+        </div>
+        <div id="resetConfirm" class="confirm" hidden>
+          <p class="confirm-msg">정말 모두 지울까요? 되돌릴 수 없어요.</p>
+          <div class="btn-row">
+            <button id="resetCancel" class="btn-soft" type="button">취소</button>
+            <button id="resetOk" class="btn-danger-solid" type="button">모두 지우기</button>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+</div>
+
+<nav class="tabbar" role="tablist" aria-label="메뉴">
+  <button class="tab-btn active" data-tab="home" role="tab" type="button" aria-selected="true">예배 보드</button>
+  <button class="tab-btn" data-tab="plan" role="tab" type="button" aria-selected="false" tabindex="-1">쇼츠 기획</button>
+  <button class="tab-btn" data-tab="kids" role="tab" type="button" aria-selected="false" tabindex="-1">주일학교</button>
+  <button class="tab-btn" data-tab="check" role="tab" type="button" aria-selected="false" tabindex="-1">점검·기록</button>
+</nav>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- 작은 도우미 ---------- */
+var LS = localStorage;
+function $(sel, root){ return (root || document).querySelector(sel); }
+function $$(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+function get(k){ return LS.getItem(k); }
+function set(k, v){ try { LS.setItem(k, v); } catch(e){} }
+function del(k){ try { LS.removeItem(k); } catch(e){} }
+function esc(s){
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function escAttr(s){
+  return esc(s).replace(/"/g, '&quot;');
+}
+function cut(s, n){
+  s = String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+  if (s.length <= n) return s;
+  return s.slice(0, n - 1).replace(/\s+$/, '') + '…';
+}
+function firstClause(s){
+  var t = String(s == null ? '' : s).trim();
+  var m = t.split(/[.,。!?;·\n]/)[0];
+  return (m && m.trim()) ? m.trim() : t;
+}
+function tagOf(s, n){
+  var t = String(s == null ? '' : s).replace(/[^0-9A-Za-z가-힣]/g, '');
+  return t.slice(0, n || 10) || '말씀';
+}
+
+/* ---------- 날짜 ---------- */
+var WD = ['일', '월', '화', '수', '목', '금', '토'];
+function weekStartOf(d){
+  var dt = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  var day = dt.getDay();
+  dt.setDate(dt.getDate() + (day === 0 ? -6 : 1 - day));
+  return dt;
+}
+function ymd(dt){
+  return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+}
+function md(dt){ return (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일'; }
+function dayName(dt){ return dt.getDay() === 0 ? '주일' : WD[dt.getDay()] + '요일'; }
+var TODAY = new Date();
+var WEEK_START = weekStartOf(TODAY);
+var WEEK_END = new Date(WEEK_START.getFullYear(), WEEK_START.getMonth(), WEEK_START.getDate() + 6);
+var WEEK_AFTER = new Date(WEEK_START.getFullYear(), WEEK_START.getMonth(), WEEK_START.getDate() + 7);
+var WK = ymd(WEEK_START);
+
+/* ---------- 토스트 ---------- */
+var toastTimer = null;
+function toast(msg){
+  var t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 1900);
+}
+
+/* ---------- 야간 모드 ---------- */
+function isDark(){
+  var d = document.documentElement.dataset.theme;
+  if (d === 'dark') return true;
+  if (d === 'light') return false;
+  return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+}
+function applyTheme(t){
+  if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+  else document.documentElement.removeAttribute('data-theme');
+  var btn = $('#themeBtn');
+  var dark = isDark();
+  btn.textContent = dark ? '낮 모드' : '야간 모드';
+  btn.setAttribute('aria-label', dark ? '낮 모드로 전환' : '야간 모드로 전환');
+  btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+}
+applyTheme(get('cm:theme'));
+$('#themeBtn').addEventListener('click', function(){
+  var next = isDark() ? 'light' : 'dark';
+  set('cm:theme', next);
+  applyTheme(next);
+});
+
+/* ---------- 글자 상자 자동 높이 ---------- */
+function fitTA(ta){
+  if (!ta) return;
+  ta.style.height = 'auto';
+  var h = ta.scrollHeight + 2;
+  ta.style.height = (h < 48 ? 48 : h) + 'px';
+}
+function fitPage(name){
+  var p = document.getElementById('page-' + name);
+  if (!p) return;
+  $$('textarea', p).forEach(fitTA);
+}
+
+/* ---------- 탭 ---------- */
+var PAGES = ['home', 'plan', 'kids', 'check'];
+function showTab(name, focusId){
+  if (PAGES.indexOf(name) < 0) name = 'home';
+  PAGES.forEach(function(p){
+    var el = document.getElementById('page-' + p);
+    if (el) el.hidden = (p !== name);
+  });
+  $$('.tab-btn').forEach(function(b){
+    var on = b.dataset.tab === name;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+    b.setAttribute('tabindex', on ? '0' : '-1');
+  });
+  try { sessionStorage.setItem('cm:tab', name); } catch(e){}
+  window.scrollTo(0, 0);
+  fitPage(name);
+  if (focusId){
+    var f = document.getElementById(focusId);
+    if (f){
+      if (f.scrollIntoView) f.scrollIntoView({ block: 'center' });
+      f.focus();
+    }
+  }
+}
+$$('.tab-btn').forEach(function(b){
+  b.addEventListener('click', function(){ showTab(b.dataset.tab); });
+});
+$$('.quick-btn').forEach(function(b){
+  b.addEventListener('click', function(){ showTab(b.dataset.go, b.dataset.focus || null); });
+});
+
+/* ============================================================
+   1. 홈 — 이번 주 예배 보드
+   ============================================================ */
+var WEEK_ITEMS = [
+  { id: 'w1', stage: '촬영', text: '예배 촬영 장비 점검 — 카메라·삼각대·배터리·저장 공간' },
+  { id: 'w2', stage: '촬영', text: '설교 영상 촬영 완료 — 본편 1편' },
+  { id: 'w3', stage: '자막', text: '설교 자막 초안 작성 — 받아쓰기 또는 AI 초벌' },
+  { id: 'w4', stage: '자막', text: '자막 검수 — 오탈자·성경 구절·번역본 이름 표기' },
+  { id: 'w5', stage: '쇼츠', text: '1분 쇼츠 3편 편집 — 세로 9:16' },
+  { id: 'w6', stage: '쇼츠', text: '쇼츠 제목·썸네일 문구 확정' },
+  { id: 'w7', stage: '업로드', text: '유튜브 본편 업로드 — 제목·설명란·재생목록' },
+  { id: 'w8', stage: '업로드', text: '쇼츠 3편 예약 업로드·공유 링크 전달' }
+];
+var WEEK_STAGES = ['촬영', '자막', '쇼츠', '업로드'];
+
+function wkKey(id){ return 'cm:wk:' + WK + ':' + id; }
+
+function renderWeek(){
+  var done = 0;
+  var total = WEEK_ITEMS.length;
+  var html = '';
+  WEEK_STAGES.forEach(function(st, si){
+    var items = WEEK_ITEMS.filter(function(it){ return it.stage === st; });
+    var d = items.filter(function(it){ return get(wkKey(it.id)) === '1'; }).length;
+    done += d;
+    var state = d === 0 ? '시작 전' : (d === items.length ? '완료' : '하는 중');
+    html += '<div class="stage" data-stage="' + st + '">'
+      + '<div class="stage-head"><span class="stage-name">' + (si + 1) + '. ' + st + '</span>'
+      + '<span class="stage-state' + (d === items.length ? ' done' : '') + '">' + state + '</span>'
+      + '<span class="stage-count">' + d + '/' + items.length + '</span></div>';
+    items.forEach(function(it){
+      var on = get(wkKey(it.id)) === '1';
+      html += '<button class="chk-row" type="button" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '" data-wk="' + it.id + '">'
+        + '<span class="box" aria-hidden="true"></span><span class="chk-text">' + esc(it.text) + '</span></button>';
+    });
+    html += '</div>';
+  });
+  $('#weekList').innerHTML = html;
+  var pct = Math.round(done / total * 100);
+  $('#ratePct').innerHTML = pct + '<span class="rate-unit">%</span>';
+  $('#rateCount').textContent = done + ' / ' + total + ' 항목 완료' + (done === total ? ' · 이번 주 준비 끝!' : '');
+  $('#rateFill').style.width = pct + '%';
+  $('#rateBar').setAttribute('aria-valuenow', String(pct));
+}
+
+$('#weekList').addEventListener('click', function(e){
+  var b = e.target.closest('[data-wk]');
+  if (!b) return;
+  var k = wkKey(b.dataset.wk);
+  if (get(k) === '1') del(k); else set(k, '1');
+  renderWeek();
+  toast(get(k) === '1' ? '완료로 표시했어요' : '체크를 풀었어요');
+});
+
+/* 교회 이름·설교자 */
+var churchInput = $('#churchInput');
+var preacherInput = $('#preacherInput');
+function renderBoardNames(){
+  var c = (get('cm:church') || '').trim() || '우리 교회';
+  var p = (get('cm:preacher') || '').trim();
+  $('#boardChurch').textContent = c;
+  $('#boardPreacher').textContent = p ? ('설교자 · ' + p) : '설교자를 설정해 보세요';
+}
+churchInput.addEventListener('input', function(){ set('cm:church', churchInput.value); renderBoardNames(); });
+preacherInput.addEventListener('input', function(){ set('cm:preacher', preacherInput.value); renderBoardNames(); });
+
+$('#weekRange').textContent = md(WEEK_START) + '(' + WD[WEEK_START.getDay()] + ') ~ ' + md(WEEK_END) + '(' + dayName(WEEK_END) + ')';
+$('#boardToday').textContent = '오늘 · ' + md(TODAY) + ' ' + WD[TODAY.getDay()] + '요일';
+
+/* ============================================================
+   2. 설교 → 쇼츠·제목 기획기
+   ============================================================ */
+var DEFAULTS_PLAN = {
+  title: '광야를 지나는 은혜',
+  passage: '출애굽기 16:1-12',
+  key: '우리는 매일 하늘에서 내려오는 은혜를 먹고 삽니다.',
+  target: '청년'
+};
+var TARGET_LIST = ['청년', '장년', '새신자', '주일학교'];
+var TARGETS = {
+  '청년': {
+    short: '청년', phrase: '청년을 위한', subj: '청년이',
+    hook: '바쁜 한 주, 마음이 지쳐 있나요?',
+    empathy: '해야 할 일은 많은데 마음은 자꾸 지쳐 갑니다.',
+    apply: '이번 주 가장 지치는 순간에 이 말씀을 떠올려 보세요.',
+    doIt: '지치는 순간, 이 말씀 떠올리기', tag: '#청년'
+  },
+  '장년': {
+    short: '장년', phrase: '장년을 위한', subj: '장년이',
+    hook: '가정과 일터 사이에서 오늘도 애쓰고 계신가요?',
+    empathy: '책임은 늘어 가는데 마음 둘 곳이 마땅치 않을 때가 있습니다.',
+    apply: '이번 주 식탁 앞에서 가족과 이 말씀을 한 번 나눠 보세요.',
+    doIt: '식탁에서 가족과 한 번 나누기', tag: '#장년'
+  },
+  '새신자': {
+    short: '새신자', phrase: '새신자를 위한', subj: '새신자가',
+    hook: '교회가 처음이신가요? 오늘 이 말씀 하나면 충분합니다.',
+    empathy: '성경이 어렵게 느껴져도, 오늘 이 한 문장은 누구나 이해할 수 있습니다.',
+    apply: '이번 주, 이 말씀을 소리 내어 한 번 읽어 보세요.',
+    doIt: '이 말씀 소리 내어 한 번 읽기', tag: '#새신자'
+  },
+  '주일학교': {
+    short: '주일학교', phrase: '주일학교를 위한', subj: '주일학교가',
+    hook: '오늘 이야기의 주인공은 바로 여러분이에요!',
+    empathy: '성경 이야기는 어린이도 충분히 이해할 수 있어요.',
+    apply: '오늘 집에서 가족에게 이 이야기를 5분만 들려주세요.',
+    doIt: '가족에게 오늘 이야기 들려주기', tag: '#주일학교'
+  }
+};
+
+var planTitle = $('#planTitle');
+var planPassage = $('#planPassage');
+var planKey = $('#planKey');
+var planState = { target: DEFAULTS_PLAN.target };
+
+function planVal(k, def){ var v = get(k); return v === null ? def : v; }
+function renderTargetChips(){
+  $$('#targetChips .chip').forEach(function(c){
+    var on = c.dataset.target === planState.target;
+    c.classList.toggle('active', on);
+    c.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+function showGenMsg(msg){
+  var el = $('#genMsg');
+  el.textContent = msg || '';
+  el.hidden = !msg;
+}
+
+planTitle.addEventListener('input', function(){ set('cm:plan:title', planTitle.value); });
+planPassage.addEventListener('input', function(){ set('cm:plan:passage', planPassage.value); });
+planKey.addEventListener('input', function(){ set('cm:plan:key', planKey.value); fitTA(planKey); });
+$('#targetChips').addEventListener('click', function(e){
+  var c = e.target.closest('.chip');
+  if (!c) return;
+  planState.target = c.dataset.target;
+  set('cm:plan:target', planState.target);
+  renderTargetChips();
+});
+
+function buildPlan(inp){
+  var T = inp.title.trim();
+  var P = inp.passage.trim();
+  var K0 = inp.key.trim();
+  var K = K0 || (T + ' — 오늘 이 말씀을 기억하세요');
+  var G = TARGETS[inp.target] || TARGETS['청년'];
+  var C = (inp.church || '').trim() || '우리 교회';
+  var M = (inp.preacher || '').trim();
+  var passTag = tagOf(P, 8);
+  var titleTag = tagOf(T, 10);
+  var fc = firstClause(K);
+
+  var shorts = [
+    {
+      no: '쇼츠 1', type: '공감 훅형', len: '약 58초',
+      parts: [
+        { tag: '훅 · 0–8초', text: G.hook + ' 오늘 이 말씀 한 줄이면 충분합니다.' },
+        { tag: '본문 · 8–40초', text: G.empathy + ' 오늘 본문 ' + P + '의 중심은 이 한 문장입니다. “' + K + '” 「' + T + '」의 핵심도 바로 여기에 있습니다. 말씀이 오늘 내 삶의 자리에 가만히 내려앉기를 바랍니다.' },
+        { tag: '마무리 · 40–58초', text: '힘든 순간이 다시 올 때, 이 한 문장을 기억해 주세요. ' + G.apply + ' 다음 주에도 같은 자리에서 말씀으로 만나요.' }
+      ],
+      caption: '윗줄 「' + cut(T, 16) + '」 · 가운데 “' + cut(fc, 18) + '” · 끝줄 “다음 주 이 자리에서”',
+      visual: '한지 질감 바탕에 「' + T + '」의 장면을 은은한 수채화로. 새벽빛 남색과 올리브색, 인물은 클로즈업보다 실루엣으로. 세로 9:16, 자막은 아래 1/3 안쪽에.'
+    },
+    {
+      no: '쇼츠 2', type: '핵심 문장형', len: '약 52초',
+      parts: [
+        { tag: '훅 · 0–6초', text: '딱 한 문장만 기억하신다면 — “' + K + '”' },
+        { tag: '본문 · 6–38초', text: '이 문장은 오늘 ' + P + ', 「' + T + '」 말씀의 중심입니다. ' + G.empathy + ' 설교는 이 한 문장을 우리 삶에 새기는 시간이었습니다. 제목처럼, 이 말씀 하나가 이번 주 내내 곁에 있기를 바랍니다.' },
+        { tag: '마무리 · 38–52초', text: '마음에 남았다면 오늘 소중한 사람에게 이 한 문장을 전해 주세요. ' + G.apply }
+      ],
+      caption: '가운데 큼직하게 “' + cut(K, 26) + '” — 한 줄씩 끊어 2~3줄. 아래 작게 ' + cut(P, 16) + ' · ' + cut(T, 14),
+      visual: '문장이 천천히 나타나는 키네틱 타이포 영상. 짙은 남색 바탕에 금빛 글씨, 또는 한지 바탕에 먹색 글씨. 문장이 바뀔 때 0.4초 페이드.'
+    },
+    {
+      no: '쇼츠 3', type: '초대·실천형', len: '약 55초',
+      parts: [
+        { tag: '훅 · 0–7초', text: '이번 주, 이 말씀 하나만 붙잡고 살아볼까요? — ' + T },
+        { tag: '본문 · 7–38초', text: P + '. “' + K + '” 「' + T + '」의 말씀을 ' + G.phrase + ' 1분에 담았습니다. ' + G.apply + ' 거창하지 않아도 괜찮습니다. 오늘 한 가지만 바꿔 보는 것으로 충분합니다.' },
+        { tag: '마무리 · 38–55초', text: '이 말씀이 필요할 것 같은 분에게 공유해 주세요. 이번 주일, ' + C + '에서 함께 예배해요.' + (M ? ' 설교 · ' + M : '') }
+      ],
+      caption: '훅 “이 말씀 하나만 붙잡고” · 실천 “' + cut(G.doIt, 18) + '” · 끝줄 “' + cut(C, 14) + ' 주일 예배' + (M ? ' · ' + cut(M, 10) : '') + '”',
+      visual: '마지막 컷에 교회 이름과 주일 예배 시간·장소 자막. 초원과 빛길 같은 따뜻한 풍경 수채화 위에 자막을 얹으면 초대 영상과 잘 어울려요.'
+    }
+  ];
+
+  shorts.forEach(function(s){
+    s.full = '[' + s.no + ' · ' + s.type + ' · ' + s.len + ']\n'
+      + '제목: ' + T + ' | ' + P + '\n\n'
+      + '▶ ' + s.parts[0].tag + '\n' + s.parts[0].text + '\n\n'
+      + '▶ ' + s.parts[1].tag + '\n' + s.parts[1].text + '\n\n'
+      + '▶ ' + s.parts[2].tag + '\n' + s.parts[2].text + '\n\n'
+      + '▶ 화면 자막\n' + s.caption + '\n\n'
+      + '▶ 비주얼 팁\n' + s.visual + '\n\n'
+      + '▶ 해시태그\n#설교 #쇼츠 ' + G.tag + ' #' + passTag + ' #' + titleTag;
+  });
+
+  var titles = [
+    T + ' | ' + P + ' · ' + G.phrase + ' 1분 말씀',
+    '“' + cut(K, 20) + '” — ' + T + ' 한 줄 설교',
+    P + ' ' + T + 'ㅣ' + G.phrase + ' 3분 묵상',
+    '이번 주 이 말씀: ' + T + ' (' + P + ')',
+    T + ' · ' + P + ' — ' + G.subj + ' 꼭 들어야 할 1분'
+  ];
+
+  var thumbs = [
+    cut(T, 14),
+    G.phrase + ' 1분 말씀',
+    cut(P, 12) + ' 핵심 3줄',
+    '“' + cut(fc, 12) + '”',
+    G.short + ', 이 말씀 하나만'
+  ];
+
+  var desc = [
+    '■ ' + T + ' | ' + P,
+    C + ' · 설교 ' + (M || '(설교자 이름)'),
+    '',
+    '“' + K + '”',
+    '',
+    '이번 주 ' + P + ' 말씀을 ' + G.phrase + ' 짧게 담았습니다.',
+    '',
+    '▶ 설교 정보',
+    '· 제목: ' + T,
+    '· 본문: ' + P,
+    '· 설교: ' + (M || '—'),
+    '· 교회: ' + C,
+    '',
+    '▶ 영상 순서',
+    '0:00 오늘의 말씀',
+    '0:08 핵심 한 문장',
+    '0:40 오늘의 실천',
+    '0:55 다음 말씀 안내',
+    '',
+    '▶ 함께 나눌 질문',
+    '1. 이 말씀이 오늘 내 삶의 어느 순간에 닿나요?',
+    '2. 이번 주에 실천할 한 가지는 무엇인가요?',
+    '',
+    '▶ 해시태그',
+    '#설교 #말씀 #쇼츠 ' + G.tag + ' #' + passTag + ' #' + titleTag,
+    '',
+    '※ 사용한 찬양 음원과 성경 번역본은 각 라이선스 범위에서 사용했습니다. (음원·번역본 이름은 영상 아래에 표기해 주세요.)'
+  ].join('\n');
+
+  return {
+    input: { title: T, passage: P, key: K, target: inp.target, church: C, preacher: M },
+    shorts: shorts, titles: titles, thumbs: thumbs, desc: desc
+  };
+}
+
+function renderPlanOut(out){
+  var wrap = $('#planOut');
+  if (!out){ wrap.hidden = true; wrap.innerHTML = ''; return; }
+  var h = '';
+  h += '<section class="card out-card" aria-labelledby="h-shorts">'
+    + '<div class="card-head"><h2 id="h-shorts" class="card-title">1분 쇼츠 3편 구성안</h2><span class="card-hint">총 3편 · 1분 이내</span></div>'
+    + '<div id="shortsList">';
+  out.shorts.forEach(function(s, i){
+    h += '<article class="short-card" data-short="' + (i + 1) + '">'
+      + '<div class="short-head"><span class="short-no">' + esc(s.no) + '</span><span class="short-type">' + esc(s.type) + '</span><span class="short-len">' + esc(s.len) + '</span></div>';
+    s.parts.forEach(function(p, pi){
+      h += '<div class="part" data-part="' + (pi + 1) + '"><span class="part-tag">' + esc(p.tag) + '</span><p class="part-text">' + esc(p.text) + '</p></div>';
+    });
+    h += '<div class="part part-sub"><span class="part-tag">화면 자막</span><p class="part-text">' + esc(s.caption) + '</p></div>';
+    h += '<div class="part part-sub"><span class="part-tag">AI 이미지·영상 팁</span><p class="part-text">' + esc(s.visual) + '</p></div>';
+    h += '<details class="copy-wrap"><summary>복사용 텍스트 보기</summary>'
+      + '<textarea class="copy-ta" readonly aria-label="' + escAttr(s.no) + ' 전체 대본 복사용 텍스트">' + esc(s.full) + '</textarea>'
+      + '<button class="btn-soft btn-select" type="button">전체 선택</button></details>';
+    h += '</article>';
+  });
+  h += '</div></section>';
+
+  h += '<section class="card out-card" aria-labelledby="h-titles">'
+    + '<div class="card-head"><h2 id="h-titles" class="card-title">유튜브 제목 후보 5종</h2><span class="card-hint">검색·호기심·한 줄</span></div>'
+    + '<ol class="pick-list" id="titleList">';
+  out.titles.forEach(function(t, i){
+    h += '<li><span class="pick-no">' + (i + 1) + '</span><span class="pick-text">' + esc(t) + '</span></li>';
+  });
+  h += '</ol><details class="copy-wrap"><summary>제목 5종 복사용 텍스트 보기</summary>'
+    + '<textarea class="copy-ta" id="titleCopy" readonly aria-label="유튜브 제목 후보 5종 복사용 텍스트">' + esc(out.titles.join('\n')) + '</textarea>'
+    + '<button class="btn-soft btn-select" type="button">전체 선택</button></details></section>';
+
+  h += '<section class="card out-card" aria-labelledby="h-thumbs">'
+    + '<div class="card-head"><h2 id="h-thumbs" class="card-title">썸네일 한 줄 카피 5종</h2><span class="card-hint">짧고 또렷하게</span></div>'
+    + '<ol class="pick-list" id="thumbList">';
+  out.thumbs.forEach(function(t, i){
+    h += '<li><span class="pick-no">' + (i + 1) + '</span><span class="pick-text">' + esc(t) + '</span></li>';
+  });
+  h += '</ol><details class="copy-wrap"><summary>썸네일 카피 5종 복사용 텍스트 보기</summary>'
+    + '<textarea class="copy-ta" id="thumbCopy" readonly aria-label="썸네일 한 줄 카피 5종 복사용 텍스트">' + esc(out.thumbs.join('\n')) + '</textarea>'
+    + '<button class="btn-soft btn-select" type="button">전체 선택</button></details></section>';
+
+  h += '<section class="card out-card" aria-labelledby="h-desc">'
+    + '<div class="card-head"><h2 id="h-desc" class="card-title">설명란 템플릿</h2><span class="card-hint">그대로 붙여 넣고 이름만 고치세요</span></div>'
+    + '<div class="copy-wrap"><textarea class="copy-ta desc-ta" id="descCopy" readonly aria-label="유튜브 설명란 템플릿 복사용 텍스트">' + esc(out.desc) + '</textarea>'
+    + '<button class="btn-soft btn-select" type="button">전체 선택</button></div></section>';
+
+  wrap.innerHTML = h;
+  wrap.hidden = false;
+  $$('textarea.copy-ta', wrap).forEach(fitTA);
+  $$('details.copy-wrap', wrap).forEach(function(d){
+    d.addEventListener('toggle', function(){
+      if (d.open) $$('textarea', d).forEach(fitTA);
+    });
+  });
+}
+
+function selectTA(ta){
+  ta.focus();
+  try { ta.select(); } catch(e){}
+  try { ta.setSelectionRange(0, ta.value.length); } catch(e){}
+  toast('선택했어요 — 길게 눌러 복사하세요');
+}
+
+$('#planOut').addEventListener('click', function(e){
+  var b = e.target.closest('.btn-select');
+  if (!b) return;
+  var wrap = b.parentElement;
+  var ta = wrap ? wrap.querySelector('textarea') : null;
+  if (ta) selectTA(ta);
+});
+
+$('#genBtn').addEventListener('click', function(){
+  var inp = {
+    title: planTitle.value, passage: planPassage.value, key: planKey.value,
+    target: planState.target, church: get('cm:church') || '', preacher: get('cm:preacher') || ''
+  };
+  if (!inp.title.trim() || !inp.passage.trim()){
+    showGenMsg('설교 제목과 본문을 먼저 적어 주세요.');
+    return;
+  }
+  showGenMsg('');
+  var out = buildPlan(inp);
+  set('cm:plan:out', JSON.stringify(out));
+  renderPlanOut(out);
+  toast('쇼츠 3편과 제목 5종을 만들었어요');
+  var el = $('#planOut');
+  if (el && el.offsetTop) window.scrollTo(0, Math.max(0, el.offsetTop - 12));
+});
+
+/* ============================================================
+   3. 주일학교·다국어 준비함
+   ============================================================ */
+var STORY_DEFAULT = '다섯 개의 빵과 두 마리 물고기 (요한복음 6:1–13)';
+var CUT_DEFAULTS = [
+  { scene: '해 질 녘 언덕에 큰 무리가 예수님을 따라 모였어요. 다들 배가 고파 보입니다.', sub: '큰 무리가 예수님께 모였어요', prompt: '따뜻한 수채화풍, 해 질 녘 푸른 언덕에 모여 앉은 온 가족, 흰옷 입은 예수님이 가운데 계심, 아이와 어른이 함께, 부드러운 황금빛, 16:9', sec: 8 },
+  { scene: '예수님이 제자 빌립에게 물으세요. “우리가 어디서 빵을 사서 이 사람들을 먹이겠느냐?” 제자들은 걱정하며 머리를 맞댑니다.', sub: '“이 많은 사람을 어떻게 먹이지?”', prompt: '수채화풍, 빵 자루를 든 제자들이 고민하는 표정, 뒤로 많은 군중, 흙빛과 올리브색, 아이도 읽을 수 있는 단순한 구도, 16:9', sec: 10 },
+  { scene: '한 어린아이가 나서요. “제게 보리떡 다섯 개와 물고기 두 마리가 있어요. 하지만 이렇게 많은 사람에게는 너무 적어요.”', sub: '어린아이의 작은 도시락 — 빵 5개와 물고기 2마리', prompt: '수채화풍, 앞치마를 멘 어린아이가 양손으로 작은 바구니를 내미는 클로즈업, 바구니 안에 보리빵 다섯 개와 물고기 두 마리, 따뜻한 빛, 16:9', sec: 10 },
+  { scene: '예수님이 빵을 들고 하늘을 향해 감사 기도하신 뒤, 빵을 떼어 제자들에게 나눠 주세요. 모두가 배부르게 먹습니다.', sub: '감사 기도 후, 빵이 모두에게 나뉘었어요', prompt: '수채화풍, 예수님이 빵을 들고 하늘을 바라보며 감사 기도, 제자들이 바구니를 들고 사람들에게 나눠 주는 장면, 황금빛 햇살, 기쁨이 넘치는 표정, 16:9', sec: 12 },
+  { scene: '남은 조각을 모으니 열두 바구니나 남았어요. 작은 것을 주님 손에 맡기면 충분하다는 것을 기억해요.', sub: '작은 것도 주님 손에 맡기면 충분해요', prompt: '수채화풍, 열두 개의 바구니에 가득 담긴 빵 조각, 환하게 웃으며 바구니를 든 아이들, 밝은 아침빛, 평화로운 분위기, 16:9', sec: 8 }
+];
+var CUT_MAX = 8;
+var CUT_FIELDS = ['scene', 'sub', 'prompt', 'sec'];
+var cutsList = $('#cutsList');
+
+function secNum(v){
+  var n = parseInt(v, 10);
+  return (isNaN(n) || n < 0) ? 0 : n;
+}
+function cutCount(){
+  var n = parseInt(get('cm:kids:count'), 10);
+  return (n >= 1 && n <= CUT_MAX) ? n : CUT_DEFAULTS.length;
+}
+function cutVal(i, f){
+  var k = 'cm:kids:cut:' + i + ':' + f;
+  var v = get(k);
+  if (v !== null) return v;
+  var d = CUT_DEFAULTS[i - 1];
+  if (d) return String(d[f]);
+  return f === 'sec' ? '0' : '';
+}
+function cutTotal(){
+  var t = 0; var n = cutCount();
+  for (var i = 1; i <= n; i++) t += secNum(cutVal(i, 'sec'));
+  return t;
+}
+function updateCutSummary(){
+  var total = cutTotal(); var n = cutCount();
+  $('#cutSummary').textContent = n + '컷 · ' + total + '초';
+  $('#timeNote').textContent = total <= 60
+    ? '내레이션 합계 ' + total + '초 · 60초 이내라 딱 좋아요'
+    : '내레이션 합계 ' + total + '초 · 60초를 ' + (total - 60) + '초 넘었어요. 컷을 줄여 보세요';
+}
+function renderCuts(){
+  var n = cutCount();
+  var h = '';
+  for (var i = 1; i <= n; i++){
+    var scene = cutVal(i, 'scene'), sub = cutVal(i, 'sub'), prompt = cutVal(i, 'prompt'), sec = cutVal(i, 'sec');
+    h += '<article class="cut-card" data-cut="' + i + '">'
+      + '<div class="cut-head"><span class="cut-no">컷 ' + i + '</span><span class="cut-sec-tag" data-sec-tag="' + i + '">' + secNum(sec) + '초</span></div>'
+      + '<label class="field"><span class="field-label">장면 · 내레이션</span><textarea class="cut-scene auto-ta" rows="2" placeholder="장면과 내레이션을 적어 주세요">' + esc(scene) + '</textarea></label>'
+      + '<label class="field"><span class="field-label">화면 자막</span><input class="cut-sub" type="text" value="' + escAttr(sub) + '" placeholder="화면 아래 자막" maxlength="60" autocomplete="off"></label>'
+      + '<label class="field"><span class="field-label">AI 이미지 프롬프트 팁</span><textarea class="cut-prompt auto-ta" rows="3" placeholder="예: 수채화풍, 따뜻한 빛, 아이도 이해할 수 있는 구도, 16:9">' + esc(prompt) + '</textarea></label>'
+      + '<label class="field field-sec"><span class="field-label">내레이션(초)</span><input class="cut-sec" type="number" min="0" max="30" step="1" inputmode="numeric" value="' + escAttr(sec) + '"></label>'
+      + '</article>';
+  }
+  cutsList.innerHTML = h;
+  $('#delCut').hidden = n <= CUT_DEFAULTS.length;
+  $$('textarea', cutsList).forEach(fitTA);
+  updateCutSummary();
+}
+
+cutsList.addEventListener('input', function(e){
+  var card = e.target.closest('.cut-card');
+  if (!card) return;
+  var i = card.dataset.cut;
+  var el = e.target;
+  if (el.classList.contains('cut-scene')){ set('cm:kids:cut:' + i + ':scene', el.value); fitTA(el); }
+  else if (el.classList.contains('cut-sub')){ set('cm:kids:cut:' + i + ':sub', el.value); }
+  else if (el.classList.contains('cut-prompt')){ set('cm:kids:cut:' + i + ':prompt', el.value); fitTA(el); }
+  else if (el.classList.contains('cut-sec')){
+    set('cm:kids:cut:' + i + ':sec', el.value);
+    var tag = card.querySelector('[data-sec-tag]');
+    if (tag) tag.textContent = secNum(el.value) + '초';
+    updateCutSummary();
+  }
+});
+
+$('#addCut').addEventListener('click', function(){
+  var n = cutCount();
+  if (n >= CUT_MAX){ toast('컷은 최대 ' + CUT_MAX + '개까지 만들 수 있어요'); return; }
+  set('cm:kids:count', String(n + 1));
+  renderCuts();
+  var last = cutsList.lastElementChild;
+  if (last && last.scrollIntoView) last.scrollIntoView({ block: 'center' });
+  toast('컷 ' + (n + 1) + '을 추가했어요');
+});
+$('#delCut').addEventListener('click', function(){
+  var n = cutCount();
+  if (n <= CUT_DEFAULTS.length) return;
+  CUT_FIELDS.forEach(function(f){ del('cm:kids:cut:' + n + ':' + f); });
+  if (n - 1 <= CUT_DEFAULTS.length) del('cm:kids:count'); else set('cm:kids:count', String(n - 1));
+  renderCuts();
+  toast('마지막 컷을 지웠어요');
+});
+
+var storyTitle = $('#storyTitle');
+storyTitle.addEventListener('input', function(){ set('cm:kids:title', storyTitle.value); });
+
+/* 다국어 자막·음성 동의 체크리스트 */
+var LANG_GROUPS = [
+  { name: '자막 · 한 / 영 / 일', items: [
+    { id: 'l1', text: '한국어 자막 완성 — 받아쓰기 오류·맞춤법 검수' },
+    { id: 'l2', text: 'English 자막 초벌 — AI 번역 후 원어민·담당자 검수' },
+    { id: 'l3', text: '日本語 字幕 초벌 — AI 번역 후 일본어 가능자 검수' },
+    { id: 'l4', text: '고유명사·인명·교회 이름 표기 통일 (용어집 한 장 만들기)' },
+    { id: 'l5', text: '성경 인용 번역본 이름 표기·인용 범위 확인' },
+    { id: 'l6', text: '모바일 가독성 — 한 줄 16자 안팎, 글자 크기·줄바꿈 확인' }
+  ]},
+  { name: '음성 · 동의', items: [
+    { id: 'l7', text: '설교자·발표자에게 AI 음성 활용(음성 복제·더빙·TTS) 범위를 설명하고 동의 받기' },
+    { id: 'l8', text: '동의 내용을 한 줄 메모 — 사용 범위(유튜브·쇼츠·예배 상영), 기간, 철회 방법' },
+    { id: 'l9', text: '어린이·성도의 얼굴·이름 노출 — 본인·보호자 동의 확인 (동의 없으면 흐림 처리)' },
+    { id: 'l10', text: '번역·더빙 최종본은 담당자(설교자 포함)가 한 번 더 듣고 확인' }
+  ]}
+];
+function langKey(id){ return 'cm:kids:lang:' + id; }
+function renderLang(){
+  var done = 0, total = 0, h = '';
+  LANG_GROUPS.forEach(function(g){
+    var d = g.items.filter(function(it){ return get(langKey(it.id)) === '1'; }).length;
+    done += d; total += g.items.length;
+    h += '<div class="stage" data-lang-group="' + escAttr(g.name) + '">'
+      + '<div class="stage-head"><span class="stage-name">' + esc(g.name) + '</span><span class="stage-count">' + d + '/' + g.items.length + '</span></div>';
+    g.items.forEach(function(it){
+      var on = get(langKey(it.id)) === '1';
+      h += '<button class="chk-row" type="button" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '" data-lang="' + it.id + '">'
+        + '<span class="box" aria-hidden="true"></span><span class="chk-text">' + esc(it.text) + '</span></button>';
+    });
+    h += '</div>';
+  });
+  $('#langList').innerHTML = h;
+  $('#langCount').textContent = done + ' / ' + total;
+}
+$('#langList').addEventListener('click', function(e){
+  var b = e.target.closest('[data-lang]');
+  if (!b) return;
+  var k = langKey(b.dataset.lang);
+  if (get(k) === '1') del(k); else set(k, '1');
+  renderLang();
+  toast(get(k) === '1' ? '확인했어요' : '체크를 풀었어요');
+});
+
+/* ============================================================
+   4. 점검표 & 기록
+   ============================================================ */
+var CHECK_ITEMS = [
+  { id: 'c1', stage: '촬영', text: '마이크 점검 — 설교자 무선 마이크·예비 배터리·녹음 레벨 테스트' },
+  { id: 'c2', stage: '촬영', text: '카메라 구도·노출·삼각대 고정, 저장 공간·배터리·예비 SD카드 확인' },
+  { id: 'c3', stage: '촬영', text: '예배 순서·설교 본문·찬양 가사 자료를 미리 받아 두기' },
+  { id: 'c4', stage: '편집', text: '찬양 음원 저작권 확인 — 교회 라이선스·공유마당 등 허락된 음원만 사용, 라이브 찬양은 별도 이용 허락 확인' },
+  { id: 'c5', stage: '편집', text: '초상권 — 성도·아이 얼굴 노출 범위 확인, 동의 없는 얼굴은 흐림 처리' },
+  { id: 'c6', stage: '편집', text: '편집 컷 확인 — 개인 기도 제목·민감한 나눔·전화번호 등 지울 부분 점검' },
+  { id: 'c7', stage: '편집', text: '자막 오탈자·성경 구절 표기 이중 검수, 성경 번역본 이름 명시' },
+  { id: 'c8', stage: '편집', text: '음량 점검 — 설교 목소리와 배경음 균형, 자동 자막과 실제 발음 대조' },
+  { id: 'c9', stage: '업로드', text: '썸네일·제목·설명란 최종 확인 — 낚시성 표현·민감 단어 피하기' },
+  { id: 'c10', stage: '업로드', text: '쇼츠 3편 — 세로 9:16, 60초 이내, 자막이 화면 안전 영역 안에 있는지 확인' },
+  { id: 'c11', stage: '업로드', text: '업로드 설정 — 공개 범위·예약 공개·재생목록·아동 시청 여부·댓글 관리' },
+  { id: 'c12', stage: '업로드', text: '원본 백업과 링크 공유 — 주보·교회 채널·단체방에 업로드 링크 전달' }
+];
+var CHECK_STAGES = ['촬영', '편집', '업로드'];
+function checkKey(id){ return 'cm:check:' + id; }
+function renderCheck(){
+  var done = 0, h = '';
+  CHECK_STAGES.forEach(function(st, si){
+    var items = CHECK_ITEMS.filter(function(it){ return it.stage === st; });
+    var d = items.filter(function(it){ return get(checkKey(it.id)) === '1'; }).length;
+    done += d;
+    h += '<div class="stage" data-check-stage="' + st + '">'
+      + '<div class="stage-head"><span class="stage-name">' + (si + 1) + '. ' + st + '</span><span class="stage-count">' + d + '/' + items.length + '</span></div>';
+    items.forEach(function(it){
+      var on = get(checkKey(it.id)) === '1';
+      h += '<button class="chk-row" type="button" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '" data-check="' + it.id + '">'
+        + '<span class="box" aria-hidden="true"></span><span class="chk-text">' + esc(it.text) + '</span></button>';
+    });
+    h += '</div>';
+  });
+  $('#checkList').innerHTML = h;
+  $('#checkCount').textContent = done + ' / ' + CHECK_ITEMS.length;
+}
+$('#checkList').addEventListener('click', function(e){
+  var b = e.target.closest('[data-check]');
+  if (!b) return;
+  var k = checkKey(b.dataset.check);
+  if (get(k) === '1') del(k); else set(k, '1');
+  renderCheck();
+  toast(get(k) === '1' ? '확인했어요' : '체크를 풀었어요');
+});
+
+/* 주간 작업 히스토리 */
+var LOG_PREFIX = 'cm:log:';
+function logEntries(){
+  var out = [];
+  for (var i = 0; i < LS.length; i++){
+    var k = LS.key(i);
+    if (k && k.indexOf(LOG_PREFIX) === 0){
+      try {
+        var v = JSON.parse(LS.getItem(k));
+        if (v && typeof v.text === 'string'){
+          out.push({ key: k, id: k.slice(LOG_PREFIX.length), text: v.text, date: v.date || '', at: v.at || 0 });
+        }
+      } catch(e){}
+    }
+  }
+  out.sort(function(a, b){ return (b.at - a.at) || (a.id < b.id ? 1 : -1); });
+  return out;
+}
+function fmtLogDate(x){
+  var d = x.at ? new Date(x.at) : (x.date ? new Date(x.date + 'T00:00:00') : new Date());
+  return (d.getMonth() + 1) + '.' + d.getDate() + ' (' + WD[d.getDay()] + ')';
+}
+function inThisWeek(at){
+  return at >= WEEK_START.getTime() && at < WEEK_AFTER.getTime();
+}
+function renderLogs(){
+  var list = logEntries();
+  var weekN = list.filter(function(x){ return inThisWeek(x.at); }).length;
+  $('#logCount').textContent = '이번 주 ' + weekN + '건 · 전체 ' + list.length + '건';
+  if (!list.length){
+    $('#logList').innerHTML = '<p class="empty">아직 기록이 없어요. 오늘 한 일을 한 줄 남겨 보세요.</p>';
+    return;
+  }
+  $('#logList').innerHTML = list.map(function(x){
+    return '<div class="log-item" data-log="' + escAttr(x.id) + '">'
+      + '<div class="log-main"><span class="log-date">' + esc(fmtLogDate(x)) + (inThisWeek(x.at) ? ' · 이번 주' : '') + '</span>'
+      + '<span class="log-text">' + esc(x.text) + '</span></div>'
+      + '<button class="log-del" type="button" data-log-del="' + escAttr(x.id) + '" aria-label="기록 삭제">삭제</button></div>';
+  }).join('');
+}
+function showLogMsg(msg){
+  var el = $('#logMsg');
+  el.textContent = msg || '';
+  el.hidden = !msg;
+}
+function addLog(){
+  var input = $('#logInput');
+  var text = input.value.trim();
+  if (!text){ showLogMsg('한 일을 한 줄 적어 주세요.'); return; }
+  showLogMsg('');
+  var now = new Date();
+  var id = now.getTime().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
+  set(LOG_PREFIX + id, JSON.stringify({ text: text, date: ymd(now), at: now.getTime() }));
+  input.value = '';
+  renderLogs();
+  toast('작업 기록을 남겼어요');
+}
+$('#logAdd').addEventListener('click', addLog);
+$('#logInput').addEventListener('keydown', function(e){
+  if (e.key === 'Enter'){ e.preventDefault(); addLog(); }
+});
+$('#logList').addEventListener('click', function(e){
+  var b = e.target.closest('[data-log-del]');
+  if (!b) return;
+  del(LOG_PREFIX + b.dataset.logDel);
+  renderLogs();
+  toast('기록을 삭제했어요');
+});
+
+/* 기록 모두 지우기 (확인 패널) */
+var logClear = $('#logClear'), logConfirm = $('#logConfirm');
+logClear.addEventListener('click', function(){ logConfirm.hidden = false; logClear.hidden = true; });
+$('#logCancel').addEventListener('click', function(){ logConfirm.hidden = true; logClear.hidden = false; });
+$('#logClearOk').addEventListener('click', function(){
+  logEntries().forEach(function(x){ del(x.key); });
+  logConfirm.hidden = true; logClear.hidden = false;
+  renderLogs();
+  toast('작업 기록을 모두 지웠어요');
+});
+
+/* 전체 초기화 (확인 패널) */
+var askReset = $('#askReset'), resetConfirm = $('#resetConfirm');
+function showResetConfirm(on){ resetConfirm.hidden = !on; askReset.hidden = on; }
+askReset.addEventListener('click', function(){ showResetConfirm(true); });
+$('#resetCancel').addEventListener('click', function(){ showResetConfirm(false); });
+$('#resetOk').addEventListener('click', function(){
+  var keys = [];
+  for (var i = 0; i < LS.length; i++){
+    var k = LS.key(i);
+    if (k && k.indexOf('cm:') === 0 && k !== 'cm:theme') keys.push(k);
+  }
+  keys.forEach(function(k){ del(k); });
+  showResetConfirm(false);
+  resetAllUI();
+  toast('모든 기록을 지웠어요');
+});
+
+function resetAllUI(){
+  churchInput.value = ''; preacherInput.value = '';
+  renderBoardNames(); renderWeek();
+
+  planTitle.value = DEFAULTS_PLAN.title; planPassage.value = DEFAULTS_PLAN.passage; planKey.value = DEFAULTS_PLAN.key;
+  planState.target = DEFAULTS_PLAN.target; renderTargetChips();
+  $('#planOut').hidden = true; $('#planOut').innerHTML = ''; showGenMsg('');
+
+  storyTitle.value = STORY_DEFAULT;
+  renderCuts(); renderLang();
+
+  renderCheck();
+  $('#logInput').value = ''; showLogMsg('');
+  logConfirm.hidden = true; logClear.hidden = false;
+  renderLogs();
+  var cur = PAGES.filter(function(p){ return !document.getElementById('page-' + p).hidden; })[0] || 'home';
+  fitPage(cur);
+}
+
+/* ============================================================
+   시작
+   ============================================================ */
+function boot(){
+  churchInput.value = get('cm:church') || '';
+  preacherInput.value = get('cm:preacher') || '';
+  renderBoardNames();
+  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches && !get('cm:theme')){
+    document.documentElement.dataset.theme = 'dark';
+  }
+  applyTheme(get('cm:theme'));
+
+  planTitle.value = planVal('cm:plan:title', DEFAULTS_PLAN.title);
+  planPassage.value = planVal('cm:plan:passage', DEFAULTS_PLAN.passage);
+  planKey.value = planVal('cm:plan:key', DEFAULTS_PLAN.key);
+  var t = planVal('cm:plan:target', DEFAULTS_PLAN.target);
+  planState.target = TARGET_LIST.indexOf(t) >= 0 ? t : DEFAULTS_PLAN.target;
+  renderTargetChips();
+
+  renderWeek();
+
+  if (get('cm:plan:out')){
+    try { renderPlanOut(JSON.parse(get('cm:plan:out'))); } catch(e){ $('#planOut').hidden = true; }
+  }
+
+  storyTitle.value = get('cm:kids:title') !== null ? get('cm:kids:title') : STORY_DEFAULT;
+  renderCuts();
+  renderLang();
+  renderCheck();
+  renderLogs();
+
+  var start = 'home';
+  try { start = sessionStorage.getItem('cm:tab') || 'home'; } catch(e){}
+  if (PAGES.indexOf(start) < 0) start = 'home';
+  showTab(start);
+}
+boot();
+
+var resizeTimer = null;
+window.addEventListener('resize', function(){
+  if (resizeTimer) clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(function(){
+    var cur = PAGES.filter(function(p){ return !document.getElementById('page-' + p).hidden; })[0];
+    if (cur) fitPage(cur);
+  }, 120);
+});
+})();
+</script>
+<script>
+/* PWA: 홈 화면 설치·오프라인 지원 (정적 자산만 캐시, 외부 요청 없음) */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
