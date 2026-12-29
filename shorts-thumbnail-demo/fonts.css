@@ -1,0 +1,6 @@
+/*! 자체 호스팅 폰트 (SIL OFL 1.1) — Pretendard · Hahmlet. fonts/ 폴더의 woff2 파일을 씁니다. */
+@font-face { font-family: "Pretendard"; font-weight: 400 500; font-style: normal; font-display: swap; src: url("fonts/Pretendard-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Pretendard"; font-weight: 600; font-style: normal; font-display: swap; src: url("fonts/Pretendard-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Pretendard"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/Pretendard-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Hahmlet"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/Hahmlet-700.woff2") format("woff2"); }
+@font-face { font-family: "Hahmlet"; font-weight: 900; font-style: normal; font-display: swap; src: url("fonts/Hahmlet-900.woff2") format("woff2"); }
