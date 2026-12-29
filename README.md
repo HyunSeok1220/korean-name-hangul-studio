@@ -49,7 +49,7 @@ Deploying is equally simple: push the folder to GitHub Pages, Netlify, Vercel, o
 ```
 korean-name-hangul-studio/
 ├── index.html        # Korean Name · Hangul Studio (single file)
-├── hub/              # 🧭 오이 도구함 — 무료 웹앱 43종 통합 허브 (실시간 검색·카테고리·공유·VoC·다크 모드)
+├── hub/              # 🧭 오이 도구함 — 무료 웹앱 44종 통합 허브 (실시간 검색·카테고리·공유·VoC·다크 모드)
 │   ├── index.html · og-cover.png · voc-widget.js · fonts/ …
 ├── sitemap.xml       # 루트·허브·모든 라이브 웹앱 URL (Google SEO)
 ├── robots.txt        # 크롤링 허용 + Sitemap 안내
@@ -80,6 +80,7 @@ korean-name-hangul-studio/
 │   └── tools/make_icons.py · qa_check.py
 ├── audio-noise-cleaner/ # 🎙️ 말소리 클리너 — 녹음 잡음 제거 (100% 로컬 Web Audio DSP · WAV 저장 · 무료)
 ├── shorts-thumbnail-demo/ # 🎨 숏폼 썸네일 데모 — 업종 프리셋 6종·9:16/16:9 Canvas 썸네일 제작·고해상도 PNG 저장 (100% 로컬 · 무료)
+├── todo-planner/     # ✅ 한눈에 할 일 — 오늘·일주일·한 달 할 일 정리·완료·복원·공유·텍스트 저장 (100% 로컬 · 무료)
 ├── README.md
 └── LICENSE
 ```
@@ -188,3 +189,12 @@ You are free to use, copy, modify, and redistribute this project, including comm
 - **비교·듣기**: 원본 vs 정리 후 **파형 비교 캔버스**, 두 트랙을 동시에 재생하고 음소거만 바꾸는 **A/B 실시간 전환**(원본 ↔ 정리 후), 진행 바·시간 표시. 배경 소음 감소(dB)·SNR 개선(dB)·처리 시간 통계(회의·강의 샘플 중간 강도 기준 −15.8dB / +16.3dB).
 - **안내**: 5단계 DSP 설명 · 무료 잡음 제거 프로그램 비교(Audacity·Krisp·Ocenaudio·NoiseGator·WavePad·Lalal.ai·UniConverter) · FAQ 7문항 · JSON-LD(WebApplication·FAQPage·ItemList) · 내장 VoC ‘마음·불만 소리함’.
 - 지원 형식: MP3·WAV·M4A·OGG·WebM·FLAC(브라우저 디코딩) · 결과 16-bit PCM WAV · 최대 15분/200MB · 다크 모드 · 320~1280px 반응형 · 한 손 하단 바 · 자체 호스팅 폰트(Pretendard·Noto Serif KR, OFL) · **광고·제휴·결제·로그인 0건**. 같은 원본이 피클 미니앱과 토스 미니앱(`toss-miniapp/audio-noise-cleaner-toss/`)으로 이어지며, 검수는 `tests/audio-noise-cleaner/e2e_test.py`(2회차).
+
+### ✅ 한눈에 할 일 (todo-planner)
+
+- Live: https://hyunseok1220.github.io/korean-name-hangul-studio/todo-planner/
+- 오늘 할 일 · 일주일 할 일 · 한 달 할 일을 탭 하나로 나눠 적고 누르면 완료되는 무료 할 일 정리 앱입니다. 공개용 3카테고리 할 일 앱이며 개인 항목·개인정보는 담지 않습니다.
+- **기능**: 기간 탭 3개(탭별 남은 개수 배지) · 한 줄 추가(Enter) · 누르면 완료 · 완료된 항목 펼쳐 복원·삭제 · 남은 개수 요약 · 하단 한 손 공유 바(Web Share API · 복사 · `.txt` 파일 저장)
+- **저장**: `localStorage` `glance_todo_v1_*` · `sessionStorage` `glance_todo_cat` (서버 전송 0 · 광고 0 · 로그인 0 · 외부 요청 0). 첫 방문 예시 3건은 한 번만 채움(`glance_todo_seeded`).
+- SEO: `title`·`description`·`og:*`·`canonical`·JSON-LD(WebApplication·FAQPage) · `lang="ko"` · 자체 호스팅 폰트(Pretendard·Noto Serif KR, OFL) · 라이트/다크 · 390px~1440px 반응형 · 터치 타깃 ≥44px
+- 토스 미니앱 `.ait`: `toss-miniapp/todo-planner-toss/todo-planner.ait` (분산 등록 대기열, `plans/toss-policy-safe-rollout-plan.md`)
