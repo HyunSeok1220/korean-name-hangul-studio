@@ -49,7 +49,7 @@ Deploying is equally simple: push the folder to GitHub Pages, Netlify, Vercel, o
 ```
 korean-name-hangul-studio/
 ├── index.html        # Korean Name · Hangul Studio (single file)
-├── hub/              # 🧭 오이 도구함 — 무료 웹앱 46종 통합 허브 (실시간 검색·카테고리·공유·VoC·다크 모드)
+├── hub/              # 🧭 오이 도구함 — 무료 웹앱 48종 통합 허브 (실시간 검색·카테고리·공유·VoC·다크 모드)
 │   ├── index.html · og-cover.png · voc-widget.js · fonts/ …
 ├── sitemap.xml       # 루트·허브·모든 라이브 웹앱 URL (Google SEO)
 ├── robots.txt        # 크롤링 허용 + Sitemap 안내
@@ -84,6 +84,7 @@ korean-name-hangul-studio/
 ├── secretary-desk/   # 🖋️ 직군별 비서 데스크 — 5대 직군 비서 루틴·보고 문구 템플릿 (100% 로컬 · 무료)
 ├── promise-places/   # 📍 약속 한 방 — 약속 장소 저장 & 단톡방 공지 생성기·카카오맵/네이버지도 링크 (100% 로컬 · 무료)
 ├── shopping-assistant/ # 🛒 똑똑한 쇼핑 비서 — 장보기 체크리스트·예상 합계 + 100g/1개당 단위가격 비교 (100% 로컬 · 무료)
+├── menu-enhancer-demo/ # 🍽️ 메뉴판 보정 데모 — 샘플 음식 사진 4종·업종 프리셋 5종·메뉴명/가격/뱃지 오버레이·Before/After 비교·1080 PNG 저장 (100% 로컬 · 무료)
 ├── README.md
 └── LICENSE
 ```
@@ -229,3 +230,11 @@ You are free to use, copy, modify, and redistribute this project, including comm
 - **저장**: `localStorage` `shop_v1_*` · `sessionStorage` `shop_tab` (서버 전송 0 · 광고 0 · 로그인 0 · 외부 요청 0). 첫 방문 예시 3건은 한 번만 채움(`shop_v1_seeded`).
 - SEO: `title`·`description`·`og:*`·`canonical`·JSON-LD(WebApplication·FAQPage) · `lang="ko"` · 자체 호스팅 폰트(Pretendard·Noto Serif KR, OFL) · 라이트/다크 · 390px~1440px 반응형(데스크톱 추가 폼 4열·비교 2열) · 터치 타깃 ≥44px · 키보드 탭 이동
 - 토스 미니앱 `.ait`: `toss-miniapp/shopping-assistant-toss/shopping-assistant.ait` (분산 등록 대기열, `plans/toss-policy-safe-rollout-plan.md`)
+
+### 🍽️ 메뉴판 보정 데모 (menu-enhancer-demo)
+
+- Live: https://hyunseok1220.github.io/korean-name-hangul-studio/menu-enhancer-demo/
+- 음식점·카페 사장님을 위한 **무료 음식 사진·메뉴판 보정 데모**입니다. 샘플 음식 사진 4종(한식 찌개 · 카페 라떼/디저트 · 일식 돈카츠 · 중식 짜장/짬뽕 — 모두 브라우저 Canvas로 그려 외부 요청 0) 또는 내 사진을 올리고, 업종 프리셋 하나로 밝기·대비·색온도·채도·선명도를 한 번에 보정하고 메뉴명·가격·추천 뱃지를 얹어 1080×1080 PNG로 저장합니다. 이진성(`@leejinseong8`) 님 PA 공동 기획 후속 데모 2종(숏폼 썸네일 → 메뉴판 보정)의 두 번째 데모입니다.
+- **기능**: 샘플 4종 + 내 사진 업로드(정사각형 자동 크롭) · 업종 프리셋 5종(기본·한식 감칠맛·카페 감성·선명한 메뉴판·야간 매장 보정) · 세부 슬라이더 5종(밝기·대비·색온도/따뜻함·채도·선명도 언샤프 마스크) · 오버레이(메뉴명·가격·뱃지 대표메뉴/NEW/인기·위치 하단/상단·표시 on/off, 긴 문구 자동 축소) · Before/After 비교 슬라이더 + 비교 토글 · 1080×1080 PNG 저장 · 퀵쉐어(Web Share → 공유 시트, 미지원 시 링크 복사 안내) · 초기화
+- **저장**: `localStorage` `menu_enh_v1_state` (조정값·프리셋·문구·비교 위치만 로컬 저장 · 업로드 사진은 저장·전송하지 않음 · 광고 0 · 로그인 0 · 결제 0 · 외부 요청 0)
+- SEO: `title`·`description`·`og:*`·`canonical`·JSON-LD(WebApplication·FAQPage·BreadcrumbList) · `lang="ko"` · 자체 호스팅 폰트(Pretendard·Noto Serif KR, OFL) · 라이트 고정 팔레트(`ui-kit-kr`) · 390px~1920px 반응형(데스크톱 2단·sticky 미리보기) · 터치 타깃 ≥44px · 모바일 원핸드 하단 바
