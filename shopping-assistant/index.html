@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ko" data-voc-app="shopping-assistant" data-voc-app-name="똑똑한 쇼핑 비서">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F4F0E5">
+<title>똑똑한 쇼핑 비서 — 장보기 예상 합계·100g당 단위가격 비교 무료 계산기 (로그인·광고 없음)</title>
+<meta name="description" content="살 물건을 담으면 남은 장보기 예상 합계를 실시간으로 계산하고, 가격과 용량만 넣으면 100g·1ml·1개당 단위 가격으로 어느 쪽이 몇 % 더 싼지 바로 비교해 주는 무료 쇼핑 비서. 목록은 카톡·문자로 공유하거나 텍스트 파일로 저장. 로그인·광고·서버 전송 없이 브라우저 안에만 저장합니다.">
+<meta name="keywords" content="장보기 체크리스트, 장바구니 목록, 장보기 예상 합계, 단위가격 비교, 100g당 가격, 1개당 가격, 가성비 계산기, 장보기 예산, 장보기 목록 공유, 텍스트 저장, 무료 계산기, 똑똑한 쇼핑 비서">
+<meta name="robots" content="index,follow">
+<meta name="author" content="HyunSeok1220">
+<link rel="canonical" href="https://hyunseok1220.github.io/korean-name-hangul-studio/shopping-assistant/">
+<link rel="alternate" type="application/xml" title="Sitemap" href="../sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="똑똑한 쇼핑 비서">
+<meta property="og:title" content="똑똑한 쇼핑 비서 — 장보기 예상 합계·100g당 단위가격 비교">
+<meta property="og:description" content="살 물건을 담으면 예상 합계를 실시간 계산, 가격과 용량만 넣으면 100g·1개당 가격으로 더 싼 쪽을 1초 비교. 목록 공유·텍스트 저장까지. 광고·로그인·서버 전송 0건.">
+<meta property="og:url" content="https://hyunseok1220.github.io/korean-name-hangul-studio/shopping-assistant/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="똑똑한 쇼핑 비서 — 장보기 예상 합계·단위가격 비교">
+<meta name="twitter:description" content="살 물건을 담으면 예상 합계를 실시간 계산, 100g·1개당 가격으로 더 싼 쪽을 1초 비교. 목록 공유·텍스트 저장. 광고·로그인 없음.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317150F'/%3E%3Cpath d='M14 17h6l4 20h22l4-14h-27' fill='none' stroke='%23F4F0E5' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='27' cy='46' r='3.6' fill='%23D8512A'/%3E%3Ccircle cx='43' cy='46' r='3.6' fill='%23D8512A'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Pretendard-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://hyunseok1220.github.io/korean-name-hangul-studio/shopping-assistant/#app",
+      "name": "똑똑한 쇼핑 비서 — 장보기 예상 합계·100g당 단위가격 비교 무료 계산기",
+      "url": "https://hyunseok1220.github.io/korean-name-hangul-studio/shopping-assistant/",
+      "description": "살 물건을 담으면 남은 장보기 예상 합계를 실시간으로 계산하고, 가격과 용량만 넣으면 100g·1ml·1개당 단위 가격으로 어느 쪽이 몇 % 더 싼지 비교해 주는 무료 쇼핑 비서. 로그인·광고·서버 전송 없이 브라우저 안에만 저장합니다.",
+      "applicationCategory": "ShoppingApplication",
+      "applicationSubCategory": "Shopping List & Unit Price Calculator",
+      "operatingSystem": "최신 웹 브라우저 (Chrome, Edge, Safari, Firefox)",
+      "browserRequirements": "localStorage를 지원하는 최신 브라우저",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "살 물건 품목명·분류·예상 가격을 담는 장보기 체크리스트",
+        "누르면 구매 완료 처리 — 남은 품목 예상 합계와 건수 실시간 갱신",
+        "품목 삭제, 완료 품목 되돌리기",
+        "100g·100ml·1개당 단위 가격 즉시 비교 — 몇 % 더 저렴한지 계산",
+        "단위가 다른 상품(개 vs g)은 비교하지 않고 안내",
+        "남은 장보기 목록 공유(카톡·문자) · 복사 · 텍스트 파일(.txt) 저장",
+        "한 손 조작 하단 공유 바 · 44px 이상 터치 영역",
+        "100% 브라우저 로컬 저장 (localStorage) · 광고·로그인·서버 전송 0건"
+      ],
+      "publisher": { "@type": "Organization", "name": "HyunSeok1220", "url": "https://github.com/HyunSeok1220" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://hyunseok1220.github.io/korean-name-hangul-studio/shopping-assistant/#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "정말 무료인가요? 광고나 회원가입이 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "완전 무료입니다. 광고·회원가입·로그인·결제·제휴 링크가 없습니다." } },
+        { "@type": "Question", "name": "적은 장보기 목록이 어디에 저장되나요?", "acceptedAnswer": { "@type": "Answer", "text": "이 브라우저의 localStorage에만 저장됩니다. 서버로 보내는 요청이 없고, 브라우저 데이터를 지우면 함께 지워집니다." } },
+        { "@type": "Question", "name": "단위 가격은 어떻게 계산하나요?", "acceptedAnswer": { "@type": "Answer", "text": "가격을 용량(또는 개수)으로 나눠 단위당 가격을 구합니다. g·ml은 100g·100ml당, 개는 1개당으로 환산해 두 상품의 차이를 %로 보여 줍니다. 예: 9,900원 ÷ 1,000g = 1g당 9.9원 → 100g당 990원." } },
+        { "@type": "Question", "name": "완료한 품목을 되돌리거나 지우려면요?", "acceptedAnswer": { "@type": "Answer", "text": "완료한 품목을 다시 누르면 남은 품목으로 돌아오고, 옆의 ‘삭제’ 버튼을 누르면 지워집니다." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#board">장보기 목록으로 바로가기</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><path d="M5 8.5h3.4l2.2 11.2h12.2l2.2-7.8H9.3" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12.6" cy="24.4" r="1.9" fill="#D8512A"/><circle cx="20.8" cy="24.4" r="1.9" fill="#D8512A"/></svg>
+      </span>
+      <span class="brand-text"><span class="brand-name">똑똑한 쇼핑 비서</span><span class="brand-sub">장보기 체크 · 단위가격 비교</span></span>
+    </div>
+    <span class="top-pill">무료 · 광고 0</span>
+  </div>
+</header>
+
+<main class="page">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <h1 id="heroTitle">살 물건 담으면 예상 합계,<br><em>100g·1개당</em> 가격은 1초 비교.</h1>
+    <p class="hero-sub">살 물건을 담고 누르면 구매 완료 — 남은 장보기 예상 합계가 바로 바뀌어요. 가격과 용량만 넣으면 100g·1ml·1개당 가격으로 어느 쪽이 더 싼지 알려 드려요. 로그인·광고·서버 전송 없이 이 브라우저에만 저장됩니다.</p>
+  </section>
+
+  <section class="board" id="board" aria-label="장보기 비서">
+
+    <div class="summary-card">
+      <div class="summary-main">
+        <p class="summary-date" id="todayDate">오늘</p>
+        <p class="summary-label">남은 장보기 예상 합계</p>
+        <p class="summary-count"><span id="leftSum">0</span><span class="summary-unit">원</span></p>
+      </div>
+      <div class="summary-side">
+        <p class="summary-total" id="countSub">남은 품목 0건 · 완료 0건</p>
+        <p class="summary-done" id="totalSub">전체 품목 0건</p>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="쇼핑 비서 기능">
+      <button class="tab-btn active" type="button" role="tab" id="tab-list" data-tab="list" aria-selected="true" aria-controls="panelList">장보기 체크</button>
+      <button class="tab-btn" type="button" role="tab" id="tab-compare" data-tab="compare" aria-selected="false" aria-controls="panelCompare" tabindex="-1">100g·1개당 가성비 비교</button>
+    </div>
+
+    <div class="panel" id="panelList" role="tabpanel" aria-labelledby="tab-list">
+      <form class="card add-card" id="addForm" autocomplete="off">
+        <div class="add-grid">
+          <div class="field">
+            <label class="sr-only" for="iName">품목명</label>
+            <input class="add-input add-name" id="iName" name="item" type="text" placeholder="품목명 (예: 생수 2L 12병)" maxlength="60" enterkeyhint="next" autocapitalize="off">
+          </div>
+          <div class="field">
+            <label class="sr-only" for="iCat">분류</label>
+            <select class="add-input add-select" id="iCat" name="cat">
+              <option value="생필품">생필품</option>
+              <option value="식료품">식료품</option>
+              <option value="의류·잡화">의류·잡화</option>
+              <option value="가전·디지털">가전·디지털</option>
+              <option value="기타">기타</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="sr-only" for="iPrice">예상 가격 (원)</label>
+            <input class="add-input add-price" id="iPrice" name="price" type="number" inputmode="numeric" min="0" step="10" placeholder="예상 가격 (원)">
+          </div>
+          <button class="add-btn" id="addBtn" type="submit">목록에 담기</button>
+        </div>
+        <p class="add-hint" id="addHint">품목명만 넣어도 담겨요. 가격을 넣으면 예상 합계에 더해집니다.</p>
+      </form>
+
+      <div class="card list-card">
+        <div class="list-head">
+          <h2 class="list-title" id="listTitle">장바구니 체크리스트</h2>
+          <span class="list-tip">누르면 구매 완료 · 다시 누르면 되돌리기</span>
+        </div>
+        <div class="list" id="itemList" role="list" aria-labelledby="listTitle"></div>
+      </div>
+    </div>
+
+    <div class="panel" id="panelCompare" role="tabpanel" aria-labelledby="tab-compare" hidden>
+      <div class="card cmp-card">
+        <div class="list-head">
+          <h2 class="list-title">어느 쪽이 더 쌀까? 단위 가격 즉시 비교</h2>
+          <span class="list-tip">같은 단위끼리 비교</span>
+        </div>
+
+        <div class="cmp-grid">
+          <fieldset class="cmp-side">
+            <legend class="cmp-legend"><span class="cmp-tag cmp-tag-a">A</span> 상품 A</legend>
+            <label class="field-label" for="aName">이름 (선택)</label>
+            <input class="add-input" id="aName" type="text" placeholder="예: 생수 2L × 12병" maxlength="40" autocomplete="off">
+            <div class="cmp-row">
+              <div class="field">
+                <label class="field-label" for="aPrice">가격 (원)</label>
+                <input class="add-input" id="aPrice" type="number" inputmode="numeric" min="0" step="10" placeholder="예: 9900" value="9900">
+              </div>
+              <div class="field">
+                <label class="field-label" for="aQty">용량 / 개수</label>
+                <input class="add-input" id="aQty" type="number" inputmode="decimal" min="0" step="any" placeholder="예: 1000" value="1000">
+              </div>
+              <div class="field field-unit">
+                <label class="field-label" for="aUnit">단위 (g · ml · 개)</label>
+                <select class="add-input add-select" id="aUnit">
+                  <option value="g">g</option>
+                  <option value="ml">ml</option>
+                  <option value="개">개</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="cmp-side">
+            <legend class="cmp-legend"><span class="cmp-tag cmp-tag-b">B</span> 상품 B</legend>
+            <label class="field-label" for="bName">이름 (선택)</label>
+            <input class="add-input" id="bName" type="text" placeholder="예: 생수 2L × 20병" maxlength="40" autocomplete="off">
+            <div class="cmp-row">
+              <div class="field">
+                <label class="field-label" for="bPrice">가격 (원)</label>
+                <input class="add-input" id="bPrice" type="number" inputmode="numeric" min="0" step="10" placeholder="예: 14500" value="14500">
+              </div>
+              <div class="field">
+                <label class="field-label" for="bQty">용량 / 개수</label>
+                <input class="add-input" id="bQty" type="number" inputmode="decimal" min="0" step="any" placeholder="예: 1600" value="1600">
+              </div>
+              <div class="field field-unit">
+                <label class="field-label" for="bUnit">단위 (g · ml · 개)</label>
+                <select class="add-input add-select" id="bUnit">
+                  <option value="g">g</option>
+                  <option value="ml">ml</option>
+                  <option value="개">개</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="cmp-result" id="cmpResult" role="status" aria-live="polite">
+          <p class="cmp-verdict" id="cmpVerdict">계산 중…</p>
+          <p class="cmp-detail" id="cmpDetail"></p>
+        </div>
+
+        <div class="cmp-bars" id="cmpBars" hidden aria-hidden="true">
+          <div class="cmp-bar-row">
+            <span class="cmp-bar-label" id="barLabelA">상품 A</span>
+            <span class="cmp-bar-track"><i class="cmp-bar-fill cmp-fill-a" id="barFillA"></i></span>
+            <span class="cmp-bar-price" id="barPriceA"></span>
+          </div>
+          <div class="cmp-bar-row">
+            <span class="cmp-bar-label" id="barLabelB">상품 B</span>
+            <span class="cmp-bar-track"><i class="cmp-bar-fill cmp-fill-b" id="barFillB"></i></span>
+            <span class="cmp-bar-price" id="barPriceB"></span>
+          </div>
+        </div>
+
+        <p class="cmp-note">계산식: 가격 ÷ 용량(개수) → g·ml은 100g·100ml당, 개는 1개당으로 환산. 단위가 다르면(개와 g 등) 비교하지 않아요.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="guide" aria-labelledby="guideTitle">
+    <h2 class="sec-title" id="guideTitle">이렇게 써요</h2>
+    <ol class="guide-grid">
+      <li class="guide-card"><span class="guide-no">1</span><h3>살 물건 담기</h3><p>품목명·분류·예상 가격을 적고 ‘목록에 담기’를 누르면 맨 아래에 붙어요.</p></li>
+      <li class="guide-card"><span class="guide-no">2</span><h3>누르면 구매 완료</h3><p>산 물건을 누르면 완료 처리되고 남은 예상 합계에서 빠져요. 다시 누르면 되돌아와요.</p></li>
+      <li class="guide-card"><span class="guide-no">3</span><h3>단위가격 비교</h3><p>‘가성비 비교’ 탭에서 가격과 용량·개수를 넣으면 100g·1개당 가격과 더 싼 쪽을 알려 줘요.</p></li>
+      <li class="guide-card"><span class="guide-no">4</span><h3>공유 · 텍스트 저장</h3><p>아래 버튼으로 남은 장보기 목록을 카톡·문자로 보내거나 .txt 파일로 저장해요.</p></li>
+    </ol>
+  </section>
+
+  <section class="faq" aria-labelledby="faqTitle">
+    <h2 class="sec-title" id="faqTitle">자주 묻는 질문</h2>
+    <details class="faq-item">
+      <summary>정말 무료인가요? 광고나 회원가입이 있나요?</summary>
+      <p>완전 무료입니다. 광고·회원가입·로그인·결제·제휴 링크가 없습니다.</p>
+    </details>
+    <details class="faq-item">
+      <summary>적은 장보기 목록이 어디에 저장되나요?</summary>
+      <p>이 브라우저의 <code>localStorage</code>에만 저장됩니다. 서버로 보내는 요청이 없고, 브라우저 데이터를 지우면 함께 지워집니다.</p>
+    </details>
+    <details class="faq-item">
+      <summary>단위 가격은 어떻게 계산하나요?</summary>
+      <p>가격을 용량(또는 개수)으로 나눠 단위당 가격을 구합니다. g·ml은 100g·100ml당, 개는 1개당으로 환산해 두 상품의 차이를 %로 보여 줍니다. 예: 9,900원 ÷ 1,000g = 1g당 9.9원 → 100g당 990원.</p>
+    </details>
+    <details class="faq-item">
+      <summary>완료한 품목을 되돌리거나 지우려면요?</summary>
+      <p>완료한 품목을 다시 누르면 남은 품목으로 돌아오고, 옆의 ‘삭제’ 버튼을 누르면 지워집니다.</p>
+    </details>
+  </section>
+
+</main>
+
+<div class="bottom-bar">
+  <div class="bottom-inner">
+    <button class="share-btn" id="shareBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 13v6h14v-6"/></svg>
+      <span>장보기 목록 공유 · 복사</span>
+    </button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="sheet-backdrop" id="shareSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <div class="sheet-title" id="sheetTitle">장보기 목록</div>
+      <button class="sheet-close" id="sheetClose" type="button" aria-label="닫기">닫기</button>
+    </div>
+    <pre class="sheet-pre" id="shareText" tabindex="0"></pre>
+    <div class="sheet-actions">
+      <button class="sheet-btn primary" id="shareCopy" type="button">복사하기</button>
+      <a class="sheet-btn" id="shareDownload" download="shopping-list.txt" href="#">텍스트 파일(.txt) 저장</a>
+    </div>
+    <p class="sheet-note">복사가 안 되면 위 글을 길게 눌러 선택한 뒤 복사하세요.</p>
+  </div>
+</div>
+
+<footer class="foot" data-web-only>
+  <p>똑똑한 쇼핑 비서 — 장보기 예상 합계와 100g·1개당 단위가격을 브라우저 안에서만 계산하는 무료 도구입니다. 광고·로그인·결제·서버 전송 0건.</p>
+  <p class="foot-links"><a href="../hub/">오이 도구함 — 무료 웹앱 45종</a> · <a href="../sitemap.xml">사이트맵</a></p>
+</footer>
+
+<noscript>
+  <p class="noscript">이 앱은 JavaScript가 필요합니다. 브라우저 설정에서 JavaScript를 켜고 다시 열어 주세요.</p>
+</noscript>
+
+<script src="app.js" defer></script>
+</body>
+</html>

@@ -83,6 +83,7 @@ korean-name-hangul-studio/
 ├── todo-planner/     # ✅ 한눈에 할 일 — 오늘·일주일·한 달 할 일 정리·완료·복원·공유·텍스트 저장 (100% 로컬 · 무료)
 ├── secretary-desk/   # 🖋️ 직군별 비서 데스크 — 5대 직군 비서 루틴·보고 문구 템플릿 (100% 로컬 · 무료)
 ├── promise-places/   # 📍 약속 한 방 — 약속 장소 저장 & 단톡방 공지 생성기·카카오맵/네이버지도 링크 (100% 로컬 · 무료)
+├── shopping-assistant/ # 🛒 똑똑한 쇼핑 비서 — 장보기 체크리스트·예상 합계 + 100g/1개당 단위가격 비교 (100% 로컬 · 무료)
 ├── README.md
 └── LICENSE
 ```
@@ -218,3 +219,13 @@ You are free to use, copy, modify, and redistribute this project, including comm
 - **저장**: `localStorage` — 직군별 `secdesk_v1_state_<role>` · 현재 직군 `secdesk_v1_active` (서버 전송 0 · 광고 0 · 로그인 0 · 외부 요청 0).
 - SEO: `title`·`description`·`og:*`·`canonical`·JSON-LD(WebApplication·FAQPage) · `lang="ko"` · 자체 호스팅 폰트(Pretendard·Noto Serif KR, OFL) · 라이트/다크 · 390px~1440px 반응형(데스크톱 2단) · 터치 타깃 ≥44px
 - 토스 미니앱 `.ait`: `toss-miniapp/secretary-desk-toss/secretary-desk.ait` (분산 등록 대기열, `plans/toss-policy-safe-rollout-plan.md`)
+
+### 🛒 똑똑한 쇼핑 비서 (shopping-assistant)
+
+- Live: https://hyunseok1220.github.io/korean-name-hangul-studio/shopping-assistant/
+- 살 물건을 담고 누르면 구매 완료 — 남은 장보기 예상 합계를 실시간으로 계산하고, 가격과 용량만 넣으면 **100g·100ml·1개당 단위 가격**으로 어느 쪽이 몇 % 더 싼지 바로 비교해 주는 무료 쇼핑 비서입니다. 피클 미니앱 `mini-apps/shopping-assistant/index.html`을 공개용 웹앱으로 다듬었습니다.
+- **기능**: 장보기 체크 탭(품목명·분류 5종·예상 가격 → 담기, 누르면 구매 완료·되돌리기, 삭제, 빈 입력 거절) · 예상 합계·건수 요약 카드 · 가성비 비교 탭(가격·용량/개수·단위 g/ml/개 → 100g·100ml·1개당 가격과 % 차이, 단위 불일치·빈 값 안내, 막대 비교) · 하단 한 손 공유 바(Web Share API → 공유 시트: 복사 · `.txt` 저장)
+- **계산**: 단위 가격 = 가격 ÷ 용량(개수) → g·ml은 100g·100ml당, 개는 1개당 환산. 더 싼 쪽 % = (비싼 쪽 단위가 − 싼 쪽 단위가) ÷ 비싼 쪽 단위가 × 100
+- **저장**: `localStorage` `shop_v1_*` · `sessionStorage` `shop_tab` (서버 전송 0 · 광고 0 · 로그인 0 · 외부 요청 0). 첫 방문 예시 3건은 한 번만 채움(`shop_v1_seeded`).
+- SEO: `title`·`description`·`og:*`·`canonical`·JSON-LD(WebApplication·FAQPage) · `lang="ko"` · 자체 호스팅 폰트(Pretendard·Noto Serif KR, OFL) · 라이트/다크 · 390px~1440px 반응형(데스크톱 추가 폼 4열·비교 2열) · 터치 타깃 ≥44px · 키보드 탭 이동
+- 토스 미니앱 `.ait`: `toss-miniapp/shopping-assistant-toss/shopping-assistant.ait` (분산 등록 대기열, `plans/toss-policy-safe-rollout-plan.md`)
