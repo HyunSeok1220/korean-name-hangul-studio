@@ -1,0 +1,1632 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F2233">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="index,follow">
+<meta name="description" content="2027 소상공인 AI 보안·위기경보 셀프 점검기. 10문항 AI 보안·개인정보 진단(원형 게이지·위험등급·취약 Top 3 처방전), 5문항 경영 위기신호 체크, 업종별 1페이지 보안 수칙 생성까지. 설치·가입·개인정보 전송·광고·추적 0, 100% 브라우저 로컬 저장, 완전 무료.">
+<title>2027 소상공인 AI 보안·위기경보 셀프 점검기 — 10문항 AI 보안 진단 · 위기신호 체크 · 업종별 보안 수칙</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F2233'/%3E%3Cpath d='M32 11l17 7v12c0 11-7.4 20-17 24-9.6-4-17-13-17-24V18l17-7z' fill='none' stroke='%235EEAD4' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M24 32l6 6 11-12' fill='none' stroke='%232DD4BF' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2027 소상공인 AI 보안·위기경보 셀프 점검기",
+  "url": "https://hyunseok1220.github.io/korean-name-hangul-studio/sme-ai-security-2027/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+  "description": "10문항 AI 보안·개인정보 셀프 점검, 5문항 소상공인 경영 위기신호 체크, 업종별 1페이지 보안 수칙 생성기를 제공하는 무료·무수익·무추적·무전송 클라이언트 사이드 도구."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "입력한 답변이 서버로 전송되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 이 점검기는 외부 요청 없이 단일 HTML 파일로 동작하며, 응답은 이용 중인 브라우저의 localStorage에만 저장됩니다. 상호명은 선택 입력이고 어떤 값도 전송되지 않습니다."}},
+    {"@type": "Question", "name": "AI 보안 점수와 등급은 어떻게 매기나요?", "acceptedAnswer": {"@type": "Answer", "text": "10문항에 각각 양호 2점·보통 1점·미흡 0점을 매겨 총점 20점으로 계산합니다. 16점 이상은 안전, 9~15점은 주의, 8점 이하는 긴급으로 구분하고 취약한 상위 3개 항목에 즉시 처방전을 보여 줍니다."}},
+    {"@type": "Question", "name": "위기경보 단계 기준은 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "현금흐름·매출 추세·연체/금리·고정비·거래처 집중도 5문항에 각 0~2점을 매겨 총점 10점으로 계산합니다. 0~3점은 관심, 4~6점은 주의, 7~10점은 선제상담 권장으로 구분합니다."}},
+    {"@type": "Question", "name": "정부 지원사업 금액과 기간은 언제 기준인가요?", "acceptedAnswer": {"@type": "Answer", "text": "2027 예산안과 2027 경제정책방향(2026년 12월 22일 발표) 기준으로 정리한 안내입니다. 실제 신청 자격·기간·예산은 각 부처의 공고문을 확인해야 합니다."}},
+    {"@type": "Question", "name": "이 점검기는 수익을 만드나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 광고·제휴·후원·유료 결제가 없는 무수익 무료 도구이며, 추적·분석 도구나 쿠키도 사용하지 않습니다."}}
+  ]
+}
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#F4F7FA;color:#0F2233;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,Arial,sans-serif;font-size:15px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+.wrap{max-width:912px;margin:0 auto;padding:0 16px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:12px;top:-48px;z-index:200;background:#0F2233;color:#fff;padding:10px 14px;border-radius:10px;font-weight:700;font-size:13px;text-decoration:none;transition:top .15s}
+.skip-link:focus{top:10px}
+:focus-visible{outline:3px solid rgba(13,148,136,.55);outline-offset:2px}
+
+/* ===== Hero ===== */
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(120% 150% at 88% -20%, #1D4860 0%, rgba(29,72,96,0) 55%),linear-gradient(160deg,#0F2233 0%,#0B1927 100%)}
+.hero-grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:radial-gradient(ellipse 95% 90% at 75% 15%,#000 15%,transparent 78%);mask-image:radial-gradient(ellipse 95% 90% at 75% 15%,#000 15%,transparent 78%)}
+.hero-radar{position:absolute;right:-48px;top:-44px;width:330px;height:330px;pointer-events:none;display:none}
+.hero-inner{position:relative;z-index:1;padding:20px 16px 30px}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:13.5px;color:#D7E3EE;letter-spacing:-.01em;min-width:0}
+.brand-logo{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#14B8A6,#0D9488);color:#fff;box-shadow:0 6px 16px -6px rgba(20,184,166,.7)}
+.brand-logo svg{width:19px;height:19px}
+.hero-year{flex:none;font-size:11.5px;font-weight:800;letter-spacing:.1em;padding:5px 11px;border-radius:999px;border:1px solid rgba(94,234,212,.35);color:#99F6E4;background:rgba(13,148,136,.18)}
+.hero-kicker{margin:0 0 12px;font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:#5EEAD4}
+.hero h1{margin:0 0 14px;font-size:clamp(26px,7vw,44px);line-height:1.24;letter-spacing:-.035em;font-weight:800;color:#fff}
+.hero h1 em{font-style:normal;color:#5EEAD4}
+.hero-sub{margin:0 0 20px;max-width:640px;color:#B6C6D6;font-size:15px;line-height:1.68}
+.hero-sub b{color:#E2ECF5;font-weight:700}
+.trust-chips{display:flex;flex-wrap:wrap;gap:7px}
+.trust-chips li{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:12px;font-weight:700;color:#DCE7F2}
+.trust-chips svg{width:13px;height:13px;color:#5EEAD4;flex:none}
+
+/* ===== Tab bar ===== */
+.tabbar{position:sticky;top:0;z-index:40;background:rgba(244,247,250,.93);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid #E1E8F0}
+.tabbar .wrap{padding-top:8px;padding-bottom:8px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.tab{min-width:0;min-height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 4px;font-size:13px;font-weight:800;letter-spacing:-.01em;color:#5E7185;white-space:nowrap;transition:background .18s,color .18s,box-shadow .18s}
+.tab-no{display:none;font-size:10px;font-weight:800;letter-spacing:.04em;opacity:.55}
+.tab:hover{background:#E8EEF5;color:#0F2233}
+.tab[aria-selected="true"]{background:#0F2233;color:#fff;box-shadow:0 6px 14px -8px rgba(15,34,51,.6)}
+.tab-dot{flex:none;width:6px;height:6px;border-radius:50%;background:#C6D2DF;transition:background .18s}
+.tab[data-done="true"] .tab-dot{background:#14B8A6}
+.tab[aria-selected="true"] .tab-dot{background:#5EEAD4}
+
+/* ===== Layout ===== */
+main{padding:18px 0 10px}
+.panel{display:none}
+.panel.is-active{display:block;animation:panelIn .28s ease}
+@keyframes panelIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.panel-head{margin:4px 0 16px}
+.sec-eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:9px;font-size:11px;font-weight:800;letter-spacing:.12em;color:#0D9488;text-transform:uppercase}
+.sec-eyebrow .idx{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:#0F2233;color:#5EEAD4;font-size:11px;letter-spacing:0}
+.sec-title{margin:0 0 8px;font-size:clamp(21px,3.3vw,26px);font-weight:800;line-height:1.3;letter-spacing:-.025em}
+.sec-desc{margin:0;max-width:720px;color:#5E7185;font-size:14.5px;line-height:1.68}
+.sec-desc b{color:#33495E;font-weight:700}
+
+/* ===== Status row ===== */
+.status-row{display:flex;align-items:center;gap:12px;margin:14px 0 16px;padding:10px 12px 10px 15px;background:#FFFFFF;border:1px solid #E1E8F0;border-radius:14px;box-shadow:0 1px 2px rgba(15,34,51,.03),0 10px 26px -22px rgba(15,34,51,.28)}
+.status-text{flex:none;font-size:13px;font-weight:700;color:#33495E;white-space:nowrap}
+.status-text b{color:#0D9488;font-size:15px}
+.status-bar{flex:1 1 auto;min-width:50px;height:8px;border-radius:999px;background:#E6EDF5;overflow:hidden}
+.status-bar span{display:block;width:0;height:100%;border-radius:999px;background:linear-gradient(90deg,#2DD4BF,#0D9488);transition:width .35s ease}
+.btn-reset{flex:none;min-height:44px;padding:0 13px;border-radius:10px;border:1px solid #E1E8F0;background:#F8FAFC;color:#5E7185;font-size:12.5px;font-weight:800;white-space:nowrap;transition:border-color .16s,color .16s,background .16s}
+.btn-reset:hover{border-color:#C7D4E2;color:#33495E;background:#fff}
+
+/* ===== Question cards ===== */
+.area{margin-bottom:14px;padding:16px 16px 4px;background:#FFFFFF;border:1px solid #E1E8F0;border-radius:20px;box-shadow:0 1px 2px rgba(15,34,51,.03),0 12px 32px -24px rgba(15,34,51,.3)}
+.area-head{display:flex;align-items:center;gap:12px;padding-bottom:12px;margin-bottom:2px;border-bottom:1px dashed #E1E8F0}
+.area-idx{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(160deg,#16324A,#0F2233);color:#5EEAD4;font-size:13px;font-weight:800;letter-spacing:.02em}
+.area-titles{flex:1 1 auto;min-width:0}
+.area-name{margin:0;font-size:16.5px;font-weight:800;line-height:1.35;letter-spacing:-.015em}
+.area-desc{margin:2px 0 0;font-size:12.5px;line-height:1.5;color:#5E7185}
+.area-score{flex:none;align-self:center;padding:5px 10px;border-radius:999px;border:1px solid #E1E8F0;background:#F1F5F9;color:#5E7185;font-size:12px;font-weight:800;white-space:nowrap}
+.area-score[data-tone="safe"]{background:#E6F5F3;border-color:#BFE8E2;color:#0B6B63}
+.area-score[data-tone="warn"]{background:#FFF7E6;border-color:#FDE68A;color:#9A5504}
+.area-score[data-tone="risk"]{background:#FEF1F1;border-color:#FECACA;color:#B01B1B}
+
+.q{padding:15px 0 17px;border-bottom:1px solid #EEF3F8}
+.q:last-child{border-bottom:0}
+.q-top{display:flex;align-items:flex-start;gap:10px;margin-bottom:5px}
+.q-num{flex:none;width:30px;margin-top:2px;padding:2px 0;border-radius:7px;background:#E6F5F3;color:#0D9488;font-size:11.5px;font-weight:800;text-align:center;letter-spacing:.02em}
+.q-text{margin:0;font-size:15px;font-weight:700;line-height:1.5;letter-spacing:-.01em;color:#0F2233}
+.q-help{margin:0 0 11px 40px;font-size:12.5px;line-height:1.55;color:#5E7185}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.opt{position:relative;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:8px 6px 9px;border-radius:13px;border:1.5px solid #E1E8F0;background:#FBFCFE;text-align:center;transition:border-color .15s,background .15s,box-shadow .15s;touch-action:manipulation}
+.opt:hover{border-color:#C7D4E2;background:#fff}
+.opt b{font-size:14px;font-weight:800;line-height:1.35;letter-spacing:-.01em;color:#31465B}
+.opt small{font-size:11px;line-height:1.35;color:#5E7185}
+.opt[data-val="2"]{--tone:#0D9488;--tone-soft:#E6F5F3;--tone-ink:#0B6B63;--tone-ring:rgba(13,148,136,.16)}
+.opt[data-val="1"]{--tone:#D97706;--tone-soft:#FFF7E6;--tone-ink:#9A5504;--tone-ring:rgba(217,119,6,.16)}
+.opt[data-val="0"]{--tone:#DC2626;--tone-soft:#FEF1F1;--tone-ink:#B01B1B;--tone-ring:rgba(220,38,38,.14)}
+.opt[aria-checked="true"]{border-color:var(--tone);background:var(--tone-soft);box-shadow:0 0 0 3px var(--tone-ring)}
+.opt[aria-checked="true"] b{color:var(--tone-ink)}
+.opt[aria-checked="true"]::after{content:"";position:absolute;top:7px;right:7px;width:16px;height:16px;border-radius:50%;background:var(--tone) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/10px no-repeat}
+.opts.no-desc .opt{min-height:56px;padding:8px 6px}
+.opts.no-desc .opt b{font-size:13.5px}
+
+/* ===== Result card ===== */
+.result{margin-top:20px;padding:20px;background:#FFFFFF;border:1px solid #E1E8F0;border-top:4px solid var(--grade,#0D9488);border-radius:22px;scroll-margin-top:70px;box-shadow:0 2px 4px rgba(15,34,51,.03),0 24px 54px -32px rgba(15,34,51,.38)}
+[data-tone="teal"]{--grade:#0D9488;--grade-soft:#E6F5F3;--grade-ink:#0B6B63;--grade-line:#BFE8E2;--grade-ring:rgba(13,148,136,.14)}
+[data-tone="amber"]{--grade:#D97706;--grade-soft:#FFF7E6;--grade-ink:#9A5504;--grade-line:#FDE68A;--grade-ring:rgba(217,119,6,.14)}
+[data-tone="red"]{--grade:#DC2626;--grade-soft:#FEF1F1;--grade-ink:#B01B1B;--grade-line:#FECACA;--grade-ring:rgba(220,38,38,.14)}
+.result-head{display:flex;align-items:center;flex-wrap:wrap;gap:18px;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid #E1E8F0}
+.result-copy{flex:1 1 260px;min-width:0}
+.res-eyebrow{margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--grade);text-transform:uppercase}
+.res-title{margin:0 0 8px;font-size:clamp(21px,3.4vw,27px);font-weight:800;line-height:1.28;letter-spacing:-.025em}
+.res-title .grade{color:var(--grade)}
+.res-desc{margin:0 0 12px;font-size:14px;line-height:1.65;color:#33495E}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:#F1F5F9;border:1px solid #E1E8F0;color:#42586D;font-size:12px;font-weight:700}
+.res-scale{margin:9px 0 0;font-size:11.5px;color:#7C8EA0;line-height:1.5}
+
+.gauge-wrap{position:relative;flex:none;width:212px;height:212px;margin:0 auto}
+.gauge{display:block;width:100%;height:100%}
+.gauge-track{stroke:#E6EDF5}
+.gauge-ring{stroke:var(--grade,#0D9488);transition:stroke-dashoffset .9s cubic-bezier(.22,.8,.24,1),stroke .3s}
+.gauge-tick{stroke:#B8C6D5}
+.gauge-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.g-num{font-size:52px;font-weight:800;line-height:1;letter-spacing:-.04em;color:#0F2233}
+.g-num small{margin-left:3px;font-size:15px;font-weight:700;color:#5E7185;letter-spacing:0}
+.g-cap{margin-top:5px;font-size:11px;font-weight:800;letter-spacing:.13em;color:#5E7185}
+
+.score-plate{flex:none;width:150px;margin:0 auto;padding:16px 12px 14px;border-radius:18px;background:var(--grade-soft);border:1px solid var(--grade-line);text-align:center}
+.sp-num{display:inline-block;font-size:44px;font-weight:800;line-height:1;letter-spacing:-.04em;color:var(--grade-ink)}
+.sp-max{font-size:13px;font-weight:700;color:var(--grade-ink);opacity:.75}
+.sp-cap{display:block;margin-top:5px;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--grade-ink);opacity:.85}
+
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.res-box{padding:15px;background:#F8FAFC;border:1px solid #E1E8F0;border-radius:16px}
+.res-box + .res-box{margin-top:0}
+.res-box.mt{margin-top:12px}
+.res-box h3{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:13px;font-weight:800;letter-spacing:.01em;color:#0F2233}
+.dotmark{flex:none;width:8px;height:8px;border-radius:3px;background:var(--grade,#0D9488)}
+
+.bar-row{margin-bottom:12px}
+.bar-row:last-child{margin-bottom:0}
+.bar-top{display:flex;justify-content:space-between;gap:8px;margin-bottom:5px;font-size:13px;font-weight:700;color:#22394D}
+.bar-val{flex:none;font-weight:800;color:#5E7185;white-space:nowrap}
+.bar-track{height:8px;border-radius:999px;background:#E6EDF5;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;transition:width .6s ease,background .3s}
+.bar-fill.tone-safe{background:#0D9488}
+.bar-fill.tone-warn{background:#D97706}
+.bar-fill.tone-risk{background:#DC2626}
+
+.top3{display:flex;flex-direction:column;gap:9px}
+.t3{padding:10px 12px;background:#fff;border:1px solid #E1E8F0;border-left:4px solid #DC2626;border-radius:12px}
+.t3[data-val="0"]{--t-one:#DC2626;--t-one-soft:#FEF1F1;--t-one-ink:#B01B1B}
+.t3[data-val="1"]{--t-one:#D97706;--t-one-soft:#FFF7E6;--t-one-ink:#9A5504}
+.t3[data-val="1"]{border-left-color:#D97706}
+.t3-head{display:flex;align-items:flex-start;gap:8px;margin-bottom:2px}
+.t3-rank{flex:none;display:grid;place-items:center;width:22px;height:22px;margin-top:1px;border-radius:7px;background:var(--t-one-soft,#FEF1F1);color:var(--t-one-ink,#B01B1B);font-size:11.5px;font-weight:800}
+.t3-q{margin:0;font-size:13.5px;font-weight:800;line-height:1.45;letter-spacing:-.01em}
+.t3-meta{margin:0 0 4px 30px;font-size:11.5px;font-weight:700;color:#5E7185}
+.t3-rx{margin:0 0 0 30px;font-size:13px;line-height:1.6;color:#33495E}
+.t3-rx b{margin-right:4px;color:#0D9488;font-weight:800}
+.perfect{padding:14px;border-radius:12px;background:#E6F5F3;border:1px solid #BFE8E2;color:#0B5F58;font-size:13.5px;line-height:1.65}
+.perfect b{font-weight:800}
+
+.res-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:15px;border-top:1px solid #E1E8F0}
+
+/* ===== Crisis ===== */
+.result[data-crisis="true"] .res-grid{grid-template-columns:1fr}
+.ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.ladder-step{padding:11px 6px 10px;border-radius:14px;border:1px solid #E1E8F0;background:#F1F5F9;text-align:center;opacity:.7;transition:transform .2s,box-shadow .2s}
+.ladder-step b{display:block;font-size:13.5px;font-weight:800;line-height:1.3;letter-spacing:-.01em;color:#42586D}
+.ladder-step small{display:block;margin-top:2px;font-size:11px;font-weight:700;color:#7C8EA0}
+.ladder-step[data-tone="teal"]{--t-soft:#E6F5F3;--t-line:#BFE8E2;--t-ink:#0B6B63;--t-ring:rgba(13,148,136,.14);--t:#0D9488}
+.ladder-step[data-tone="amber"]{--t-soft:#FFF7E6;--t-line:#FDE68A;--t-ink:#9A5504;--t-ring:rgba(217,119,6,.14);--t:#D97706}
+.ladder-step[data-tone="red"]{--t-soft:#FEF1F1;--t-line:#FECACA;--t-ink:#B01B1B;--t-ring:rgba(220,38,38,.14);--t:#DC2626}
+.ladder-step.is-active{opacity:1;background:var(--t-soft);border-color:var(--t-line);box-shadow:0 0 0 3px var(--t-ring);transform:translateY(-1px)}
+.ladder-step.is-active b{color:var(--t-ink)}
+.ladder-step.is-active small{color:var(--t-ink);opacity:.8}
+
+.sig-list{display:flex;flex-direction:column;gap:8px}
+.sig{padding:10px 12px;background:#fff;border:1px solid #E1E8F0;border-left:4px solid #D97706;border-radius:12px}
+.sig[data-val="2"]{border-left-color:#DC2626}
+.sig-head{display:flex;align-items:center;gap:8px;margin-bottom:3px}
+.sig-score{flex:none;padding:2px 7px;border-radius:6px;background:#FFF7E6;color:#9A5504;font-size:11px;font-weight:800}
+.sig[data-val="2"] .sig-score{background:#FEF1F1;color:#B01B1B}
+.sig-head b{font-size:13.5px;font-weight:800;letter-spacing:-.01em}
+.sig p{margin:0;font-size:13px;line-height:1.6;color:#33495E}
+
+.advice-box{margin:12px 0;padding:12px 14px;border-radius:14px;background:var(--grade-soft);border:1px solid var(--grade-line);color:var(--grade-ink);font-size:13.5px;font-weight:600;line-height:1.65}
+.advice-box b{display:inline-block;margin-right:6px;font-weight:800}
+
+.support-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sup{display:flex;flex-direction:column;padding:12px;background:#fff;border:1px solid #E1E8F0;border-radius:14px}
+.sup-tag{display:inline-block;margin-bottom:5px;font-size:10.5px;font-weight:800;letter-spacing:.02em;color:#0D9488}
+.sup h4{margin:0 0 5px;font-size:13.5px;font-weight:800;line-height:1.4;letter-spacing:-.01em}
+.sup p{margin:0 0 8px;font-size:12.5px;line-height:1.58;color:#3D5468}
+.sup-period{align-self:flex-start;display:inline-block;margin-top:auto;padding:2px 7px;border-radius:6px;background:#F1F5F9;color:#42586D;font-size:11px;font-weight:800}
+.fineprint{display:flex;align-items:flex-start;gap:8px;margin-top:12px;padding:10px 12px;border:1px dashed #CBD7E3;border-radius:12px;background:#F8FAFC;font-size:12px;line-height:1.58;color:#5E7185}
+.fineprint b{color:#33495E;font-weight:800}
+.res-actions .grow{margin-left:auto}
+
+/* ===== Buttons ===== */
+.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 15px;border-radius:12px;border:1px solid transparent;font-size:13.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;transition:background .16s,border-color .16s,transform .12s,box-shadow .16s}
+.btn:active{transform:translateY(1px)}
+.btn svg{flex:none;width:16px;height:16px}
+.btn-primary{background:#0F2233;color:#fff}
+.btn-primary:hover{background:#1A3247}
+.btn-teal{background:#0D9488;color:#fff;box-shadow:0 8px 18px -12px rgba(13,148,136,.85)}
+.btn-teal:hover{background:#0B7C72}
+.btn-ghost{background:#fff;border-color:#E1E8F0;color:#33495E}
+.btn-ghost:hover{border-color:#C7D4E2;background:#F8FAFC}
+.btn-dark-ghost{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#E2ECF5}
+.btn-dark-ghost:hover{background:rgba(255,255,255,.11)}
+
+/* ===== Policy generator ===== */
+.ind-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:2px 0 14px}
+.ind-btn{min-height:64px;display:flex;align-items:center;gap:9px;padding:8px 11px;border-radius:14px;border:1.5px solid #E1E8F0;background:#fff;text-align:left;font-size:13.5px;font-weight:800;letter-spacing:-.01em;color:#31465B;transition:border-color .16s,background .16s,box-shadow .16s}
+.ind-btn svg{flex:none;width:22px;height:22px;color:#7C8EA0;transition:color .16s}
+.ind-btn:hover{border-color:#C7D4E2}
+.ind-btn[aria-checked="true"]{border-color:#0D9488;background:#E6F5F3;color:#0B5F58;box-shadow:0 0 0 3px rgba(13,148,136,.14)}
+.ind-btn[aria-checked="true"] svg{color:#0D9488}
+.field-row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-bottom:4px}
+.field{flex:1 1 240px;min-width:0}
+.field label{display:flex;align-items:center;gap:6px;margin-bottom:5px;font-size:12px;font-weight:800;color:#5E7185;letter-spacing:.01em}
+.opt-tag{padding:1px 6px;border-radius:5px;background:#EEF3F8;color:#7C8EA0;font-size:10.5px;font-weight:800}
+.field input{width:100%;min-height:46px;padding:0 13px;border-radius:12px;border:1.5px solid #E1E8F0;background:#fff;font-size:15px;font-weight:600;color:#0F2233}
+.field input::placeholder{color:#9AAABA;font-weight:500}
+.field input:focus{outline:none;border-color:#0D9488;box-shadow:0 0 0 3px rgba(13,148,136,.14)}
+.input-note{display:flex;align-items:flex-start;gap:6px;margin:0 0 14px;font-size:12px;line-height:1.55;color:#7C8EA0}
+.input-note svg{flex:none;width:13px;height:13px;margin-top:2px;color:#0D9488}
+
+.sheet{background:#fff;border:1px solid #E1E8F0;border-radius:22px;overflow:hidden;box-shadow:0 2px 4px rgba(15,34,51,.03),0 24px 54px -34px rgba(15,34,51,.38)}
+.sheet-top{position:relative;overflow:hidden;padding:20px 20px 18px;color:#fff;background:radial-gradient(120% 160% at 92% -30%, #1D4860 0%, rgba(29,72,96,0) 58%),linear-gradient(155deg,#132C40 0%,#0F2233 100%)}
+.sheet-top::after{content:"";position:absolute;right:-46px;top:-52px;width:172px;height:172px;border-radius:50%;border:22px solid rgba(94,234,212,.09);pointer-events:none}
+.sheet-kicker{margin:0 0 6px;font-size:10.5px;font-weight:800;letter-spacing:.15em;color:#5EEAD4}
+.sheet-top h3{margin:0 0 10px;font-size:clamp(19px,3.6vw,23px);font-weight:800;line-height:1.35;letter-spacing:-.025em;color:#fff}
+.sheet-meta{display:flex;flex-wrap:wrap;gap:6px}
+.sheet-meta li{padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);color:#D3E0EC;font-size:11.5px;font-weight:700}
+.sheet-toolbar{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-bottom:1px solid #E1E8F0;background:#F8FAFC}
+.sheet-body{padding:18px 18px 20px}
+.sheet-sec{margin-bottom:22px}
+.sheet-sec:last-of-type{margin-bottom:16px}
+.sheet-h{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:14px;font-weight:800;letter-spacing:-.01em;color:#0F2233}
+.sheet-h .n{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#E6F5F3;color:#0B6B63;font-size:11.5px;font-weight:800}
+.sheet-h .count{margin-left:auto;padding:2px 9px;border-radius:999px;background:#F1F5F9;border:1px solid #E1E8F0;color:#42586D;font-size:11.5px;font-weight:800;white-space:nowrap}
+.sheet-h .count.is-full{background:#E6F5F3;border-color:#BFE8E2;color:#0B6B63}
+
+.check-list{display:flex;flex-direction:column;gap:6px}
+.check-item label{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:9px 11px;border-radius:11px;border:1px solid #E1E8F0;background:#FBFCFE;cursor:pointer;font-size:13.5px;font-weight:600;line-height:1.55;color:#22394D;transition:background .15s,border-color .15s}
+.check-item input{-webkit-appearance:none;appearance:none;flex:none;width:20px;height:20px;margin:1px 0 0;border-radius:6px;border:1.5px solid #B8C6D5;background:#fff;cursor:pointer;display:grid;place-items:center}
+.check-item input:checked{border-color:#0D9488;background:#0D9488 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
+.check-item label:has(input:checked){background:#F4FAF9;border-color:#CFE9E5}
+.check-item input:checked + span{color:#5E7185;text-decoration:line-through;text-decoration-color:#B8C6D5}
+
+.notice-box{padding:14px 14px 13px;border:1px solid #E1E8F0;border-radius:14px;background:#F8FAFC}
+.notice-text{font-size:13.5px;line-height:1.72;color:#22394D;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.notice-text:focus-visible{outline:3px solid rgba(13,148,136,.55);outline-offset:3px;border-radius:6px}
+
+.steps{display:flex;flex-direction:column;gap:8px}
+.steps li{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;line-height:1.62;color:#22394D}
+.step-n{flex:none;display:grid;place-items:center;width:22px;height:22px;margin-top:2px;border-radius:50%;background:#0F2233;color:#fff;font-size:11.5px;font-weight:800}
+.sheet-foot{margin:0;padding-top:14px;border-top:1px dashed #E1E8F0;font-size:11.5px;line-height:1.55;color:#7C8EA0}
+
+/* ===== Guide ===== */
+.callout{display:flex;align-items:flex-start;gap:10px;margin-bottom:16px;padding:12px 14px;border-radius:14px;background:#FFF7E6;border:1px solid #FDE68A;color:#7A4504;font-size:13px;line-height:1.62}
+.callout b{font-weight:800}
+.callout-ico{flex:none;display:grid;place-items:center;width:22px;height:22px;margin-top:1px;border-radius:7px;background:#D97706;color:#fff;font-size:13px;font-weight:800}
+.group-title{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:22px 0 10px;font-size:14.5px;font-weight:800;letter-spacing:-.01em;color:#0F2233}
+.pill{padding:3px 9px;border-radius:999px;background:#E6F5F3;border:1px solid #BFE8E2;color:#0B6B63;font-size:11px;font-weight:800;letter-spacing:0}
+.pill.alt{background:#FFF7E6;border-color:#FDE68A;color:#9A5504}
+.policy-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pcard{padding:15px 16px;background:#fff;border:1px solid #E1E8F0;border-radius:16px}
+.pc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px}
+.pc-badge{padding:3px 8px;border-radius:7px;background:#E6F5F3;color:#0B6B63;font-size:10.5px;font-weight:800;letter-spacing:.01em;white-space:nowrap}
+.pc-badge.alt{background:#FFF7E6;color:#9A5504}
+.pc-period{flex:none;padding:3px 8px;border-radius:7px;background:#F1F5F9;border:1px solid #E1E8F0;color:#42586D;font-size:10.5px;font-weight:800;white-space:nowrap}
+.pcard h4{margin:0 0 4px;font-size:15px;font-weight:800;line-height:1.4;letter-spacing:-.015em}
+.pc-num{margin:2px 0 2px;font-size:21px;font-weight:800;line-height:1.3;letter-spacing:-.02em;color:#0F2233}
+.pc-num small{font-size:12.5px;font-weight:700;color:#5E7185;letter-spacing:0}
+.pcard p{font-size:13px;line-height:1.62;color:#3D5468}
+.pcard .pc-num{color:#0F2233}
+
+.pledge-card{margin-top:22px;padding:18px;border-radius:20px;background:#fff;border:1px solid #E1E8F0;box-shadow:0 1px 2px rgba(15,34,51,.03),0 14px 34px -26px rgba(15,34,51,.3)}
+.pledge-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.pledge-ico{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(150deg,#14B8A6,#0D9488);color:#fff}
+.pledge-ico svg{width:22px;height:22px}
+.pledge-head h3{margin:0 0 2px;font-size:16.5px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+.pledge-head p{margin:0;font-size:12.5px;color:#5E7185}
+.pledge-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pledge{padding:13px 14px;border-radius:14px;background:#F8FAFC;border:1px solid #E1E8F0}
+.pledge h4{display:flex;align-items:center;gap:7px;margin:0 0 5px;font-size:13.5px;font-weight:800;letter-spacing:-.01em;color:#0F2233}
+.pledge h4::before{content:"";flex:none;width:7px;height:7px;border-radius:2px;background:#0D9488}
+.pledge p{margin:0;font-size:12.5px;line-height:1.62;color:#3D5468}
+
+.faq{margin-bottom:8px;background:#fff;border:1px solid #E1E8F0;border-radius:14px;overflow:hidden}
+.faq summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:13px 15px;list-style:none;cursor:pointer;font-size:14px;font-weight:800;letter-spacing:-.01em;color:#0F2233}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#E6F5F3;color:#0B6B63;font-size:11.5px;font-weight:800}
+.faq summary::after{content:"+";margin-left:auto;color:#7C8EA0;font-size:18px;font-weight:600;line-height:1;transition:transform .2s}
+.faq[open] summary::after{transform:rotate(45deg)}
+.faq-a{padding:0 15px 14px 47px;font-size:13.5px;line-height:1.72;color:#3D5468}
+
+/* ===== Footer ===== */
+.site-footer{margin-top:26px;padding:24px 0 30px;background:#0F2233;color:#B6C6D6}
+.footer-brand{margin:0 0 6px;font-size:14px;font-weight:800;color:#fff;letter-spacing:-.01em}
+.footer-note{margin:0 0 6px;max-width:720px;font-size:12px;line-height:1.65;color:#9DB0C2}
+.footer-meta{margin:0 0 14px;font-size:11.5px;color:#7E93A8}
+.site-footer .btn{font-size:12.5px}
+
+/* ===== Toast ===== */
+.toast{position:fixed;left:50%;bottom:20px;z-index:120;max-width:calc(100vw - 32px);padding:11px 16px;border-radius:12px;background:#0F2233;color:#fff;font-size:13px;font-weight:700;line-height:1.5;text-align:center;box-shadow:0 14px 34px -10px rgba(0,0,0,.5);opacity:0;pointer-events:none;transform:translate(-50%,14px);transition:opacity .22s,transform .22s}
+.toast.is-show{opacity:1;transform:translate(-50%,0)}
+
+/* ===== Responsive ===== */
+@media (min-width:900px){
+  .hero-radar{display:block}
+  .hero-inner{padding:26px 16px 38px}
+  .tab-no{display:inline}
+  .tab{font-size:13.5px;gap:7px}
+}
+@media (max-width:760px){
+  .res-grid{grid-template-columns:1fr}
+  .support-grid{grid-template-columns:1fr}
+  .policy-grid{grid-template-columns:1fr}
+  .pledge-grid{grid-template-columns:1fr}
+  .ind-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ind-btn:last-child{grid-column:1 / -1}
+  .area{padding:14px 14px 4px}
+  .result{padding:16px}
+  .q-help{margin-left:0}
+  .sheet-body{padding:16px 14px 18px}
+  .sheet-top{padding:18px 16px 16px}
+  .sheet-toolbar{padding:12px 14px}
+  .res-actions .btn{flex:1 1 auto}
+}
+@media (max-width:420px){
+  .hero-sub{font-size:14px}
+  .gauge-wrap{width:196px;height:196px}
+  .g-num{font-size:46px}
+  .opt{padding:8px 4px 9px}
+  .opt b{font-size:13.5px}
+  .opt small{font-size:10.5px}
+  .opts.no-desc .opt b{font-size:13px}
+  .btn{padding:0 13px;font-size:13px}
+  .sheet-toolbar .btn{flex:1 1 auto}
+  .tab{font-size:12.5px}
+  .faq-a{padding-left:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="hero">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <svg class="hero-radar" viewBox="0 0 340 340" aria-hidden="true" fill="none">
+    <circle cx="170" cy="170" r="54" stroke="#5EEAD4" stroke-opacity=".28" stroke-width="1.5"/>
+    <circle cx="170" cy="170" r="96" stroke="#5EEAD4" stroke-opacity=".20" stroke-width="1.5"/>
+    <circle cx="170" cy="170" r="138" stroke="#5EEAD4" stroke-opacity=".14" stroke-width="1.5" stroke-dasharray="4 6"/>
+    <path d="M170 170 L266 104" stroke="#5EEAD4" stroke-opacity=".32" stroke-width="1.5"/>
+    <path d="M170 170 L90 232" stroke="#5EEAD4" stroke-opacity=".18" stroke-width="1.5"/>
+    <circle cx="266" cy="104" r="5" fill="#5EEAD4" fill-opacity=".8"/>
+    <circle cx="222" cy="222" r="4" fill="#2DD4BF" fill-opacity=".5"/>
+    <circle cx="108" cy="132" r="3.5" fill="#2DD4BF" fill-opacity=".42"/>
+    <path d="M170 34v8M170 298v8M34 170h8M298 170h8" stroke="#5EEAD4" stroke-opacity=".4" stroke-width="1.5" stroke-linecap="round"/>
+  </svg>
+  <div class="wrap hero-inner">
+    <div class="hero-top">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        </span>
+        <span>소상공인 AI 안전 점검 데스크</span>
+      </div>
+      <span class="hero-year">2027</span>
+    </div>
+    <p class="hero-kicker">SME AI SECURITY &amp; CRISIS EARLY-WARNING CHECK</p>
+    <h1>2027 소상공인<br><em>AI 보안·위기경보</em> 셀프 점검기</h1>
+    <p class="hero-sub">10문항 AI 보안 진단 · 5문항 경영 위기신호 체크 · 업종별 1페이지 보안 수칙까지.<br>설치도, 가입도, 전송도 없이 <b>브라우저 안에서만</b> 동작합니다.</p>
+    <ul class="trust-chips">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>개인정보 전송 0</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>광고·제휴·추적 0</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>100% 로컬 저장</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>완전 무료 · 무수익</li>
+    </ul>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="점검 메뉴">
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="점검 도구 선택" id="tablist">
+      <button type="button" class="tab" id="tab-security" role="tab" aria-selected="true" aria-controls="panel-security" data-tab="security" tabindex="0"><span class="tab-no" aria-hidden="true">01</span><span>보안 점검</span><span class="tab-dot" aria-hidden="true"></span></button>
+      <button type="button" class="tab" id="tab-crisis" role="tab" aria-selected="false" aria-controls="panel-crisis" data-tab="crisis" tabindex="-1"><span class="tab-no" aria-hidden="true">02</span><span>위기 신호</span><span class="tab-dot" aria-hidden="true"></span></button>
+      <button type="button" class="tab" id="tab-policy" role="tab" aria-selected="false" aria-controls="panel-policy" data-tab="policy" tabindex="-1"><span class="tab-no" aria-hidden="true">03</span><span>보안 수칙</span></button>
+      <button type="button" class="tab" id="tab-guide" role="tab" aria-selected="false" aria-controls="panel-guide" data-tab="guide" tabindex="-1"><span class="tab-no" aria-hidden="true">04</span><span>정책 안내</span></button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="wrap">
+
+    <!-- ============ PANEL 1 : AI 보안 셀프 점검 ============ -->
+    <section class="panel is-active" id="panel-security" role="tabpanel" aria-labelledby="tab-security">
+      <div class="panel-head">
+        <span class="sec-eyebrow"><span class="idx">01</span> AI SECURITY SELF-CHECK</span>
+        <h2 class="sec-title">10문항 AI 보안·개인정보 셀프 점검</h2>
+        <p class="sec-desc">5개 영역 × 2문항. 각 문항을 <b>양호 2점 · 보통 1점 · 미흡 0점</b>으로 채점해 총점 20점, 위험 등급(안전·주의·긴급)과 <b>취약 Top 3 즉시 처방전</b>을 알려드립니다.</p>
+      </div>
+
+      <div class="status-row">
+        <span class="status-text" id="secProgressText">응답 <b>0</b> / 10</span>
+        <div class="status-bar" id="secProgressBar" role="progressbar" aria-labelledby="secProgressText" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><span></span></div>
+        <button type="button" class="btn-reset" id="secResetBtn">초기화</button>
+      </div>
+
+      <div id="secAreas"></div>
+
+      <section class="result" id="secResult" data-tone="teal" aria-live="polite" hidden>
+        <div class="result-head">
+          <div class="result-copy">
+            <p class="res-eyebrow">AI 보안 진단 결과</p>
+            <h2 class="res-title" id="secTitle">종합 진단: <span class="grade" id="secGrade">–</span> 단계</h2>
+            <p class="res-desc" id="secDesc"></p>
+            <div class="chips" id="secChips"></div>
+            <p class="res-scale">등급 기준 · 안전 16~20점 / 주의 9~15점 / 긴급 0~8점</p>
+          </div>
+          <div class="gauge-wrap">
+            <svg class="gauge" viewBox="0 0 200 200" role="img" aria-labelledby="gaugeAria">
+              <title id="gaugeAria">AI 보안 점수 원형 게이지</title>
+              <circle class="gauge-track" cx="100" cy="100" r="84" fill="none" stroke-width="13"/>
+              <circle class="gauge-ring" id="secRing" cx="100" cy="100" r="84" fill="none" stroke-width="13" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="527.79" stroke-dashoffset="527.79"/>
+              <path class="gauge-tick" d="M100 6v5M194 100h-5M100 194v-5M6 100h5" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <div class="gauge-center" aria-hidden="true">
+              <span class="g-num"><span id="secScore">0</span><small>/20</small></span>
+              <span class="g-cap">보안 점수</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="res-grid">
+          <div class="res-box">
+            <h3><span class="dotmark" aria-hidden="true"></span>영역별 점수</h3>
+            <div id="secBars"></div>
+          </div>
+          <div class="res-box">
+            <h3><span class="dotmark" aria-hidden="true"></span>취약 Top 3 · 즉시 처방전</h3>
+            <div id="secTop3"></div>
+          </div>
+        </div>
+
+        <div class="res-actions">
+          <button type="button" class="btn btn-ghost" id="secCopyBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+            결과 요약 복사
+          </button>
+          <button type="button" class="btn btn-ghost" data-goto="crisis">다음: 경영 위기신호 체크 →</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============ PANEL 2 : 경영 위기 신호 체크 ============ -->
+    <section class="panel" id="panel-crisis" role="tabpanel" aria-labelledby="tab-crisis" hidden>
+      <div class="panel-head">
+        <span class="sec-eyebrow"><span class="idx">02</span> BUSINESS CRISIS EARLY-WARNING</span>
+        <h2 class="sec-title">소상공인 경영 위기 신호 5문항 빠른 체크</h2>
+        <p class="sec-desc">현금흐름 · 매출 추세 · 연체/금리 · 고정비 · 거래처 집중도. 최근 6개월을 떠올리며 답하면 <b>위기경보 단계(관심·주의·선제상담 권장)</b>와 확인할 <b>2027 지원제도</b>를 알려드립니다.</p>
+      </div>
+
+      <div class="status-row">
+        <span class="status-text" id="crisisProgressText">응답 <b>0</b> / 5</span>
+        <div class="status-bar" id="crisisProgressBar" role="progressbar" aria-labelledby="crisisProgressText" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span></span></div>
+        <button type="button" class="btn-reset" id="crisisResetBtn">초기화</button>
+      </div>
+
+      <section class="area" aria-labelledby="crisisAreaName">
+        <div class="area-head">
+          <span class="area-idx" aria-hidden="true">5Q</span>
+          <div class="area-titles">
+            <h3 class="area-name" id="crisisAreaName">경영 위기 신호 5가지</h3>
+            <p class="area-desc">각 문항 0~2점 · 총점 10점 · 0~3점 관심 / 4~6점 주의 / 7~10점 선제상담 권장</p>
+          </div>
+        </div>
+        <div id="crisisList"></div>
+      </section>
+
+      <section class="result" id="crisisResult" data-tone="amber" data-crisis="true" aria-live="polite" hidden>
+        <div class="result-head">
+          <div class="result-copy">
+            <p class="res-eyebrow">경영 위기경보 결과</p>
+            <h2 class="res-title">위기경보 단계: <span class="grade" id="crisisStage">–</span></h2>
+            <p class="res-desc" id="crisisDesc"></p>
+            <div class="chips" id="crisisChips"></div>
+          </div>
+          <div class="score-plate" aria-hidden="true">
+            <span class="sp-num" id="crisisScore">0</span><span class="sp-max">/ 10점</span>
+            <span class="sp-cap">위험 신호 점수</span>
+          </div>
+        </div>
+
+        <div class="ladder" id="crisisLadder" role="img" aria-label="위기경보 단계 사다리">
+          <div class="ladder-step" data-step="0" data-tone="teal"><b>관심</b><small>0~3점</small></div>
+          <div class="ladder-step" data-step="1" data-tone="amber"><b>주의</b><small>4~6점</small></div>
+          <div class="ladder-step" data-step="2" data-tone="red"><b>선제상담 권장</b><small>7~10점</small></div>
+        </div>
+
+        <div class="res-box" id="crisisSignalsBox" hidden>
+          <h3><span class="dotmark" aria-hidden="true"></span>가장 두드러진 신호</h3>
+          <ul class="sig-list" id="crisisSignals"></ul>
+        </div>
+
+        <div class="advice-box" id="crisisAdvice"></div>
+
+        <div class="res-box">
+          <h3><span class="dotmark" aria-hidden="true"></span>함께 확인할 2027 지원제도</h3>
+          <div class="support-grid" id="crisisSupport"></div>
+          <p class="fineprint"><b>안내</b> 2027 경제정책방향(2026.12.22 발표) 기준으로 정리했습니다. 실제 신청 자격·기간·내용은 발표 기관의 공고문 확인이 필요합니다.</p>
+        </div>
+
+        <div class="res-actions">
+          <button type="button" class="btn btn-ghost" data-goto="guide">2027 지원사업 전체 보기 →</button>
+          <button type="button" class="btn btn-ghost grow" data-goto="policy">업종별 보안 수칙 만들기 →</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============ PANEL 3 : 업종별 1페이지 보안 수칙 ============ -->
+    <section class="panel" id="panel-policy" role="tabpanel" aria-labelledby="tab-policy" hidden>
+      <div class="panel-head">
+        <span class="sec-eyebrow"><span class="idx">03</span> ONE-PAGE SECURITY POLICY</span>
+        <h2 class="sec-title">업종별 1페이지 보안 수칙 생성기</h2>
+        <p class="sec-desc">업종을 고르면 우리 가게·사무실에 맞는 <b>체크리스트</b>와 <b>직원 공유용 수칙</b>, <b>사고 났을 때 3단계 대응</b>을 한 장으로 만들어 드립니다. 복사하거나 TXT로 저장해 그대로 공유하세요.</p>
+      </div>
+
+      <div class="ind-grid" id="industryGrid" role="radiogroup" aria-label="업종 선택"></div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="shopNameInput">상호명 <span class="opt-tag">선택</span></label>
+          <input id="shopNameInput" type="text" maxlength="30" autocomplete="off" spellcheck="false" placeholder="예: 햇살카페 (비워 두어도 됩니다)">
+        </div>
+      </div>
+      <p class="input-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        상호명은 선택 입력이며 서버로 전송되지 않습니다. 응답과 함께 이 브라우저의 localStorage에만 저장됩니다.
+      </p>
+
+      <div class="sheet" id="policySheet">
+        <div class="sheet-top">
+          <p class="sheet-kicker">ONE-PAGE SECURITY POLICY · 2027</p>
+          <h3 id="sheetTitle">음식점·카페 1페이지 보안 수칙</h3>
+          <ul class="sheet-meta" id="sheetMeta"></ul>
+        </div>
+        <div class="sheet-toolbar">
+          <button type="button" class="btn btn-teal" id="copyFullBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+            1페이지 전체 복사
+          </button>
+          <button type="button" class="btn btn-ghost" id="copyNoticeBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+            직원 공유 문구 복사
+          </button>
+          <button type="button" class="btn btn-primary" id="downloadTxtBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5L16.5 11"/><path d="M5 20h14"/></svg>
+            TXT 다운로드
+          </button>
+        </div>
+        <div class="sheet-body">
+          <div class="sheet-sec">
+            <h4 class="sheet-h"><span class="n" aria-hidden="true">1</span>핵심 체크리스트<span class="count" id="checkCount">체크 0/8</span></h4>
+            <ul class="check-list" id="applyChecklist"></ul>
+          </div>
+          <div class="sheet-sec">
+            <h4 class="sheet-h"><span class="n" aria-hidden="true">2</span>직원 공유용 수칙</h4>
+            <div class="notice-box"><div class="notice-text" id="noticeText" tabindex="0"></div></div>
+          </div>
+          <div class="sheet-sec">
+            <h4 class="sheet-h"><span class="n" aria-hidden="true">3</span>사고 났을 때 3단계 대응</h4>
+            <ol class="steps" id="responseSteps"></ol>
+          </div>
+          <p class="sheet-foot">이 수칙은 ‘2027 소상공인 AI 보안·위기경보 셀프 점검기’에서 브라우저로만 생성했습니다. 개인정보 전송·광고·추적 없음.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PANEL 4 : 정책·무수익 안내 ============ -->
+    <section class="panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
+      <div class="panel-head">
+        <span class="sec-eyebrow"><span class="idx">04</span> POLICY &amp; ZERO-REVENUE PLEDGE</span>
+        <h2 class="sec-title">2027 지원사업 한눈에 · 무수익 안내</h2>
+        <p class="sec-desc">점검 결과와 이어지는 2027 정부 지원제도를 정리했습니다. 모든 수치는 <b>2027 예산안 · 2027 경제정책방향(2026.12.22 발표)</b> 기준이며, 실제 공고문 확인이 필요합니다.</p>
+      </div>
+
+      <div class="callout">
+        <span class="callout-ico" aria-hidden="true">!</span>
+        <p><b>먼저 확인하세요.</b> 아래 금액·기간은 예산안과 정책방향 발표 기준입니다. 실제 신청 자격·기간·예산은 각 부처의 공식 공고문에서 확인해야 합니다.</p>
+      </div>
+
+      <h3 class="group-title">과기정통부 AI 보안 지원 <span class="pill">2027 예산안 기준</span></h3>
+      <div class="policy-grid">
+        <article class="pcard">
+          <div class="pc-top"><span class="pc-badge">과기정통부 · 예산안</span><span class="pc-period">한시 지원</span></div>
+          <h4>중소기업 AI 보안솔루션 구독료 한시 지원</h4>
+          <p class="pc-num">500억 원 <small>· 대상 중소기업 1만 개사</small></p>
+          <p>중소기업 1만 개사를 대상으로 AI 보안솔루션 구독료를 한시 지원하는 사업입니다. 2027 예산안 기준 수치입니다.</p>
+        </article>
+        <article class="pcard">
+          <div class="pc-top"><span class="pc-badge">과기정통부 · 예산안</span><span class="pc-period">지원사업</span></div>
+          <h4>중소기업 AI 위협 대응 서비스 지원</h4>
+          <p class="pc-num">700억 원</p>
+          <p>중소기업의 AI 위협 대응 서비스를 지원하는 사업입니다. 2027 예산안 기준 수치입니다.</p>
+        </article>
+      </div>
+
+      <h3 class="group-title">2027 경제정책방향 소상공인·중소기업 지원 <span class="pill alt">2026.12.22 발표</span></h3>
+      <div class="policy-grid">
+        <article class="pcard">
+          <div class="pc-top"><span class="pc-badge alt">2027 경제정책방향</span><span class="pc-period">'26.3~</span></div>
+          <h4>소상공인 위기 알림톡 운영</h4>
+          <p>소상공인을 위한 위기 알림톡 서비스가 2026년 3월부터 운영 중입니다.</p>
+        </article>
+        <article class="pcard">
+          <div class="pc-top"><span class="pc-badge alt">2027 경제정책방향</span><span class="pc-period">~'27.12월</span></div>
+          <h4>중소기업 AI 기반 위기경보 알림 시스템 구축</h4>
+          <p>AI 기반 위기경보 알림 시스템을 2027년 12월까지 구축할 계획입니다.</p>
+        </article>
+        <article class="pcard">
+          <div class="pc-top"><span class="pc-badge alt">2027 경제정책방향</span><span class="pc-period">'27.6월 수립</span></div>
+          <h4>재도전 안전망 강화대책</h4>
+          <p>재도전 안전망 강화대책을 2027년 6월까지 수립할 계획입니다.</p>
+        </article>
+        <article class="pcard">
+          <div class="pc-top"><span class="pc-badge alt">2027 경제정책방향</span><span class="pc-period">기간·대상 확대</span></div>
+          <h4>새출발기금 신청기간·대상 확대</h4>
+          <p>새출발기금의 신청 기간과 대상이 확대됩니다.</p>
+        </article>
+      </div>
+
+      <section class="pledge-card" aria-labelledby="pledgeTitle">
+        <div class="pledge-head">
+          <span class="pledge-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          </span>
+          <div>
+            <h3 id="pledgeTitle">이 점검기는 왜 무료이고, 왜 안전한가요?</h3>
+            <p>무수익 · 무추적 · 무전송 원칙으로만 동작합니다.</p>
+          </div>
+        </div>
+        <div class="pledge-grid">
+          <div class="pledge"><h4>입력·전송 0</h4><p>이름·전화번호·사업자번호를 묻지 않습니다. 상호명은 선택 입력이고, 어떤 값도 서버로 보내지 않습니다.</p></div>
+          <div class="pledge"><h4>광고·제휴·추적 0</h4><p>광고 배너, 제휴 링크, 분석 도구, 쿠키, 픽셀이 하나도 없습니다.</p></div>
+          <div class="pledge"><h4>외부 요청 0</h4><p>외부 폰트·스크립트·CDN을 불러오지 않는 단일 HTML 파일입니다. 오프라인에서도 열립니다.</p></div>
+          <div class="pledge"><h4>100% 로컬 저장</h4><p>응답은 이 브라우저의 localStorage에만 저장됩니다. ‘저장된 응답 전체 초기화’를 누르거나 브라우저 데이터를 지우면 즉시 사라집니다.</p></div>
+        </div>
+      </section>
+
+      <h3 class="group-title">자주 묻는 질문</h3>
+      <details class="faq">
+        <summary>입력한 답변이 밖으로 나가나요?</summary>
+        <div class="faq-a">아니요. 이 점검기는 외부 요청 없이 단일 HTML 파일로 동작하며, 응답은 이용 중인 브라우저의 localStorage에만 저장됩니다. 상호명은 선택 입력이고 어떤 값도 전송되지 않습니다.</div>
+      </details>
+      <details class="faq">
+        <summary>AI 보안 점수와 등급은 어떻게 매기나요?</summary>
+        <div class="faq-a">10문항에 각각 양호 2점·보통 1점·미흡 0점을 매겨 총점 20점으로 계산합니다. 16점 이상은 안전, 9~15점은 주의, 8점 이하는 긴급으로 구분하고, 취약한 상위 3개 항목에 즉시 처방전을 보여 줍니다.</div>
+      </details>
+      <details class="faq">
+        <summary>위기경보 단계 기준은 무엇인가요?</summary>
+        <div class="faq-a">현금흐름·매출 추세·연체/금리·고정비·거래처 집중도 5문항에 각 0~2점을 매겨 총점 10점으로 계산합니다. 0~3점은 관심, 4~6점은 주의, 7~10점은 선제상담 권장으로 구분합니다.</div>
+      </details>
+      <details class="faq">
+        <summary>정부 지원사업 금액과 기간은 언제 기준인가요?</summary>
+        <div class="faq-a">2027 예산안과 2027 경제정책방향(2026년 12월 22일 발표) 기준으로 정리한 안내입니다. 실제 신청 자격·기간·예산은 각 부처의 공고문을 확인해야 합니다.</div>
+      </details>
+      <details class="faq">
+        <summary>이 점검기는 수익을 만드나요?</summary>
+        <div class="faq-a">아니요. 광고·제휴·후원·유료 결제가 없는 무수익 무료 도구이며, 추적·분석 도구나 쿠키도 사용하지 않습니다.</div>
+      </details>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-brand">2027 소상공인 AI 보안·위기경보 셀프 점검기</p>
+    <p class="footer-note">정책 수치는 2027 예산안 · 2027 경제정책방향(2026.12.22 발표) 기준이며, 실제 공고문 확인이 필요합니다. 이 앱은 정부 기관과 무관한 무료 참고 도구입니다.</p>
+    <p class="footer-meta">v1.0 · 100% 클라이언트 사이드 · 외부 요청 0 · 광고·제휴·추적 0 · 저장 위치: 이 브라우저 localStorage</p>
+    <button type="button" class="btn btn-dark-ghost" id="resetAllBtn">저장된 응답 전체 초기화</button>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ================= Data ================= */
+  var STORAGE_KEY = 'sme-ai-security-2027:v1';
+  var TABS = ['security', 'crisis', 'policy', 'guide'];
+
+  var AREAS = [
+    { key: 'acc', idx: '01', name: '계정·2단계 인증', desc: '이메일·관리자 계정이 뚫리면 모든 것이 뚫립니다.', qs: [
+      { id: 's-acc-1', text: '핵심 계정(이메일·관리자·은행)에 2단계 인증을 켜 두었나요?', help: '비밀번호가 유출돼도 2단계 인증이 있으면 로그인을 막을 수 있습니다.',
+        opts: [{ label: '양호', desc: '주요 계정 모두 켬', val: 2 }, { label: '보통', desc: '일부만 켬', val: 1 }, { label: '미흡', desc: '비번만 씀', val: 0 }],
+        rx: '이메일·쇼핑몰·은행 관리자 계정부터 2단계 인증을 켜세요. 문자 인증보다 OTP 앱·패스키가 안전합니다.' },
+      { id: 's-acc-2', text: '사이트마다 다른 비밀번호를 쓰고 있나요?', help: '한 곳이 유출되면 같은 비밀번호를 쓰는 모든 계정이 함께 뚫립니다.',
+        opts: [{ label: '양호', desc: '사이트별로 다름', val: 2 }, { label: '보통', desc: '2~3개 재사용', val: 1 }, { label: '미흡', desc: '하나로 통일', val: 0 }],
+        rx: '브라우저에 내장된 비밀번호 관리자라도 좋으니 사이트별 고유 비밀번호로 바꾸세요. 유출된 비번은 그 자리에서 교체가 먼저입니다.' }
+    ]},
+    { key: 'bak', idx: '02', name: '백업·랜섬웨어', desc: '랜섬웨어는 백업이 없으면 매출이 멈춥니다.', qs: [
+      { id: 's-bak-1', text: '거래처·고객 자료를 정기적으로 백업하나요?', help: '사본이 하나뿐이면 그 파일이 그대로 인질이 됩니다.',
+        opts: [{ label: '양호', desc: '주 1회+ 자동', val: 2 }, { label: '보통', desc: '가끔 수동', val: 1 }, { label: '미흡', desc: '백업 안 함', val: 0 }],
+        rx: '사본 3개 · 매체 2종 · 1개는 오프라인 원칙으로 주 1회 이상 백업하고, 한 달에 한 번 실제 복원까지 해 보세요.' },
+      { id: 's-bak-2', text: '낯선 첨부파일·압축파일을 열지 않고, 백신·업데이트를 켜 두었나요?', help: '세금계산서·견적서로 위장한 첨부가 랜섬웨어 1순위 감염 경로입니다.',
+        opts: [{ label: '양호', desc: '차단+업데이트', val: 2 }, { label: '보통', desc: '백신만 켬', val: 1 }, { label: '미흡', desc: '그대로 열어 봄', val: 0 }],
+        rx: '확장자(.exe·.lnk·.js·매크로)를 먼저 확인하고 운영체제·백신 자동 업데이트를 켜 두세요. 의심 파일은 거래처에 전화로 확인하세요.' }
+    ]},
+    { key: 'prv', idx: '03', name: '고객 개인정보', desc: '고객 정보 유출은 과징금과 신뢰 손실로 돌아옵니다.', qs: [
+      { id: 's-prv-1', text: '고객 이름·전화번호·주소를 암호 없는 엑셀·메신저에 두지 않나요?', help: 'USB·카톡·메일로 돌아다니는 개인정보 파일이 가장 흔한 유출 원인입니다.',
+        opts: [{ label: '양호', desc: '암호·권한 관리', val: 2 }, { label: '보통', desc: '일부만 관리', val: 1 }, { label: '미흡', desc: '엑셀에 그대로', val: 0 }],
+        rx: '고객 목록에는 파일 암호를 걸고 담당자만 열게 하세요. 카톡·문자로 개인정보 파일을 주고받는 습관부터 끊으세요.' },
+      { id: 's-prv-2', text: '필요 없는 고객 정보는 바로 파기하고, 보관 목적·기간을 정해 두었나요?', help: '목적을 다한 정보까지 쌓아 두면 유출 피해가 그만큼 커집니다.',
+        opts: [{ label: '양호', desc: '정리 후 파기', val: 2 }, { label: '보통', desc: '대충 보관', val: 1 }, { label: '미흡', desc: '무기한 보관', val: 0 }],
+        rx: '왜 받았는지, 언제까지 보관하는지 항목마다 적어 두고 목적을 다한 정보는 지체 없이 파기하세요(법정 보존 기간은 예외).' }
+    ]},
+    { key: 'ph', idx: '04', name: '피싱·스미싱·딥페이크', desc: 'AI는 얼굴과 목소리도 위조합니다.', qs: [
+      { id: 's-ph-1', text: '문자 속 링크를 누르기 전에 공식 앱·주소로 재확인하나요?', help: '택배·건강검진·세금·대출 사칭 문자가 앱 설치와 원격 제어를 유도합니다.',
+        opts: [{ label: '양호', desc: '항상 직접 확인', val: 2 }, { label: '보통', desc: '가끔 확인', val: 1 }, { label: '미흡', desc: '먼저 누름', val: 0 }],
+        rx: '문자 속 링크 대신 공식 앱이나 이전에 알던 번호로 직접 확인하세요. 앱 설치를 요구하는 문자는 일단 의심하세요.' },
+      { id: 's-ph-2', text: '대표·거래처 이름으로 온 긴급 송금·계좌 변경 요청을 다른 채널로 확인하나요?', help: 'AI 딥페이크 영상·음성은 눈과 귀로 구분할 수 없습니다.',
+        opts: [{ label: '양호', desc: '유선 재확인', val: 2 }, { label: '보통', desc: '의심될 때만', val: 1 }, { label: '미흡', desc: '이름만 믿음', val: 0 }],
+        rx: '계좌 변경·송금 요청은 반드시 이전에 쓰던 번호로 전화해 확인하세요. 송금 전 한 번 더 규칙을 직원과 공유하세요.' }
+    ]},
+    { key: 'emp', idx: '05', name: '직원·공용기기 관리', desc: '공용 계정 하나가 사고의 시작입니다.', qs: [
+      { id: 's-emp-1', text: '공용 PC·태블릿·POS의 화면 잠금과 계정 분리를 지키나요?', help: '공용 계정 하나로 쓰면 사고가 나도 누가 했는지 알 수 없습니다.',
+        opts: [{ label: '양호', desc: '분리+자동잠금', val: 2 }, { label: '보통', desc: '공용 계정 하나', val: 1 }, { label: '미흡', desc: '잠금 없이 사용', val: 0 }],
+        rx: '직원별 계정을 만들고 5분 자동 잠금을 켜세요. POS·공용 PC는 특히 결제·발주 권한을 분리하세요.' },
+      { id: 's-emp-2', text: '퇴사·알바 교체 때 계정 회수와 비밀번호 변경을 당일 처리하나요?', help: '나가고 나서도 열려 있는 계정이 가장 위험합니다.',
+        opts: [{ label: '양호', desc: '당일 회수·변경', val: 2 }, { label: '보통', desc: '며칠 뒤 처리', val: 1 }, { label: '미흡', desc: '그대로 둠', val: 0 }],
+        rx: '퇴사 당일 계정을 잠그고 공용 비밀번호를 바꾸세요. 쇼핑몰·배달·POS·출결 앱 계정 목록을 지금 적어 두면 회수가 쉬워집니다.' }
+    ]}
+  ];
+
+  var ALL_SEC = [];
+  AREAS.forEach(function (a) {
+    a.qs.forEach(function (q) {
+      q.areaKey = a.key;
+      q.areaName = a.name;
+      q.areaIdx = AREAS.indexOf(a);
+      ALL_SEC.push(q);
+    });
+  });
+
+  var CRISIS = [
+    { id: 'c-cash', short: '현금흐름', text: '고정비 3개월치를 버틸 예비현금이 있나요?', help: '매출이 0이어도 3개월을 버티는 돈을 기준으로 봅니다.',
+      opts: [{ label: '3개월 이상 있음', val: 0 }, { label: '1~2개월분', val: 1 }, { label: '1개월 미만·없음', val: 2 }],
+      advice: '예비현금 3개월치를 목표로 고정비부터 줄이고, 카드·대출 상환 일정을 먼저 정리하세요.' },
+    { id: 'c-sales', short: '매출 추세', text: '최근 6개월 매출은 어떻게 변했나요?', help: '계절 요인을 빼고 전년 같은 기간과 비교해 보세요.',
+      opts: [{ label: '유지·증가', val: 0 }, { label: '10% 안팎 감소', val: 1 }, { label: '20% 이상 감소', val: 2 }],
+      advice: '감소 원인을 메뉴·요일·채널별로 쪼개 보고, 상담 전에 최근 6개월 매출표를 준비하세요.' },
+    { id: 'c-debt', short: '연체·금리', text: '대출·카드 대금 연체나 금리 부담이 있나요?', help: '연체는 신용점수와 재대출 한도를 빠르게 좁힙니다.',
+      opts: [{ label: '없음', val: 0 }, { label: '일시적 부담', val: 1 }, { label: '연체 지속·고민', val: 2 }],
+      advice: '새 대출보다 기존 채무의 금리·상환 기간을 조정하는 대환·채무조정 상담을 먼저 받으세요.' },
+    { id: 'c-fixed', short: '고정비 부담', text: '임대료·인건비 등 고정비가 매출 대비 큰가요?', help: '매출이 줄 때 고정비 비중이 커질수록 타격이 급해집니다.',
+      opts: [{ label: '적정 수준', val: 0 }, { label: '높은 편', val: 1 }, { label: '감당 어려움', val: 2 }],
+      advice: '임대료 재협상, 인력 운영표 재설계, 공과금 점검으로 매달 나가는 돈부터 손보세요.' },
+    { id: 'c-client', short: '거래처 집중도', text: '매출이 특정 거래처(플랫폼 포함) 한 곳에 집중되어 있나요?', help: '배달앱·플랫폼 수수료 인상도 집중 위험에 포함됩니다.',
+      opts: [{ label: '여러 곳에 분산', val: 0 }, { label: '한 곳 30~50%', val: 1 }, { label: '한 곳 50% 이상', val: 2 }],
+      advice: '의존 거래처를 줄일 새 채널(단골 예약·자체 주문·온라인몰)을 하나씩 시험해 보세요.' }
+  ];
+  CRISIS.forEach(function (q, i) { q.order = i; });
+
+  var SUPPORTS = {
+    alerttalk: { tag: '2027 경제정책방향', name: '소상공인 위기 알림톡 운영', period: "'26.3~", body: '소상공인을 위한 위기 알림톡 서비스가 2026년 3월부터 운영 중입니다.' },
+    newstart: { tag: '2027 경제정책방향', name: '새출발기금 신청기간·대상 확대', period: '기간·대상 확대', body: '새출발기금의 신청 기간과 대상이 확대됩니다.' },
+    retry: { tag: '2027 경제정책방향', name: '재도전 안전망 강화대책', period: "'27.6월 수립", body: '재도전 안전망 강화대책을 2027년 6월까지 수립할 계획입니다.' }
+  };
+  var CRISIS_SUPPORT_KEYS = ['alerttalk', 'newstart', 'retry'];
+
+  var ICONS = {
+    food: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v6.5A4.5 4.5 0 0 1 12.5 20h-4A4.5 4.5 0 0 1 4 15.5V9z"/><path d="M17 10h1.8a2.7 2.7 0 0 1 0 5.4H17"/><path d="M8 3v3M12 2v4"/></svg>',
+    online: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>',
+    academy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 5l9 4.5-9 4.5-9-4.5z"/><path d="M7 12v4.2c1.4 1.1 3.1 1.7 5 1.7s3.6-.6 5-1.7V12"/><path d="M21 9.5V15"/></svg>',
+    freelance: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg>',
+    office: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h9v17"/><path d="M14 9h5v12"/><path d="M8 8h3M8 12h3M8 16h3M17 13h.01M17 17h.01"/><path d="M3 21h18"/></svg>'
+  };
+
+  var INDUSTRIES = [
+    { key: 'food', name: '음식점·카페', file: '음식점-카페',
+      checklist: [
+        'POS·카드 단말기 관리자 비밀번호를 기본값(0000·1234 등)에서 바꿨다.',
+        '키오스크·홀 태블릿은 손님용과 직원용을 분리하고 자동 잠금을 켰다.',
+        '매장 와이파이는 손님용(게스트)과 업무용을 나눠 쓰고 비밀번호를 주기적으로 바꾼다.',
+        '예약·단골 손님 전화번호는 개인 휴대폰이 아닌 암호 걸린 장부·예약 프로그램에만 저장한다.',
+        'CCTV 안내 문구를 붙이고, 보관 기간(예: 30일)을 정해 자동 삭제되게 했다.',
+        '배달앱·포스 관리자 권한은 점주만 갖고, 직원에게는 주문용 권한만 준다.',
+        '세금계산서·배달 정산·건강검진 사칭 문자·메일의 첨부파일은 열지 않고 공식 앱에서 확인한다.',
+        '아르바이트생이 퇴사하면 POS·배달앱·예약 계정을 당일 회수하고 공용 비번을 바꾼다.'
+      ],
+      notice: [
+        'POS·키오스크 비밀번호는 다른 사람에게 알려주거나 메모로 붙여 두지 않습니다.',
+        '손님 전화번호·예약 정보는 매장 밖으로 가져가거나 개인 휴대폰에 저장하지 않습니다.',
+        '출처가 불분명한 문자 링크·첨부파일은 누르지 말고 점주에게 먼저 보여 주세요.',
+        '매장 와이파이 비밀번호는 손님에게만 안내하고, SNS·리뷰에 올리지 않습니다.',
+        '자리를 비울 때는 POS·태블릿 화면을 꼭 잠가 주세요.',
+        '환불·결제 취소·계좌 변경 요청은 혼자 처리하지 말고 점주에게 확인하세요.'
+      ],
+      response: [
+        '결제·예약이 멈추면 POS·단말기 전원을 끄고 해당 계정의 비밀번호를 바로 바꿉니다.',
+        '오늘 장부·예약·단골 명단을 다른 기기에 별도 저장하고, 의심 문자·메일은 캡처해 둡니다.',
+        '손님 개인정보가 샌 것 같으면 지체 없이 알리고 관할 기관에 신고합니다. 카드 피해는 카드사에 알립니다.'
+      ]
+    },
+    { key: 'online', name: '온라인몰', file: '온라인몰',
+      checklist: [
+        '쇼핑몰·스마트스토어·마켓 관리자 계정에 2단계 인증을 켰다.',
+        '고객 주문서(이름·주소·전화번호) 엑셀에 비밀번호를 걸고 공유 범위를 최소화했다.',
+        'CS용 메신저·PC는 직원별 계정을 쓰고 퇴사 시 당일 회수한다.',
+        '택배·결제실패·정산 사칭 문자 링크는 공식 관리자 앱에서 직접 확인한다.',
+        '이벤트·후기로 받은 개인정보는 목적을 다하면 바로 파기한다.',
+        '상품 이미지·상세페이지에 외부인 얼굴·연락처·실제 사업장 주소가 노출되지 않는다.',
+        '주문·정산 데이터는 주 1회 별도 클라우드에 백업한다.',
+        '관리자 권한은 대표 1인과 직원 최소 권한으로 나눠 둔다.'
+      ],
+      notice: [
+        '쇼핑몰·마켓 관리자 계정은 업무용으로만 쓰고, 다른 사람과 비밀번호를 공유하지 않습니다.',
+        '고객 주문서(이름·주소·전화번호)를 개인 메신저·개인 메일로 보내지 않습니다.',
+        '택배·결제실패·정산을 사칭한 문자 링크는 누르지 말고 공식 관리자 앱에서 직접 확인합니다.',
+        'CS 상담 중 알게 된 고객 정보는 업무 외 목적으로 쓰지 않습니다.',
+        '상품 후기·이벤트로 받은 개인정보는 담당자 확인 후 바로 파기합니다.',
+        '이상한 로그인 알림·비밀번호 변경 메일이 오면 즉시 대표에게 알려 주세요.'
+      ],
+      response: [
+        '이상 로그인·결제가 보이면 쇼핑몰 관리자 계정 비밀번호를 바꾸고 모든 기기에서 로그아웃합니다.',
+        '최근 주문·정산 내역을 내려받아 보관하고, 의심 주문·링크는 캡처해 둡니다.',
+        '고객 정보가 샌 것 같으면 지체 없이 정보주체와 관할 기관에 신고하고, 결제 피해는 카드사·플랫폼에 알립니다.'
+      ]
+    },
+    { key: 'academy', name: '학원·병원', file: '학원-병원',
+      checklist: [
+        '원생·환자 이름·연락처·진료/상담 기록은 암호 걸린 전용 프로그램에만 저장한다.',
+        '상담실·진료실 PC는 3~5분 자동 잠금을 켰다.',
+        '학부모·환자 알림톡 계정과 예약 앱 계정에 2단계 인증을 켰다.',
+        'CCTV 안내 문구를 붙이고 진료·상담 공간은 촬영하지 않는다.',
+        '출결·예약 데이터는 주 1회 백업하고 USB에 담아 다니지 않는다.',
+        '건강·성적·상담 내용 같은 민감정보는 최소 인원만 열람한다.',
+        '수강·진료 문의를 사칭한 문자 링크·앱 설치 요구는 공식 번호로 재확인한다.',
+        '강사·간호사·상담사가 바뀌면 계정을 당일 회수하고 비밀번호를 바꾼다.'
+      ],
+      notice: [
+        '원생·환자(학부모)의 이름·연락처·상담 내용은 다른 사람과 이야기하거나 개인 휴대폰에 저장하지 않습니다.',
+        '상담실·진료실 PC는 자리를 비울 때 반드시 잠급니다.',
+        '출결·예약·진료 기록을 외부 USB나 개인 클라우드에 옮기지 않습니다.',
+        '학부모·환자를 사칭한 문자 링크·앱 설치 요구는 누르지 말고 공식 번호로 확인합니다.',
+        '대기실·복도 CCTV는 안내 문구를 확인하고, 진료·상담 공간은 촬영하지 않습니다.',
+        '강사·직원이 바뀌면 담당 계정을 당일 담당자에게 반납합니다.'
+      ],
+      response: [
+        '이상 징후가 보이면 해당 상담실·진료실 PC와 예약·출결 계정을 분리하고 비밀번호를 바꿉니다.',
+        '최근 출결·예약·상담 기록을 별도로 내려받아 보관하고, 의심 문자·메일은 캡처해 둡니다.',
+        '원생·환자 정보가 샌 것 같으면 지체 없이 정보주체와 관할 기관에 신고합니다.'
+      ]
+    },
+    { key: 'freelance', name: '1인 프리랜서', file: '1인-프리랜서',
+      checklist: [
+        '이메일·클라우드·SNS 계정에 2단계 인증과 패스키를 켰다.',
+        '작업물·계약서는 노트북 외에 클라우드와 외장 저장장치 2곳에 암호화 백업한다.',
+        '외주처가 보낸 포트폴리오·계약서 첨부는 확장자(.zip·.scr·매크로)를 확인하고 연다.',
+        '세금계산서·입금·정산 사칭 메일은 발신 주소를 확인하고 공식 앱에서 입금 내역을 확인한다.',
+        '클라이언트의 개인정보·내부 자료는 개인 AI 서비스에 그대로 붙여넣지 않는다.',
+        'AI로 만든 이미지·목소리·영상은 초상권·저작권과 AI 생성 표시를 확인한다.',
+        '공유 링크에는 만료 기간과 비밀번호를 걸고, 작업이 끝나면 권한을 끈다.',
+        '노트북·휴대폰 화면 잠금과 분실 시 원격 초기화를 켰다.'
+      ],
+      notice: [
+        '외주처가 보낸 견적서·계약서 첨부파일은 확장자를 확인한 뒤 엽니다(.exe·.scr·매크로 주의).',
+        '입금·정산·세금계산서 사칭 메일은 링크를 누르지 말고 공식 앱에서 입금 내역을 확인합니다.',
+        '클라이언트 자료와 개인정보는 개인 계정의 AI 서비스에 그대로 붙여넣지 않습니다.',
+        '작업 파일은 노트북 외에 클라우드·외장 저장장치 2곳에 백업합니다.',
+        '공유 링크는 작업이 끝나면 바로 만료하거나 권한을 끕니다.',
+        '노트북·휴대폰 잠금과 분실 시 원격 초기화를 켜 두었는지 분기마다 확인합니다.'
+      ],
+      response: [
+        '이상 로그인·결제 알림이 오면 해당 계정 비밀번호를 바꾸고 모든 기기에서 로그아웃합니다.',
+        '작업 파일·계약서·정산 내역을 백업에서 확인하고, 의심 메일은 캡처해 둡니다.',
+        '클라이언트 정보가 샌 것 같으면 지체 없이 알리고 관할 기관에 신고합니다.'
+      ]
+    },
+    { key: 'office', name: '일반 사무', file: '일반사무',
+      checklist: [
+        '대표·직원 업무 계정에 2단계 인증을 켜고 퇴사자 계정은 당일 잠근다.',
+        '급여·주민번호·계약서 파일은 별도 암호 폴더에 두고 직원별 열람 권한을 나눈다.',
+        '업무 PC는 5분 자동 잠금과 윈도우·오피스·백신 자동 업데이트를 켰다.',
+        '거래처 계좌 변경·긴급 송금 요청은 전화로 재확인하는 내부 규칙이 있다.',
+        '문서·회계 자료는 주 1회 이상 클라우드와 오프라인에 백업한다.',
+        '공용 프린터·스캐너에 출력물을 방치하지 않고 자동 클라우드 업로드를 확인한다.',
+        '회사·대표 이름을 사칭한 세금·공문·법원 메일의 첨부를 열지 않는다.',
+        '사무실 와이파이는 게스트와 업무용을 분리하고 공유기 관리자 비번을 기본값에서 바꿨다.'
+      ],
+      notice: [
+        '급여·주민번호·계약서 파일은 지정된 암호 폴더에만 저장하고 외부로 반출하지 않습니다.',
+        '자리를 비울 때는 PC 화면을 잠그고, 공용 PC에는 개인 계정으로 로그인한 채 두지 않습니다.',
+        '거래처 계좌 변경·긴급 송금 요청은 메일만 믿지 말고 전화로 재확인합니다.',
+        '회사·대표 이름을 사칭한 세금·공문·법원 메일의 첨부파일은 열지 않습니다.',
+        '퇴사·부서 이동 시 계정과 공유 폴더 권한을 당일 반납합니다.',
+        '출력물·스캔 문서를 프린터에 방치하지 않습니다.'
+      ],
+      response: [
+        '이상 징후가 보이면 해당 PC·계정을 업무망에서 분리하고 비밀번호를 바꿉니다.',
+        '최근 회계·급여·거래처 자료를 백업에서 확인하고, 의심 메일은 캡처해 둡니다.',
+        '개인정보가 샌 것 같으면 지체 없이 정보주체와 관할 기관에 신고합니다.'
+      ]
+    }
+  ];
+
+  var GRADE_SEC = {
+    safe: { label: '안전', tone: 'teal', desc: '기본 방어선이 잘 갖춰져 있습니다. 아래 취약 항목만 보완하면 충분합니다.' },
+    caution: { label: '주의', tone: 'amber', desc: '몇 곳만 뚫려도 피해로 이어질 수 있습니다. 취약 Top 3부터 이번 주 안에 처리하세요.' },
+    urgent: { label: '긴급', tone: 'red', desc: '지금 당장 조치가 필요한 상태입니다. 취약 Top 3를 오늘 안에 처리하고, 고객 개인정보 파일부터 잠그세요.' }
+  };
+  var GRADE_CRISIS = [
+    { idx: 0, name: '관심', tone: 'teal', desc: '뚜렷한 위기 신호는 아직 적습니다. 분기 1회 점검으로 흐름을 지켜보세요.',
+      advice: '지금은 정기 점검만으로 충분합니다. 5개 신호를 분기마다 다시 체크해 보세요.' },
+    { idx: 1, name: '주의', tone: 'amber', desc: '위험 신호가 겹치기 시작했습니다. 2주 안에 현금흐름표를 만들고, 아래 지원제도를 확인하세요.',
+      advice: '가장 두드러진 신호부터 숫자로 정리하세요. 아래 2027 지원제도 중 하나는 지금 확인할 수 있습니다.' },
+    { idx: 2, name: '선제상담 권장', tone: 'red', desc: '복합 위기 신호가 감지되었습니다. 연체·폐업으로 번지기 전에 상담 채널을 먼저 찾으세요.',
+      advice: '혼자 판단하지 말고 상담을 먼저 받으세요. 지자체 소상공인지원센터·소상공인시장진흥공단 상담, 신용회복위원회 채무조정 상담이 대표적입니다. 최근 6개월 매출표와 대출 현황을 준비해 가면 상담이 빨라집니다.' }
+  ];
+
+  /* ================= State ================= */
+  function defaultState() {
+    return { tab: 'security', sec: {}, crisis: {}, industry: 'food', shopName: '', checks: {} };
+  }
+  var state = defaultState();
+  var lastSecComplete = false;
+  var lastCrisisComplete = false;
+  var toastTimer = null;
+
+  function isScoreVal(v) { return v === 0 || v === 1 || v === 2; }
+  function isTab(t) { return TABS.indexOf(t) >= 0; }
+  function findIndustry(key) {
+    for (var i = 0; i < INDUSTRIES.length; i++) if (INDUSTRIES[i].key === key) return INDUSTRIES[i];
+    return INDUSTRIES[0];
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function fmtDate() {
+    var d = new Date();
+    return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate());
+  }
+
+  function loadState() {
+    var s = defaultState();
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return s;
+      var p = JSON.parse(raw);
+      if (!p || typeof p !== 'object') return s;
+      if (p.sec && typeof p.sec === 'object') {
+        ALL_SEC.forEach(function (q) { if (isScoreVal(p.sec[q.id])) s.sec[q.id] = p.sec[q.id]; });
+      }
+      if (p.crisis && typeof p.crisis === 'object') {
+        CRISIS.forEach(function (q) { if (isScoreVal(p.crisis[q.id])) s.crisis[q.id] = p.crisis[q.id]; });
+      }
+      if (INDUSTRIES.some(function (ind) { return ind.key === p.industry; })) s.industry = p.industry;
+      if (isTab(p.tab)) s.tab = p.tab;
+      if (typeof p.shopName === 'string') s.shopName = p.shopName.slice(0, 30);
+      if (p.checks && typeof p.checks === 'object') {
+        INDUSTRIES.forEach(function (ind) {
+          var arr = p.checks[ind.key];
+          if (Array.isArray(arr)) s.checks[ind.key] = ind.checklist.map(function (_, i) { return !!arr[i]; });
+        });
+      }
+    } catch (e) { /* localStorage unavailable or corrupted -> defaults */ }
+    return s;
+  }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* storage blocked */ }
+  }
+  function getChecks(ind) {
+    var cur = state.checks[ind.key];
+    if (!Array.isArray(cur) || cur.length !== ind.checklist.length) {
+      var arr = ind.checklist.map(function () { return false; });
+      if (Array.isArray(cur)) cur.forEach(function (v, i) { if (i < arr.length) arr[i] = !!v; });
+      state.checks[ind.key] = arr;
+      cur = arr;
+    }
+    return cur;
+  }
+
+  /* ================= DOM helpers ================= */
+  function $(id) { return document.getElementById(id); }
+  function toast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('is-show'); }, 2400);
+  }
+
+  /* ================= Tabs ================= */
+  var tabButtons = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var panels = {
+    security: $('panel-security'), crisis: $('panel-crisis'), policy: $('panel-policy'), guide: $('panel-guide')
+  };
+
+  function setTab(name, opts) {
+    opts = opts || {};
+    if (!isTab(name)) name = 'security';
+    state.tab = name;
+    tabButtons.forEach(function (btn) {
+      var on = btn.getAttribute('data-tab') === name;
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      btn.tabIndex = on ? 0 : -1;
+    });
+    TABS.forEach(function (t) {
+      var p = panels[t];
+      var on = t === name;
+      p.classList.toggle('is-active', on);
+      p.hidden = !on;
+    });
+    if (opts.scroll !== false) {
+      var panel = panels[name];
+      var top = panel.getBoundingClientRect().top + window.pageYOffset - 66;
+      if (window.pageYOffset > top) window.scrollTo(0, Math.max(0, top));
+    }
+    saveState();
+  }
+
+  $('tablist').addEventListener('click', function (e) {
+    var btn = e.target.closest('.tab');
+    if (btn) setTab(btn.getAttribute('data-tab'));
+  });
+  $('tablist').addEventListener('keydown', function (e) {
+    var key = e.key;
+    if (key !== 'ArrowRight' && key !== 'ArrowLeft' && key !== 'Home' && key !== 'End') return;
+    var cur = tabButtons.findIndex(function (b) { return b.getAttribute('aria-selected') === 'true'; });
+    var next = cur;
+    if (key === 'ArrowRight') next = (cur + 1) % tabButtons.length;
+    if (key === 'ArrowLeft') next = (cur - 1 + tabButtons.length) % tabButtons.length;
+    if (key === 'Home') next = 0;
+    if (key === 'End') next = tabButtons.length - 1;
+    if (next !== cur) {
+      e.preventDefault();
+      var name = tabButtons[next].getAttribute('data-tab');
+      setTab(name);
+      tabButtons[next].focus();
+    }
+  });
+  document.addEventListener('click', function (e) {
+    var go = e.target.closest('[data-goto]');
+    if (go) setTab(go.getAttribute('data-goto'));
+  });
+
+  /* ================= Security quiz render ================= */
+  function renderAreas() {
+    var html = '';
+    AREAS.forEach(function (area, ai) {
+      html += '<section class="area" data-area="' + area.key + '" aria-labelledby="area-' + area.key + '-name">';
+      html += '<div class="area-head">';
+      html += '<span class="area-idx" aria-hidden="true">' + area.idx + '</span>';
+      html += '<div class="area-titles"><h3 class="area-name" id="area-' + area.key + '-name">' + esc(area.name) + '</h3>';
+      html += '<p class="area-desc">' + esc(area.desc) + '</p></div>';
+      html += '<span class="area-score" data-score-for="' + area.key + '" aria-label="' + esc(area.name) + ' 점수">0/4</span>';
+      html += '</div>';
+      area.qs.forEach(function (q, qi) {
+        var num = pad2(ai * 2 + qi + 1);
+        html += '<div class="q" data-qid="' + q.id + '" role="radiogroup" aria-labelledby="qt-' + q.id + '">';
+        html += '<div class="q-top"><span class="q-num" aria-hidden="true">' + num + '</span>';
+        html += '<p class="q-text" id="qt-' + q.id + '">' + esc(q.text) + '</p></div>';
+        html += '<p class="q-help">' + esc(q.help) + '</p>';
+        html += '<div class="opts">';
+        q.opts.forEach(function (o) {
+          html += '<button type="button" class="opt" role="radio" aria-checked="false" data-qid="' + q.id + '" data-val="' + o.val + '" aria-label="' + esc(o.label + ': ' + o.desc) + '"><b>' + esc(o.label) + '</b><small>' + esc(o.desc) + '</small></button>';
+        });
+        html += '</div></div>';
+      });
+      html += '</section>';
+    });
+    $('secAreas').innerHTML = html;
+  }
+
+  function secStats() {
+    var items = ALL_SEC.map(function (q) {
+      return { q: q, order: ALL_SEC.indexOf(q), val: state.sec[q.id] };
+    });
+    var answered = items.filter(function (it) { return typeof it.val === 'number'; });
+    var total = answered.reduce(function (s, it) { return s + it.val; }, 0);
+    var areaScores = AREAS.map(function (a) {
+      var score = 0, ans = 0;
+      a.qs.forEach(function (q) {
+        if (typeof state.sec[q.id] === 'number') { score += state.sec[q.id]; ans++; }
+      });
+      return { area: a, score: score, answered: ans };
+    });
+    return { items: items, answered: answered, total: total, areaScores: areaScores, complete: answered.length === ALL_SEC.length };
+  }
+  function secGradeOf(total) {
+    if (total >= 16) return GRADE_SEC.safe;
+    if (total >= 9) return GRADE_SEC.caution;
+    return GRADE_SEC.urgent;
+  }
+  function secTop3Html(stats) {
+    var vul = stats.items.filter(function (it) { return it.val < 2; })
+      .sort(function (a, b) { return (a.val - b.val) || (a.order - b.order); })
+      .slice(0, 3);
+    if (!vul.length) {
+      return '<div class="perfect"><b>취약 항목이 없습니다.</b><br>10개 점검을 모두 ‘양호’로 유지하고 있네요. 분기마다 한 번씩 다시 점검해 주세요.</div>';
+    }
+    var html = '<ol class="top3">';
+    vul.forEach(function (it, i) {
+      html += '<li class="t3" data-val="' + it.val + '">';
+      html += '<div class="t3-head"><span class="t3-rank" aria-hidden="true">' + (i + 1) + '</span>';
+      html += '<p class="t3-q">' + esc(it.q.text) + '</p></div>';
+      html += '<p class="t3-meta">' + esc(it.q.areaName) + ' · ' + it.val + '점 / 2점</p>';
+      html += '<p class="t3-rx"><b>처방</b>' + esc(it.q.rx) + '</p></li>';
+    });
+    html += '</ol>';
+    return html;
+  }
+
+  function secSummaryText(stats) {
+    var g = secGradeOf(stats.total);
+    var lines = [];
+    lines.push('[2027 AI 보안·개인정보 셀프 점검 결과]');
+    lines.push('총점: ' + stats.total + '/20 · ' + g.label + ' 단계');
+    lines.push('영역별: ' + stats.areaScores.map(function (a) { return a.area.name + ' ' + a.score + '/4'; }).join(', '));
+    lines.push('취약 항목: ' + stats.items.filter(function (it) { return it.val < 2; }).length + '개');
+    lines.push('');
+    lines.push('■ 취약 Top 3 즉시 처방전');
+    var vul = stats.items.filter(function (it) { return it.val < 2; })
+      .sort(function (a, b) { return (a.val - b.val) || (a.order - b.order); }).slice(0, 3);
+    if (!vul.length) {
+      lines.push('취약 항목이 없습니다. 현재 상태를 유지하고 분기마다 재점검하세요.');
+    } else {
+      vul.forEach(function (it, i) {
+        lines.push((i + 1) + '. [' + it.val + '점] ' + it.q.text);
+        lines.push('   처방: ' + it.q.rx);
+      });
+    }
+    lines.push('');
+    lines.push('기준: 양호 2점·보통 1점·미흡 0점 / 안전 16~20점·주의 9~15점·긴급 0~8점');
+    lines.push('— 2027 소상공인 AI 보안·위기경보 셀프 점검기 (브라우저 로컬 진단 · 개인정보 전송 없음)');
+    return lines.join('\n');
+  }
+
+  function renderSecResult(stats) {
+    var grade = secGradeOf(stats.total);
+    var r = $('secResult');
+    r.hidden = false;
+    r.setAttribute('data-tone', grade.tone);
+    $('secScore').textContent = String(stats.total);
+    $('secGrade').textContent = grade.label;
+    $('secDesc').textContent = grade.desc;
+    var ring = $('secRing');
+    var C = 2 * Math.PI * 84;
+    ring.style.strokeDashoffset = String(C * (1 - stats.total / 20));
+    var vulCount = stats.items.filter(function (it) { return it.val < 2; }).length;
+    $('secChips').innerHTML =
+      '<span class="chip">10문항 · 20점 만점</span>' +
+      '<span class="chip">취약 ' + vulCount + '개</span>' +
+      '<span class="chip">' + (grade.label === '안전' ? '기본 방어선 양호' : grade.label === '주의' ? '우선 보완 필요' : '즉시 조치 필요') + '</span>';
+    $('secBars').innerHTML = stats.areaScores.map(function (a) {
+      var tone = a.score === 4 ? 'safe' : (a.score >= 2 ? 'warn' : 'risk');
+      var pct = Math.round(a.score / 4 * 100);
+      return '<div class="bar-row"><div class="bar-top"><span>' + esc(a.area.name) + '</span><span class="bar-val">' + a.score + '/4점</span></div>' +
+        '<div class="bar-track"><div class="bar-fill tone-' + tone + '" style="width:' + pct + '%"></div></div></div>';
+    }).join('');
+    $('secTop3').innerHTML = secTop3Html(stats);
+    $('gaugeAria').textContent = 'AI 보안 점수 ' + stats.total + '점 / 20점, ' + grade.label + ' 단계';
+  }
+
+  function applySecState(mayScroll) {
+    var opts = document.querySelectorAll('#secAreas .opt');
+    for (var i = 0; i < opts.length; i++) {
+      var b = opts[i];
+      var v = state.sec[b.getAttribute('data-qid')];
+      b.setAttribute('aria-checked', (typeof v === 'number' && v === Number(b.getAttribute('data-val'))) ? 'true' : 'false');
+    }
+    var stats = secStats();
+    var n = stats.answered.length;
+    $('secProgressText').innerHTML = '응답 <b>' + n + '</b> / 10';
+    $('secProgressBar').setAttribute('aria-valuenow', String(n));
+    $('secProgressBar').firstElementChild.style.width = (n / 10 * 100) + '%';
+    stats.areaScores.forEach(function (a) {
+      var el = document.querySelector('.area-score[data-score-for="' + a.area.key + '"]');
+      if (!el) return;
+      el.textContent = a.score + '/4';
+      var tone = a.answered === 0 ? 'none' : (a.score === 4 ? 'safe' : (a.score >= 2 ? 'warn' : 'risk'));
+      if (tone === 'none') el.removeAttribute('data-tone'); else el.setAttribute('data-tone', tone);
+    });
+    var res = $('secResult');
+    if (stats.complete) {
+      renderSecResult(stats);
+      if (mayScroll && !lastSecComplete) {
+        res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    } else {
+      res.hidden = true;
+    }
+    lastSecComplete = stats.complete;
+    updateTabDots();
+  }
+
+  $('secAreas').addEventListener('click', function (e) {
+    var btn = e.target.closest('button.opt');
+    if (!btn) return;
+    var qid = btn.getAttribute('data-qid');
+    var v = Number(btn.getAttribute('data-val'));
+    if (!isScoreVal(v)) return;
+    state.sec[qid] = v;
+    saveState();
+    applySecState(true);
+  });
+
+  $('secResetBtn').addEventListener('click', function () {
+    state.sec = {};
+    saveState();
+    applySecState(false);
+    toast('AI 보안 점검 응답을 초기화했습니다.');
+  });
+
+  $('secCopyBtn').addEventListener('click', function () {
+    var text = secSummaryText(secStats());
+    handleCopy(text, $('secResult'), '진단 결과가');
+  });
+
+  /* ================= Crisis render ================= */
+  function renderCrisis() {
+    var html = '';
+    CRISIS.forEach(function (q, i) {
+      html += '<div class="q" data-qid="' + q.id + '" role="radiogroup" aria-labelledby="qt-' + q.id + '">';
+      html += '<div class="q-top"><span class="q-num" aria-hidden="true">' + pad2(i + 1) + '</span>';
+      html += '<p class="q-text" id="qt-' + q.id + '">' + esc(q.text) + '</p></div>';
+      html += '<p class="q-help">' + esc(q.help) + '</p>';
+      html += '<div class="opts no-desc">';
+      q.opts.forEach(function (o) {
+        html += '<button type="button" class="opt" role="radio" aria-checked="false" data-qid="' + q.id + '" data-val="' + o.val + '" aria-label="' + esc(o.label) + '"><b>' + esc(o.label) + '</b></button>';
+      });
+      html += '</div></div>';
+    });
+    $('crisisList').innerHTML = html;
+  }
+
+  function crisisStats() {
+    var items = CRISIS.map(function (q) {
+      return { q: q, order: q.order, val: state.crisis[q.id] };
+    });
+    var answered = items.filter(function (it) { return typeof it.val === 'number'; });
+    var total = answered.reduce(function (s, it) { return s + it.val; }, 0);
+    return { items: items, answered: answered, total: total, complete: answered.length === CRISIS.length };
+  }
+  function crisisGradeOf(total) {
+    if (total >= 7) return GRADE_CRISIS[2];
+    if (total >= 4) return GRADE_CRISIS[1];
+    return GRADE_CRISIS[0];
+  }
+
+  function renderCrisisResult(stats) {
+    var g = crisisGradeOf(stats.total);
+    var r = $('crisisResult');
+    r.hidden = false;
+    r.setAttribute('data-tone', g.tone);
+    $('crisisStage').textContent = g.name;
+    $('crisisScore').textContent = String(stats.total);
+    $('crisisDesc').textContent = g.desc;
+    var hot = stats.items.filter(function (it) { return it.val > 0; })
+      .sort(function (a, b) { return (b.val - a.val) || (a.order - b.order); });
+    $('crisisChips').innerHTML =
+      '<span class="chip">5문항 · 10점 만점</span>' +
+      '<span class="chip">위험 신호 ' + hot.length + '개</span>' +
+      '<span class="chip">' + g.name + '</span>';
+    var steps = document.querySelectorAll('#crisisLadder .ladder-step');
+    for (var i = 0; i < steps.length; i++) {
+      steps[i].classList.toggle('is-active', Number(steps[i].getAttribute('data-step')) === g.idx);
+    }
+    $('crisisLadder').setAttribute('aria-label', '위기경보 단계: ' + g.name + ' (' + stats.total + '점 / 10점)');
+    var sigBox = $('crisisSignalsBox');
+    if (hot.length) {
+      sigBox.hidden = false;
+      $('crisisSignals').innerHTML = hot.slice(0, 2).map(function (it) {
+        return '<li class="sig" data-val="' + it.val + '">' +
+          '<div class="sig-head"><span class="sig-score">' + it.val + '점</span><b>' + esc(it.q.short) + '</b></div>' +
+          '<p>' + esc(it.q.advice) + '</p></li>';
+      }).join('');
+    } else {
+      sigBox.hidden = true;
+      $('crisisSignals').innerHTML = '';
+    }
+    $('crisisAdvice').innerHTML = '<b>지금 할 일</b>' + esc(g.advice);
+    $('crisisSupport').innerHTML = CRISIS_SUPPORT_KEYS.map(function (k) {
+      var s = SUPPORTS[k];
+      return '<article class="sup"><span class="sup-tag">' + esc(s.tag) + '</span>' +
+        '<h4>' + esc(s.name) + '</h4><p>' + esc(s.body) + '</p>' +
+        '<span class="sup-period">' + esc(s.period) + '</span></article>';
+    }).join('');
+  }
+
+  function applyCrisisState(mayScroll) {
+    var opts = document.querySelectorAll('#crisisList .opt');
+    for (var i = 0; i < opts.length; i++) {
+      var b = opts[i];
+      var v = state.crisis[b.getAttribute('data-qid')];
+      b.setAttribute('aria-checked', (typeof v === 'number' && v === Number(b.getAttribute('data-val'))) ? 'true' : 'false');
+    }
+    var stats = crisisStats();
+    var n = stats.answered.length;
+    $('crisisProgressText').innerHTML = '응답 <b>' + n + '</b> / 5';
+    $('crisisProgressBar').setAttribute('aria-valuenow', String(n));
+    $('crisisProgressBar').firstElementChild.style.width = (n / 5 * 100) + '%';
+    var res = $('crisisResult');
+    if (stats.complete) {
+      renderCrisisResult(stats);
+      if (mayScroll && !lastCrisisComplete) {
+        res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    } else {
+      res.hidden = true;
+    }
+    lastCrisisComplete = stats.complete;
+    updateTabDots();
+  }
+
+  $('crisisList').addEventListener('click', function (e) {
+    var btn = e.target.closest('button.opt');
+    if (!btn) return;
+    var qid = btn.getAttribute('data-qid');
+    var v = Number(btn.getAttribute('data-val'));
+    if (!isScoreVal(v)) return;
+    state.crisis[qid] = v;
+    saveState();
+    applyCrisisState(true);
+  });
+
+  $('crisisResetBtn').addEventListener('click', function () {
+    state.crisis = {};
+    saveState();
+    applyCrisisState(false);
+    toast('경영 위기신호 체크 응답을 초기화했습니다.');
+  });
+
+  /* ================= Tab dots ================= */
+  function updateTabDots() {
+    var tSec = $('tab-security');
+    var tCri = $('tab-crisis');
+    var secDone = lastSecComplete;
+    var criDone = lastCrisisComplete;
+    tSec.setAttribute('data-done', secDone ? 'true' : 'false');
+    tCri.setAttribute('data-done', criDone ? 'true' : 'false');
+    tSec.title = secDone ? '10문항 점검 완료' : '10문항 AI 보안 점검';
+    tCri.title = criDone ? '5문항 체크 완료' : '5문항 위기신호 체크';
+  }
+
+  /* ================= Policy generator ================= */
+  var currentIndKey = 'food';
+
+  function renderIndustryButtons() {
+    $('industryGrid').innerHTML = INDUSTRIES.map(function (ind) {
+      return '<button type="button" class="ind-btn" role="radio" aria-checked="false" data-ind="' + ind.key + '">' +
+        ICONS[ind.key] + '<span>' + esc(ind.name) + '</span></button>';
+    }).join('');
+  }
+
+  function buildNotice(ind) {
+    var shop = (state.shopName || '').trim();
+    var lines = ['[' + ind.name + ' 보안 수칙 · 직원 공유용]'];
+    if (shop) lines.push('대상: ' + shop);
+    lines.push('');
+    ind.notice.forEach(function (t, i) { lines.push((i + 1) + '. ' + t); });
+    lines.push('');
+    lines.push('※ 이상한 문자·전화·결제 요청은 혼자 처리하지 말고 담당자(점주)에게 바로 확인하세요.');
+    return lines.join('\n');
+  }
+
+  function buildFullText(ind) {
+    var shop = (state.shopName || '').trim();
+    var checks = getChecks(ind);
+    var lines = [];
+    lines.push('2027 ' + ind.name + ' 1페이지 보안 수칙');
+    lines.push('기준일: ' + fmtDate() + (shop ? ' · 대상: ' + shop : ''));
+    lines.push('');
+    lines.push('■ 핵심 체크리스트');
+    ind.checklist.forEach(function (c, i) { lines.push('[' + (checks[i] ? 'v' : ' ') + '] ' + (i + 1) + '. ' + c); });
+    lines.push('');
+    lines.push('■ 직원 공유용 수칙');
+    lines.push(buildNotice(ind));
+    lines.push('');
+    lines.push('■ 사고 났을 때 3단계 대응');
+    ind.response.forEach(function (r, i) { lines.push((i + 1) + '. ' + r); });
+    lines.push('');
+    lines.push('— 2027 소상공인 AI 보안·위기경보 셀프 점검기에서 브라우저로 생성 (개인정보 전송 없음 · 무료 · 무수익)');
+    return lines.join('\n');
+  }
+
+  function renderSheet() {
+    var ind = findIndustry(currentIndKey);
+    currentIndKey = ind.key;
+    var checks = getChecks(ind);
+    var shop = (state.shopName || '').trim();
+
+    document.querySelectorAll('#industryGrid .ind-btn').forEach(function (b) {
+      b.setAttribute('aria-checked', b.getAttribute('data-ind') === ind.key ? 'true' : 'false');
+    });
+    $('sheetTitle').textContent = ind.name + ' 1페이지 보안 수칙';
+    var meta = ['업종 · ' + ind.name, '기준일 · ' + fmtDate(), '대상 · 직원·알바 공유용'];
+    if (shop) meta.push('상호 · ' + shop);
+    $('sheetMeta').innerHTML = meta.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('');
+
+    $('applyChecklist').innerHTML = ind.checklist.map(function (c, i) {
+      return '<li class="check-item"><label><input type="checkbox" data-idx="' + i + '"' + (checks[i] ? ' checked' : '') + '><span>' + esc(c) + '</span></label></li>';
+    }).join('');
+    updateCheckCount(ind);
+
+    $('noticeText').textContent = buildNotice(ind);
+
+    $('responseSteps').innerHTML = ind.response.map(function (r, i) {
+      return '<li><span class="step-n" aria-hidden="true">' + (i + 1) + '</span><span>' + esc(r) + '</span></li>';
+    }).join('');
+  }
+
+  function updateCheckCount(ind) {
+    var checks = getChecks(ind);
+    var done = checks.filter(Boolean).length;
+    var el = $('checkCount');
+    el.textContent = '체크 ' + done + '/' + ind.checklist.length;
+    el.classList.toggle('is-full', done === ind.checklist.length);
+  }
+
+  $('industryGrid').addEventListener('click', function (e) {
+    var btn = e.target.closest('.ind-btn');
+    if (!btn) return;
+    var key = btn.getAttribute('data-ind');
+    if (key === currentIndKey) return;
+    state.industry = key;
+    currentIndKey = key;
+    saveState();
+    renderSheet();
+  });
+
+  $('applyChecklist').addEventListener('change', function (e) {
+    var cb = e.target.closest('input[type="checkbox"]');
+    if (!cb) return;
+    var ind = findIndustry(currentIndKey);
+    var checks = getChecks(ind);
+    var idx = Number(cb.getAttribute('data-idx'));
+    if (idx >= 0 && idx < checks.length) checks[idx] = !!cb.checked;
+    saveState();
+    updateCheckCount(ind);
+  });
+
+  $('shopNameInput').addEventListener('input', function (e) {
+    state.shopName = String(e.target.value || '').slice(0, 30);
+    saveState();
+    var ind = findIndustry(currentIndKey);
+    var shop = state.shopName.trim();
+    var meta = ['업종 · ' + ind.name, '기준일 · ' + fmtDate(), '대상 · 직원·알바 공유용'];
+    if (shop) meta.push('상호 · ' + shop);
+    $('sheetMeta').innerHTML = meta.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('');
+    $('noticeText').textContent = buildNotice(ind);
+  });
+
+  $('copyFullBtn').addEventListener('click', function () {
+    var ind = findIndustry(currentIndKey);
+    handleCopy(buildFullText(ind), $('policySheet'), '1페이지 보안 수칙이');
+  });
+
+  $('copyNoticeBtn').addEventListener('click', function () {
+    var ind = findIndustry(currentIndKey);
+    handleCopy(buildNotice(ind), $('noticeText'), '직원 공유 문구가');
+  });
+
+  $('downloadTxtBtn').addEventListener('click', function () {
+    var ind = findIndustry(currentIndKey);
+    var text = buildFullText(ind);
+    try {
+      var blob = new Blob(['\uFEFF' + text], { type: 'text/plain;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = '2027_보안수칙_' + ind.file + '.txt';
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      toast('TXT 파일로 저장했습니다.');
+    } catch (err) {
+      toast('다운로드를 시작하지 못했습니다. ‘1페이지 전체 복사’를 이용해 주세요.');
+    }
+  });
+
+  /* ================= Copy with fallback ================= */
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-9999px';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function selectFallback(el) {
+    if (!el) return false;
+    try {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function handleCopy(text, fallbackEl, label) {
+    var settled = false;
+    function success() {
+      if (settled) return;
+      settled = true;
+      toast(label + ' 복사되었습니다.');
+    }
+    function fallback() {
+      if (settled) return;
+      if (legacyCopy(text)) { success(); return; }
+      settled = true;
+      if (selectFallback(fallbackEl)) {
+        toast('자동 복사가 막혀 본문을 선택했습니다. Ctrl+C(모바일은 길게 눌러 복사)로 복사하세요.');
+      } else {
+        toast('복사가 막혔습니다. 본문을 길게 눌러 직접 복사해 주세요.');
+      }
+    }
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function' && window.isSecureContext) {
+      var done = false;
+      var timer = setTimeout(function () { if (!done) { done = true; fallback(); } }, 700);
+      navigator.clipboard.writeText(text).then(function () {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        success();
+      }, function () {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        fallback();
+      });
+    } else {
+      fallback();
+    }
+  }
+
+  /* ================= Reset all ================= */
+  $('resetAllBtn').addEventListener('click', function () {
+    state = defaultState();
+    saveState();
+    $('shopNameInput').value = '';
+    currentIndKey = state.industry;
+    lastSecComplete = false;
+    lastCrisisComplete = false;
+    applySecState(false);
+    applyCrisisState(false);
+    renderSheet();
+    setTab('security');
+    toast('저장된 응답을 모두 초기화했습니다.');
+  });
+
+  /* ================= Init ================= */
+  function init() {
+    state = loadState();
+    currentIndKey = state.industry;
+    renderAreas();
+    renderCrisis();
+    renderIndustryButtons();
+    $('shopNameInput').value = state.shopName || '';
+    applySecState(false);
+    applyCrisisState(false);
+    renderSheet();
+    updateTabDots();
+    setTab(state.tab, { scroll: false });
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
