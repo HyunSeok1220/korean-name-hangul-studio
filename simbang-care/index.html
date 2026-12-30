@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>심방 동행 · 신앙관리</title>
 <meta name="description" content="심방 동행 · 신앙관리 — 심방 현장의 열 가지 마음결에 맞춘 성경 구절(성경전서 개역한글판 1961)·새찬송가·다음 질문·기도 초안, 상담 메모 규칙 진단, 심방 기록장. 서버 없이 브라우저 안에서만 동작하며 홈 화면에 추가해 오프라인에서도 쓸 수 있습니다.">
-<meta name="theme-color" content="#F8F5EE">
-<meta name="theme-color" content="#131A17" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F6F3EC">
+<meta name="theme-color" content="#181C20" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -29,31 +29,31 @@
    ───────────────────────────────────────────────────────────── */
 :root{
   color-scheme: light;
-  --bg:#F8F5EE; --paper:#FFFDF8; --surface:#F0EADA; --surface-2:#E7DFCB;
-  --ink:#1F2F29; --ink-2:#3D4B44; --ink-3:#56635B;
-  --line:#DCD3BF; --line-strong:#BDB192;
-  --gold:#9A6F3A; --gold-deep:#7A5526; --gold-soft:#F0E4CE;
-  --olive:#2D3A34; --olive-soft:#E2E7DF;
-  --good:#2F5D46; --good-soft:#DDEBE1;
-  --bad:#8E2F22; --bad-soft:#F5DDD7;
-  --shadow: 0 1px 2px rgba(31,47,41,.06), 0 8px 22px rgba(31,47,41,.07);
-  --bg-fade: rgba(248,245,238,.94);
-  --radius:16px;
+  --bg:#F6F3EC; --paper:#FFFDF9; --surface:#EFEAE0; --surface-2:#E6DFD2;
+  --ink:#143A32; --ink-2:#2B4A41; --ink-3:#6B665C;
+  --line:#E4DDD0; --line-strong:#CFC6B4;
+  --gold:#C85A24; --gold-deep:#B8501F; --gold-soft:#F7E4D7;
+  --olive:#143A32; --olive-soft:#E9F0EC;
+  --good:#2F6B52; --good-soft:#DDEBE3;
+  --bad:#A8432C; --bad-soft:#F7DFD6;
+  --shadow: 0 1px 2px rgba(20,58,50,.05), 0 10px 26px rgba(20,58,50,.06);
+  --bg-fade: rgba(246,243,236,.94);
+  --radius:18px;
   --font-ui: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
   --font-read: Hahmlet, "Nanum Myeongjo", Batang, Georgia, serif;
 }
 @media (prefers-color-scheme: dark){
   :root{
     color-scheme: dark;
-    --bg:#131A17; --paper:#1A231F; --surface:#1F2A25; --surface-2:#27332D;
-    --ink:#EDF0E8; --ink-2:#C9D2CA; --ink-3:#A3B2A8;
-    --line:#33423A; --line-strong:#4E6056;
-    --gold:#D6AF72; --gold-deep:#E2BE86; --gold-soft:#2E2A1C;
-    --olive:#9DB4A5; --olive-soft:#22302A;
-    --good:#8FC4A4; --good-soft:#1E3328;
+    --bg:#181C20; --paper:#20252A; --surface:#262C32; --surface-2:#2D343A;
+    --ink:#EFECE4; --ink-2:#C9CFC9; --ink-3:#9AA39D;
+    --line:#333B40; --line-strong:#49555C;
+    --gold:#E08A54; --gold-deep:#EE9E69; --gold-soft:#3A2A20;
+    --olive:#A3C6B5; --olive-soft:#1F2D29;
+    --good:#8FC9AC; --good-soft:#1E332B;
     --bad:#F0A196; --bad-soft:#3B2320;
     --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 24px rgba(0,0,0,.28);
-    --bg-fade: rgba(19,26,23,.94);
+    --bg-fade: rgba(24,28,32,.94);
   }
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -282,6 +282,127 @@ html[data-size="xlarge"] #diagResult, html[data-size="xlarge"] .rec-form{scroll-
 /* ── 마음·불만 소리함 푸터 ── */
 .voc-foot{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 16px calc(30px + env(safe-area-inset-bottom));text-align:center;}
 .voc-foot-note{margin:0;font-size:12px;line-height:1.5;color:var(--ink-3);}
+
+/* ════════════════════════════════════════════════════════════
+   UI POLISH · Deep-Green & Cream Editorial (2026-12-30)
+   파치먼트 지면 · 아이보리 카드 · 깊은 숲색 잉크 · 엠버 포인트
+   ════════════════════════════════════════════════════════════ */
+body{
+  background-image:radial-gradient(rgba(20,58,50,.035) 1px, transparent 1.3px), radial-gradient(rgba(20,58,50,.025) 1px, transparent 1.3px);
+  background-size:24px 24px, 40px 40px; background-position:0 0, 12px 19px; background-attachment:fixed;
+  color:var(--ink);
+}
+@media (prefers-color-scheme: dark){ body{background-image:radial-gradient(rgba(239,236,228,.04) 1px, transparent 1.3px), radial-gradient(rgba(239,236,228,.025) 1px, transparent 1.3px);} }
+button:active{transform:scale(.98)}
+.masthead{padding-bottom:6px; gap:12px}
+.emblem{width:44px; height:44px; filter:drop-shadow(0 4px 10px rgba(20,58,50,.18));}
+.brand h1{font-size:1.5rem; letter-spacing:-.015em; color:var(--ink);}
+.brand p{font-size:.78rem; color:var(--ink-3);}
+.brand p strong{color:var(--gold-deep);}
+.icon-btn{border-radius:14px; background:var(--paper); border-color:var(--line); box-shadow:var(--shadow);}
+
+/* segmented pill tabs */
+.tabs{top:6px; gap:4px; padding:5px; margin:6px 0 12px; border:1px solid var(--line); border-radius:999px; background:var(--surface); box-shadow:0 1px 2px rgba(20,58,50,.04);}
+.tab{border-radius:999px; border:1px solid transparent; min-height:44px; font-size:.92rem; letter-spacing:-.01em;}
+.tab[aria-selected="true"]{background:var(--paper); border-color:transparent; color:var(--gold-deep); box-shadow:0 1px 2px rgba(20,58,50,.08), 0 4px 12px rgba(20,58,50,.07);}
+
+.view-head{margin:10px 2px 16px;}
+.view-head h2{font-size:1.62rem; letter-spacing:-.02em; color:var(--ink);}
+.view-sub{margin-top:6px; font-size:.88rem; line-height:1.65;}
+.card{border-radius:20px; padding:18px; box-shadow:var(--shadow);}
+.sec-h{font-size:1.18rem; letter-spacing:-.01em;}
+
+/* buttons */
+.btn{border-radius:14px; border-color:var(--line-strong); box-shadow:0 1px 1px rgba(20,58,50,.04); letter-spacing:-.01em;}
+.btn-primary{background:linear-gradient(180deg, #C85A24, #B8501F); border-color:#B8501F; color:#FFFBF6; box-shadow:0 6px 16px rgba(184,80,31,.22);}
+@media (prefers-color-scheme: dark){ .btn-primary{color:#1B120C; background:linear-gradient(180deg, #EE9E69, #E08A54); border-color:#E08A54; box-shadow:0 6px 16px rgba(0,0,0,.3);} }
+.btn-line{border-color:var(--gold); color:var(--gold-deep);}
+.btn[aria-pressed="true"]{background:var(--gold-soft); border-color:var(--gold); color:var(--gold-deep);}
+
+/* search & filter chips */
+#typeSearch{border-radius:14px; border-color:var(--line); background:var(--paper); box-shadow:inset 0 1px 2px rgba(20,58,50,.04);}
+#typeSearch:focus{outline:none; border-color:var(--gold); box-shadow:0 0 0 3px var(--gold-soft);}
+.chips{gap:8px; margin-bottom:14px;}
+.chip{border-color:var(--line); background:var(--paper); box-shadow:0 1px 1px rgba(20,58,50,.03);}
+.chip[aria-pressed="true"]{background:var(--olive); border-color:var(--olive); color:var(--paper);}
+.search-info{margin:0 2px 10px; letter-spacing:.01em;}
+
+/* type list cards */
+.type-grid{gap:12px;}
+.type-card{border-radius:20px; padding:16px 16px 16px 18px; border-color:var(--line); box-shadow:var(--shadow); transition:transform .12s ease, border-color .15s ease, box-shadow .15s ease;}
+.type-card:hover{border-color:var(--gold); box-shadow:0 2px 4px rgba(20,58,50,.06), 0 14px 30px rgba(20,58,50,.10);}
+.type-card:active{transform:scale(.985);}
+.type-no{display:inline-flex; align-items:center; justify-content:center; min-width:30px; height:30px; padding:0 6px; border-radius:10px; background:var(--olive-soft); color:var(--olive); font-size:.82rem; line-height:1; align-self:flex-start;}
+.type-name{font-size:1.22rem; letter-spacing:-.01em; color:var(--ink);}
+.type-tagline{font-size:.86rem; color:var(--ink-2);}
+.type-refs{font-size:.78rem; letter-spacing:.01em;}
+.type-go{color:var(--gold); font-weight:700;}
+
+/* type detail */
+.detail-wrap{gap:16px;}
+.detail-head .type-no{font-size:.86rem;}
+.detail-name{font-size:1.95rem; letter-spacing:-.02em; line-height:1.25;}
+.detail-tagline{font-size:.95rem; color:var(--ink-2);}
+
+/* scripture verse cards */
+.verse-list{gap:12px;}
+.verse-card{border-radius:18px; border:1px solid var(--line); border-left:3px solid var(--gold); padding:18px 18px 16px; background:linear-gradient(180deg, var(--paper), #FCF8F0); box-shadow:var(--shadow);}
+@media (prefers-color-scheme: dark){ .verse-card{background:linear-gradient(180deg, var(--paper), #1D2227);} }
+.verse-ref{font-family:var(--font-read); font-size:.92rem; font-weight:700; color:var(--gold-deep); letter-spacing:.04em;}
+.verse-ver, .ver-tag{font-family:var(--font-ui); font-size:.68rem; font-weight:700; letter-spacing:.02em; color:var(--gold-deep); border-color:var(--line-strong); background:var(--paper);}
+.verse-text{font-family:var(--font-read); font-size:1.16rem; line-height:1.95; font-weight:500; color:var(--ink);}
+.verse-note{font-size:.84rem; color:var(--ink-3); border-top:1px dashed var(--line); padding-top:8px; margin-top:10px;}
+.explain{font-size:.96rem; line-height:1.8;}
+.hymn-list li{border-radius:14px; border-color:var(--line); padding:11px 14px; box-shadow:var(--shadow);}
+.hymn-no{min-width:56px; letter-spacing:.02em;}
+.q-list li{border-radius:14px; border-color:var(--line); padding:12px 14px 12px 12px; box-shadow:var(--shadow);}
+.q-list li::before{display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:50%; background:var(--gold-soft); color:var(--gold-deep); font-size:.82rem; min-width:24px;}
+.prayer-box{background:linear-gradient(180deg, var(--gold-soft), var(--paper) 90%); border:1px solid var(--line); border-left:3px solid var(--gold); border-radius:18px; padding:18px;}
+.prayer-box p{font-size:1.08rem; line-height:1.95; color:var(--ink);}
+
+/* diagnose */
+.diag-layout{gap:16px;}
+.file-drop{border-radius:16px; border-width:1.5px; border-color:var(--gold); background:var(--paper);}
+.audio-box{border-radius:16px; border-color:var(--line); background:var(--surface);}
+.audio-seek{accent-color:var(--gold);}
+.speed-btn{border-radius:12px; border-color:var(--line-strong);}
+.info-note{border-radius:16px; background:var(--olive-soft); color:var(--ink-2); border:1px solid var(--line);}
+.field input[type="text"], .field input[type="date"], .field select, .field textarea{border-radius:14px; border-color:var(--line-strong); background:var(--paper);}
+.field input:focus, .field select:focus, .field textarea:focus{outline:none; border-color:var(--gold); box-shadow:0 0 0 3px var(--gold-soft);}
+.type-select{border-radius:12px;}
+.diag-placeholder{border-radius:18px; background:var(--surface); border-color:var(--line-strong);}
+.diag-head h3{font-size:1.42rem; letter-spacing:-.01em;}
+.diag-summary{font-size:.96rem; line-height:1.65;}
+.tag-item{border-radius:14px; background:var(--surface); border-color:var(--line);}
+.tag-item.is-top{border-color:var(--gold); background:var(--gold-soft);}
+.tag-bar{height:9px; background:var(--surface-2);}
+.tag-bar i{background:linear-gradient(90deg, var(--gold), #D97746);}
+.diag-block h4{font-size:1.08rem; margin-bottom:10px; display:flex; align-items:center; gap:6px;}
+.diag-saved{border-radius:14px;}
+
+/* records */
+.rec-top{margin-bottom:14px;}
+.rec-count{font-size:.82rem; letter-spacing:.01em; padding:4px 10px; border-radius:999px; background:var(--surface);}
+.rec-form{border-radius:20px;}
+.rec-list{gap:14px;}
+.rec-card{border-radius:20px; padding:16px 18px;}
+.rec-name{font-size:1.2rem; letter-spacing:-.01em;}
+.chip-type{background:var(--gold-soft); color:var(--gold-deep); min-height:28px;}
+.rec-diag{border-radius:12px; background:var(--surface); border-color:var(--line);}
+.rec-actions .btn{border-radius:12px;}
+.rec-confirm{border-radius:14px; border:1px solid var(--bad);}
+.foot{font-family:var(--font-read); font-size:.9rem; color:var(--ink-3); line-height:1.7;}
+
+/* copy sheet & toast */
+.copy-sheet{border-radius:22px; border:1px solid var(--line);}
+.copy-text{border-radius:14px; background:var(--surface);}
+.toast{border-radius:999px; background:var(--ink); color:var(--bg); font-size:.86rem;}
+@media (prefers-color-scheme: dark){ .toast{background:#EFECE4; color:#181C20;} }
+
+@media (min-width:980px){
+  .view-head h2{font-size:1.8rem;}
+  .tabs{max-width:560px;}
+}
 </style>
 </head>
 <body>
@@ -289,9 +410,9 @@ html[data-size="xlarge"] #diagResult, html[data-size="xlarge"] .rec-form{scroll-
 
   <header class="masthead">
     <svg class="emblem" viewBox="0 0 40 40" aria-hidden="true">
-      <rect width="40" height="40" rx="11" fill="#1F2F29"/>
-      <path d="M20 7.5v14.5M14.8 13h10.4" fill="none" stroke="#D6AF72" stroke-width="2" stroke-linecap="round"/>
-      <path d="M9.5 25.2c3.5-1.7 7-1.7 10.5 0 3.5-1.7 7-1.7 10.5 0v5.6c-3.5-1.7-7-1.7-10.5 0-3.5-1.7-7-1.7-10.5 0z" fill="none" stroke="#F8F5EE" stroke-width="1.7" stroke-linejoin="round"/>
+      <rect width="40" height="40" rx="12" fill="#143A32"/>
+      <path d="M20 7.5v14.5M14.8 13h10.4" fill="none" stroke="#F0A46E" stroke-width="2" stroke-linecap="round"/>
+      <path d="M9.5 25.2c3.5-1.7 7-1.7 10.5 0 3.5-1.7 7-1.7 10.5 0v5.6c-3.5-1.7-7-1.7-10.5 0-3.5-1.7-7-1.7-10.5 0z" fill="none" stroke="#F6F3EC" stroke-width="1.7" stroke-linejoin="round"/>
     </svg>
     <div class="brand">
       <h1>심방 동행</h1>
