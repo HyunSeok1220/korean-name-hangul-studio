@@ -1,0 +1,7 @@
+/*! 웹·토스 빌드 전용 @font-face (OFL) — 폰트 파일은 fonts/ 폴더에 함께 있습니다. 피클 미니앱은 이 파일을 쓰지 않습니다. */
+@font-face { font-family: "Pretendard"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/Pretendard-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Pretendard"; font-weight: 500; font-style: normal; font-display: swap; src: url("fonts/Pretendard-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Pretendard"; font-weight: 600; font-style: normal; font-display: swap; src: url("fonts/Pretendard-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Pretendard"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/Pretendard-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Noto Serif KR"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/NotoSerif-700.woff2") format("woff2"); }
+@font-face { font-family: "Noto Serif KR"; font-weight: 900; font-style: normal; font-display: swap; src: url("fonts/NotoSerif-900.woff2") format("woff2"); }

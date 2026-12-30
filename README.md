@@ -81,6 +81,7 @@ korean-name-hangul-studio/
 ├── audio-noise-cleaner/ # 🎙️ 말소리 클리너 — 녹음 잡음 제거 (100% 로컬 Web Audio DSP · WAV 저장 · 무료)
 ├── shorts-thumbnail-demo/ # 🎨 숏폼 썸네일 데모 — 업종 프리셋 6종·9:16/16:9 Canvas 썸네일 제작·고해상도 PNG 저장 (100% 로컬 · 무료)
 ├── todo-planner/     # ✅ 한눈에 할 일 — 오늘·일주일·한 달 할 일 정리·완료·복원·공유·텍스트 저장 (100% 로컬 · 무료)
+├── promise-places/   # 📍 약속 한 방 — 약속 장소 저장 & 단톡방 공지 생성기·카카오맵/네이버지도 링크 (100% 로컬 · 무료)
 ├── README.md
 └── LICENSE
 ```
@@ -198,3 +199,12 @@ You are free to use, copy, modify, and redistribute this project, including comm
 - **저장**: `localStorage` `glance_todo_v1_*` · `sessionStorage` `glance_todo_cat` (서버 전송 0 · 광고 0 · 로그인 0 · 외부 요청 0). 첫 방문 예시 3건은 한 번만 채움(`glance_todo_seeded`).
 - SEO: `title`·`description`·`og:*`·`canonical`·JSON-LD(WebApplication·FAQPage) · `lang="ko"` · 자체 호스팅 폰트(Pretendard·Noto Serif KR, OFL) · 라이트/다크 · 390px~1440px 반응형 · 터치 타깃 ≥44px
 - 토스 미니앱 `.ait`: `toss-miniapp/todo-planner-toss/todo-planner.ait` (분산 등록 대기열, `plans/toss-policy-safe-rollout-plan.md`)
+
+### 📍 약속 한 방 (promise-places)
+
+- Live: https://hyunseok1220.github.io/korean-name-hangul-studio/promise-places/
+- 가입·로그인 없이 약속 장소를 저장하고, 날짜·시간·장소 후보를 단톡방에 바로 붙일 공지로 10초 만에 정리하는 무료 웹앱입니다. 기존 장소 공유 서비스의 불편(로그인 강제·여러 탭 분산)을 없애고 **저장한 장소 → 약속 공지 만들기** 두 탭으로 재구성했습니다.
+- **기능**: 장소 저장(장소명·종류 4종·메모, 빈 이름·중복 거절) · 후보 담기/해제 · 장소별 카카오맵·네이버지도 검색 링크 · 장소 삭제 · ‘약속 공지 만들기’ 탭에서 모임 이름·후보 날짜 2개·회비·전달사항 입력 → 실시간 공지 미리보기(후보 장소+지도 링크+답장 요청 문장) · 하단 한 손 바 공유(Web Share API → 공유 시트: 복사 · `.txt` 저장)
+- **저장**: `localStorage` `pr_room_v1_place_*` · `pr_room_v1_ev` · `sessionStorage` `pr_room_v1_tab` (서버 전송 0 · 광고 0 · 로그인 0 · 외부 요청 0). 첫 방문 예시 3곳은 한 번만 채움(`pr_room_v1_seeded`).
+- SEO: `title`·`description`·`og:*`·`canonical`·JSON-LD(WebApplication·FAQPage) · `lang="ko"` · 자체 호스팅 폰트(Pretendard·Noto Serif KR, OFL) · 라이트/다크 · 390px~1440px 반응형 · 터치 타깃 ≥44px · 키보드 탭 이동
+- 토스 미니앱 `.ait`: `toss-miniapp/promise-places-toss/promise-places.ait` (분산 등록 대기열, `plans/toss-policy-safe-rollout-plan.md`)

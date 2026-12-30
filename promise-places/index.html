@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ko" data-voc-app="promise-places" data-voc-app-name="약속 한 방">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F4F0E5">
+<title>약속 한 방 — 약속 장소 저장 &amp; 단톡방 공지 10초 완성 (무가입·무료)</title>
+<meta name="description" content="약속 장소와 후보 날짜를 넣으면 단톡방 공지가 10초 만에 완성되는 무료 도구. 가입·로그인 없이 내 장소를 저장하고, 후보를 담아 카카오맵·네이버지도 검색 링크와 함께 공지 문구를 복사·공유하세요. 광고·서버 전송 0.">
+<meta name="keywords" content="약속 장소, 단톡방 공지, 모임 공지, 약속 잡기, 장소 저장, 후보 장소, 카카오맵, 네이버지도, 모임 약속, 공지 문구, 무료 도구, 약속 한 방">
+<meta name="robots" content="index,follow">
+<meta name="author" content="HyunSeok1220">
+<link rel="canonical" href="https://hyunseok1220.github.io/korean-name-hangul-studio/promise-places/">
+<!-- web-only:start -->
+<link rel="alternate" type="application/xml" title="Sitemap" href="../sitemap.xml">
+<!-- web-only:end -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="약속 한 방">
+<meta property="og:title" content="약속 한 방 — 약속 장소 저장 &amp; 단톡방 공지 10초 완성">
+<meta property="og:description" content="가입 없이 내 장소를 저장하고, 날짜·시간·장소 후보를 단톡방 공지로 10초 만에 정리. 카카오맵·네이버지도 링크 포함, 광고·서버 전송 0건.">
+<meta property="og:url" content="https://hyunseok1220.github.io/korean-name-hangul-studio/promise-places/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="약속 한 방 — 약속 장소 저장 &amp; 단톡방 공지 10초 완성">
+<meta name="twitter:description" content="약속 장소를 저장하고 후보를 담으면 단톡방에 바로 붙일 공지가 완성됩니다. 무가입·무료·광고 0.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317150F'/%3E%3Cpath d='M32 11c-8.3 0-15 6.5-15 14.6C17 35.6 32 51 32 51s15-15.4 15-25.4C47 17.5 40.3 11 32 11z' fill='none' stroke='%23F4F0E5' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='25.5' r='5.5' fill='%23D8512A'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Pretendard-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://hyunseok1220.github.io/korean-name-hangul-studio/promise-places/#app",
+      "name": "약속 한 방 — 약속 장소 저장 & 단톡방 공지 생성기",
+      "url": "https://hyunseok1220.github.io/korean-name-hangul-studio/promise-places/",
+      "description": "약속 장소와 후보 날짜·시간을 입력하면 단톡방에 바로 붙일 공지가 완성되는 무료 도구. 가입·로그인 없이 내 장소를 저장하고, 후보 장소를 담아 카카오맵·네이버지도 검색 링크와 함께 공지 문구를 복사·공유합니다.",
+      "applicationCategory": "UtilitiesApplication",
+      "applicationSubCategory": "Group Plan Helper",
+      "operatingSystem": "최신 웹 브라우저 (Chrome, Edge, Safari, Firefox)",
+      "browserRequirements": "localStorage를 지원하는 최신 브라우저",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "가입·로그인 없이 장소명·종류·메모로 내 장소 저장",
+        "저장한 장소를 약속 후보로 담기 · 빼기",
+        "장소별 카카오맵 · 네이버지도 검색 링크 바로 열기",
+        "모임 이름 · 후보 날짜 2개 · 회비·전달사항 입력",
+        "입력하는 대로 실시간으로 완성되는 단톡방 공지 미리보기",
+        "공지 문구 공유(Web Share) · 복사 · 텍스트 파일(.txt) 저장",
+        "100% 브라우저 로컬 저장 (localStorage) · 광고·서버 전송 0건"
+      ],
+      "publisher": { "@type": "Organization", "name": "HyunSeok1220", "url": "https://github.com/HyunSeok1220" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://hyunseok1220.github.io/korean-name-hangul-studio/promise-places/#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "정말 무료인가요? 가입이나 로그인이 필요한가요?", "acceptedAnswer": { "@type": "Answer", "text": "완전 무료입니다. 회원가입·로그인·광고·결제·제휴 링크가 없고, 브라우저를 열면 바로 쓸 수 있습니다." } },
+        { "@type": "Question", "name": "저장한 장소는 어디에 보관되나요?", "acceptedAnswer": { "@type": "Answer", "text": "이 브라우저의 localStorage에만 저장됩니다. 서버로 보내는 요청이 없고, 브라우저 데이터를 지우면 함께 지워집니다." } },
+        { "@type": "Question", "name": "카카오맵·네이버지도 버튼은 어떻게 동작하나요?", "acceptedAnswer": { "@type": "Answer", "text": "저장한 장소 이름으로 카카오맵·네이버지도를 검색하는 링크를 엽니다. 지도 앱이나 새 탭에서 바로 검색 결과를 확인할 수 있습니다." } },
+        { "@type": "Question", "name": "후보 장소를 바꾸거나 공지를 다시 만들려면요?", "acceptedAnswer": { "@type": "Answer", "text": "‘저장한 장소’ 탭에서 ‘약속 후보 담기’를 눌러 담고 뺄 수 있고, ‘약속 공지 만들기’ 탭에서 날짜·시간을 고치면 미리보기가 바로 바뀝니다. 공지는 복사하거나 .txt 파일로 저장해 두면 됩니다." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#app">약속 도구로 바로가기</a>
+
+<!-- web-only:start -->
+<div class="notice" role="note">
+  <div class="notice-in">
+    <b>무료 도구</b>
+    <span>광고·로그인 0 · 서버 전송 0 — 이 브라우저에만 저장됩니다.</span>
+    <a href="../hub/">도구함 전체 보기 →</a>
+  </div>
+</div>
+<!-- web-only:end -->
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="./" aria-label="약속 한 방 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.1 7-11.2A7 7 0 0 0 5 9.8C5 14.9 12 21 12 21z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.7" r="2.4" fill="#D8512A"/></svg>
+      </span>
+      <span class="brand-text"><strong>약속 한 방</strong><small>PROMISE IN ONE ROOM</small></span>
+    </a>
+    <nav class="topnav" aria-label="페이지 내 이동">
+      <a href="#app">약속 도구</a>
+      <a href="#howto">사용법</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <!-- web-only:start --><a href="../hub/">오이 도구함</a><!-- web-only:end -->
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="app">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <p class="eyebrow">OI TOOLBOX · PROMISE PLACES</p>
+    <h1 id="heroTitle">약속 장소, 흩어지지 않게<br><em>한 방</em>에 모으고 <em>공지 한 번</em>에.</h1>
+    <p class="hero-sub">가입·로그인 없이 내 장소를 저장하고, 날짜·시간·장소 후보를 단톡방에 바로 붙일 공지로 10초 만에 정리하세요. 광고·서버 전송 0건.</p>
+    <ul class="hero-chips" aria-label="운영 원칙">
+      <li>가입 없음</li>
+      <li>광고 0</li>
+      <li>서버 전송 0</li>
+      <li>100% 이 기기 저장</li>
+    </ul>
+  </section>
+
+  <section class="app" aria-label="약속 한 방 도구">
+    <div class="tabs" role="tablist" aria-label="약속 한 방 화면 전환">
+      <button class="tab-btn active" id="tabPlaces" type="button" role="tab" aria-selected="true" aria-controls="panelPlaces" data-tab="places">저장한 장소 <span class="badge" id="badgePlaces" aria-label="저장한 장소 수">0</span></button>
+      <button class="tab-btn" id="tabPlan" type="button" role="tab" aria-selected="false" aria-controls="panelPlan" data-tab="plan" tabindex="-1">약속 공지 만들기 <span class="badge" id="badgePicked" aria-label="후보 장소 수">0</span></button>
+    </div>
+
+    <div id="panelPlaces" role="tabpanel" aria-labelledby="tabPlaces">
+      <section class="card" aria-labelledby="addPlaceTitle">
+        <div class="card-head">
+          <h2 class="sec-title" id="addPlaceTitle">새 장소 바로 저장</h2>
+          <span class="sec-note">로그인 불필요</span>
+        </div>
+        <form id="placeForm" novalidate>
+          <div class="field">
+            <label class="field-label" for="pName">장소명</label>
+            <input class="input" id="pName" name="placeName" type="text" maxlength="60" autocomplete="off" placeholder="예: 성수 어니언" required>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label class="field-label" for="pCat">종류</label>
+              <select class="input select" id="pCat" name="placeCat">
+                <option value="식당">식당</option>
+                <option value="카페">카페</option>
+                <option value="모임공간">모임공간</option>
+                <option value="야외·나들이">야외·나들이</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="pMemo">메모 <span class="opt">(선택)</span></label>
+              <input class="input" id="pMemo" name="placeMemo" type="text" maxlength="80" autocomplete="off" placeholder="단체석 있음, 주차 가능">
+            </div>
+          </div>
+          <button class="btn" id="addPlaceBtn" type="submit">＋ 장소 저장하기</button>
+          <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="listTitle">
+        <div class="card-head">
+          <h2 class="sec-title" id="listTitle">내 장소 목록</h2>
+          <span class="sec-note" id="listCount">0곳 · 지도 바로 연결</span>
+        </div>
+        <div id="placeList" class="place-list"></div>
+      </section>
+    </div>
+
+    <div id="panelPlan" role="tabpanel" aria-labelledby="tabPlan" hidden>
+      <section class="card" aria-labelledby="evPlanHead">
+        <div class="card-head">
+          <h2 class="sec-title" id="evPlanHead">약속 정보 입력</h2>
+          <span class="sec-note">적는 대로 공지가 완성돼요</span>
+        </div>
+        <div class="field">
+          <label class="field-label" for="evTitle">모임 이름</label>
+          <input class="input" id="evTitle" type="text" maxlength="40" autocomplete="off" placeholder="예: 1월 팀 회식">
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label class="field-label" for="evDate1">후보 날짜 1</label>
+            <input class="input" id="evDate1" type="text" maxlength="40" autocomplete="off" placeholder="예: 1/10 토 18시">
+          </div>
+          <div class="field">
+            <label class="field-label" for="evDate2">후보 날짜 2 <span class="opt">(선택)</span></label>
+            <input class="input" id="evDate2" type="text" maxlength="40" autocomplete="off" placeholder="예: 1/11 일 12시">
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="evNote">회비 · 전달사항 <span class="opt">(선택)</span></label>
+          <input class="input" id="evNote" type="text" maxlength="80" autocomplete="off" placeholder="예: 1/N 약 2만원 예상">
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="previewTitle">
+        <div class="card-head">
+          <h2 class="sec-title" id="previewTitle">단톡방에 바로 보낼 공지 미리보기</h2>
+          <span class="sec-note" id="pickedHint">후보 0곳</span>
+        </div>
+        <pre class="preview-box" id="previewBox" aria-live="polite"></pre>
+        <p class="preview-help">아래 <strong>단톡방 공지 공유 · 저장</strong> 버튼을 누르면 이 문구를 카톡·문자로 보내거나 복사·저장할 수 있어요.</p>
+      </section>
+    </div>
+  </section>
+
+  <section class="howto" id="howto" aria-labelledby="howtoTitle">
+    <div class="sec-head">
+      <p class="eyebrow">HOW TO · 3 STEPS</p>
+      <h2 id="howtoTitle">장소 모으고, 후보 담고, 공지 한 번에</h2>
+    </div>
+    <ol class="howto-grid">
+      <li class="howto-card">
+        <span class="howto-num" aria-hidden="true">01</span>
+        <h3>장소 저장</h3>
+        <p>자주 가는 식당·카페·모임공간을 이름과 메모로 저장해요. 첫 방문에는 예시 3곳이 채워져 있어요.</p>
+      </li>
+      <li class="howto-card">
+        <span class="howto-num" aria-hidden="true">02</span>
+        <h3>후보 담기</h3>
+        <p>이번 약속 후보를 ‘약속 후보 담기’로 골라요. 카카오맵·네이버지도 검색으로 위치도 바로 확인하고요.</p>
+      </li>
+      <li class="howto-card">
+        <span class="howto-num" aria-hidden="true">03</span>
+        <h3>공지 완성</h3>
+        <p>모임 이름·후보 날짜·회비를 적으면 단톡방 공지가 자동으로 완성돼요. 복사·공유하거나 .txt로 저장하세요.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="faq" id="faq" aria-labelledby="faqTitle">
+    <div class="sec-head">
+      <p class="eyebrow">FAQ · 자주 묻는 질문</p>
+      <h2 id="faqTitle">쓰기 전에 궁금한 것들</h2>
+    </div>
+    <details class="faq-item">
+      <summary>정말 무료인가요? 가입이나 로그인이 필요한가요?</summary>
+      <p>완전 무료입니다. 회원가입·로그인·광고·결제·제휴 링크가 없고, 브라우저를 열면 바로 쓸 수 있습니다.</p>
+    </details>
+    <details class="faq-item">
+      <summary>저장한 장소는 어디에 보관되나요?</summary>
+      <p>이 브라우저의 <code>localStorage</code>에만 저장됩니다. 서버로 보내는 요청이 없고, 브라우저 데이터를 지우면 함께 지워집니다.</p>
+    </details>
+    <details class="faq-item">
+      <summary>카카오맵·네이버지도 버튼은 어떻게 동작하나요?</summary>
+      <p>저장한 장소 이름으로 카카오맵·네이버지도를 검색하는 링크를 엽니다. 지도 앱이나 새 탭에서 바로 검색 결과를 확인할 수 있습니다.</p>
+    </details>
+    <details class="faq-item">
+      <summary>후보 장소를 바꾸거나 공지를 다시 만들려면요?</summary>
+      <p>‘저장한 장소’ 탭에서 ‘약속 후보 담기’를 눌러 담고 뺄 수 있고, ‘약속 공지 만들기’ 탭에서 날짜·시간을 고치면 미리보기가 바로 바뀝니다. 공지는 복사하거나 <code>.txt</code> 파일로 저장해 두면 됩니다.</p>
+    </details>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="bottom-bar">
+  <div class="bottom-inner">
+    <button class="share-btn" id="shareBtn" type="button">단톡방 공지 공유 · 저장</button>
+  </div>
+</div>
+
+<div class="sheet-backdrop" id="shareSheet" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <strong id="sheetTitle">공지가 준비됐어요</strong>
+      <button class="sheet-close" id="sheetClose" type="button">닫기</button>
+    </div>
+    <p class="sheet-sub">길게 눌러 복사하거나 아래 버튼으로 복사·저장하세요.</p>
+    <pre class="preview-box sheet-text" id="sheetText"></pre>
+    <div class="sheet-actions">
+      <button class="sheet-btn primary" id="sheetCopy" type="button">공지 복사</button>
+      <!-- web-only:start --><a class="sheet-btn" id="sheetDl" download="약속-한-방-공지.txt" href="#">.txt 저장</a><!-- web-only:end -->
+    </div>
+    <p class="copy-msg" id="copyMsg" role="status" aria-live="polite"></p>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><strong>약속 한 방</strong> — 약속 장소 저장 &amp; 단톡방 공지 생성기 · 무료 · 광고 0 · 로그인 0</p>
+    <!-- web-only:start -->
+    <p class="foot-links"><a href="../hub/">오이 도구함 전체 보기</a> · <a href="../">한글 이름 스튜디오</a> · <a href="../sitemap.xml">사이트맵</a></p>
+    <!-- web-only:end -->
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
