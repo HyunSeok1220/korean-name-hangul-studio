@@ -49,7 +49,7 @@ Deploying is equally simple: push the folder to GitHub Pages, Netlify, Vercel, o
 ```
 korean-name-hangul-studio/
 ├── index.html        # Korean Name · Hangul Studio (single file)
-├── hub/              # 🧭 오이 도구함 — 무료 웹앱 44종 통합 허브 (실시간 검색·카테고리·공유·VoC·다크 모드)
+├── hub/              # 🧭 오이 도구함 — 무료 웹앱 46종 통합 허브 (실시간 검색·카테고리·공유·VoC·다크 모드)
 │   ├── index.html · og-cover.png · voc-widget.js · fonts/ …
 ├── sitemap.xml       # 루트·허브·모든 라이브 웹앱 URL (Google SEO)
 ├── robots.txt        # 크롤링 허용 + Sitemap 안내
@@ -81,6 +81,7 @@ korean-name-hangul-studio/
 ├── audio-noise-cleaner/ # 🎙️ 말소리 클리너 — 녹음 잡음 제거 (100% 로컬 Web Audio DSP · WAV 저장 · 무료)
 ├── shorts-thumbnail-demo/ # 🎨 숏폼 썸네일 데모 — 업종 프리셋 6종·9:16/16:9 Canvas 썸네일 제작·고해상도 PNG 저장 (100% 로컬 · 무료)
 ├── todo-planner/     # ✅ 한눈에 할 일 — 오늘·일주일·한 달 할 일 정리·완료·복원·공유·텍스트 저장 (100% 로컬 · 무료)
+├── secretary-desk/   # 🖋️ 직군별 비서 데스크 — 5대 직군 비서 루틴·보고 문구 템플릿 (100% 로컬 · 무료)
 ├── promise-places/   # 📍 약속 한 방 — 약속 장소 저장 & 단톡방 공지 생성기·카카오맵/네이버지도 링크 (100% 로컬 · 무료)
 ├── README.md
 └── LICENSE
@@ -208,3 +209,12 @@ You are free to use, copy, modify, and redistribute this project, including comm
 - **저장**: `localStorage` `pr_room_v1_place_*` · `pr_room_v1_ev` · `sessionStorage` `pr_room_v1_tab` (서버 전송 0 · 광고 0 · 로그인 0 · 외부 요청 0). 첫 방문 예시 3곳은 한 번만 채움(`pr_room_v1_seeded`).
 - SEO: `title`·`description`·`og:*`·`canonical`·JSON-LD(WebApplication·FAQPage) · `lang="ko"` · 자체 호스팅 폰트(Pretendard·Noto Serif KR, OFL) · 라이트/다크 · 390px~1440px 반응형 · 터치 타깃 ≥44px · 키보드 탭 이동
 - 토스 미니앱 `.ait`: `toss-miniapp/promise-places-toss/promise-places.ait` (분산 등록 대기열, `plans/toss-policy-safe-rollout-plan.md`)
+
+### 🖋️ 직군별 비서 데스크 (secretary-desk)
+
+- Live: https://hyunseok1220.github.io/korean-name-hangul-studio/secretary-desk/
+- 대표·임원 / 병원·원장 / 변호사·법무 / 영업·부동산 / 크리에이터·강사 — 5대 대표 직군의 오늘 챙길 비서 루틴 체크리스트와 바로 보내는 보고·안내 문구 템플릿을 한 화면에서 쓰는 무료 웹앱입니다. 공개용이며 개인 정보·개인 항목은 담지 않습니다.
+- **기능**: 직군 탭 5개(키보드 ←/→/Home/End) · 직군별 기본 루틴 4건 · 한 줄 업무 추가(Enter)·누르면 완료·되돌리기·삭제 · 진행률 막대(남은 개수 배지·`N건 중 N건 완료`) · 보고 문구 템플릿 편집·자동 저장·기본 문구로 · 기본 루틴으로 되돌리기 · 하단 한 손 공유 바(Web Share API · 복사 · `.txt` 파일 저장)
+- **저장**: `localStorage` — 직군별 `secdesk_v1_state_<role>` · 현재 직군 `secdesk_v1_active` (서버 전송 0 · 광고 0 · 로그인 0 · 외부 요청 0).
+- SEO: `title`·`description`·`og:*`·`canonical`·JSON-LD(WebApplication·FAQPage) · `lang="ko"` · 자체 호스팅 폰트(Pretendard·Noto Serif KR, OFL) · 라이트/다크 · 390px~1440px 반응형(데스크톱 2단) · 터치 타깃 ≥44px
+- 토스 미니앱 `.ait`: `toss-miniapp/secretary-desk-toss/secretary-desk.ait` (분산 등록 대기열, `plans/toss-policy-safe-rollout-plan.md`)
