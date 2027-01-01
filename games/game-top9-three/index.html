@@ -1,0 +1,1356 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>한판 승부 삼국지</title>
+<meta name="theme-color" content="#e8d6b3">
+<meta name="color-scheme" content="light">
+<meta name="description" content="고지도 두루마리 위 아홉 성채를 두고 청룡·주작·백호가 겨루는 실시간 전략 게임. 내 성을 탭하고 이웃한 성을 탭하면 병력 절반이 출진합니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='54'%3E%E2%9A%94%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<style>
+/*
+  [이 페이지의 모습 — own-look]
+  될 수 있는 것 셋:
+   1) 책상 위에 펼친 낡은 고지도 두루마리 — 양피지 위 먹선 산맥과 강, 붉은 인장.
+   2) 군막의 모래판 지형 — 깃대를 꽂아 병력을 표시하는 참모 지도.
+   3) 흑백 목판본 병서 삽화 — 먹빛 판화 위 글씨만.
+  고른 것: 1)에 2)를 얹은 "고지도 두루마리 위 세 군웅의 목각 병력판".
+    따뜻한 양피지(#e8d6b3) 두루마리가 화면을 채우고, 먹선(#4a3622)으로 그린 산맥과
+    강이 지도 바탕에 깔린다. 그 위에 청룡(#1d6f8a)·주작(#c0392b)·백호(#8a6d2f) 세 색
+    테두리를 두른 동그란 목각 병력판(성채) 9개가 3×3으로 놓이고, 각 판에는 같은 색
+    깃발과 병력 숫자, 성채 이름이 새겨진다. 병력판 사이는 먹선 점선 길로 이어지고,
+    출진한 병력은 같은 색 목각 단추가 길을 따라 굴러간다. 지도 테두리는 두 줄 먹선 액자.
+    위에서부터 [두루마리 제목] → [먹칠한 목판 전황 띠: 경과·성채·통일·최고]
+    → [나무 버튼 셋: 속도·일시정지·다시 시작] → [안내 한 줄] → [지도: 산맥·강·길·병력판 9]
+    → [세력별 성채 수 띠].
+  바탕색: 양피지 #e8d6b3, 글씨는 먹빛 #2a1f14. 강조는 인장 붉은색 #b3362a, 금빛 #d9a441.
+  글꼴: 제목·숫자·인장·성채 이름은 Hahmlet, 안내·버튼·라벨은 Pretendard.
+*/
+
+:root{
+  --parch:#e8d6b3;
+  --parch-hi:#f7ecd4;
+  --parch-lo:#d5bc8d;
+  --ink:#2a1f14;
+  --ink-soft:#574633;
+  --ink-line:#6e5636;
+  --dragon:#1d6f8a;
+  --phoenix:#c0392b;
+  --tiger:#8a6d2f;
+  --neutral:#84735a;
+  --gold:#d9a441;
+  --seal:#b3362a;
+  --wood:#4a3320;
+  --wood-hi:#6b4a2a;
+  --wood-lo:#3a2716;
+  --cream:#f9efd8;
+  --font-display:"Hahmlet","Pretendard","Apple SD Gothic Neo","Malgun Gothic",serif;
+  --font-read:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --nd:clamp(76px, 23.5vw, 108px);
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+html{-webkit-text-size-adjust:100%;}
+[hidden]{display:none !important;}
+button{font-family:inherit;}
+button:focus-visible{outline:3px solid #f0c368;outline-offset:3px;}
+
+html{background:#1e140c;}
+body{
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;
+  justify-content:center;
+  color:var(--ink);
+  font-family:var(--font-read);
+  background-color:#241810;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.18) 0 2px, rgba(255,225,180,.03) 2px 44px, rgba(0,0,0,.14) 44px 66px),
+    linear-gradient(180deg,#33221a 0%,#1d130c 100%);
+}
+
+.scroll{
+  position:relative;
+  width:min(100vw, 600px);
+  height:100vh;
+  height:100dvh;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  padding:10px 12px calc(8px + env(safe-area-inset-bottom)) 12px;
+  background-color:var(--parch);
+  background-image:
+    radial-gradient(120% 80% at 50% 42%, rgba(255,247,226,.62), rgba(255,247,226,0) 58%),
+    radial-gradient(90% 34% at 50% 0%, rgba(120,86,46,.22), rgba(120,86,46,0) 70%),
+    radial-gradient(90% 30% at 50% 100%, rgba(120,86,46,.24), rgba(120,86,46,0) 70%),
+    radial-gradient(60% 30% at 0% 50%, rgba(120,86,46,.14), rgba(120,86,46,0) 70%),
+    radial-gradient(60% 30% at 100% 50%, rgba(120,86,46,.14), rgba(120,86,46,0) 70%),
+    repeating-linear-gradient(180deg, rgba(110,86,54,0) 0 118px, rgba(110,86,54,.10) 118px 120px);
+  box-shadow:0 0 0 1px rgba(110,86,54,.55), 0 0 46px rgba(0,0,0,.55);
+  overflow:hidden;
+}
+@media (min-width:640px){
+  .scroll{height:calc(100dvh - 24px); margin:12px 0; border-radius:4px;}
+}
+
+/* ── 두루마리 머리 ─────────────────────────── */
+.masthead{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex:0 0 auto;
+  padding:0 2px;
+}
+.title-block{min-width:0;}
+.masthead h1{
+  margin:0;
+  font-family:var(--font-display);
+  font-weight:900;
+  font-size:clamp(23px, 6.6vw, 31px);
+  line-height:1.12;
+  letter-spacing:-0.02em;
+  color:var(--ink);
+  white-space:nowrap;
+}
+.masthead h1 em{
+  font-style:normal;
+  color:#9e2c20;
+}
+.masthead .sub{
+  margin:2px 0 0;
+  font-size:12px;
+  line-height:1.3;
+  font-weight:600;
+  color:var(--ink-soft);
+  letter-spacing:-0.01em;
+  white-space:nowrap;
+}
+.head-seal{
+  flex:0 0 auto;
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  border:3px solid var(--seal);
+  border-radius:6px;
+  color:var(--seal);
+  font-family:var(--font-display);
+  font-weight:900;
+  font-size:14px;
+  line-height:1.05;
+  letter-spacing:-0.04em;
+  transform:rotate(-4deg);
+  box-shadow:inset 0 0 0 1.5px rgba(179,54,42,.5);
+  background:rgba(179,54,42,.05);
+}
+
+/* ── 먹칠한 목판 전황 띠 ─────────────────────── */
+.hud{
+  flex:0 0 auto;
+  display:grid;
+  grid-template-columns:1.15fr 1fr 1fr 1.2fr;
+  background:linear-gradient(180deg,#563b24 0%, #3d2916 100%);
+  border:1px solid #2a1b0d;
+  border-radius:7px;
+  box-shadow:0 2px 0 rgba(30,18,8,.55), inset 0 1px 0 rgba(255,225,180,.22);
+  color:var(--cream);
+  padding:5px 2px;
+}
+.hud-cell{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:0;
+  min-width:0;
+  padding:0 2px;
+}
+.hud-cell + .hud-cell{border-left:1px dotted rgba(249,239,216,.28);}
+.hud-k{
+  font-size:10.5px;
+  line-height:1.2;
+  font-weight:600;
+  color:#d9c39a;
+  letter-spacing:.02em;
+  white-space:nowrap;
+}
+.hud-v{
+  font-family:var(--font-display);
+  font-weight:800;
+  font-size:17px;
+  line-height:1.25;
+  color:#fff3d6;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.hud-cell.hot .hud-v{color:#ffd472;}
+
+/* ── 나무 버튼 셋 ───────────────────────────── */
+.controls{
+  flex:0 0 auto;
+  display:flex;
+  gap:7px;
+}
+.btn{
+  appearance:none;
+  -webkit-appearance:none;
+  min-height:44px;
+  border:1px solid #2c1c0d;
+  border-radius:8px;
+  padding:0 10px;
+  font-family:var(--font-read);
+  font-weight:800;
+  font-size:14px;
+  line-height:1.1;
+  letter-spacing:-0.01em;
+  color:var(--cream);
+  background:linear-gradient(180deg, var(--wood-hi) 0%, #573a1f 55%, var(--wood-lo) 100%);
+  box-shadow:0 3px 0 #24160a, inset 0 1px 0 rgba(255,228,188,.28);
+  cursor:pointer;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  white-space:nowrap;
+  transition:transform .06s ease, box-shadow .06s ease, background .15s ease;
+}
+.btn:active{transform:translateY(2px); box-shadow:0 1px 0 #24160a, inset 0 1px 0 rgba(255,228,188,.2);}
+.btn.on{
+  background:linear-gradient(180deg,#c8872d 0%, #a8641a 60%, #7e4a11 100%);
+  color:#fff6e2;
+}
+.btn.danger.armed{
+  background:linear-gradient(180deg,#a23a2a 0%, #7f2a1e 60%, #5e1d14 100%);
+  color:#ffeede;
+}
+#speedBtn{flex:0 0 auto; min-width:82px;}
+#pauseBtn{flex:1 1 0; min-width:0;}
+#restartBtn{flex:1.25 1 0; min-width:0;}
+
+/* ── 안내·소식 한 줄 ─────────────────────────── */
+.note{
+  flex:0 0 auto;
+  margin:0;
+  min-height:33px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  font-size:12px;
+  line-height:1.35;
+  font-weight:600;
+  color:var(--ink-soft);
+  letter-spacing:-0.01em;
+  padding:0 4px;
+  word-break:keep-all;
+}
+.note.live{
+  color:var(--ink);
+  font-weight:800;
+}
+.note.live::before{
+  content:"";
+  display:inline-block;
+  width:7px;height:7px;
+  margin-right:5px;
+  border-radius:2px;
+  transform:rotate(45deg);
+  background:var(--seal);
+  flex:0 0 auto;
+}
+
+/* ── 지도 ───────────────────────────────────── */
+.map{
+  position:relative;
+  flex:1 1 auto;
+  min-height:0;
+  border:2px solid var(--ink-line);
+  border-radius:3px;
+  box-shadow:inset 0 0 0 4px var(--parch), inset 0 0 0 5px rgba(110,86,54,.75), 0 2px 8px rgba(60,38,14,.28);
+  overflow:hidden;
+  background:
+    radial-gradient(110% 80% at 50% 50%, rgba(255,250,236,.5), rgba(255,250,236,0) 70%),
+    linear-gradient(180deg, #ecdbb9 0%, var(--parch) 45%, #e0caa0 100%);
+  isolation:isolate;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.deco, .roads, .march-layer{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+.deco{z-index:0;}
+.deco .river{position:absolute; inset:0; width:100%; height:100%;}
+.deco .river path{fill:none; stroke:#6f95a3; vector-effect:non-scaling-stroke; stroke-linecap:round;}
+.deco .mtn{
+  position:absolute;
+  width:clamp(76px, 23vw, 116px);
+  height:auto;
+  transform:translate(-50%,-50%);
+  overflow:visible;
+}
+.deco .mtn.sm{width:clamp(62px, 19vw, 96px);}
+.deco .mtn .body{fill:rgba(74,54,34,.09); stroke:#4a3622; stroke-width:1.9; stroke-linejoin:round; stroke-linecap:round;}
+.deco .mtn .hatch{fill:none; stroke:#4a3622; stroke-width:1.15; stroke-linecap:round; opacity:.5;}
+.deco .compass{position:absolute; right:3%; bottom:2%; width:40px; height:40px; overflow:visible;}
+.deco .compass circle, .deco .compass path{fill:none; stroke:#4a3622; stroke-width:1.5; opacity:.75;}
+.deco .compass text{fill:#4a3622; font-family:var(--font-display); font-weight:800; font-size:13px; opacity:.85;}
+.roads{z-index:1;}
+.road{
+  stroke:#6e5636;
+  stroke-width:1.8;
+  stroke-dasharray:5 6;
+  stroke-linecap:round;
+  opacity:.5;
+  vector-effect:non-scaling-stroke;
+  transition:opacity .15s ease, stroke .15s ease;
+}
+.road.live{
+  stroke:#a3541a;
+  stroke-width:3;
+  stroke-dasharray:8 6;
+  opacity:.95;
+  animation:dashmove .8s linear infinite;
+}
+@keyframes dashmove{to{stroke-dashoffset:-14;}}
+
+.march-layer{z-index:3; overflow:visible;}
+.march{
+  position:absolute;
+  width:30px;height:30px;
+  margin:0;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  border:2px solid #fbf1da;
+  color:#fff8e8;
+  font-family:var(--font-display);
+  font-weight:900;
+  font-size:12px;
+  line-height:1;
+  box-shadow:0 2px 6px rgba(30,18,8,.45);
+  transform:translate(-50%,-50%);
+  will-change:left, top;
+  transition:left .1s linear, top .1s linear;
+}
+.march.m-dragon{background:var(--dragon);}
+.march.m-phoenix{background:var(--phoenix);}
+.march.m-tiger{background:var(--tiger);}
+.march.m-neutral{background:var(--neutral);}
+
+.nodes{position:absolute; inset:0; z-index:2;}
+
+/* ── 목각 병력판(성채) ───────────────────────── */
+.node{
+  position:absolute;
+  width:var(--nd);
+  height:var(--nd);
+  padding:0;
+  margin:0;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  border:3.5px solid var(--fc);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:1px;
+  cursor:pointer;
+  color:var(--ink);
+  text-align:center;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+  background:
+    linear-gradient(180deg, var(--tint), var(--tint)),
+    radial-gradient(circle at 36% 28%, #fdf4de 0%, #ecd9b4 55%, #d3b684 100%);
+  box-shadow:
+    0 3px 0 #8d7044,
+    0 7px 12px rgba(40,25,10,.32),
+    inset 0 0 0 2px rgba(255,250,235,.55),
+    inset 0 -4px 8px rgba(120,86,46,.28);
+  transition:transform .14s ease, box-shadow .14s ease, border-color .25s ease, background .25s ease;
+}
+.node.o-dragon{--fc:#1d6f8a; --tint:rgba(29,111,138,.17);}
+.node.o-phoenix{--fc:#c0392b; --tint:rgba(192,57,43,.14);}
+.node.o-tiger{--fc:#8a6d2f; --tint:rgba(138,109,47,.17);}
+.node.o-neutral{--fc:#84735a; --tint:rgba(132,115,90,.10);}
+
+.node .flag{
+  display:block;
+  width:22px;
+  height:17px;
+  line-height:0;
+}
+.node .flag svg{width:100%; height:100%; display:block;}
+.node .flag .pole{stroke:#3a2817;}
+.node .flag .cloth{fill:var(--fc);}
+.node.o-neutral .flag .cloth{opacity:.42;}
+.node .troops{
+  display:block;
+  font-family:var(--font-display);
+  font-weight:900;
+  font-size:clamp(21px, 6vw, 27px);
+  line-height:1.02;
+  letter-spacing:-0.02em;
+  color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+.node .name{
+  display:block;
+  font-family:var(--font-display);
+  font-weight:800;
+  font-size:clamp(10.5px, 2.9vw, 12.5px);
+  line-height:1.15;
+  letter-spacing:-0.03em;
+  color:#3b2c1c;
+  white-space:nowrap;
+}
+.node .tag{
+  display:none;
+  position:absolute;
+  left:50%;
+  top:calc(100% + 10px);
+  transform:translateX(-50%);
+  padding:2px 8px 3px;
+  border-radius:10px;
+  background:var(--fc);
+  color:#fff7e6;
+  font-family:var(--font-read);
+  font-weight:800;
+  font-size:11.5px;
+  line-height:1.25;
+  letter-spacing:.02em;
+  white-space:nowrap;
+  box-shadow:0 2px 4px rgba(30,18,8,.35);
+  pointer-events:none;
+}
+
+.node.sel{
+  transform:translate(-50%,-50%) scale(1.08);
+  z-index:4;
+  border-color:#c9962f;
+  box-shadow:
+    0 0 0 4px #f4d27c,
+    0 0 0 8px #8a5a18,
+    0 8px 14px rgba(40,25,10,.4),
+    inset 0 0 0 2px rgba(255,250,235,.6);
+  animation:selPulse 1.2s ease-in-out infinite;
+}
+@keyframes selPulse{
+  0%,100%{box-shadow:0 0 0 4px #f4d27c, 0 0 0 8px #8a5a18, 0 8px 14px rgba(40,25,10,.4), inset 0 0 0 2px rgba(255,250,235,.6);}
+  50%{box-shadow:0 0 0 4px #ffe3a1, 0 0 0 11px #a86c1f, 0 8px 16px rgba(40,25,10,.4), inset 0 0 0 2px rgba(255,250,235,.6);}
+}
+
+.node.target{z-index:3;}
+.node.target .tag{display:block;}
+.node.target::after{
+  content:"";
+  position:absolute;
+  inset:-9px;
+  border-radius:50%;
+  border:3px dashed var(--fc);
+  animation:ringPulse 1s ease-in-out infinite;
+  pointer-events:none;
+}
+.node.own-target{z-index:3;}
+.node.own-target .tag{display:block;}
+.node.own-target::after{
+  content:"";
+  position:absolute;
+  inset:-8px;
+  border-radius:50%;
+  border:3px solid var(--fc);
+  opacity:.8;
+  pointer-events:none;
+}
+@keyframes ringPulse{
+  0%,100%{transform:scale(1); opacity:.95;}
+  50%{transform:scale(1.07); opacity:.55;}
+}
+
+.node.captured{animation:capFlash .8s ease;}
+@keyframes capFlash{
+  0%{box-shadow:0 0 0 0 rgba(255,240,180,.95), 0 0 0 6px var(--fc);}
+  40%{box-shadow:0 0 0 14px rgba(255,240,180,.55), 0 0 0 8px var(--fc);}
+  100%{box-shadow:0 0 0 22px rgba(255,240,180,0), 0 3px 0 #8d7044, 0 7px 12px rgba(40,25,10,.32), inset 0 0 0 2px rgba(255,250,235,.55);}
+}
+.node.bump .troops{animation:bump .22s ease;}
+@keyframes bump{0%{transform:scale(1);} 45%{transform:scale(1.16);} 100%{transform:scale(1);}}
+
+/* ── 세력별 성채 수 띠 ─────────────────────── */
+.tally{
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:4px;
+  padding:0 4px;
+  font-size:12px;
+  line-height:1.2;
+  font-weight:700;
+  color:var(--ink-soft);
+  letter-spacing:-0.01em;
+}
+.tally-item{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  white-space:nowrap;
+}
+.tally-item i{
+  display:inline-block;
+  width:9px;height:9px;
+  border-radius:2px;
+  transform:rotate(45deg);
+  background:var(--fc);
+}
+.tally-item b{
+  font-family:var(--font-display);
+  font-weight:900;
+  font-size:13.5px;
+  color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+.tally-item.t-dragon{--fc:#1d6f8a;}
+.tally-item.t-phoenix{--fc:#c0392b;}
+.tally-item.t-tiger{--fc:#8a6d2f;}
+.tally-item.t-neutral{--fc:#84735a;}
+
+/* ── 겹쳐 뜨는 종이 패널 ─────────────────────── */
+.overlay{
+  position:fixed;
+  inset:0;
+  z-index:20;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:rgba(26,15,7,.66);
+  animation:fadeIn .18s ease both;
+}
+@keyframes fadeIn{from{opacity:0;} to{opacity:1;}}
+.panel{
+  width:min(100%, 356px);
+  max-height:100%;
+  overflow:auto;
+  text-align:center;
+  padding:22px 20px 20px;
+  border-radius:5px;
+  border:2px solid var(--ink-line);
+  background-color:var(--parch-hi);
+  background-image:
+    radial-gradient(120% 80% at 50% 30%, rgba(255,252,240,.7), rgba(255,252,240,0) 65%),
+    radial-gradient(90% 30% at 50% 100%, rgba(120,86,46,.16), rgba(120,86,46,0) 70%);
+  box-shadow:inset 0 0 0 4px var(--parch-hi), inset 0 0 0 5px rgba(110,86,54,.7), 0 18px 40px rgba(0,0,0,.5);
+  animation:panelIn .24s cubic-bezier(.2,.9,.3,1.2) both;
+}
+@keyframes panelIn{from{transform:translateY(14px) scale(.96); opacity:0;} to{transform:none; opacity:1;}}
+
+.seal{
+  margin:2px auto 12px;
+  width:112px;
+  height:112px;
+  padding:7px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:1fr 1fr;
+  border:5px solid var(--seal);
+  border-radius:10px;
+  color:var(--seal);
+  font-family:var(--font-display);
+  font-weight:900;
+  font-size:33px;
+  line-height:1;
+  background:rgba(179,54,42,.06);
+  box-shadow:inset 0 0 0 2px rgba(179,54,42,.55);
+  transform:rotate(-6deg);
+  animation:stampIn .58s cubic-bezier(.2,.9,.3,1.25) both;
+}
+.seal span{display:grid; place-items:center;}
+.seal.lost{
+  border-color:#4c4337;
+  color:#4c4337;
+  background:rgba(76,67,55,.07);
+  box-shadow:inset 0 0 0 2px rgba(76,67,55,.5);
+}
+@keyframes stampIn{
+  0%{transform:rotate(-16deg) scale(2.7); opacity:0;}
+  55%{transform:rotate(-6deg) scale(.93); opacity:1;}
+  78%{transform:rotate(-6deg) scale(1.05);}
+  100%{transform:rotate(-6deg) scale(1); opacity:1;}
+}
+
+.panel h2{
+  margin:0 0 6px;
+  font-family:var(--font-display);
+  font-weight:900;
+  font-size:25px;
+  line-height:1.2;
+  letter-spacing:-0.02em;
+  color:var(--ink);
+}
+.panel .p-sub{
+  margin:0 0 14px;
+  font-size:13px;
+  line-height:1.45;
+  font-weight:600;
+  color:var(--ink-soft);
+  word-break:keep-all;
+}
+.res-record{
+  display:inline-block;
+  margin:0 0 12px;
+  padding:4px 14px 5px;
+  border-radius:999px;
+  background:var(--seal);
+  color:#fff3e2;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.01em;
+}
+.res-stats{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:6px;
+  margin:0 0 16px;
+  padding:10px 4px;
+  border-top:1px dashed rgba(110,86,54,.5);
+  border-bottom:1px dashed rgba(110,86,54,.5);
+}
+.res-stats > div{min-width:0;}
+.res-stats dt{
+  margin:0 0 2px;
+  font-size:11px;
+  font-weight:700;
+  color:var(--ink-soft);
+  letter-spacing:.02em;
+}
+.res-stats dd{
+  margin:0;
+  font-family:var(--font-display);
+  font-weight:900;
+  font-size:17px;
+  line-height:1.25;
+  color:var(--ink);
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.panel-actions{
+  display:flex;
+  gap:8px;
+  justify-content:center;
+}
+.panel-actions .btn{flex:1 1 0; min-width:0; min-height:48px; font-size:15px;}
+.btn.primary{
+  background:linear-gradient(180deg,#b8452f 0%, #9b3222 60%, #742317 100%);
+  border-color:#4d150d;
+  box-shadow:0 3px 0 #3d1009, inset 0 1px 0 rgba(255,220,190,.3);
+  color:#fff4e4;
+}
+.btn.ghost{
+  background:linear-gradient(180deg, rgba(255,250,238,.85), rgba(236,219,184,.85));
+  color:var(--ink);
+  border-color:var(--ink-line);
+  box-shadow:0 3px 0 rgba(110,86,54,.45);
+}
+
+.pause-glyph{
+  width:64px;
+  height:64px;
+  margin:0 auto 10px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  border:3px solid var(--ink-line);
+  font-family:var(--font-display);
+  font-weight:900;
+  font-size:24px;
+  color:var(--ink);
+  background:rgba(110,86,54,.08);
+}
+
+@media (max-height:700px){
+  .masthead .sub{display:none;}
+  .note{min-height:30px; font-size:11.5px;}
+  .hud-v{font-size:16px;}
+}
+@media (prefers-reduced-motion:reduce){
+  .node.sel, .road.live, .node.target::after, .seal, .panel{animation:none;}
+  .node.captured{animation:none;}
+  .march{transition:none;}
+}
+</style>
+</head>
+<body>
+<main class="scroll" id="scroll">
+
+  <header class="masthead">
+    <div class="title-block">
+      <h1>한판 승부 <em>삼국지</em></h1>
+      <p class="sub">아홉 성채를 모두 청룡의 깃발 아래로</p>
+    </div>
+    <div class="head-seal" aria-hidden="true">三<br>國</div>
+  </header>
+
+  <section class="hud" aria-label="전황">
+    <div class="hud-cell">
+      <span class="hud-k">경과</span>
+      <strong class="hud-v" id="clockText">00:00</strong>
+    </div>
+    <div class="hud-cell">
+      <span class="hud-k">내 성채</span>
+      <strong class="hud-v" id="castlesText">1/9</strong>
+    </div>
+    <div class="hud-cell hot">
+      <span class="hud-k">천하통일</span>
+      <strong class="hud-v" id="winsText">0회</strong>
+    </div>
+    <div class="hud-cell">
+      <span class="hud-k">최고 기록</span>
+      <strong class="hud-v" id="bestText">—</strong>
+    </div>
+  </section>
+
+  <nav class="controls" aria-label="게임 조작">
+    <button type="button" class="btn" id="speedBtn" aria-pressed="false" aria-label="게임 속도">속도 ×1</button>
+    <button type="button" class="btn" id="pauseBtn" aria-pressed="false">일시정지</button>
+    <button type="button" class="btn danger" id="restartBtn">다시 시작</button>
+  </nav>
+
+  <p class="note" id="note" role="status" aria-live="polite">내 성을 탭한 뒤 이웃한 성을 탭하면 절반이 출진합니다. 내 성끼리는 합류!</p>
+
+  <section class="map" id="map" aria-label="아홉 성채 전략 지도">
+    <div class="deco" aria-hidden="true">
+      <svg class="river" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <path d="M 36.4 -2 C 34 14 35 28 35.4 42 C 36 58 34.2 70 35 84 C 35.4 92 35 98 36.2 102" stroke-width="5" opacity=".46"/>
+        <path d="M 37.6 -2 C 35.3 14 36.3 28 36.7 42 C 37.3 58 35.5 70 36.3 84 C 36.7 92 36.3 98 37.5 102" stroke-width="1.8" opacity=".32"/>
+      </svg>
+      <svg class="mtn" style="left:33%;top:30.5%" viewBox="0 0 112 56">
+        <path class="body" d="M2 52 l20 -27 l14 19 l21 -34 l18 38 l12 -15 l21 19 Z"/>
+        <path class="hatch" d="M20 36 l11 -15 M57 26 l12 -19 M87 38 l8 -10"/>
+      </svg>
+      <svg class="mtn sm" style="left:50.5%;top:31%" viewBox="0 0 112 56">
+        <path class="body" d="M8 50 l18 -24 l13 16 l19 -28 l16 30 l12 -13 l18 19 Z"/>
+        <path class="hatch" d="M24 38 l9 -12 M58 30 l11 -15 M86 40 l8 -9"/>
+      </svg>
+      <svg class="mtn" style="left:66.5%;top:30.5%" viewBox="0 0 112 56">
+        <path class="body" d="M2 50 l16 -22 l12 15 l18 -30 l17 32 l14 -20 l23 25 Z"/>
+        <path class="hatch" d="M16 40 l8 -11 M46 32 l10 -16 M82 34 l10 -13"/>
+      </svg>
+      <svg class="mtn" style="left:33.5%;top:66.5%" viewBox="0 0 112 56">
+        <path class="body" d="M2 50 l16 -22 l12 15 l18 -30 l17 32 l14 -20 l23 25 Z"/>
+        <path class="hatch" d="M16 40 l8 -11 M46 32 l10 -16 M82 34 l10 -13"/>
+      </svg>
+      <svg class="mtn sm" style="left:51.5%;top:67.5%" viewBox="0 0 112 56">
+        <path class="body" d="M8 50 l18 -24 l13 16 l19 -28 l16 30 l12 -13 l18 19 Z"/>
+        <path class="hatch" d="M24 38 l9 -12 M58 30 l11 -15 M86 40 l8 -9"/>
+      </svg>
+      <svg class="mtn" style="left:67%;top:67%" viewBox="0 0 112 56">
+        <path class="body" d="M2 52 l20 -27 l14 19 l21 -34 l18 38 l12 -15 l21 19 Z"/>
+        <path class="hatch" d="M20 36 l11 -15 M57 26 l12 -19 M87 38 l8 -10"/>
+      </svg>
+      <svg class="compass" viewBox="0 0 48 48">
+        <circle cx="24" cy="29" r="10"/>
+        <path d="M24 15 V 43 M 12 29 H 36"/>
+        <text x="24" y="11" text-anchor="middle">北</text>
+      </svg>
+    </div>
+
+    <svg class="roads" id="roads" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="march-layer" id="marchLayer" aria-hidden="true"></div>
+    <div class="nodes" id="nodes"></div>
+  </section>
+
+  <footer class="tally" aria-label="세력별 성채 수">
+    <span class="tally-item t-dragon"><i></i>청룡(나) <b id="cntDragon">1</b></span>
+    <span class="tally-item t-phoenix"><i></i>주작 <b id="cntPhoenix">1</b></span>
+    <span class="tally-item t-tiger"><i></i>백호 <b id="cntTiger">1</b></span>
+    <span class="tally-item t-neutral"><i></i>중립 <b id="cntNeutral">6</b></span>
+  </footer>
+</main>
+
+<div class="overlay" id="pauseOverlay" role="dialog" aria-modal="true" aria-labelledby="pauseTitle" hidden>
+  <div class="panel">
+    <div class="pause-glyph" aria-hidden="true">止</div>
+    <h2 id="pauseTitle">일시정지</h2>
+    <p class="p-sub">지도와 병력 생산이 잠시 멈췄습니다.<br>준비되면 계속하세요.</p>
+    <div class="panel-actions">
+      <button type="button" class="btn primary" id="resumeBtn">계속하기</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="resultOverlay" role="dialog" aria-modal="true" aria-labelledby="resultTitle" data-result="won" hidden>
+  <div class="panel">
+    <div class="seal" id="resultSeal" aria-hidden="true"><span>천</span><span>하</span><span>통</span><span>일</span></div>
+    <h2 id="resultTitle">천하통일 달성!</h2>
+    <p class="p-sub" id="resultSub">아홉 성채를 모두 청룡의 깃발 아래 두었습니다.</p>
+    <p class="res-record" id="resRecord" hidden>신기록!</p>
+    <dl class="res-stats">
+      <div><dt>이번 판</dt><dd id="resTime">—</dd></div>
+      <div><dt>최고 기록</dt><dd id="resBest">—</dd></div>
+      <div><dt>천하통일</dt><dd id="resWins">0회</dd></div>
+    </dl>
+    <div class="panel-actions">
+      <button type="button" class="btn ghost" id="viewMapBtn">지도 보기</button>
+      <button type="button" class="btn primary" id="againBtn">다시 시작</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var PROD = 1.0;            // 성 하나당 초당 병력 생산
+  var MARCH_MS = 1200;       // 출진 병력이 길을 걷는 게임 시간(ms)
+  var AI_GAP = { phoenix: 2300, tiger: 2600 };
+  var AI_FIRST = { phoenix: 7000, tiger: 8000 };
+  var LS_WINS = 'three_wins';
+  var LS_BEST = 'three_best_sec';
+  var DEFAULT_HINT = '내 성을 탭한 뒤 이웃한 성을 탭하면 절반이 출진합니다. 내 성끼리는 합류!';
+  var NS = 'http://www.w3.org/2000/svg';
+
+  var FACTION = {
+    dragon: { label: '청룡' },
+    phoenix: { label: '주작' },
+    tiger: { label: '백호' },
+    neutral: { label: '중립' }
+  };
+
+  // 9개 성채 — 3×3 고지도 배치. x/y 는 지도 크기 대비 백분율(%)
+  var NODES = [
+    { id: 0, name: '북악관', x: 20, y: 14, owner: 'neutral', troops: 12 },
+    { id: 1, name: '화염성', x: 50, y: 12, owner: 'phoenix', troops: 24 },
+    { id: 2, name: '설봉성', x: 81, y: 15, owner: 'neutral', troops: 12 },
+    { id: 3, name: '청룡대', x: 19, y: 48, owner: 'dragon', troops: 30 },
+    { id: 4, name: '중원성', x: 51, y: 50, owner: 'neutral', troops: 26 },
+    { id: 5, name: '적하성', x: 82, y: 49, owner: 'neutral', troops: 12 },
+    { id: 6, name: '월계성', x: 21, y: 83, owner: 'neutral', troops: 12 },
+    { id: 7, name: '금강성', x: 50, y: 85, owner: 'tiger', troops: 24 },
+    { id: 8, name: '백악성', x: 80, y: 82, owner: 'neutral', troops: 12 }
+  ];
+
+  // 이어지는 길(인접). 가로·세로 격자 + 중원성에서 네 모서리로 가는 대각 길
+  var EDGES = [
+    [0, 1], [1, 2], [3, 4], [4, 5], [6, 7], [7, 8],
+    [0, 3], [3, 6], [1, 4], [4, 7], [2, 5], [5, 8],
+    [0, 4], [2, 4], [4, 6], [4, 8]
+  ];
+  var ADJ = {};
+  NODES.forEach(function (n) { ADJ[n.id] = []; });
+  EDGES.forEach(function (e) { ADJ[e[0]].push(e[1]); ADJ[e[1]].push(e[0]); });
+
+  var $ = function (id) { return document.getElementById(id); };
+  var clockText = $('clockText'), castlesText = $('castlesText'), winsText = $('winsText'), bestText = $('bestText');
+  var noteEl = $('note'), mapEl = $('map'), nodesEl = $('nodes'), roadsEl = $('roads'), marchLayer = $('marchLayer');
+  var speedBtn = $('speedBtn'), pauseBtn = $('pauseBtn'), restartBtn = $('restartBtn');
+  var pauseOverlay = $('pauseOverlay'), resumeBtn = $('resumeBtn');
+  var resultOverlay = $('resultOverlay'), resultSeal = $('resultSeal'), resultTitle = $('resultTitle'), resultSub = $('resultSub');
+  var resRecord = $('resRecord'), resTime = $('resTime'), resBest = $('resBest'), resWins = $('resWins');
+  var viewMapBtn = $('viewMapBtn'), againBtn = $('againBtn');
+  var cnt = { dragon: $('cntDragon'), phoenix: $('cntPhoenix'), tiger: $('cntTiger'), neutral: $('cntNeutral') };
+
+  var S = {
+    castles: [],
+    marches: [],
+    selected: null,
+    state: 'playing',   // playing | won | lost
+    paused: false,
+    speed: 1,
+    elapsed: 0,
+    lastTs: Date.now(),
+    marchSeq: 0,
+    aiTimer: { phoenix: AI_FIRST.phoenix, tiger: AI_FIRST.tiger },
+    wins: 0,
+    best: null,
+    restartArmed: false,
+    armTimer: null,
+    noteTimer: null
+  };
+
+  var nodeEls = [];
+  var roadEls = [];
+
+  // ── 유틸 ─────────────────────────────────────
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function fmtClock(ms) {
+    var s = Math.max(0, Math.floor(ms / 1000));
+    return pad2(Math.floor(s / 60)) + ':' + pad2(s % 60);
+  }
+  function fmtBest(sec) {
+    if (sec == null || !isFinite(sec)) return '—';
+    sec = Math.round(sec);
+    if (sec < 60) return sec + '초';
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return s ? m + '분 ' + s + '초' : m + '분';
+  }
+  function objP(name) {
+    var c = name.charCodeAt(name.length - 1);
+    var hasBatchim = (c - 0xAC00) % 28 !== 0;
+    return name + (hasBatchim ? '을' : '를');
+  }
+  function countOwners() {
+    var o = { dragon: 0, phoenix: 0, tiger: 0, neutral: 0 };
+    for (var i = 0; i < S.castles.length; i++) o[S.castles[i].owner] += 1;
+    return o;
+  }
+
+  // ── 저장값 읽기 (로드 시 쓰지 않는다) ──────────
+  function readRecords() {
+    try {
+      var w = parseInt(window.localStorage.getItem(LS_WINS) || '0', 10);
+      S.wins = isFinite(w) && w > 0 ? w : 0;
+      var b = parseFloat(window.localStorage.getItem(LS_BEST));
+      S.best = isFinite(b) && b > 0 ? b : null;
+    } catch (e) {
+      S.wins = 0;
+      S.best = null;
+    }
+  }
+
+  // ── 판 만들기 ─────────────────────────────────
+  function buildStructures() {
+    EDGES.forEach(function (e) {
+      var a = NODES[e[0]], b = NODES[e[1]];
+      var ln = document.createElementNS(NS, 'line');
+      ln.setAttribute('x1', a.x); ln.setAttribute('y1', a.y);
+      ln.setAttribute('x2', b.x); ln.setAttribute('y2', b.y);
+      ln.setAttribute('class', 'road');
+      ln.setAttribute('data-edge', e[0] + '-' + e[1]);
+      ln._ab = [e[0], e[1]];
+      roadsEl.appendChild(ln);
+      roadEls.push(ln);
+    });
+
+    NODES.forEach(function (n) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'node o-' + n.owner;
+      b.id = 'node-' + n.id;
+      b.setAttribute('data-id', n.id);
+      b.setAttribute('data-owner', n.owner);
+      b.setAttribute('aria-pressed', 'false');
+      b.style.left = n.x + '%';
+      b.style.top = n.y + '%';
+      b.innerHTML =
+        '<span class="flag" aria-hidden="true">' +
+          '<svg viewBox="0 0 30 24">' +
+            '<path class="pole" d="M5 23V4" stroke-width="2.6" stroke-linecap="round" fill="none"/>' +
+            '<path class="cloth" d="M7.5 4.5 L26 8.5 L7.5 13.5 Z"/>' +
+          '</svg>' +
+        '</span>' +
+        '<span class="troops">0</span>' +
+        '<span class="name">' + n.name + '</span>' +
+        '<span class="tag" aria-hidden="true">출진</span>';
+      b.addEventListener('click', function () { onNodeClick(n.id); });
+      nodesEl.appendChild(b);
+      nodeEls[n.id] = b;
+    });
+  }
+
+  function newGame() {
+    var i;
+    for (i = 0; i < S.marches.length; i++) {
+      var mEl = S.marches[i].el;
+      if (mEl && mEl.parentNode) mEl.parentNode.removeChild(mEl);
+    }
+    S.marches = [];
+    S.castles = NODES.map(function (n) {
+      return { id: n.id, name: n.name, x: n.x, y: n.y, owner: n.owner, troops: n.troops };
+    });
+    S.selected = null;
+    S.state = 'playing';
+    S.paused = false;
+    S.elapsed = 0;
+    S.aiTimer = { phoenix: AI_FIRST.phoenix, tiger: AI_FIRST.tiger };
+    S.lastTs = Date.now();
+    disarmRestart();
+    pauseOverlay.hidden = true;
+    resultOverlay.hidden = true;
+    pauseBtn.textContent = '일시정지';
+    pauseBtn.setAttribute('aria-pressed', 'false');
+    // 깜빡임·강조 흔적 정리
+    for (i = 0; i < nodeEls.length; i++) {
+      nodeEls[i].classList.remove('captured', 'bump');
+    }
+    clearTimeout(S.noteTimer);
+    noteEl.textContent = DEFAULT_HINT;
+    noteEl.classList.remove('live');
+    paint();
+  }
+
+  // ── 안내 한 줄 ───────────────────────────────
+  function note(text) {
+    noteEl.textContent = text;
+    noteEl.classList.add('live');
+    clearTimeout(S.noteTimer);
+    S.noteTimer = setTimeout(function () {
+      if (S.state === 'playing') {
+        noteEl.textContent = DEFAULT_HINT;
+        noteEl.classList.remove('live');
+      }
+    }, 2400);
+  }
+
+  // ── 출진·전투 ────────────────────────────────
+  function positionMarch(m, p) {
+    if (!m.el) return;
+    var a = NODES[m.from], b = NODES[m.to];
+    var x = a.x + (b.x - a.x) * p;
+    var y = a.y + (b.y - a.y) * p;
+    m.el.style.left = x + '%';
+    m.el.style.top = y + '%';
+  }
+
+  function launchMarch(fromId, toId, owner, amount) {
+    var m = { id: ++S.marchSeq, from: fromId, to: toId, owner: owner, amount: amount, t: 0, el: null };
+    var el = document.createElement('div');
+    el.className = 'march m-' + owner;
+    el.setAttribute('data-owner', owner);
+    el.setAttribute('data-from', fromId);
+    el.setAttribute('data-to', toId);
+    el.innerHTML = '<span>' + amount + '</span>';
+    marchLayer.appendChild(el);
+    m.el = el;
+    positionMarch(m, 0);
+    S.marches.push(m);
+  }
+
+  function flashCapture(node, prevOwner) {
+    var el = nodeEls[node.id];
+    if (!el) return;
+    el.classList.remove('captured');
+    void el.offsetWidth;
+    el.classList.add('captured');
+    clearTimeout(el._capT);
+    el._capT = setTimeout(function () { el.classList.remove('captured'); }, 820);
+    if (S.selected === node.id) S.selected = null;
+  }
+
+  function resolveMarch(m) {
+    var dst = S.castles[m.to];
+    if (!dst) return;
+    if (dst.owner === m.owner) {
+      dst.troops = Math.min(999, dst.troops + m.amount);
+      if (m.owner === 'dragon') note(S.castles[m.from].name + '의 병력 ' + m.amount + '명이 ' + objP(dst.name) + ' 합류');
+      return;
+    }
+    var def = Math.floor(dst.troops);
+    if (m.amount > def) {
+      var prev = dst.owner;
+      dst.owner = m.owner;
+      dst.troops = m.amount - def;
+      flashCapture(dst, prev);
+      if (m.owner === 'dragon') note('청룡이 ' + objP(dst.name) + ' 차지했습니다!');
+      else note(FACTION[m.owner].label + '이 ' + objP(dst.name) + ' 차지했습니다.');
+    } else {
+      dst.troops = dst.troops - m.amount;
+      if (dst.owner === 'dragon') note(objP(dst.name) + ' ' + FACTION[m.owner].label + '의 공격을 막아냈습니다!');
+    }
+  }
+
+  function playerDispatch(fromId, toId) {
+    var src = S.castles[fromId];
+    var dst = S.castles[toId];
+    var amount = Math.floor(src.troops / 2);
+    if (amount < 1) {
+      note('병력이 모자라 출진할 수 없습니다.');
+      return false;
+    }
+    src.troops -= amount;
+    launchMarch(fromId, toId, 'dragon', amount);
+    if (dst.owner === 'dragon') note(src.name + ' → ' + dst.name + ', 병력 ' + amount + '명 합류!');
+    else note(src.name + ' → ' + dst.name + ', 병력 ' + amount + '명 출진!');
+    return true;
+  }
+
+  function aiThink(f) {
+    var best = null;
+    for (var i = 0; i < S.castles.length; i++) {
+      var src = S.castles[i];
+      if (src.owner !== f) continue;
+      var half = Math.floor(src.troops / 2);
+      if (half < 3) continue;
+      var nbrs = ADJ[src.id];
+      for (var j = 0; j < nbrs.length; j++) {
+        var tgt = S.castles[nbrs[j]];
+        if (tgt.owner === f) continue;
+        var margin = half - Math.floor(tgt.troops);
+        var need = 2, score = margin + 3;
+        if (tgt.owner === 'dragon') { need = 9; score = margin + 2; }
+        else if (tgt.owner !== 'neutral') { need = 5; score = margin; }
+        if (margin < need) continue;
+        if (!best || score > best.score) best = { src: src.id, tgt: tgt.id, score: score };
+      }
+    }
+    if (!best) return;
+    var s = S.castles[best.src];
+    var amt = Math.floor(s.troops / 2);
+    if (amt < 1) return;
+    s.troops -= amt;
+    launchMarch(best.src, best.tgt, f, amt);
+  }
+
+  // ── 시간 흐름 ────────────────────────────────
+  function step(sdt) {
+    var sec = sdt / 1000;
+    var i;
+    for (i = 0; i < S.castles.length; i++) {
+      var c = S.castles[i];
+      if (c.owner !== 'neutral' && c.troops < 999) {
+        c.troops = Math.min(999, c.troops + PROD * sec);
+      }
+    }
+    var aiF = ['phoenix', 'tiger'];
+    for (i = 0; i < aiF.length; i++) {
+      var f = aiF[i];
+      S.aiTimer[f] -= sdt;
+      if (S.aiTimer[f] <= 0) {
+        aiThink(f);
+        S.aiTimer[f] = AI_GAP[f] * (0.85 + Math.random() * 0.3);
+      }
+    }
+    for (i = S.marches.length - 1; i >= 0; i--) {
+      var m = S.marches[i];
+      m.t += sdt;
+      if (m.t >= MARCH_MS) {
+        resolveMarch(m);
+        S.marches.splice(i, 1);
+        if (m.el && m.el.parentNode) m.el.parentNode.removeChild(m.el);
+      } else {
+        positionMarch(m, m.t / MARCH_MS);
+      }
+    }
+  }
+
+  function tick() {
+    var now = Date.now();
+    var dt = now - S.lastTs;
+    S.lastTs = now;
+    if (dt < 0) dt = 0;
+    if (dt > 3000) dt = 3000;
+    if (S.state !== 'playing' || S.paused) return;
+    S.elapsed += dt;
+    step(dt * S.speed);
+    paint();
+    checkEnd();
+  }
+
+  function checkEnd() {
+    if (S.state !== 'playing') return;
+    var c = countOwners();
+    if (c.dragon === 9) win();
+    else if (c.dragon === 0) lose();
+  }
+
+  // ── 화면 그리기 ──────────────────────────────
+  function paint() {
+    clockText.textContent = fmtClock(S.elapsed);
+    var c = countOwners();
+    castlesText.textContent = c.dragon + '/9';
+    winsText.textContent = S.wins + '회';
+    bestText.textContent = fmtBest(S.best);
+    cnt.dragon.textContent = c.dragon;
+    cnt.phoenix.textContent = c.phoenix;
+    cnt.tiger.textContent = c.tiger;
+    cnt.neutral.textContent = c.neutral;
+
+    for (var i = 0; i < S.castles.length; i++) {
+      var cs = S.castles[i];
+      var el = nodeEls[i];
+      if (el.getAttribute('data-owner') !== cs.owner) {
+        el.setAttribute('data-owner', cs.owner);
+        el.classList.remove('o-dragon', 'o-phoenix', 'o-tiger', 'o-neutral');
+        el.classList.add('o-' + cs.owner);
+      }
+      var n = Math.floor(cs.troops);
+      if (el._troops !== n) {
+        el._troops = n;
+        el.querySelector('.troops').textContent = n;
+      }
+      var sel = S.selected === cs.id;
+      el.classList.toggle('sel', sel);
+      var adjSel = S.selected != null && S.selected !== cs.id && ADJ[S.selected].indexOf(cs.id) !== -1;
+      var tgt = adjSel && cs.owner !== 'dragon';
+      var ownTgt = adjSel && cs.owner === 'dragon';
+      el.classList.toggle('target', tgt);
+      el.classList.toggle('own-target', ownTgt);
+      el.querySelector('.tag').textContent = ownTgt ? '합류' : '출진';
+      el.setAttribute('aria-pressed', sel ? 'true' : 'false');
+      el.setAttribute('aria-label', cs.name + ', ' + FACTION[cs.owner].label + ', 병력 ' + n + (tgt ? ', 출진 대상' : ownTgt ? ', 합류 대상' : ''));
+    }
+
+    for (var r = 0; r < roadEls.length; r++) {
+      var rd = roadEls[r];
+      var a = rd._ab[0], b = rd._ab[1];
+      var live = S.selected != null && (a === S.selected || b === S.selected);
+      rd.classList.toggle('live', live);
+    }
+  }
+
+  // ── 조작 ─────────────────────────────────────
+  function onNodeClick(id) {
+    if (S.state !== 'playing' || S.paused) return;
+    if (S.restartArmed) disarmRestart();
+    var cs = S.castles[id];
+    // 선택한 내 성과 이어지는 이웃 성: 적/중립이면 출진, 내 성이면 합류
+    if (S.selected != null && S.selected !== id && ADJ[S.selected].indexOf(id) !== -1) {
+      if (playerDispatch(S.selected, id)) S.selected = null;
+      paint();
+      return;
+    }
+    if (cs.owner === 'dragon') {
+      if (Math.floor(cs.troops) < 2) {
+        note('병력이 2명 이상 모여야 출진할 수 있습니다.');
+        return;
+      }
+      S.selected = (S.selected === id) ? null : id;
+      paint();
+      return;
+    }
+    if (S.selected == null) {
+      note('먼저 내 성채(청룡)를 탭하세요.');
+      return;
+    }
+    note(S.castles[S.selected].name + '에서 이어지지 않은 성채입니다.');
+  }
+
+  function setPaused(p) {
+    if (S.state !== 'playing') return;
+    S.paused = !!p;
+    pauseOverlay.hidden = !S.paused;
+    pauseBtn.textContent = S.paused ? '계속하기' : '일시정지';
+    pauseBtn.setAttribute('aria-pressed', S.paused ? 'true' : 'false');
+    if (S.paused) {
+      try { resumeBtn.focus(); } catch (e) {}
+    }
+  }
+
+  function disarmRestart() {
+    S.restartArmed = false;
+    clearTimeout(S.armTimer);
+    restartBtn.textContent = '다시 시작';
+    restartBtn.classList.remove('armed');
+  }
+  function armRestart() {
+    S.restartArmed = true;
+    restartBtn.textContent = '정말 다시 시작?';
+    restartBtn.classList.add('armed');
+    clearTimeout(S.armTimer);
+    S.armTimer = setTimeout(disarmRestart, 3000);
+  }
+
+  function paintSpeed() {
+    speedBtn.textContent = '속도 ×' + S.speed;
+    speedBtn.setAttribute('aria-pressed', S.speed === 2 ? 'true' : 'false');
+    speedBtn.classList.toggle('on', S.speed === 2);
+  }
+
+  function showResult(won, sec, isRecord) {
+    resultOverlay.setAttribute('data-result', won ? 'won' : 'lost');
+    resultSeal.classList.toggle('lost', !won);
+    var chars = won ? ['천', '하', '통', '일'] : ['청', '룡', '패', '배'];
+    var spans = resultSeal.querySelectorAll('span');
+    for (var i = 0; i < spans.length; i++) spans[i].textContent = chars[i];
+    // 인장 애니메이션 다시 재생
+    resultSeal.style.animation = 'none';
+    void resultSeal.offsetWidth;
+    resultSeal.style.animation = '';
+
+    resultTitle.textContent = won ? '천하통일 달성!' : '청룡이 무너졌습니다';
+    resultSub.textContent = won
+      ? '아홉 성채를 모두 청룡의 깃발 아래 두었습니다.'
+      : '아홉 성채 중 하나도 남지 않았습니다. 다시 일어나 천하를 노리세요.';
+    resTime.textContent = won ? fmtBest(sec) : fmtClock(S.elapsed);
+    resBest.textContent = fmtBest(S.best);
+    resWins.textContent = S.wins + '회';
+    resRecord.hidden = !(won && isRecord);
+    if (won && isRecord) resRecord.textContent = '신기록! ' + fmtBest(sec);
+
+    resultOverlay.hidden = false;
+    try { againBtn.focus(); } catch (e) {}
+  }
+
+  function win() {
+    S.state = 'won';
+    S.selected = null;
+    var sec = Math.max(1, Math.round(S.elapsed / 1000));
+    var prevBest = S.best;
+    var isRecord = prevBest == null || sec < prevBest;
+    S.wins += 1;
+    if (isRecord) S.best = sec;
+    try {
+      window.localStorage.setItem(LS_WINS, String(S.wins));
+      if (isRecord) window.localStorage.setItem(LS_BEST, String(S.best));
+    } catch (e) {}
+    paint();
+    clearTimeout(S.noteTimer);
+    noteEl.textContent = '천하통일 달성!';
+    noteEl.classList.add('live');
+    showResult(true, sec, isRecord);
+  }
+
+  function lose() {
+    S.state = 'lost';
+    S.selected = null;
+    paint();
+    clearTimeout(S.noteTimer);
+    noteEl.textContent = '청룡이 무너졌습니다.';
+    noteEl.classList.add('live');
+    showResult(false, null, false);
+  }
+
+  // ── 이벤트 연결 ──────────────────────────────
+  speedBtn.addEventListener('click', function () {
+    S.speed = S.speed === 1 ? 2 : 1;
+    paintSpeed();
+  });
+  pauseBtn.addEventListener('click', function () {
+    if (S.state === 'playing') setPaused(!S.paused);
+  });
+  resumeBtn.addEventListener('click', function () { setPaused(false); });
+  restartBtn.addEventListener('click', function () {
+    if (S.restartArmed) {
+      disarmRestart();
+      newGame();
+      note('처음부터 다시 시작합니다.');
+      return;
+    }
+    if (S.state !== 'playing') { newGame(); return; }
+    armRestart();
+  });
+  againBtn.addEventListener('click', function () { newGame(); });
+  viewMapBtn.addEventListener('click', function () {
+    resultOverlay.hidden = true;
+  });
+
+  // ── 디버그 손잡이(검증용) ─────────────────────
+  window.__threeDebug = {
+    get: function () {
+      return {
+        state: S.state, paused: S.paused, speed: S.speed, elapsed: S.elapsed,
+        selected: S.selected, marches: S.marches.length, wins: S.wins, best: S.best,
+        castles: S.castles.map(function (c) {
+          return { id: c.id, name: c.name, owner: c.owner, troops: Math.floor(c.troops) };
+        })
+      };
+    },
+    setTroops: function (id, n) { S.castles[id].troops = n; paint(); },
+    setOwner: function (id, o) { S.castles[id].owner = o; paint(); }
+  };
+
+  // ── 시작 ─────────────────────────────────────
+  readRecords();
+  buildStructures();
+  paintSpeed();
+  newGame();
+  setInterval(tick, 100);
+})();
+</script>
+</body>
+</html>

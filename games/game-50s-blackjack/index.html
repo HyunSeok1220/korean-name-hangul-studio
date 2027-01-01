@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#134e3c">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="50대를 위한 무료 가상 포인트 블랙잭 — 딜러와 21을 겨루는 클래식 에메랄드 펠트 카드 테이블. 받기·멈추기·두 배, 블랙잭 2.5배. 현금 결제·환전 불가.">
+<title>블랙잭 21 심리전</title>
+<style>
+/* ─────────────────────────────────────────────────────────────────────────
+   own-look 메모
+   이 페이지가 될 수 있는 것, 재질도 색도 겹치지 않는 셋:
+    1) 클래식 카지노의 다크 에메랄드 펠트 카드 테이블(#134e3c)
+       — 묵직한 우드 림(#4a2f1d), 펠트에 찍힌 금색 아치 인쇄,
+         선명한 아이보리 트럼프 카드(큰 숫자·무늬), 황동 명판 카운터
+    2) 라스베가스 밤거리의 네온 카지노 외관 — 검정·보라 네온 발광
+    3) 낡은 린넨 장정의 카드 게임 안내서 — 크림색 종이에 판화
+   고른 것: 1번. 50대가 실제 카드 테이블 앞에 앉은 듯한 느낌.
+   화면 자체가 그 테이블이다. 바탕은 어두운 방(짙은 초록-검정)이고,
+   그 위에 우드 림(#4a2f1d)을 두른 펠트 테이블(#134e3c)이 화면을 채운다.
+   위에서부터 우드 림 위의 상호(블랙잭 21 심리전)와 소리·규칙 버튼,
+   황동 명판(보유 칩·승리), 딜러 자리(카드와 '딜러의 속내'), 펠트에 금색으로
+   인쇄된 아치 위의 결과 배너, 내 자리(카드), 클레이 칩 참여 선택(50/100/200/500),
+   받기·멈추기·두 배 버튼, 금색 '판 시작' 버튼, 무료 칩 충전, 하단 안내문 순으로
+   테이블 앞판처럼 쌓는다. 카드는 ivory 바탕에 큰 랭크 숫자와 무늬,
+   뒷면은 짙은 크림슨에 금색 격자. 제목은 Hahmlet, 본문은 Pretendard,
+   숫자 계기는 Barlow Condensed, 카드 랭크는 Bodoni Moda.
+   흰 카드·파스텔 나열은 쓰지 않는다.
+   ───────────────────────────────────────────────────────────────────────── */
+:root{
+  --room:#0a1a15;
+  --felt:#134e3c;
+  --felt-hi:#1b6753;
+  --felt-lo:#0b3327;
+  --wood:#4a2f1d;
+  --wood-hi:#6f4a2c;
+  --wood-lo:#2a190d;
+  --brass:#d9b36a;
+  --brass-hi:#f7e2ab;
+  --brass-lo:#8f6a2c;
+  --ivory:#f6efdd;
+  --ink:#f3ead6;
+  --muted:#b9d1c6;
+  --red:#c0272d;
+  --black-card:#1b2330;
+  --serif:Hahmlet, Georgia, "Times New Roman", serif;
+  --sans:Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --num:"Barlow Condensed", Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+  --card-font:"Bodoni Moda", Hahmlet, Georgia, "Times New Roman", serif;
+}
+*,*::before,*::after{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; }
+html{ background:var(--room); }
+body{
+  min-height:100vh; min-height:100dvh;
+  color:var(--ink);
+  font-family:var(--sans);
+  background:
+    radial-gradient(90% 60% at 50% 0%, #14382c 0%, #0a1a15 60%, #060f0c 100%);
+  background-attachment:fixed;
+  overflow-x:hidden;
+  -webkit-text-size-adjust:100%;
+  -webkit-tap-highlight-color:transparent;
+}
+button{ font-family:inherit; cursor:pointer; touch-action:manipulation; }
+button:focus-visible{ outline:2px solid #ffe9b0; outline-offset:2px; }
+[hidden]{ display:none !important; }
+svg{ display:block; }
+
+/* ── 방 바닥과 테이블 ─────────────────────────────────────────── */
+.room{
+  min-height:100vh; min-height:100dvh;
+  display:flex; align-items:flex-start; justify-content:center;
+  padding:10px 8px calc(10px + env(safe-area-inset-bottom));
+}
+.table{
+  width:100%; max-width:540px; min-width:0;
+  margin:auto;
+  padding:11px;
+  border-radius:30px;
+  background:
+    repeating-linear-gradient(92deg, rgba(0,0,0,.18) 0 2px, transparent 2px 11px),
+    linear-gradient(140deg, #6f4a2c 0%, #4a2f1d 28%, #3a2415 54%, #5a3a22 78%, #2a190d 100%);
+  box-shadow:
+    0 30px 60px rgba(0,0,0,.62),
+    0 6px 16px rgba(0,0,0,.5),
+    inset 0 2px 1px rgba(255,214,160,.30),
+    inset 0 -3px 6px rgba(0,0,0,.55);
+}
+.felt{
+  position:relative;
+  border-radius:20px;
+  padding:12px 12px 12px;
+  display:flex; flex-direction:column; gap:8px;
+  min-width:0;
+  background:
+    radial-gradient(120% 90% at 50% 36%, #1b6753 0%, #134e3c 46%, #0b3327 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(217,179,106,.40),
+    inset 0 12px 28px rgba(0,0,0,.48),
+    inset 0 -8px 20px rgba(0,0,0,.42);
+  overflow:hidden;
+}
+.felt::before{
+  content:"";
+  position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:repeating-linear-gradient(45deg, rgba(255,255,255,.022) 0 2px, transparent 2px 4px);
+}
+.felt > *{ position:relative; z-index:1; }
+
+/* ── 머리: 상호 + 소리·규칙 ─────────────────────────────────── */
+.head{ display:flex; align-items:center; justify-content:space-between; gap:8px; min-width:0; }
+.brand{ display:flex; align-items:baseline; gap:6px; min-width:0; white-space:nowrap; }
+.brand h1{
+  margin:0;
+  font-family:var(--serif);
+  font-weight:800;
+  font-size:clamp(18px, 5vw, 23px);
+  letter-spacing:.01em;
+  color:var(--brass-hi);
+  text-shadow:0 1px 0 rgba(0,0,0,.55), 0 0 16px rgba(217,179,106,.28);
+}
+.brand .tag{
+  font-family:var(--serif);
+  font-weight:700;
+  font-size:12px;
+  letter-spacing:.12em;
+  padding:3px 6px 3px 8px;
+  border:1px solid rgba(217,179,106,.55);
+  border-radius:6px;
+  color:var(--brass);
+  background:rgba(0,0,0,.18);
+}
+.tools{ display:flex; gap:6px; flex:0 0 auto; }
+.tool{
+  min-height:44px; min-width:50px;
+  padding:0 11px;
+  border-radius:12px;
+  border:1px solid rgba(217,179,106,.45);
+  background:linear-gradient(180deg, rgba(24,74,58,.95), rgba(12,46,36,.95));
+  color:var(--ivory);
+  font-size:14px;
+  font-weight:600;
+  letter-spacing:.01em;
+  transition:transform .08s ease, filter .15s ease;
+}
+.tool:active{ transform:translateY(2px); }
+.tool[aria-pressed="false"]{ color:#a9bfb5; }
+.tool[aria-expanded="true"]{ background:linear-gradient(180deg, #e7c47c, #c79a45); color:#231608; border-color:#f7e2ab; }
+
+/* ── 황동 명판 계기판 ───────────────────────────────────────── */
+.hud{ display:flex; gap:8px; min-width:0; }
+.plate{
+  flex:1; min-width:0;
+  display:flex; align-items:center; justify-content:space-between; gap:6px;
+  min-height:44px;
+  padding:4px 12px;
+  border-radius:10px;
+  background:linear-gradient(180deg, #2b1c10 0%, #1a1109 100%);
+  border:1px solid rgba(217,179,106,.5);
+  box-shadow:inset 0 1px 0 rgba(255,225,170,.18), 0 2px 4px rgba(0,0,0,.35);
+}
+.plate-k{ font-size:12.5px; color:#c9a86b; letter-spacing:.06em; white-space:nowrap; }
+.plate-v{
+  font-family:var(--num);
+  font-weight:700;
+  font-size:26px;
+  line-height:1;
+  color:var(--brass-hi);
+  letter-spacing:.02em;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.plate.bump .plate-v{ animation:bump .38s ease; }
+@keyframes bump{ 0%{ transform:scale(1); } 40%{ transform:scale(1.18); color:#fff6d8; } 100%{ transform:scale(1); } }
+
+/* ── 자리(딜러·나) ──────────────────────────────────────────── */
+.zone{ display:flex; flex-direction:column; gap:4px; min-width:0; }
+.rowlabel{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 2px; }
+.who{
+  font-size:15px; font-weight:700; letter-spacing:.08em;
+  color:#e7cf96;
+}
+.score{
+  font-family:var(--num);
+  font-size:18px; font-weight:600; letter-spacing:.02em;
+  color:var(--ivory);
+  background:rgba(0,0,0,.30);
+  border:1px solid rgba(217,179,106,.35);
+  border-radius:999px;
+  padding:1px 11px;
+  min-height:24px;
+  display:inline-flex; align-items:center;
+  white-space:nowrap;
+}
+.score.bust{ color:#ffb9ab; border-color:rgba(255,150,130,.55); }
+.score:empty{ display:none; }
+.hand{
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:center;
+  gap:5px;
+  min-height:92px;
+  padding:2px 0;
+}
+
+/* ── 트럼프 카드 ────────────────────────────────────────────── */
+.card{
+  flex:0 0 auto;
+  position:relative;
+  width:60px; height:88px;
+  border-radius:7px;
+  background:linear-gradient(160deg, #fffdf6 0%, #f4ecd9 100%);
+  border:1px solid #c9bca0;
+  box-shadow:0 3px 6px rgba(0,0,0,.45), inset 0 1px 0 #fff;
+  color:var(--black-card);
+  overflow:hidden;
+}
+.card.red{ color:var(--red); }
+.card .c-corner{
+  position:absolute; top:3px; left:5px;
+  display:flex; flex-direction:column; align-items:center; line-height:1;
+}
+.card .c-corner b{ font-family:var(--card-font); font-weight:700; font-size:23px; letter-spacing:-.02em; }
+.card .c-corner i{ font-style:normal; font-size:11px; margin-top:1px; }
+.card .c-corner.br{ top:auto; left:auto; right:5px; bottom:3px; transform:rotate(180deg); }
+.card .c-pip{
+  position:absolute; right:6px; top:50%;
+  transform:translateY(-50%);
+  font-size:29px; line-height:1;
+}
+.card.back{
+  background:
+    repeating-linear-gradient(45deg, rgba(217,179,106,.34) 0 2px, transparent 2px 6px),
+    repeating-linear-gradient(-45deg, rgba(217,179,106,.34) 0 2px, transparent 2px 6px),
+    linear-gradient(150deg, #8c2228 0%, #5e1419 100%);
+  border:1px solid #e3c88c;
+  color:#e9cf92;
+  display:flex; align-items:center; justify-content:center;
+}
+.back-frame{
+  width:76%; height:82%;
+  border:1.5px solid rgba(233,207,146,.85);
+  border-radius:4px;
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(0,0,0,.14);
+}
+.back-pip{ font-size:24px; line-height:1; text-shadow:0 1px 1px rgba(0,0,0,.5); }
+.card.deal{ animation:dealIn .30s cubic-bezier(.2,.85,.3,1) both; }
+@keyframes dealIn{
+  from{ transform:translate(0,-46px) scale(.82) rotate(-7deg); opacity:0; }
+  to{ transform:translate(0,0) scale(1) rotate(0); opacity:1; }
+}
+.card.flip{ animation:flipIn .32s ease-out both; }
+@keyframes flipIn{
+  0%{ transform:rotateY(90deg) scale(.96); }
+  100%{ transform:rotateY(0) scale(1); }
+}
+
+/* ── 딜러의 속내(심리전 한 줄) ──────────────────────────────── */
+.tell{
+  margin:0; min-height:20px;
+  text-align:center;
+  font-family:var(--serif);
+  font-size:13.5px;
+  line-height:20px;
+  color:#d5e6dd;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.tell b{ color:var(--brass); font-weight:700; margin-right:4px; }
+
+/* ── 가운데: 결과 배너와 상태 ───────────────────────────────── */
+.center{
+  position:relative;
+  display:flex; flex-direction:column; align-items:stretch;
+  min-width:0;
+}
+.print{
+  width:100%; height:26px;
+  pointer-events:none;
+  flex:0 0 auto;
+}
+.print text{
+  font-family:var(--num);
+  font-size:12.5px; font-weight:600;
+  letter-spacing:2.4px;
+  fill:rgba(217,179,106,.38);
+}
+.msg{
+  min-height:50px;
+  display:flex; align-items:center; justify-content:center;
+  min-width:0;
+}
+.status{
+  margin:0; text-align:center;
+  font-size:15.5px; line-height:1.35;
+  color:#d6e6de;
+  text-wrap:balance;
+}
+.banner{
+  width:100%;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  text-align:center;
+}
+.banner strong{
+  font-family:var(--serif);
+  font-weight:800;
+  font-size:29px; line-height:1.08;
+  letter-spacing:.05em;
+  color:#ffe6a8;
+  text-shadow:0 2px 0 rgba(0,0,0,.45), 0 0 20px rgba(255,205,110,.5);
+}
+.banner span{
+  font-size:13px; line-height:1.3;
+  color:#e2eee7;
+}
+.banner.push strong{ color:#e9e4d6; text-shadow:0 2px 0 rgba(0,0,0,.45); }
+.banner.lose strong{ color:#f0b3a4; text-shadow:0 2px 0 rgba(0,0,0,.45); }
+.banner.pop{ animation:pop .34s cubic-bezier(.2,1.4,.4,1) both; }
+@keyframes pop{
+  0%{ transform:scale(.72); opacity:0; }
+  100%{ transform:scale(1); opacity:1; }
+}
+
+/* ── 조작부 ─────────────────────────────────────────────────── */
+.controls{ display:flex; flex-direction:column; gap:8px; min-width:0; }
+.bet-row{ display:flex; align-items:center; gap:8px; min-width:0; }
+.bet-label{ font-size:13px; color:#c9a86b; letter-spacing:.04em; white-space:nowrap; }
+.chips{ display:flex; gap:8px; align-items:center; }
+.chip{
+  padding:0; border:none; background:transparent;
+  width:52px; height:52px;
+  border-radius:50%;
+  position:relative;
+  transition:transform .12s ease, box-shadow .12s ease, opacity .15s ease;
+}
+.chip span{
+  display:flex; align-items:center; justify-content:center;
+  width:100%; height:100%;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 34% 28%, rgba(255,255,255,.34), transparent 46%),
+    var(--chip-c);
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.94), inset 0 0 0 5px var(--chip-c), inset 0 0 0 6.5px rgba(255,255,255,.72), 0 4px 0 rgba(0,0,0,.45), 0 6px 8px rgba(0,0,0,.3);
+  color:#fff;
+  font-family:var(--num); font-weight:800; font-size:20px; letter-spacing:.02em;
+  text-shadow:0 1px 1px rgba(0,0,0,.55);
+}
+.chip[data-bet="50"]{ --chip-c:#2c6fa3; }
+.chip[data-bet="100"]{ --chip-c:#a83a2f; }
+.chip[data-bet="200"]{ --chip-c:#3f7b3a; }
+.chip[data-bet="500"]{ --chip-c:#5d3a86; }
+.chip.on{ transform:translateY(-5px); box-shadow:0 0 0 3px #f7e2ab, 0 8px 12px rgba(0,0,0,.45); border-radius:50%; }
+.chip:active:not(:disabled){ transform:translateY(-1px) scale(.97); }
+.chip:disabled{ opacity:.35; cursor:default; }
+.chip.nudge{ animation:nudge .4s ease; }
+@keyframes nudge{ 0%,100%{ transform:translateX(0); } 25%{ transform:translateX(-4px); } 75%{ transform:translateX(4px); } }
+
+.actions{ display:flex; gap:8px; }
+.act{
+  flex:1; min-width:0;
+  height:58px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  border-radius:14px;
+  border:1.5px solid rgba(217,179,106,.55);
+  background:linear-gradient(180deg, #1f6a52 0%, #144937 100%);
+  color:var(--ivory);
+  font-size:18px; font-weight:700; letter-spacing:.02em;
+  box-shadow:0 3px 0 rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.14);
+  transition:transform .08s ease, opacity .15s ease, filter .15s ease;
+}
+.act small{ font-family:var(--num); font-size:11.5px; font-weight:600; letter-spacing:.12em; color:#c3d9cf; }
+.act:active:not(:disabled){ transform:translateY(2px); box-shadow:0 1px 0 rgba(0,0,0,.35); }
+.act.dbl{ border-color:rgba(247,226,171,.8); }
+.act:disabled{ opacity:.4; filter:grayscale(.5); cursor:default; box-shadow:none; }
+
+.deal{
+  width:100%; height:54px;
+  border-radius:14px;
+  border:1px solid #f9e6ad;
+  background:linear-gradient(180deg, #eed08a 0%, #d9b36a 45%, #bd9140 100%);
+  color:#231608;
+  font-size:18px; font-weight:800; letter-spacing:.02em;
+  box-shadow:0 4px 0 #7a5a22, 0 8px 14px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.6);
+  transition:transform .08s ease, opacity .15s ease, filter .15s ease;
+}
+.deal b{ font-family:var(--num); font-weight:800; font-size:21px; }
+.deal:active:not(:disabled){ transform:translateY(3px); box-shadow:0 1px 0 #7a5a22; }
+.deal:disabled{ opacity:.4; filter:grayscale(.55); cursor:default; box-shadow:none; }
+
+.charge{
+  width:100%; height:50px;
+  border-radius:14px;
+  border:1.5px dashed rgba(247,226,171,.8);
+  background:rgba(10,40,31,.55);
+  color:var(--brass-hi);
+  font-size:16.5px; font-weight:700;
+  letter-spacing:.01em;
+}
+.charge:active{ transform:translateY(1px); }
+.charge.hot{ animation:hotPulse 1.5s ease-in-out infinite; }
+@keyframes hotPulse{ 0%,100%{ box-shadow:0 0 0 0 rgba(247,226,171,.0); } 50%{ box-shadow:0 0 0 6px rgba(247,226,171,.16); } }
+
+.notice{
+  margin:0;
+  text-align:center;
+  font-size:13px;
+  line-height:1.35;
+  color:#bdd3c8;
+  letter-spacing:.01em;
+}
+
+/* ── 규칙 패널 ──────────────────────────────────────────────── */
+.rules-backdrop{ position:fixed; inset:0; background:rgba(0,0,0,.58); z-index:60; }
+.rules-panel{
+  position:fixed; left:50%; bottom:0;
+  transform:translateX(-50%);
+  width:min(100%, 540px);
+  max-height:82vh; max-height:82dvh;
+  overflow-y:auto;
+  z-index:61;
+  padding:16px 18px calc(18px + env(safe-area-inset-bottom));
+  border-radius:20px 20px 0 0;
+  background:linear-gradient(180deg, #22170d 0%, #140d07 100%);
+  border-top:2px solid var(--brass);
+  box-shadow:0 -14px 40px rgba(0,0,0,.6);
+  color:var(--ink);
+}
+.rules-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; }
+.rules-head h2{
+  margin:0;
+  font-family:var(--serif); font-weight:800; font-size:19px;
+  color:var(--brass-hi);
+}
+.rules-close{
+  min-height:44px; min-width:56px;
+  padding:0 14px;
+  border-radius:12px;
+  border:1px solid rgba(217,179,106,.6);
+  background:rgba(0,0,0,.25);
+  color:var(--ivory);
+  font-size:15px; font-weight:600;
+}
+.rules-list{ margin:0; padding:0 0 0 2px; list-style:none; display:flex; flex-direction:column; gap:10px; }
+.rules-list li{ position:relative; padding-left:16px; font-size:16px; line-height:1.5; color:#efe7d5; word-break:keep-all; }
+.rules-list li::before{ content:""; position:absolute; left:0; top:9px; width:6px; height:6px; border-radius:50%; background:var(--brass); }
+.rules-list b{ color:var(--brass-hi); font-weight:700; margin-right:4px; }
+
+/* ── 넓은 화면 ──────────────────────────────────────────────── */
+@media (min-width:480px){
+  .table{ padding:14px; }
+  .felt{ padding:16px; gap:10px; }
+  .card{ width:70px; height:102px; }
+  .card .c-corner b{ font-size:27px; }
+  .card .c-pip{ font-size:34px; }
+  .hand{ min-height:106px; gap:6px; }
+  .chip{ width:56px; height:56px; }
+  .print{ height:30px; }
+  .print text{ font-size:13px; letter-spacing:2.8px; }
+  .msg{ min-height:58px; }
+  .banner strong{ font-size:33px; }
+  .act{ height:62px; font-size:19px; }
+  .deal{ height:58px; }
+}
+@media (prefers-reduced-motion:reduce){
+  .card.deal, .card.flip, .banner.pop, .charge.hot, .plate.bump .plate-v, .chip.nudge{ animation-duration:.01ms !important; animation-iteration-count:1 !important; }
+}
+</style>
+</head>
+<body>
+<div class="room">
+  <main class="table" aria-label="블랙잭 21 심리전 테이블">
+    <div class="felt">
+
+      <header class="head">
+        <div class="brand">
+          <h1>블랙잭 21</h1>
+          <span class="tag">심리전</span>
+        </div>
+        <div class="tools">
+          <button id="soundBtn" class="tool" type="button" aria-pressed="true" aria-label="효과음 켜짐">소리 켜짐</button>
+          <button id="rulesBtn" class="tool" type="button" aria-expanded="false" aria-controls="rulesPanel">규칙</button>
+        </div>
+      </header>
+
+      <section class="hud" aria-label="기록">
+        <div class="plate" id="chipsPlate">
+          <span class="plate-k">보유 칩</span>
+          <span class="plate-v" id="chipsVal">1,000</span>
+        </div>
+        <div class="plate" id="winsPlate">
+          <span class="plate-k">승리</span>
+          <span class="plate-v" id="winsVal">0</span>
+        </div>
+      </section>
+
+      <section class="zone" aria-label="딜러 자리">
+        <div class="rowlabel">
+          <span class="who">딜러</span>
+          <span class="score" id="dealerScore" aria-live="polite"></span>
+        </div>
+        <div class="hand" id="dealerCards" role="group" aria-label="딜러의 카드"></div>
+        <p class="tell" id="tell"></p>
+      </section>
+
+      <section class="center" aria-label="결과">
+        <svg class="print" viewBox="0 0 400 30" aria-hidden="true" focusable="false">
+          <defs>
+            <path id="tblArc" d="M 18 26 Q 200 -6 382 26" fill="none"/>
+          </defs>
+          <text><textPath href="#tblArc" startOffset="50%" text-anchor="middle">BLACKJACK PAYS 2.5 · DEALER STANDS ON 17</textPath></text>
+        </svg>
+        <div class="msg">
+          <div class="banner" id="banner" role="status" aria-live="assertive" hidden>
+            <strong id="bannerBig"></strong>
+            <span id="bannerSub"></span>
+          </div>
+          <p class="status" id="status" role="status" aria-live="polite">참여 칩을 고르고 [판 시작]을 누르세요.</p>
+        </div>
+      </section>
+
+      <section class="zone" aria-label="내 자리">
+        <div class="rowlabel">
+          <span class="who">나</span>
+          <span class="score" id="playerScore" aria-live="polite"></span>
+        </div>
+        <div class="hand" id="playerCards" role="group" aria-label="내 카드"></div>
+      </section>
+
+      <section class="controls" aria-label="조작">
+        <div class="bet-row">
+          <span class="bet-label" id="betLabel">참여 칩</span>
+          <div class="chips" role="group" aria-labelledby="betLabel">
+            <button class="chip" type="button" data-bet="50" aria-pressed="false" aria-label="50칩 걸기"><span>50</span></button>
+            <button class="chip" type="button" data-bet="100" aria-pressed="false" aria-label="100칩 걸기"><span>100</span></button>
+            <button class="chip" type="button" data-bet="200" aria-pressed="false" aria-label="200칩 걸기"><span>200</span></button>
+            <button class="chip" type="button" data-bet="500" aria-pressed="false" aria-label="500칩 걸기"><span>500</span></button>
+          </div>
+        </div>
+        <div class="actions" role="group" aria-label="플레이 선택">
+          <button id="hitBtn" class="act" type="button" disabled>받기<small>HIT</small></button>
+          <button id="standBtn" class="act" type="button" disabled>멈추기<small>STAND</small></button>
+          <button id="doubleBtn" class="act dbl" type="button" disabled>두 배<small>DOUBLE</small></button>
+        </div>
+        <button id="dealBtn" class="deal" type="button">판 시작 · <b id="dealBet">100</b>칩</button>
+        <button id="chargeBtn" class="charge" type="button" hidden>무료 칩 충전 (+1,000)</button>
+      </section>
+
+      <p class="notice">무료 가상 포인트 게임 · 현금 결제/환전 불가</p>
+    </div>
+  </main>
+</div>
+
+<div id="rulesBackdrop" class="rules-backdrop" hidden></div>
+<section id="rulesPanel" class="rules-panel" role="dialog" aria-modal="true" aria-labelledby="rulesTitle" hidden>
+  <header class="rules-head">
+    <h2 id="rulesTitle">블랙잭 21 심리전 · 간단 규칙</h2>
+    <button id="rulesClose" class="rules-close" type="button">닫기</button>
+  </header>
+  <ul class="rules-list">
+    <li><b>목표</b>21에 가깝게 만들면 이깁니다. 21을 넘으면 <b>버스트</b>로 즉시 패배합니다.</li>
+    <li><b>A</b>는 1 또는 11 중 유리한 쪽으로 자동 계산됩니다.</li>
+    <li><b>블랙잭</b>첫 두 장으로 21을 만들면 참여 칩의 2.5배를 받습니다.</li>
+    <li><b>승리</b>참여 칩의 2배를 받습니다. <b>무승부</b>는 참여 칩을 돌려받습니다.</li>
+    <li><b>두 배</b>참여 칩만큼 더 걸고 카드 한 장만 더 받습니다.</li>
+    <li><b>딜러</b>는 합계 17 이상이면 반드시 멈춥니다.</li>
+    <li><b>칩이 50개 미만</b>이 되면 '무료 칩 충전 (+1,000)'을 누를 수 있습니다.</li>
+    <li>이 게임은 무료 가상 포인트 게임입니다. 현금 결제·환전·광고는 없습니다.</li>
+  </ul>
+</section>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ── 상수 ──────────────────────────────────────────────── */
+  var SUITS = [
+    { ch:'♠', cls:'black', name:'스페이드' },
+    { ch:'♥', cls:'red',   name:'하트' },
+    { ch:'♦', cls:'red',   name:'다이아몬드' },
+    { ch:'♣', cls:'black', name:'클로버' }
+  ];
+  var BET_OPTIONS = [50, 100, 200, 500];
+  var MIN_BET = 50;
+  var START_CHIPS = 1000;
+  var CHARGE_AMOUNT = 1000;
+  var KEY_CHIPS = 'bj_chips';
+  var KEY_WINS = 'bj_wins';
+
+  /* ── DOM ───────────────────────────────────────────────── */
+  function $(id){ return document.getElementById(id); }
+  var chipsPlate = $('chipsPlate'), winsPlate = $('winsPlate');
+  var chipsVal = $('chipsVal'), winsVal = $('winsVal');
+  var dealerCardsEl = $('dealerCards'), playerCardsEl = $('playerCards');
+  var dealerScoreEl = $('dealerScore'), playerScoreEl = $('playerScore');
+  var tellEl = $('tell');
+  var bannerEl = $('banner'), bannerBigEl = $('bannerBig'), bannerSubEl = $('bannerSub');
+  var statusEl = $('status');
+  var hitBtn = $('hitBtn'), standBtn = $('standBtn'), doubleBtn = $('doubleBtn');
+  var dealBtn = $('dealBtn'), dealBetEl = $('dealBet');
+  var chargeBtn = $('chargeBtn');
+  var betBtns = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var soundBtn = $('soundBtn'), rulesBtn = $('rulesBtn');
+  var rulesPanel = $('rulesPanel'), rulesBackdrop = $('rulesBackdrop'), rulesClose = $('rulesClose');
+
+  /* ── 저장: 로드 시 저장값을 덮어쓰지 않는다 ─────────────── */
+  function readStoredInt(key){
+    try {
+      var raw = localStorage.getItem(key);
+      if (raw === null) return null;
+      var n = parseInt(raw, 10);
+      return (isFinite(n) && n >= 0) ? n : null;
+    } catch (e){ return null; }
+  }
+  function writeStored(key, val){
+    try { localStorage.setItem(key, String(val)); } catch (e){}
+  }
+
+  var storedChips = readStoredInt(KEY_CHIPS);
+  if (storedChips === null){ storedChips = START_CHIPS; writeStored(KEY_CHIPS, storedChips); }
+  var storedWins = readStoredInt(KEY_WINS);
+  if (storedWins === null){ storedWins = 0; writeStored(KEY_WINS, storedWins); }
+
+  /* ── 상태 ──────────────────────────────────────────────── */
+  var state = {
+    chips: storedChips,
+    wins: storedWins,
+    bet: (storedChips >= 100 ? 100 : 50),
+    phase: 'ready',      // ready | dealing | player | dealer
+    player: [],
+    dealer: [],
+    holeHidden: false,
+    doubled: false,
+    baseBet: 0,
+    stake: 0,
+    outcome: null,       // blackjack | win | push | lose
+    banner: null
+  };
+
+  function saveChips(){ writeStored(KEY_CHIPS, state.chips); }
+  function saveWins(){ writeStored(KEY_WINS, state.wins); }
+  function fmt(n){ return Number(n).toLocaleString('ko-KR'); }
+
+  /* ── 카드 덱(슈) ───────────────────────────────────────── */
+  var shoe = [];
+  var rigPending = false;
+
+  function buildShoe(){
+    var d = [];
+    for (var s = 0; s < 4; s++){
+      for (var r = 1; r <= 13; r++) d.push({ r:r, s:s });
+    }
+    for (var i = d.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = d[i]; d[i] = d[j]; d[j] = t;
+    }
+    shoe = d;
+  }
+  function drawCard(){
+    if (!shoe.length) buildShoe();
+    return shoe.pop();
+  }
+  function ensureShoeForRound(){
+    if (rigPending){ rigPending = false; return; }
+    if (shoe.length < 12) buildShoe();
+  }
+  // 검증용: 다음에 뽑힐 카드 순서를 지정한다(앞이 먼저).
+  function rig(cardsInDrawOrder){
+    var arr = cardsInDrawOrder.map(function(c){ return { r:c.r, s:c.s }; });
+    shoe = arr.reverse();
+    rigPending = true;
+  }
+
+  function rankLabel(r){
+    return r === 1 ? 'A' : r === 11 ? 'J' : r === 12 ? 'Q' : r === 13 ? 'K' : String(r);
+  }
+  function handValue(cards){
+    var total = 0, aces = 0;
+    for (var i = 0; i < cards.length; i++){
+      var r = cards[i].r;
+      if (r === 1){ aces++; total += 11; }
+      else if (r >= 10) total += 10;
+      else total += r;
+    }
+    while (total > 21 && aces > 0){ total -= 10; aces--; }
+    return { total: total, soft: aces > 0 };
+  }
+  function isBlackjack(cards){
+    return cards.length === 2 && handValue(cards).total === 21;
+  }
+
+  /* ── 소리 (AudioContext 확인 후 사용) ──────────────────── */
+  var AudioCtor = window.AudioContext || window.webkitAudioContext;
+  var actx = null;
+  var soundOn = true;
+
+  function ensureAudio(){
+    if (!soundOn || !AudioCtor) return null;
+    if (!actx){
+      try { actx = new AudioCtor(); } catch (e){ actx = null; return null; }
+    }
+    if (actx.state === 'suspended'){ try { actx.resume(); } catch (e){} }
+    return actx;
+  }
+  function tone(freq, dur, type, vol, delay, slideTo){
+    var ctx = ensureAudio();
+    if (!ctx) return;
+    try {
+      var t0 = ctx.currentTime + (delay || 0);
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, t0);
+      if (slideTo) osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), t0 + dur);
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol || 0.05), t0 + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.04);
+    } catch (e){}
+  }
+  var sfx = {
+    chip: function(){ tone(1150, 0.04, 'triangle', 0.05); tone(760, 0.05, 'triangle', 0.04, 0.03); },
+    deal: function(i){ tone(500 + (i || 0) * 38, 0.06, 'triangle', 0.05); },
+    flip: function(){ tone(320, 0.08, 'sine', 0.05, 0, 560); },
+    win: function(){ [523, 659, 784, 1047].forEach(function(f, i){ tone(f, 0.14, 'triangle', 0.07, i * 0.08); }); },
+    blackjack: function(){
+      [523, 659, 784, 1047, 1319].forEach(function(f, i){ tone(f, 0.15, 'triangle', 0.075, i * 0.075); });
+      tone(1568, 0.34, 'triangle', 0.07, 0.40);
+    },
+    push: function(){ tone(440, 0.12, 'sine', 0.05); tone(440, 0.12, 'sine', 0.05, 0.15); },
+    lose: function(){ tone(260, 0.24, 'sine', 0.05, 0, 150); },
+    charge: function(){ tone(880, 0.07, 'sine', 0.06); tone(1320, 0.13, 'sine', 0.06, 0.07); },
+    deny: function(){ tone(200, 0.08, 'square', 0.04); tone(160, 0.1, 'square', 0.04, 0.09); }
+  };
+
+  /* ── 타이머 ────────────────────────────────────────────── */
+  var timers = [];
+  function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+  function clearTimers(){
+    for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]);
+    timers = [];
+  }
+
+  /* ── 렌더: 카드 ────────────────────────────────────────── */
+  function buildCard(c, faceUp){
+    var el = document.createElement('div');
+    el.className = 'card';
+    if (!faceUp){
+      el.classList.add('back');
+      el.setAttribute('role', 'img');
+      el.setAttribute('aria-label', '숨긴 카드');
+      el.innerHTML = '<span class="back-frame"><span class="back-pip">♠</span></span>';
+      return el;
+    }
+    var suit = SUITS[c.s];
+    var lab = rankLabel(c.r);
+    el.classList.add(suit.cls);
+    el.setAttribute('role', 'img');
+    el.setAttribute('aria-label', suit.name + ' ' + lab);
+    el.innerHTML =
+      '<span class="c-corner tl"><b>' + lab + '</b><i>' + suit.ch + '</i></span>' +
+      '<span class="c-pip">' + suit.ch + '</span>' +
+      '<span class="c-corner br"><b>' + lab + '</b><i>' + suit.ch + '</i></span>';
+    return el;
+  }
+
+  function renderHand(container, cards, faceUpFn){
+    var prev = container._prevSigs || [];
+    var frag = document.createDocumentFragment();
+    var newCount = 0;
+    var sigs = [];
+    for (var i = 0; i < cards.length; i++){
+      var c = cards[i];
+      var faceUp = faceUpFn(i);
+      var sig = c.r + '-' + c.s + (faceUp ? 'u' : 'b');
+      sigs.push(sig);
+      var el = buildCard(c, faceUp);
+      if (i < prev.length && prev[i] === sig){
+        // 그대로 있는 카드
+      } else if (i < prev.length && faceUp && prev[i] === (c.r + '-' + c.s + 'b')){
+        el.classList.add('flip');
+      } else {
+        el.classList.add('deal');
+        el.style.animationDelay = (newCount * 60) + 'ms';
+        newCount++;
+      }
+      frag.appendChild(el);
+    }
+    container.innerHTML = '';
+    container.appendChild(frag);
+    container._prevSigs = sigs;
+  }
+
+  function renderHands(){
+    renderHand(dealerCardsEl, state.dealer, function(i){ return !(state.holeHidden && i === 1); });
+    renderHand(playerCardsEl, state.player, function(){ return true; });
+  }
+
+  /* ── 렌더: 계기·점수·속내·배너 ─────────────────────────── */
+  function renderHud(bumpChips, bumpWins){
+    chipsVal.textContent = fmt(state.chips);
+    winsVal.textContent = fmt(state.wins);
+    if (bumpChips){
+      chipsPlate.classList.remove('bump');
+      void chipsPlate.offsetWidth;
+      chipsPlate.classList.add('bump');
+      setTimeout(function(){ chipsPlate.classList.remove('bump'); }, 400);
+    }
+    if (bumpWins){
+      winsPlate.classList.remove('bump');
+      void winsPlate.offsetWidth;
+      winsPlate.classList.add('bump');
+      setTimeout(function(){ winsPlate.classList.remove('bump'); }, 400);
+    }
+  }
+
+  function renderScores(){
+    // 나
+    if (!state.player.length){
+      playerScoreEl.textContent = '';
+      playerScoreEl.classList.remove('bust');
+    } else {
+      var pv = handValue(state.player);
+      if (pv.total > 21){
+        playerScoreEl.textContent = '합계 ' + pv.total + ' · 버스트';
+        playerScoreEl.classList.add('bust');
+      } else {
+        playerScoreEl.textContent = '합계 ' + pv.total + (pv.soft ? ' · A=11' : '');
+        playerScoreEl.classList.remove('bust');
+      }
+    }
+    // 딜러
+    if (!state.dealer.length){
+      dealerScoreEl.textContent = '';
+      dealerScoreEl.classList.remove('bust');
+    } else if (state.holeHidden){
+      var up = state.dealer[0];
+      var uv = up.r === 1 ? 11 : Math.min(10, up.r);
+      dealerScoreEl.textContent = '겉패 ' + uv;
+      dealerScoreEl.classList.remove('bust');
+    } else {
+      var dv = handValue(state.dealer);
+      if (dv.total > 21){
+        dealerScoreEl.textContent = '합계 ' + dv.total + ' · 버스트';
+        dealerScoreEl.classList.add('bust');
+      } else {
+        dealerScoreEl.textContent = '합계 ' + dv.total + (dv.soft ? ' · A=11' : '');
+        dealerScoreEl.classList.remove('bust');
+      }
+    }
+  }
+
+  function renderTell(){
+    var html = '';
+    if (state.dealer.length && state.holeHidden){
+      var up = state.dealer[0];
+      var v = up.r === 1 ? 11 : Math.min(10, up.r);
+      var line;
+      if (v >= 10) line = '여유로운 표정 — 강한 패일지도.';
+      else if (v >= 7) line = '턱을 매만지네요 — 버티는 눈치.';
+      else line = '시선을 피하네요 — 약한 패 같아요.';
+      html = '<b>딜러의 속내</b>' + line;
+    } else if (state.phase === 'dealer'){
+      html = '<b>딜러의 속내</b>패를 확인하고 있습니다.';
+    }
+    tellEl.innerHTML = html;
+  }
+
+  function renderBanner(){
+    if (!state.banner){
+      bannerEl.hidden = true;
+      bannerEl.className = 'banner';
+      statusEl.hidden = false;
+      return;
+    }
+    bannerEl.hidden = false;
+    statusEl.hidden = true;
+    bannerEl.className = 'banner ' + state.banner.kind;
+    bannerBigEl.textContent = state.banner.big;
+    bannerSubEl.textContent = state.banner.sub;
+  }
+
+  function statusText(){
+    switch (state.phase){
+      case 'dealing': return '카드를 나누는 중…';
+      case 'player': return '받기 · 멈추기 · 두 배 중 고르세요.';
+      case 'dealer': return '딜러가 카드를 받습니다…';
+      default: return '참여 칩을 고르고 [판 시작]을 누르세요.';
+    }
+  }
+
+  function renderControls(){
+    var ready = state.phase === 'ready';
+    var myTurn = state.phase === 'player';
+    var pt = handValue(state.player).total;
+
+    hitBtn.disabled = !(myTurn && pt < 21);
+    standBtn.disabled = !myTurn;
+    doubleBtn.disabled = !(myTurn && state.player.length === 2 && !state.doubled && state.chips >= state.baseBet);
+
+    betBtns.forEach(function(b){
+      var v = parseInt(b.getAttribute('data-bet'), 10);
+      b.disabled = !ready || v > state.chips;
+      var on = v === state.bet;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    dealBtn.disabled = !ready || state.chips < state.bet;
+    dealBetEl.textContent = String(state.bet);
+
+    chargeBtn.hidden = state.chips >= MIN_BET;
+    chargeBtn.classList.toggle('hot', state.chips === 0);
+  }
+
+  function renderAll(bumpChips, bumpWins){
+    renderHud(bumpChips, bumpWins);
+    renderHands();
+    renderScores();
+    renderTell();
+    renderBanner();
+    statusEl.textContent = statusText();
+    renderControls();
+  }
+
+  /* ── 참여 칩 정리 ──────────────────────────────────────── */
+  function normalizeBet(){
+    if (state.chips >= state.bet) return;
+    var ok = BET_OPTIONS.filter(function(v){ return v <= state.chips; });
+    if (ok.length) state.bet = ok[ok.length - 1];
+  }
+
+  /* ── 게임 진행 ─────────────────────────────────────────── */
+  function startRound(){
+    if (state.phase !== 'ready') return;
+    if (state.chips < state.bet){ sfx.deny(); return; }
+
+    clearTimers();
+    ensureShoeForRound();
+
+    state.chips -= state.bet;
+    saveChips();
+    state.baseBet = state.bet;
+    state.stake = state.bet;
+    state.doubled = false;
+    state.player = [];
+    state.dealer = [];
+    state.holeHidden = true;
+    state.outcome = null;
+    state.banner = null;
+    state.phase = 'dealing';
+    playerCardsEl._prevSigs = [];
+    dealerCardsEl._prevSigs = [];
+
+    renderAll(true, false);
+    sfx.chip();
+
+    var order = ['p', 'd', 'p', 'd'];
+    var i = 0;
+    function step(){
+      if (i >= order.length){ later(afterDeal, 250); return; }
+      var who = order[i++];
+      var c = drawCard();
+      if (who === 'p') state.player.push(c); else state.dealer.push(c);
+      sfx.deal(i);
+      renderAll();
+      later(step, 190);
+    }
+    later(step, 140);
+  }
+
+  function afterDeal(){
+    var pbj = isBlackjack(state.player);
+    var dbj = isBlackjack(state.dealer);
+    if (pbj || dbj){
+      state.holeHidden = false;
+      renderAll();
+      if (pbj && dbj) settle('push', '블랙잭 대 블랙잭');
+      else if (pbj) settle('blackjack', '');
+      else settle('lose', '딜러 블랙잭');
+      return;
+    }
+    state.phase = 'player';
+    renderAll();
+  }
+
+  function hit(){
+    if (state.phase !== 'player') return;
+    var c = drawCard();
+    state.player.push(c);
+    sfx.deal(5);
+    var pv = handValue(state.player);
+    if (pv.total > 21){
+      renderAll();
+      settle('lose', '버스트! 합계 ' + pv.total);
+      return;
+    }
+    if (pv.total === 21){
+      // 21이면 더 받을 수 없으니 자동으로 멈춘다
+      state.phase = 'dealer';
+      renderAll();
+      later(dealerTurn, 420);
+      return;
+    }
+    renderAll();
+  }
+
+  function stand(){
+    if (state.phase !== 'player') return;
+    dealerTurn();
+  }
+
+  function doubleDown(){
+    if (state.phase !== 'player') return;
+    if (state.player.length !== 2 || state.doubled) return;
+    if (state.chips < state.baseBet) return;
+    state.chips -= state.baseBet;
+    saveChips();
+    state.doubled = true;
+    state.stake = state.baseBet * 2;
+    sfx.chip();
+    var c = drawCard();
+    state.player.push(c);
+    sfx.deal(5);
+    var pv = handValue(state.player);
+    if (pv.total > 21){
+      renderAll(true, false);
+      settle('lose', '버스트! 합계 ' + pv.total);
+      return;
+    }
+    renderAll(true, false);
+    state.phase = 'dealer';
+    renderAll();
+    later(dealerTurn, 480);
+  }
+
+  function dealerTurn(){
+    state.phase = 'dealer';
+    state.holeHidden = false;
+    renderAll();
+    sfx.flip();
+    later(function step(){
+      var dv = handValue(state.dealer).total;
+      if (dv < 17){
+        state.dealer.push(drawCard());
+        sfx.deal(3);
+        renderAll();
+        later(step, 500);
+      } else {
+        later(settleCompare, 320);
+      }
+    }, 560);
+  }
+
+  function settleCompare(){
+    var p = handValue(state.player).total;
+    var d = handValue(state.dealer).total;
+    if (d > 21) settle('win', '딜러 버스트! ' + p + ' 대 ' + d);
+    else if (p > d) settle('win', p + ' 대 ' + d);
+    else if (p < d) settle('lose', p + ' 대 ' + d);
+    else settle('push', p + ' 대 ' + d);
+  }
+
+  function settle(kind, detail){
+    var stake = state.stake;
+    var payout = 0;
+    if (kind === 'blackjack') payout = Math.round(stake * 2.5);
+    else if (kind === 'win') payout = stake * 2;
+    else if (kind === 'push') payout = stake;
+
+    if (payout > 0) state.chips += payout;
+    saveChips();
+
+    var won = (kind === 'win' || kind === 'blackjack');
+    if (won){ state.wins += 1; saveWins(); }
+
+    state.outcome = kind;
+    var big = kind === 'blackjack' ? '블랙잭!' : kind === 'win' ? '승리!' : kind === 'push' ? '무승부' : '아쉬운 패배';
+    var sub;
+    if (kind === 'blackjack'){
+      sub = fmt(stake) + '칩 → ' + fmt(payout) + '칩 지급 (+' + fmt(payout - stake) + '칩)';
+    } else if (kind === 'win'){
+      sub = detail + ' · ' + fmt(stake) + '칩 → ' + fmt(payout) + '칩 (+' + fmt(payout - stake) + '칩)';
+    } else if (kind === 'push'){
+      sub = detail + ' · 참여 칩 ' + fmt(stake) + '칩 반환';
+    } else {
+      sub = detail + ' · ' + fmt(stake) + '칩 잃음';
+    }
+
+    state.phase = 'ready';
+    state.holeHidden = false;
+    state.banner = { kind: kind, big: big, sub: sub };
+    normalizeBet();
+    renderAll(true, won);
+
+    if (kind === 'blackjack') sfx.blackjack();
+    else if (kind === 'win') sfx.win();
+    else if (kind === 'push') sfx.push();
+    else sfx.lose();
+
+    bannerEl.classList.remove('pop');
+    void bannerEl.offsetWidth;
+    bannerEl.classList.add('pop');
+  }
+
+  function charge(){
+    if (state.chips >= MIN_BET) return;
+    state.chips += CHARGE_AMOUNT;
+    saveChips();
+    sfx.charge();
+    normalizeBet();
+    renderAll(true, false);
+  }
+
+  /* ── 이벤트 ────────────────────────────────────────────── */
+  betBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      if (state.phase !== 'ready') return;
+      var v = parseInt(b.getAttribute('data-bet'), 10);
+      if (v > state.chips){
+        sfx.deny();
+        b.classList.remove('nudge');
+        void b.offsetWidth;
+        b.classList.add('nudge');
+        setTimeout(function(){ b.classList.remove('nudge'); }, 420);
+        return;
+      }
+      state.bet = v;
+      sfx.chip();
+      renderControls();
+    });
+  });
+
+  dealBtn.addEventListener('click', startRound);
+  hitBtn.addEventListener('click', hit);
+  standBtn.addEventListener('click', stand);
+  doubleBtn.addEventListener('click', doubleDown);
+  chargeBtn.addEventListener('click', charge);
+
+  soundBtn.addEventListener('click', function(){
+    soundOn = !soundOn;
+    soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+    soundBtn.setAttribute('aria-label', soundOn ? '효과음 켜짐' : '효과음 꺼짐');
+    soundBtn.textContent = soundOn ? '소리 켜짐' : '소리 꺼짐';
+    if (soundOn) sfx.chip();
+  });
+
+  function setRules(open){
+    rulesPanel.hidden = !open;
+    rulesBackdrop.hidden = !open;
+    rulesBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open){
+      try { rulesClose.focus(); } catch (e){}
+    } else {
+      try { rulesBtn.focus(); } catch (e){}
+    }
+  }
+  rulesBtn.addEventListener('click', function(){ setRules(rulesPanel.hidden); });
+  rulesClose.addEventListener('click', function(){ setRules(false); });
+  rulesBackdrop.addEventListener('click', function(){ setRules(false); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !rulesPanel.hidden) setRules(false);
+  });
+
+  /* ── 검증용 훅 ─────────────────────────────────────────── */
+  function snapshot(){
+    var pv = handValue(state.player);
+    var dv = handValue(state.dealer);
+    return {
+      phase: state.phase,
+      chips: state.chips,
+      wins: state.wins,
+      bet: state.bet,
+      baseBet: state.baseBet,
+      stake: state.stake,
+      doubled: state.doubled,
+      holeHidden: state.holeHidden,
+      player: state.player.map(function(c){ return { r:c.r, s:c.s }; }),
+      dealer: state.dealer.map(function(c){ return { r:c.r, s:c.s }; }),
+      playerTotal: pv.total,
+      playerSoft: pv.soft,
+      dealerTotal: dv.total,
+      outcome: state.outcome,
+      bannerBig: state.banner ? state.banner.big : '',
+      bannerSub: state.banner ? state.banner.sub : '',
+      bannerKind: state.banner ? state.banner.kind : '',
+      tell: tellEl.textContent,
+      status: statusEl.textContent,
+      hitDisabled: hitBtn.disabled,
+      standDisabled: standBtn.disabled,
+      doubleDisabled: doubleBtn.disabled,
+      dealDisabled: dealBtn.disabled,
+      chargeHidden: chargeBtn.hidden,
+      soundOn: soundOn
+    };
+  }
+
+  window.__bj = {
+    get state(){ return state; },
+    snapshot: snapshot,
+    rig: rig,
+    handValue: handValue
+  };
+
+  /* ── 시작 ──────────────────────────────────────────────── */
+  normalizeBet();
+  renderAll();
+})();
+</script>
+</body>
+</html>

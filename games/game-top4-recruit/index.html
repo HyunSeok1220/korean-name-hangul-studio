@@ -1,0 +1,1230 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>신병 성장일기</title>
+<meta name="theme-color" content="#2f3e2e">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="입대부터 전역까지 12장의 수양 수첩. 체력·정신력·사격/전투·인망을 키워 4가지 전역 칭호에 도전하는 오리지널 군 생활 성장 시뮬레이션.">
+<style>
+/*
+  [이 페이지의 모습 — own-look]
+  될 수 있는 것 셋:
+   1) 훈련소 강당의 낡은 철제 침대와 접힌 담요 — 회색 철의 차가움, 담요의 짙은 초록.
+   2) 사물함 위에 얹힌 번호표와 철제 이름표 — 스텐레스의 은빛, 검은 고무 자국.
+   3) 국방색 철제 관물대 위에 놓인 낡은 수양 수첩 한 권 — 짙은 올리브 드랩(#2f3e2e), 크라프트지 표지(#efe3c6), 황동 계급장 배지.
+  고른 것: 3) 국방색 철제 관물대 위의 수양 수첩.
+    군 생활 18개월을 '수첩에 차곡차곡 쌓이는 기록'으로 느끼게 하는 자리라서, 관물대의 짙은 올리브 철판 위에 크라프트지 수첩이 펼쳐진 모습이 제격이다.
+    수첩 왼쪽에는 철구멍이 뚫린 제본 자리가 있고, 모든 카드·스탯·버튼은 수첩 종이 위에 얹힌다.
+  바탕색: 관물대 철판은 짙은 올리브 #2f3e2e (세로 판 이음매와 은은한 기름빛). 수첩 종이는 크라프트 #efe3c6, 글자는 먹빛 #241f12.
+    계급장과 주 버튼·대박 표시는 황동빛(#c59a2e~#f0d070), 돌발·중단 도장은 붉은 인주(#9c3524).
+    밤(다크 모드)에는 관물대 불을 낮춰 철판을 #1b261b, 종이를 #e7d9b8 로 조금 어둡게 내린다.
+  놓는 법: 화면 가장자리까지 관물대 철판이 깔리고, 그 가운데 수첩이 펼쳐진다.
+    맨 위에는 철판에 스텐실처럼 얹힌 제목과 계급장, 그 아래 수첩 페이지 안에 [계급·복무 진행·4스탯] → [상황 카드와 세 선택지] → [결과와 다음 장] 순서로 놓인다.
+    전역하면 같은 수첩의 마지막 장이 '전역 신고서'가 되어 큰 칭호와 황동 훈장, 점수표가 찍힌다.
+*/
+
+:root{
+  --olive:#2f3e2e;
+  --olive-deep:#212d20;
+  --olive-line:#182216;
+  --paper:#efe3c6;
+  --paper-2:#f6ecd2;
+  --paper-3:#e9dbb8;
+  --paper-edge:#b7a274;
+  --paper-line:rgba(110,88,48,.42);
+  --ink:#241f12;
+  --ink-soft:#564a2f;
+  --brass:#c59a2e;
+  --brass-hi:#f0d070;
+  --brass-deep:#6a5114;
+  --brass-ink:#2c2107;
+  --red:#9c3524;
+  --red-deep:#7d2517;
+  --cream:#f3ead2;
+  --cream-soft:#d6cfb4;
+  --stat-fill-a:#3a5334;
+  --stat-fill-b:#5f7f4c;
+  --display:"Black Han Sans", "Pretendard", "Apple SD Gothic Neo", sans-serif;
+  --read:"Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --olive:#1b261b;
+    --olive-deep:#141d14;
+    --olive-line:#0d140d;
+    --paper:#e7d9b8;
+    --paper-2:#eee1c2;
+    --paper-3:#dccca4;
+    --paper-edge:#a8946a;
+    --ink:#211c10;
+    --ink-soft:#51452b;
+    --cream:#efe6cd;
+    --cream-soft:#bfb9a0;
+  }
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+[hidden]{display:none !important;}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+body{
+  margin:0;
+  min-height:100vh;
+  min-height:100dvh;
+  color:var(--ink);
+  font-family:var(--read);
+  font-size:16px;
+  line-height:1.5;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent;
+  background-color:var(--olive);
+  background-image:
+    radial-gradient(130% 70% at 50% -12%, rgba(255,240,190,.11), rgba(255,240,190,0) 58%),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.26) 0 2px, rgba(0,0,0,0) 2px 156px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.028) 2px 44px, rgba(0,0,0,.055) 44px 46px, rgba(255,255,255,.02) 46px 120px),
+    linear-gradient(180deg, rgba(0,0,0,.14), rgba(0,0,0,.34));
+  background-attachment:fixed;
+}
+button{font:inherit;color:inherit;}
+svg{display:block;}
+
+/* ── 관물대 위 자리 ── */
+.locker{
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+}
+.desk{
+  width:100%;
+  max-width:580px;
+  padding:calc(14px + env(safe-area-inset-top,0px)) 12px calc(22px + env(safe-area-inset-bottom,0px));
+}
+
+/* ── 철판 위 제목 ── */
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:10px;
+  padding:0 2px;
+}
+.brand{min-width:0;}
+.brand h1{
+  margin:0;
+  font-family:var(--display);
+  font-weight:400;
+  font-size:clamp(25px,7vw,31px);
+  letter-spacing:1px;
+  line-height:1.05;
+  color:var(--cream);
+  text-shadow:0 2px 0 rgba(0,0,0,.4);
+}
+.brand p{
+  margin:3px 0 0;
+  font-size:11.5px;
+  font-weight:600;
+  color:var(--cream-soft);
+  letter-spacing:.2px;
+}
+.sound{
+  flex:none;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  border:1.5px solid rgba(240,208,112,.65);
+  background:rgba(0,0,0,.22);
+  color:var(--brass-hi);
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  padding:0;
+}
+.sound svg{width:21px;height:21px;}
+.sound:active{transform:scale(.95);}
+.sound:focus-visible{outline:3px solid var(--brass-hi);outline-offset:3px;}
+
+/* ── 관물대 위 수첩 ── */
+.notebook{
+  position:relative;
+  width:100%;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(120% 55% at 18% 0%, rgba(255,251,232,.55), rgba(255,251,232,0) 62%),
+    repeating-linear-gradient(0deg, rgba(120,95,50,.045) 0 1px, rgba(0,0,0,0) 1px 4px),
+    linear-gradient(180deg, rgba(120,90,40,.05), rgba(90,60,20,.12));
+  color:var(--ink);
+  border-radius:8px 10px 10px 8px;
+  border:1px solid var(--paper-edge);
+  box-shadow:0 18px 34px rgba(0,0,0,.45), 0 3px 0 #b9a576, inset 0 0 0 1px rgba(255,250,230,.35);
+  padding:16px 15px 18px 30px;
+}
+.notebook::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  bottom:0;
+  width:22px;
+  border-radius:8px 0 0 8px;
+  background:
+    radial-gradient(circle at 11px 15px, #6c5a37 0 3.1px, rgba(0,0,0,0) 3.7px) 0 0 / 22px 34px repeat-y;
+  border-right:1px dashed rgba(90,70,35,.32);
+  pointer-events:none;
+}
+.view{min-width:0;}
+
+/* ── 공용 글자 ── */
+.card-story,.result-text,.cover-desc,.ending-desc{word-break:keep-all;}
+
+/* ── 버튼 ── */
+.btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  width:100%;
+  min-height:56px;
+  padding:10px 16px;
+  border-radius:10px;
+  cursor:pointer;
+  font-family:var(--display);
+  font-weight:400;
+  font-size:21px;
+  letter-spacing:.5px;
+  border:1.5px solid var(--brass-deep);
+  color:var(--brass-ink);
+  background:linear-gradient(180deg,#f2d374,#c59a2e 62%,#ac8222);
+  box-shadow:0 4px 0 var(--brass-deep), inset 0 1px 0 rgba(255,255,255,.5);
+  transition:transform .08s ease, box-shadow .08s ease;
+  text-align:center;
+}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--brass-deep), inset 0 1px 0 rgba(255,255,255,.4);}
+.btn.ghost{
+  font-family:var(--read);
+  font-weight:700;
+  font-size:15.5px;
+  min-height:48px;
+  color:var(--ink);
+  background:transparent;
+  border:1.5px solid #7a6841;
+  box-shadow:none;
+}
+.btn.ghost:active{transform:none;background:rgba(0,0,0,.05);}
+.btn:focus-visible,.choice:focus-visible,.textbtn:focus-visible,.brag:focus-visible{
+  outline:3px solid var(--red-deep);
+  outline-offset:3px;
+}
+
+/* ── 표지 화면 ── */
+.cover{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  padding:4px 2px 2px;
+}
+.cover-emblem{width:92px;height:92px;margin:2px 0 8px;filter:drop-shadow(0 3px 2px rgba(60,40,0,.3));}
+.cover-emblem svg,.badge svg,.ending-badge svg{width:100%;height:100%;}
+.cover-kicker{margin:0;font-size:12.5px;font-weight:700;color:var(--ink-soft);letter-spacing:.4px;}
+.cover-title{margin:4px 0 8px;font-family:var(--display);font-weight:400;font-size:30px;letter-spacing:.5px;line-height:1.2;}
+.cover-desc{margin:0 0 12px;font-size:14.5px;line-height:1.62;max-width:40ch;}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 14px;padding:0;list-style:none;}
+.legend li{font-size:12.5px;font-weight:700;padding:4px 9px;border:1.5px solid #8a774d;border-radius:999px;background:var(--paper-3);}
+.records{display:flex;gap:10px;width:100%;margin-bottom:14px;}
+.records>div{
+  flex:1;
+  min-width:0;
+  border:1.5px solid #8a774d;
+  border-radius:10px;
+  background:var(--paper-2);
+  padding:8px 6px;
+  display:flex;
+  flex-direction:column;
+  gap:1px;
+}
+.records span{font-size:12px;font-weight:700;color:var(--ink-soft);}
+.records strong{font-family:var(--display);font-weight:400;font-size:22px;letter-spacing:.3px;}
+.cover .btn{margin-bottom:8px;}
+.titles{margin:2px 0 0;font-size:12px;line-height:1.65;color:var(--ink-soft);font-weight:600;}
+.titles b{color:var(--ink);font-weight:700;}
+
+/* ── HUD: 계급 · 진행 · 스탯 ── */
+.hud{padding-bottom:12px;margin-bottom:12px;border-bottom:1.5px dashed var(--paper-line);}
+.rankrow{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.badge{width:48px;height:48px;flex:none;filter:drop-shadow(0 2px 1px rgba(60,40,0,.25));}
+.badge.pop{animation:badgePop .55s ease;}
+@keyframes badgePop{
+  0%{transform:scale(1);}
+  45%{transform:scale(1.2) rotate(-5deg);}
+  100%{transform:scale(1);}
+}
+.ranktext{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px;}
+.ranktext strong{font-family:var(--display);font-weight:400;font-size:23px;letter-spacing:.5px;line-height:1.1;}
+.ranktext span{font-size:12.5px;font-weight:600;color:var(--ink-soft);}
+.track{display:flex;gap:3px;margin-bottom:11px;}
+.seg{flex:1;height:8px;border-radius:3px;background:#cdbb92;box-shadow:inset 0 1px 1px rgba(90,70,30,.25);}
+.seg.done{background:#4d623f;}
+.seg.now{background:linear-gradient(180deg,var(--brass-hi),var(--brass));}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;}
+.stat{min-width:0;}
+.stat-top{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:3px;}
+.stat-name{font-size:13px;font-weight:700;color:var(--ink);}
+.stat-val{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);}
+.bar{height:9px;border-radius:99px;background:#cfbe96;overflow:hidden;box-shadow:inset 0 1px 1px rgba(90,70,30,.28);}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--stat-fill-a),var(--stat-fill-b));transition:width .5s cubic-bezier(.2,.8,.2,1);}
+.stat.low .stat-val{color:var(--red);}
+.stat.low .bar i{background:linear-gradient(90deg,#8c2f20,#c0553f);}
+
+/* ── 상황 카드 · 결과 카드 ── */
+.card{animation:cardIn .22s ease-out;}
+@keyframes cardIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+.card-head{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.card-icon{
+  flex:none;
+  width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  color:var(--olive);
+  border:1.5px solid #7a6841;
+  border-radius:8px;
+  background:var(--paper-3);
+}
+.card-icon svg{width:22px;height:22px;}
+.card-title{flex:1;min-width:0;margin:0;font-family:var(--display);font-weight:400;font-size:21px;line-height:1.25;letter-spacing:.2px;}
+.card-stamp{
+  flex:none;
+  font-size:12px;
+  font-weight:700;
+  color:var(--ink-soft);
+  border:1.5px solid #8a774d;
+  border-radius:5px;
+  padding:2px 6px;
+  transform:rotate(-3deg);
+  background:rgba(255,250,235,.4);
+}
+.stamp-tag{
+  flex:none;
+  font-family:var(--display);
+  font-size:16px;
+  padding:2px 8px;
+  border:2px solid #7a5a12;
+  border-radius:6px;
+  color:#5a4208;
+  background:rgba(240,208,112,.42);
+  transform:rotate(-4deg);
+}
+.stamp-tag.bad{border-color:var(--red);color:var(--red);background:rgba(156,53,36,.07);}
+.stamp-tag.calm{
+  border-color:#8a774d;
+  color:var(--ink-soft);
+  background:transparent;
+  font-family:var(--read);
+  font-size:12px;
+  font-weight:700;
+  border-width:1.5px;
+  transform:none;
+}
+.card-story{margin:0 0 12px;font-size:15.5px;line-height:1.62;}
+.choices{display:flex;flex-direction:column;gap:8px;}
+.choice{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  min-height:60px;
+  padding:10px 12px;
+  border-radius:10px;
+  border:1.5px solid #8a774d;
+  background:var(--paper-2);
+  box-shadow:0 3px 0 #b8a576;
+  color:var(--ink);
+  cursor:pointer;
+  text-align:left;
+  transition:transform .08s ease, box-shadow .08s ease, background .15s ease;
+}
+.choice:hover{background:#fbf3dd;}
+.choice:active{transform:translateY(2px);box-shadow:0 1px 0 #b8a576;}
+.choice-num{
+  flex:none;
+  width:30px;
+  height:30px;
+  display:grid;
+  place-items:center;
+  border-radius:6px;
+  border:1.5px solid #7a6841;
+  background:var(--paper-3);
+  font-family:var(--display);
+  font-size:17px;
+  color:var(--ink);
+}
+.choice-body{flex:1;min-width:0;}
+.choice-label{display:block;font-weight:700;font-size:15.5px;line-height:1.4;}
+.choice-hint{display:block;margin-top:3px;font-size:12px;font-weight:600;color:var(--ink-soft);letter-spacing:.1px;}
+
+.result-line{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--ink-soft);}
+.result-text{margin:0 0 10px;font-size:15.5px;line-height:1.62;}
+.deltas{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;}
+.delta{
+  font-size:13.5px;
+  font-weight:700;
+  padding:4px 9px;
+  border-radius:999px;
+  border:1.5px solid #6f7f56;
+  background:#e7ead1;
+  color:#26381c;
+}
+.delta.down{border-color:#b08070;background:#f4ded6;color:var(--red-deep);}
+.promo{
+  margin-bottom:10px;
+  padding:8px 10px;
+  border-radius:8px;
+  border:1.5px solid var(--brass-deep);
+  background:linear-gradient(180deg,#f4d87f,#cfa238);
+  color:var(--brass-ink);
+  font-family:var(--display);
+  font-size:16.5px;
+  text-align:center;
+  letter-spacing:.3px;
+}
+.promo small{display:block;margin-top:2px;font-family:var(--read);font-size:12.5px;font-weight:700;opacity:.85;}
+.early-note{margin:0 0 10px;font-size:13.5px;font-weight:700;color:var(--red);}
+.textbtn{
+  display:block;
+  margin:12px auto 0;
+  min-height:44px;
+  padding:8px 14px;
+  background:none;
+  border:none;
+  color:var(--ink-soft);
+  font-size:13px;
+  font-weight:700;
+  text-decoration:underline;
+  text-underline-offset:3px;
+  cursor:pointer;
+}
+.confirm .end-actions{margin-top:2px;}
+
+/* ── 전역 신고서 ── */
+.ending{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:2px;}
+.cert-head{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1.5px dashed var(--paper-line);
+  padding-bottom:8px;
+  margin-bottom:10px;
+}
+.cert-head span:first-child{font-size:12.5px;font-weight:700;color:var(--ink-soft);letter-spacing:.5px;}
+.stamp-tag.seal{
+  flex:none;
+  font-family:var(--display);
+  font-size:15px;
+  color:var(--red);
+  border:2px solid var(--red);
+  border-radius:6px;
+  padding:1px 8px;
+  transform:rotate(-4deg);
+  background:rgba(156,53,36,.06);
+}
+.ending-badge{width:80px;height:80px;margin:2px 0 6px;filter:drop-shadow(0 3px 2px rgba(60,40,0,.28));}
+.end-kicker{margin:0;font-size:12.5px;font-weight:700;color:var(--ink-soft);}
+.ending-title{margin:3px 0 8px;font-family:var(--display);font-weight:400;font-size:31px;line-height:1.2;letter-spacing:.5px;}
+.ending-desc{margin:0 0 12px;font-size:14.5px;line-height:1.62;max-width:40ch;}
+.score-box{display:flex;align-items:baseline;justify-content:center;gap:6px;margin-bottom:8px;}
+.score-box span:first-child{font-size:13px;font-weight:700;color:var(--ink-soft);}
+.score-box strong{font-family:var(--display);font-weight:400;font-size:44px;line-height:1;letter-spacing:.5px;font-variant-numeric:tabular-nums;}
+.score-box .of{font-size:14px;font-weight:700;color:var(--ink-soft);}
+.breakdown{
+  width:100%;
+  max-width:330px;
+  list-style:none;
+  margin:0 0 8px;
+  padding:0;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+}
+.breakdown li{
+  display:flex;
+  justify-content:space-between;
+  gap:6px;
+  border:1.5px solid var(--paper-edge);
+  background:var(--paper-2);
+  border-radius:8px;
+  padding:6px 10px;
+  font-size:13px;
+  font-weight:700;
+}
+.breakdown li b{font-variant-numeric:tabular-nums;}
+.end-extra{margin:0 0 12px;font-size:12.5px;font-weight:700;color:var(--ink-soft);}
+.end-actions{width:100%;display:flex;flex-direction:column;gap:8px;margin-bottom:6px;}
+.brag{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding:10px 8px;
+  font-size:13.5px;
+  font-weight:700;
+  color:#5c450f;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.footnote{margin:10px 0 0;text-align:center;font-size:11.5px;font-weight:600;color:var(--cream-soft);letter-spacing:.2px;}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;}
+}
+@media (min-width:600px){
+  .desk{padding-top:calc(22px + env(safe-area-inset-top,0px));}
+  .notebook{padding:20px 20px 22px 34px;}
+}
+</style>
+</head>
+<body>
+<div class="locker">
+  <div class="desk">
+    <header class="topbar">
+      <div class="brand">
+        <h1>신병 성장일기</h1>
+        <p>제18중대 · 낡은 수양 수첩 한 권</p>
+      </div>
+      <button id="soundBtn" class="sound" type="button" aria-label="소리 끄기" aria-pressed="true"></button>
+    </header>
+
+    <main class="notebook" id="notebook">
+      <!-- 표지 -->
+      <section id="viewCover" class="view" aria-label="수첩 표지">
+        <div class="cover">
+          <div class="cover-emblem" id="coverEmblem" aria-hidden="true"></div>
+          <p class="cover-kicker">제 0001호 수양 수첩</p>
+          <h2 class="cover-title">18개월 성장 기록</h2>
+          <p class="cover-desc">입대부터 전역까지 12장의 상황 카드. 세 가지 선택지 중 하나를 고르면 <b>체력 · 정신력 · 사격·전투 · 인망</b>이 자랍니다. 대박과 돌발은 덤이고요. 어떤 전역 칭호가 기다리고 있을까요?</p>
+          <ul class="legend" aria-label="능력치 네 가지">
+            <li>체력</li><li>정신력</li><li>사격·전투</li><li>인망</li>
+          </ul>
+          <div class="records">
+            <div><span>최고 점수</span><strong id="coverBest">0점</strong></div>
+            <div><span>전역 횟수</span><strong id="coverClears">0회</strong></div>
+          </div>
+          <button id="btnResume" class="btn" type="button" hidden>이어하기</button>
+          <button id="btnStart" class="btn" type="button">입대하기</button>
+          <p class="titles">받을 수 있는 전역 칭호<br><b>전설의 특급전사 · 평화로운 전역자 · PX 마스터 · 조기 의가사 재도전</b></p>
+        </div>
+      </section>
+
+      <!-- 플레이 -->
+      <section id="viewPlay" class="view" aria-label="복무 기록" hidden>
+        <div class="hud">
+          <div class="rankrow">
+            <div class="badge" id="rankBadge" aria-hidden="true"></div>
+            <div class="ranktext">
+              <strong id="rankName">이병</strong>
+              <span id="monthText">복무 1개월차 · 1/12턴</span>
+            </div>
+          </div>
+          <div class="track" id="track" role="img" aria-label="복무 진행 1턴 / 12턴"></div>
+          <div class="stats">
+            <div class="stat" data-stat="body">
+              <div class="stat-top"><span class="stat-name">체력</span><b class="stat-val" id="val-body">55</b></div>
+              <div class="bar"><i id="bar-body"></i></div>
+            </div>
+            <div class="stat" data-stat="mind">
+              <div class="stat-top"><span class="stat-name">정신력</span><b class="stat-val" id="val-mind">52</b></div>
+              <div class="bar"><i id="bar-mind"></i></div>
+            </div>
+            <div class="stat" data-stat="combat">
+              <div class="stat-top"><span class="stat-name">사격·전투</span><b class="stat-val" id="val-combat">40</b></div>
+              <div class="bar"><i id="bar-combat"></i></div>
+            </div>
+            <div class="stat" data-stat="social">
+              <div class="stat-top"><span class="stat-name">인망</span><b class="stat-val" id="val-social">45</b></div>
+              <div class="bar"><i id="bar-social"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="stage" id="stage"></div>
+        <button id="btnRestart" class="textbtn" type="button">수첩 처음부터 다시 쓰기</button>
+      </section>
+
+      <!-- 전역 -->
+      <section id="viewEnding" class="view" aria-label="전역 신고서" hidden>
+        <div class="ending">
+          <div class="cert-head"><span>전역 신고서 · 제18중대</span><span class="stamp-tag seal" id="endSeal">전역</span></div>
+          <div class="ending-badge" id="endBadge" aria-hidden="true"></div>
+          <p class="end-kicker" id="endKicker">제 18개월 과정 수료</p>
+          <h2 class="ending-title" id="endTitle">평화로운 전역자</h2>
+          <p class="ending-desc" id="endDesc"></p>
+          <div class="score-box"><span>종합 점수</span><strong id="endScore">0</strong><span class="of">/ 400</span></div>
+          <ul class="breakdown" id="breakdown" aria-label="능력치별 점수"></ul>
+          <p class="end-extra" id="endExtra"></p>
+          <div class="records">
+            <div><span>최고 점수</span><strong id="endBest">0점</strong></div>
+            <div><span>전역 횟수</span><strong id="endClears">0회</strong></div>
+          </div>
+          <div class="end-actions">
+            <button id="btnAgain" class="btn" type="button">다시 입대하기</button>
+            <button id="btnCover" class="btn ghost" type="button">수첩 표지로</button>
+          </div>
+          <a class="brag" href="prompt:신병 성장일기에서 받은 전역 칭호와 점수 알려줘">오이에게 이 결과 자랑하기</a>
+        </div>
+      </section>
+    </main>
+
+    <p class="footnote">18개월 · 12장의 성장 기록 · 광고 없음</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ───────────── 기본 데이터 ───────────── */
+  var STAT_DEFS = [
+    {key:'body',   name:'체력'},
+    {key:'mind',   name:'정신력'},
+    {key:'combat', name:'사격·전투'},
+    {key:'social', name:'인망'}
+  ];
+  var START = {body:55, mind:52, combat:40, social:45};
+  var TOTAL = 12;
+  var MONTHS = [1,3,4,6,7,9,10,12,13,15,16,18];
+  var RANK_NAMES = ['이병','일병','상병','병장'];
+  function rankIdxForTurn(t){
+    if(t <= 2) return 0;
+    if(t <= 5) return 1;
+    if(t <= 8) return 2;
+    return 3;
+  }
+
+  var TITLES = {
+    legend:   {t:'전설의 특급전사', d:'체력·정신력·사격·인망, 사방이 완벽합니다. 후임들은 당신을 "걸어 다니는 교본"이라 부릅니다. 전역식에는 표창이 쏟아졌습니다.'},
+    peace:    {t:'평화로운 전역자', d:'큰 사고 없이 자기 페이스로 18개월을 완주했습니다. 무탈하게 수첩을 덮는 것도 대단한 능력! 이제 세상 밖 첫발을 내딛을 시간입니다.'},
+    px:       {t:'PX 마스터', d:'인망 하나는 최고! 후임들이 "우리 소대 간식은 내가 책임진다"며 두 손으로 모십니다. 전역 날에도 PX 앞은 웃음꽃이 피었습니다.'},
+    redo:     {t:'조기 의가사 재도전', d:'어딘가 한쪽으로 기울어진 18개월이었습니다. 그래도 수첩은 끝까지 채웠습니다. 다시 입대하면 훨씬 잘할 수 있어요!'},
+    redoBody: {t:'조기 의가사 재도전', d:'체력이 바닥나 수첩을 덮어야 했습니다. 푹 쉬고 다시 일어서면 됩니다. 재입대하면 분명 더 잘할 수 있어요!'},
+    redoMind: {t:'조기 의가사 재도전', d:'정신력이 바닥나 수첩을 덮어야 했습니다. 마음의 충전이 먼저입니다. 다시 일어서면 더 단단해질 거예요!'}
+  };
+
+  var ICONS = {
+    scissors: '<circle cx="6" cy="7" r="2.6"/><circle cx="6" cy="17" r="2.6"/><path d="M8.3 8.5 20 17M8.3 15.5 20 7"/>',
+    mountain: '<path d="M2.5 19.5 9 8l4.2 6.3L16.5 10l5 9.5Z"/><path d="M7.2 11.4 9 13l1.8-1.6"/>',
+    moon:     '<path d="M19.5 14.6A8.6 8.6 0 0 1 9.4 4.5a8.6 8.6 0 1 0 10.1 10.1Z"/><path d="M17.5 5.2v2.2M16.4 6.3h2.2"/>',
+    snack:    '<rect x="6.5" y="8" width="11" height="13" rx="2"/><path d="M9 8V5.6M12 8V4.6M15 8V5.6"/><path d="M9 12.6h6M9 16h4"/>',
+    medal:    '<circle cx="12" cy="9" r="5.4"/><path d="M8.6 13.5 7 22l5-2.7L17 22l-1.6-8.5"/><path d="M12 6.6v4.2M10 8.4l2-1.8 2 1.8"/>',
+    buddies:  '<circle cx="9" cy="8" r="3"/><path d="M3.5 20c0-3.5 2.5-6 5.5-6s5.5 2.5 5.5 6"/><circle cx="17" cy="10" r="2.3"/><path d="M16 14.6c2.6.2 4.5 2.3 4.5 5.4"/>',
+    snow:     '<path d="M12 2.5v19M3.7 7.3l16.6 9.4M20.3 7.3 3.7 16.7"/><path d="M9.7 4.2 12 6.3l2.3-2.1M9.7 19.8 12 17.7l2.3 2.1"/>',
+    book:     '<path d="M12 6.6C10 5.1 7 4.6 4 5.1v13.8c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5.1c-3-.5-6 0-8 1.5Z"/><path d="M12 6.6v13.8"/>',
+    target:   '<circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="3.6"/><path d="M12 2v4.5M12 17.5V22M2 12h4.5M17.5 12H22"/>',
+    flag:     '<path d="M6 21V4"/><path d="M6 5h11l-2.5 3.5L17 12H6"/><circle cx="18.5" cy="19" r="1.8"/>',
+    star:     '<path d="m12 3 2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.4 6.3 20.4l1.2-6.3L2.8 9.7l6.4-.8L12 3Z"/>',
+    door:     '<path d="M14 4h5v16h-5"/><path d="M4 12h11M11 8l4 4-4 4"/>'
+  };
+
+  var CARDS = [
+    {
+      icon:'scissors', title:'삐뚤빼뚤 첫 삭발',
+      text:'면도를 마치자 머리가 삐뚤빼뚤. 낯선 동기들 사이에서 첫인사를 해야 합니다. 첫인상을 어떻게 남길까요?',
+      choices:[
+        {kind:'direct', label:'조교님 지시대로 관물대부터 반듯하게 정리한다', hint:'정신력 · 체력', d:{mind:8, body:5}, res:'관물대 모서리까지 각을 잡았습니다. 마음가짐이 벌써 군인입니다.'},
+        {kind:'social', label:'먼저 웃으며 다가가 동기들 이름을 외운다', hint:'인망 · 정신력', d:{social:9, mind:3}, res:'어느새 동기 이름을 다 외웠습니다. 첫날 밤부터 번호를 불러 줍니다.'},
+        {kind:'slack', label:'침대에 눕자마자 베개를 안고 잠부터 청한다', hint:'체력 · 인망↓', d:{body:7, social:-5, mind:-2}, res:'꿀잠은 잤지만 첫날부터 "잠꾸러기" 별명이 붙었습니다.'}
+      ],
+      big:{text:'대박! 매점 이벤트에 당첨돼 따뜻한 음료와 간식이 분대에 돌았습니다.', d:{body:5, mind:4}},
+      bad:{text:'돌발! 낯선 침대에서 뒤척이다 잠을 설쳐 눈꺼풀이 무겁습니다.', d:{mind:-6}}
+    },
+    {
+      icon:'mountain', title:'첫 각개전투',
+      text:'흙탕물이 고인 참호 앞, 첫 각개전투 시간입니다. 총을 들자 손이 떨립니다. 어떻게 뛸까요?',
+      choices:[
+        {kind:'direct', label:'교관 동작 그대로, 낮을 붙이고 포복으로 전진', hint:'사격·전투 · 체력', d:{combat:9, body:4, mind:-2}, res:'교관이 "교본과 똑같다"며 앞으로 나와 시범을 보이라고 했습니다.'},
+        {kind:'social', label:'체력이 버거운 동기 옆에서 보조하며 함께 전진', hint:'인망 · 정신력', d:{social:8, mind:4, combat:-2}, res:'동기는 눈물을 글썽이며 고마워했습니다. 소대가 하나로 뭉쳤습니다.'},
+        {kind:'slack', label:'구덩이 뒤에 숨어 체력부터 아낀다', hint:'체력 · 사격↓', d:{body:8, mind:3, combat:-6}, res:'숨은 통통하게 쉬었지만 "숨 좀 쉬었지?"라는 말이 귓가에 맴돌았습니다.'}
+      ],
+      big:{text:'대박! 소대장이 "동작이 교본 같다"며 소대 표창 후보로 올려 줬습니다.', d:{combat:5, mind:4}},
+      bad:{text:'돌발! 참호에 발이 빠져 얼굴까지 흙탕물을 먹었습니다.', d:{body:-5, mind:-4}}
+    },
+    {
+      icon:'moon', title:'첫 야간 경계근무',
+      text:'자정을 넘긴 초소, 차갑고 컴컴한 바람이 붑니다. 졸음이 밀려옵니다. 이 밤을 어떻게 버틸까요?',
+      choices:[
+        {kind:'direct', label:'교칙대로 정해진 시간마다 보고하고 자세를 바로잡는다', hint:'정신력 · 인망', d:{mind:9, social:4}, res:'한 치 흐트러짐 없는 근무 자세에 당직 사관이 기록에 남겼습니다.'},
+        {kind:'social', label:'교대 시간까지 후임에게 초소 요령을 알려 준다', hint:'인망 · 정신력', d:{social:8, mind:3, body:-2}, res:'후임이 "형 덕분에 덜 무섭다"며 든든해했습니다.'},
+        {kind:'slack', label:'코트 깃을 세우고 벽에 기대어 눈을 붙인다', hint:'체력 · 정신력↓', d:{body:8, mind:-5}, res:'꿀잠은커녕 발소리에 놀라 심장이 철렁거렸습니다.'}
+      ],
+      big:{text:'대박! 순찰조가 근무 태도를 칭찬하며 아침에 따뜻한 음료를 챙겨 줬습니다.', d:{mind:5, social:3}},
+      bad:{text:'돌발! 초소에서 졸았다는 오해를 사 사흘간 순번이 하나 더 붙었습니다.', d:{mind:-5, social:-3}}
+    },
+    {
+      icon:'snack', title:'월급날, PX 간식 쏘기',
+      text:'월급날이 밝았습니다. 상점(PX) 앞에서 후임들이 눈을 반짝입니다. 지갑이 두툼하니 한턱 낼까요?',
+      choices:[
+        {kind:'direct', label:'필요한 것만 사고 남은 월급은 적금으로 넣는다', hint:'정신력 · 체력', d:{mind:7, body:5}, res:'통장 잔고가 묵직해졌습니다. 스스로에게도 멋진 선물입니다.'},
+        {kind:'social', label:'후임들에게 과자와 음료를 한가득 안겨 준다', hint:'인망 · 정신력', d:{social:10, mind:3, body:-2}, res:'소대에 "기부왕"이 등극했습니다. 후임들이 내 잔심부름도 척척 해 줍니다.'},
+        {kind:'slack', label:'제일 비싼 간식만 골라 혼자 다 먹는다', hint:'체력 · 인망↓', d:{body:9, social:-6, mind:2}, res:'혼자 먹으니 맛있긴 한데 주변 공기가 3도쯤 내려갔습니다.'}
+      ],
+      big:{text:'대박! 상점 이벤트 경품에 당첨돼 과자 한 상자가 도착, 전 소대가 환호했습니다.', d:{social:5, body:3}},
+      bad:{text:'돌발! 과자 봉지가 터져 바닥에 쏟아졌습니다. 5초 규칙을 발동했지만 어딘가 슬펐습니다.', d:{body:-4, social:-3}}
+    },
+    {
+      icon:'medal', title:'포상휴가 도전',
+      text:'대대 전투력 경연이 시작됩니다. 우수한 분대에는 포상휴가가 걸려 있고, 옆 분대는 눈에 불을 켰습니다.',
+      choices:[
+        {kind:'direct', label:'밤낮없이 전술을 다듬고 대표 사수로 실전 사격에 나선다', hint:'사격·전투 · 정신력', d:{combat:10, body:-3, mind:3}, res:'탕! 표적 한가운데 구멍이 뚫렸습니다. 분대 전원이 뛰어올랐습니다.'},
+        {kind:'social', label:'분대원의 특기를 살려 역할을 다시 나눠 준다', hint:'인망 · 정신력', d:{social:9, mind:4}, res:'지휘관이 "분대가 잘 굴러간다"며 고개를 끄덕였습니다.'},
+        {kind:'slack', label:'힘 빼고 적당히 참가해 기념 사진이나 남긴다', hint:'체력 · 사격↓', d:{body:7, combat:-6, social:-2}, res:'사진은 잘 나왔지만 점수는 꼴찌였습니다.'}
+      ],
+      big:{text:'대박! 경연에서 분대가 우수한 성적을 내 포상휴가와 간식 파티를 한 번에 받았습니다.', d:{mind:6, social:4}},
+      bad:{text:'돌발! 행군 중 발에 물집이 잡혀 한참 뒤처지고 말았습니다.', d:{body:-7}}
+    },
+    {
+      icon:'buddies', title:'상병의 첫 후임',
+      text:'드디어 후임 신병이 들어왔습니다. 관물대 옆에 어리버리 서 있는 후임이 보입니다. 선임으로서 한마디 합니다.',
+      choices:[
+        {kind:'direct', label:'정석대로 일과표를 잡아 주고 함께 점검한다', hint:'정신력 · 사격·전투', d:{mind:8, combat:4}, res:'"제대로 된 선임이 왔다"는 소문이 소대에 퍼졌습니다.'},
+        {kind:'social', label:'물부터 한 잔 건네고 하나하나 차근차근 알려 준다', hint:'인망 · 정신력', d:{social:10, mind:3}, res:'후임이 내 말을 수첩에 적으며 고개를 끄덕입니다.'},
+        {kind:'slack', label:'"알아서 해라" 하고 자리에 눕는다', hint:'체력 · 인망↓', d:{body:8, social:-7, mind:-2}, res:'후임이 어두운 얼굴로 관물대로 갔습니다. 뒷맛이 씁쓸합니다.'}
+      ],
+      big:{text:'대박! 소대장이 "후임이 가장 잘 따르는 선임"이라며 외출 특별 허가를 내줬습니다.', d:{social:4, mind:5}},
+      bad:{text:'돌발! 장비를 잘못 만지다 경보가 울려 전 중대가 한바탕 소란을 피웠습니다.', d:{mind:-5, social:-2}}
+    },
+    {
+      icon:'snow', title:'혹한기 행군',
+      text:'영하의 바람이 몰아치는 혹한기 행군. 20km가 남았고 배낭은 무겁습니다. 어떻게 걸을까요?',
+      choices:[
+        {kind:'direct', label:'보폭을 일정하게, 호흡을 맞춰 묵묵히 걷는다', hint:'체력 · 정신력', d:{body:8, mind:5}, res:'리듬을 타니 어느새 종점이 보였습니다. 체력이 한 뼘 자랐습니다.'},
+        {kind:'social', label:'처지는 동기의 배낭 끈을 잡아 주고 격려한다', hint:'인망 · 체력', d:{social:9, body:3, mind:-2}, res:'동기가 눈물을 닦고 다시 일어섰습니다. 우리는 함께 완주했습니다.'},
+        {kind:'slack', label:'다리를 살짝 절며 구급차라도 타 볼까 궁리한다', hint:'체력 · 인망↓', d:{body:6, social:-6, mind:-3}, res:'의무실에서 "이상 없음" 판정을 받고 행군대에 다시 합류했습니다.'}
+      ],
+      big:{text:'대박! 행군 종점에서 따뜻한 국밥과 핫팩이 나와 전원이 사기충전 휴식을 받았습니다.', d:{body:7, mind:3}},
+      bad:{text:'돌발! 보급품 끈이 터져 수통이 눈밭에 떨어졌습니다. 얼음물을 마시며 걸었습니다.', d:{body:-6, mind:-2}}
+    },
+    {
+      icon:'book', title:'병영 독서 코너',
+      text:'면회실 한쪽에 조용한 독서 코너가 생겼습니다. 모처럼 생긴 여유 시간, 어디에 쓸까요?',
+      choices:[
+        {kind:'direct', label:'두꺼운 책을 골라 매일 30쪽씩 읽는다', hint:'정신력 · 인망', d:{mind:8, social:4}, res:'책을 덮을 때쯤 생각의 근육이 부쩍 커진 게 느껴집니다.'},
+        {kind:'social', label:'후임들과 독서 토론 모임을 만든다', hint:'인망 · 정신력', d:{social:8, mind:4}, res:'토론이 술술 이어집니다. 후임들이 내 말을 귀담아듣습니다.'},
+        {kind:'slack', label:'책을 베고 낮잠을 청한다', hint:'체력 · 정신력↓', d:{body:8, mind:-4}, res:'푹 잤지만 책 제목조차 기억나지 않습니다.'}
+      ],
+      big:{text:'대박! 독후감 공모에서 우수상을 타고 도서 상품권까지 받았습니다.', d:{mind:6, social:3}},
+      bad:{text:'돌발! 책장을 넘기다 종이에 손가락이 베였습니다. 생각보다 따끔합니다.', d:{body:-3, mind:-4}}
+    },
+    {
+      icon:'target', title:'사격왕 선발전',
+      text:'사격 명수를 뽑는 날입니다. 바람이 살랑 불고 표적은 멀리 아른거립니다. 마지막 한 발이 승부처입니다.',
+      choices:[
+        {kind:'direct', label:'조준, 호흡, 격발. 평소 연습 그대로 한다', hint:'사격·전투 · 정신력', d:{combat:10, mind:3}, res:'탕! 표적 정중앙에 구멍이 하나 더 늘었습니다.'},
+        {kind:'social', label:'옆 사수의 자세를 봐 주고 함께 호흡을 맞춘다', hint:'인망 · 사격·전투', d:{social:8, combat:4}, res:'둘 다 좋은 점수를 받아 하이파이브를 나눴습니다.'},
+        {kind:'slack', label:'팔이 아프니 대충 한 발 쏘고 총을 내려놓는다', hint:'체력 · 사격↓', d:{body:5, combat:-7, mind:-2}, res:'표적 구석에 점 하나. 기록은 영 좋지 않습니다.'}
+      ],
+      big:{text:'대박! 사격왕에 등극해 표창과 포상휴가를 한 번에 거머쥐었습니다.', d:{combat:6, mind:4}},
+      bad:{text:'돌발! 격발 순간 재채기가 터져 탄이 하늘로 날아갔습니다.', d:{combat:-6}}
+    },
+    {
+      icon:'flag', title:'중대 족구 결승전',
+      text:'중대 체육대회 족구 결승. 관중석의 함성이 뜨겁습니다. 마지막 공이 내 앞에 떨어집니다.',
+      choices:[
+        {kind:'direct', label:'새벽부터 코트를 닦고 전술을 짜서 결승에 나선다', hint:'체력 · 사격·전투', d:{body:7, combat:5, mind:2}, res:'작전대로 상대 빈틈을 찔렀습니다. 팀원들이 나를 향해 달려옵니다.'},
+        {kind:'social', label:'응원단장을 자처해 목이 터져라 소리친다', hint:'인망 · 정신력', d:{social:9, mind:3}, res:'목은 쉬었지만 분위기는 최고조! 다들 내 응원을 따라 외쳤습니다.'},
+        {kind:'slack', label:'그늘에서 음료만 홀짝이며 구경한다', hint:'체력 · 인망↓', d:{body:7, social:-4, combat:-3}, res:'시원한 음료는 좋았지만 경기 내내 내 이름은 나오지 않았습니다.'}
+      ],
+      big:{text:'대박! 결승점을 넣어 우승 트로피와 간식 파티를 따냈습니다.', d:{combat:4, social:5}},
+      bad:{text:'돌발! 미끄러져 엉덩방아를 찧었습니다. 웃음은 터졌지만 엉덩이는 아픕니다.', d:{body:-4, social:-2}}
+    },
+    {
+      icon:'star', title:'병장의 마음가짐',
+      text:'어느덧 병장. 후임들이 하나둘 조언을 구하러 옵니다. 남은 몇 개월, 어떻게 보낼까요?',
+      choices:[
+        {kind:'direct', label:'하루 일과를 교본처럼 지키며 후임의 거울이 된다', hint:'정신력 · 인망', d:{mind:7, social:5, body:2}, res:'내 뒷모습을 보며 후임들이 자세를 고쳤습니다. 말보다 행동입니다.'},
+        {kind:'social', label:'후임들의 고민을 들어 주고 진로 고민도 함께 풀어 준다', hint:'인망 · 정신력', d:{social:9, mind:4}, res:'밤새 이야기를 나눴습니다. 후임 눈빛이 한결 단단해졌습니다.'},
+        {kind:'slack', label:'"전역이 코앞이니 눈치껏" 편하게 보낸다', hint:'체력 · 인망↓', d:{body:8, social:-6, mind:-3}, res:'편하긴 했습니다만, 후임들이 나를 피하는 기색이 역력합니다.'}
+      ],
+      big:{text:'대박! 중대장이 "후임들이 제일 따르는 병장"이라며 외출 특별 허가를 내줬습니다.', d:{social:5, mind:4}},
+      bad:{text:'돌발! 시키지 않은 일을 하다 장비를 잘못 건드려 한 소리 들었습니다.', d:{mind:-5, social:-2}}
+    },
+    {
+      icon:'door', title:'전역 D-7',
+      text:'관물대를 비우는 날이 다가옵니다. 낡은 수첩을 넘기니 18개월의 순간들이 쌓여 있습니다. 마지막 7일, 어떻게 보낼까요?',
+      choices:[
+        {kind:'direct', label:'인수인계 수첩을 꼼꼼히 써서 후임에게 남긴다', hint:'인망 · 정신력', d:{social:6, mind:6, body:2}, res:'한 줄 한 줄 정성껏 적었습니다. 후임이 두 손으로 받아 들었습니다.'},
+        {kind:'social', label:'후임 한 명 한 명 이름을 부르고 안아 준다', hint:'인망 · 체력', d:{social:10, body:2}, res:'"형, 고마웠어요." 그 한마디에 18개월이 다 담겼습니다.'},
+        {kind:'slack', label:'짐 싸느라 바빠 나머지는 눈치껏 넘긴다', hint:'체력 · 인망↓', d:{body:5, social:-4, mind:-3}, res:'짐은 다 쌌지만 뒤숭숭한 뒷정리가 남았습니다.'}
+      ],
+      big:{text:'대박! 전역 기념 깜짝 파티가 열려 온 중대가 박수로 배웅해 줬습니다.', d:{mind:5, social:4}},
+      bad:{text:'돌발! 챙겨 둔 전역모를 잃어버려 온 중대가 한참을 뒤졌습니다.', d:{mind:-4, social:-2}}
+    }
+  ];
+
+  /* ───────────── 저장 키 ───────────── */
+  var KEY_BEST = 'recruit_best_score';
+  var KEY_CLEARS = 'recruit_clears';
+  var KEY_RUN = 'recruit_run';
+  var KEY_SOUND = 'recruit_sound';
+  var KEY_LAST = 'recruit_last';
+
+  function storeGet(k){ try{ return window.localStorage.getItem(k); }catch(e){ return null; } }
+  function storeSet(k,v){ try{ window.localStorage.setItem(k, v); }catch(e){} }
+  function storeRemove(k){ try{ window.localStorage.removeItem(k); }catch(e){} }
+  function intOf(v, def){ var n = parseInt(v, 10); return isFinite(n) ? n : def; }
+  function readRecords(){
+    return {
+      best: Math.max(0, intOf(storeGet(KEY_BEST), 0)),
+      clears: Math.max(0, intOf(storeGet(KEY_CLEARS), 0))
+    };
+  }
+  function loadRun(){
+    var raw = storeGet(KEY_RUN);
+    if(!raw) return null;
+    try{
+      var o = JSON.parse(raw);
+      if(!o || typeof o !== 'object') return null;
+      var t = intOf(o.turn, 0);
+      if(t < 1 || t > TOTAL) return null;
+      if(!o.stats || typeof o.stats !== 'object') return null;
+      var out = {turn:t, stats:{}, big:0, bad:0};
+      for(var i=0;i<STAT_DEFS.length;i++){
+        var k = STAT_DEFS[i].key;
+        var v = Number(o.stats[k]);
+        if(!isFinite(v)) return null;
+        out.stats[k] = Math.max(0, Math.min(100, Math.round(v)));
+      }
+      out.big = Math.max(0, intOf(o.big, 0));
+      out.bad = Math.max(0, intOf(o.bad, 0));
+      return out;
+    }catch(e){ return null; }
+  }
+
+  /* ───────────── 상태 ───────────── */
+  var S = null;          // {turn, stats, big, bad}
+  var pending = null;    // 방금 고른 선택의 결과
+  var soundOn = storeGet(KEY_SOUND) !== 'off';
+  var audioCtx = null;
+
+  /* ───────────── 요소 ───────────── */
+  var $ = function(id){ return document.getElementById(id); };
+  var badgeEl = $('rankBadge');
+  var rankNameEl = $('rankName');
+  var monthTextEl = $('monthText');
+  var trackEl = $('track');
+  var stageEl = $('stage');
+  var coverBestEl = $('coverBest');
+  var coverClearsEl = $('coverClears');
+  var btnStart = $('btnStart');
+  var btnResume = $('btnResume');
+  var soundBtn = $('soundBtn');
+
+  /* ───────────── 그림 조각 ───────────── */
+  var badgeSeq = 0;
+  function starPoints(cx, cy, outer, inner, n){
+    var pts = [];
+    for(var i=0;i<n*2;i++){
+      var a = Math.PI / n * i - Math.PI / 2;
+      var r = (i % 2 === 0) ? outer : inner;
+      pts.push((cx + r * Math.cos(a)).toFixed(2) + ',' + (cy + r * Math.sin(a)).toFixed(2));
+    }
+    return pts.join(' ');
+  }
+  function rankBadgeSVG(kind, label){
+    var id = 'brass' + (++badgeSeq);
+    var s = '<svg viewBox="0 0 64 64" role="img" aria-label="' + escapeAttr(label || '황동 계급장') + '" xmlns="http://www.w3.org/2000/svg">';
+    s += '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0.7" y2="1">' +
+         '<stop offset="0" stop-color="#f6dc86"/><stop offset="0.42" stop-color="#d2a63a"/>' +
+         '<stop offset="0.8" stop-color="#a67c1f"/><stop offset="1" stop-color="#7d5c14"/></linearGradient></defs>';
+    s += '<path d="M32 3 56.5 11v20.5c0 13.5-10.5 22.5-24.5 28.5C18 54 7.5 45 7.5 31.5V11L32 3Z" fill="url(#' + id + ')" stroke="#5b440d" stroke-width="2.6" stroke-linejoin="round"/>';
+    s += '<path d="M32 8.2 51.6 14.4v17.3c0 10.7-8.3 18-19.6 23.3C20.7 49.7 12.4 42.4 12.4 31.7V14.4L32 8.2Z" fill="none" stroke="#6d5113" stroke-width="1.1" opacity=".75"/>';
+    if(kind === 'star'){
+      s += '<polygon points="' + starPoints(32, 33.5, 15, 6.6, 5) + '" fill="#3a2a07"/>';
+    } else {
+      var n = kind + 1;
+      var bottomY = 37 + (n - 1) * 3.8;
+      for(var i=0;i<n;i++){
+        var y = bottomY - i * 7.6;
+        s += '<path d="M18.5 ' + y.toFixed(1) + ' L32 ' + (y - 8).toFixed(1) + ' L45.5 ' + y.toFixed(1) + '" fill="none" stroke="#3a2a07" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>';
+      }
+    }
+    s += '</svg>';
+    return s;
+  }
+  function icon(name){
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || '') + '</svg>';
+  }
+  function esc(s){
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function escapeAttr(s){ return esc(s).replace(/'/g, '&#39;'); }
+
+  var SND_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4v-5Z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>';
+  var SND_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4v-5Z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg>';
+
+  /* ───────────── 소리 (AudioContext 있을 때만) ───────────── */
+  function ensureAudio(){
+    if(!soundOn) return null;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return null;
+    try{
+      if(!audioCtx) audioCtx = new AC();
+      if(audioCtx.state === 'suspended' && audioCtx.resume) audioCtx.resume();
+      return audioCtx;
+    }catch(e){ return null; }
+  }
+  function tone(ctx, freq, start, dur, vol, type){
+    try{
+      var o = ctx.createOscillator();
+      var g = ctx.createGain();
+      var t0 = ctx.currentTime + start;
+      o.type = type || 'triangle';
+      o.frequency.setValueAtTime(freq, t0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol || 0.05, t0 + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g);
+      g.connect(ctx.destination);
+      o.start(t0);
+      o.stop(t0 + dur + 0.02);
+    }catch(e){}
+  }
+  function sfx(kind){
+    var ctx = ensureAudio();
+    if(!ctx) return;
+    try{
+      if(kind === 'tap'){ tone(ctx, 520, 0, 0.06, 0.035); }
+      else if(kind === 'big'){ tone(ctx, 523, 0, 0.1, 0.05); tone(ctx, 659, 0.09, 0.1, 0.05); tone(ctx, 784, 0.18, 0.18, 0.055); }
+      else if(kind === 'bad'){ tone(ctx, 392, 0, 0.12, 0.05, 'sawtooth'); tone(ctx, 294, 0.11, 0.2, 0.045, 'sawtooth'); }
+      else if(kind === 'promo'){ tone(ctx, 523, 0, 0.14, 0.05); tone(ctx, 659, 0.1, 0.14, 0.05); tone(ctx, 784, 0.2, 0.14, 0.05); tone(ctx, 1047, 0.3, 0.26, 0.055); }
+      else if(kind === 'end'){ tone(ctx, 523, 0, 0.16, 0.055); tone(ctx, 659, 0.14, 0.16, 0.055); tone(ctx, 784, 0.28, 0.16, 0.055); tone(ctx, 1047, 0.42, 0.2, 0.06); tone(ctx, 784, 0.62, 0.16, 0.05); tone(ctx, 1047, 0.78, 0.4, 0.06); }
+    }catch(e){}
+  }
+  function renderSound(){
+    soundBtn.innerHTML = soundOn ? SND_ON : SND_OFF;
+    soundBtn.setAttribute('aria-label', soundOn ? '소리 끄기' : '소리 켜기');
+    soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+  }
+  soundBtn.addEventListener('click', function(){
+    soundOn = !soundOn;
+    storeSet(KEY_SOUND, soundOn ? 'on' : 'off');
+    renderSound();
+    if(soundOn) sfx('tap');
+  });
+
+  /* ───────────── 화면 전환 ───────────── */
+  var VIEW_IDS = {cover:'viewCover', play:'viewPlay', ending:'viewEnding'};
+  function showView(name){
+    Object.keys(VIEW_IDS).forEach(function(k){
+      $(VIEW_IDS[k]).hidden = (k !== name);
+    });
+  }
+  function toTop(){
+    if(window.scrollY > 0){ try{ window.scrollTo(0, 0); }catch(e){} }
+  }
+
+  /* ───────────── HUD ───────────── */
+  function renderStatsOnly(){
+    STAT_DEFS.forEach(function(d){
+      var v = S.stats[d.key];
+      var valEl = $('val-' + d.key);
+      var barEl = $('bar-' + d.key);
+      if(!valEl || !barEl) return;
+      valEl.textContent = String(v);
+      barEl.style.width = v + '%';
+      var tile = valEl.closest ? valEl.closest('.stat') : null;
+      if(tile){
+        if(v <= 20) tile.classList.add('low'); else tile.classList.remove('low');
+      }
+    });
+  }
+  function renderHUD(pop){
+    var ri = rankIdxForTurn(S.turn);
+    var rankName = RANK_NAMES[ri];
+    rankNameEl.textContent = rankName;
+    monthTextEl.textContent = '복무 ' + MONTHS[S.turn - 1] + '개월차 · ' + S.turn + '/' + TOTAL + '턴';
+    badgeEl.innerHTML = rankBadgeSVG(ri, rankName + ' 계급장');
+    if(pop){
+      badgeEl.classList.remove('pop');
+      void badgeEl.offsetWidth;
+      badgeEl.classList.add('pop');
+    }
+    var segs = '';
+    for(var i=1;i<=TOTAL;i++){
+      var cls = 'seg' + (i < S.turn ? ' done' : (i === S.turn ? ' now' : ''));
+      segs += '<span class="' + cls + '"></span>';
+    }
+    trackEl.innerHTML = segs;
+    trackEl.setAttribute('aria-label', '복무 진행 ' + S.turn + '턴 / ' + TOTAL + '턴');
+    renderStatsOnly();
+  }
+
+  /* ───────────── 표지 ───────────── */
+  function renderCover(){
+    var rec = readRecords();
+    coverBestEl.textContent = rec.best > 0 ? rec.best + '점' : '0점';
+    coverClearsEl.textContent = rec.clears + '회';
+    var run = loadRun();
+    if(run){
+      btnResume.hidden = false;
+      btnResume.className = 'btn';
+      btnResume.textContent = '이어하기 · ' + RANK_NAMES[rankIdxForTurn(run.turn)] + ' ' + MONTHS[run.turn - 1] + '개월차';
+      btnStart.className = 'btn ghost';
+      btnStart.textContent = '새로 입대하기';
+    } else {
+      btnResume.hidden = true;
+      btnStart.className = 'btn';
+      btnStart.textContent = '입대하기';
+    }
+    var emblem = $('coverEmblem');
+    if(emblem) emblem.innerHTML = rankBadgeSVG('star', '수양 수첩 문장');
+  }
+
+  /* ───────────── 게임 진행 ───────────── */
+  function currentCard(){ return CARDS[S.turn - 1]; }
+
+  function saveRun(){
+    if(!S) return;
+    storeSet(KEY_RUN, JSON.stringify({turn:S.turn, stats:S.stats, big:S.big, bad:S.bad}));
+  }
+
+  function startNew(){
+    S = {turn:1, stats:{body:START.body, mind:START.mind, combat:START.combat, social:START.social}, big:0, bad:0};
+    pending = null;
+    saveRun();
+    renderHUD(false);
+    renderPlayCard();
+    showView('play');
+    toTop();
+  }
+  function resumeRun(){
+    var r = loadRun();
+    if(!r){ renderCover(); showView('cover'); return; }
+    S = r;
+    pending = null;
+    renderHUD(false);
+    renderPlayCard();
+    showView('play');
+    toTop();
+  }
+
+  function renderPlayCard(){
+    pending = null;
+    var c = currentCard();
+    var html = '<div class="card" id="card">';
+    html += '<div class="card-head">' +
+            '<span class="card-icon">' + icon(c.icon) + '</span>' +
+            '<h2 class="card-title">' + esc(c.title) + '</h2>' +
+            '<span class="card-stamp">' + MONTHS[S.turn - 1] + '개월차</span></div>';
+    html += '<p class="card-story">' + esc(c.text) + '</p>';
+    html += '<div class="choices">';
+    c.choices.forEach(function(ch, i){
+      html += '<button type="button" class="choice" data-kind="' + ch.kind + '" data-idx="' + i + '">' +
+              '<span class="choice-num" aria-hidden="true">' + (i + 1) + '</span>' +
+              '<span class="choice-body"><span class="choice-label">' + esc(ch.label) + '</span>' +
+              '<span class="choice-hint">' + esc(ch.hint) + '</span></span>' +
+              '</button>';
+    });
+    html += '</div></div>';
+    stageEl.innerHTML = html;
+    var btns = stageEl.querySelectorAll('.choice');
+    for(var i=0;i<btns.length;i++){
+      (function(b){
+        b.addEventListener('click', function(){ choose(b.getAttribute('data-kind')); });
+      })(btns[i]);
+    }
+  }
+
+  function choose(kind){
+    if(!S || pending) return;
+    var c = currentCard();
+    var ch = null;
+    for(var i=0;i<c.choices.length;i++){
+      if(c.choices[i].kind === kind){ ch = c.choices[i]; break; }
+    }
+    if(!ch) return;
+
+    var r = Math.random();
+    var surprise = r < 0.18 ? 'big' : (r < 0.36 ? 'bad' : null);
+    var before = {};
+    STAT_DEFS.forEach(function(d){ before[d.key] = S.stats[d.key]; });
+    STAT_DEFS.forEach(function(d){
+      var extra = 0;
+      if(surprise === 'big') extra = c.big.d[d.key] || 0;
+      else if(surprise === 'bad') extra = c.bad.d[d.key] || 0;
+      var delta = (ch.d[d.key] || 0) + extra;
+      S.stats[d.key] = Math.max(0, Math.min(100, S.stats[d.key] + delta));
+    });
+    if(surprise === 'big') S.big++;
+    else if(surprise === 'bad') S.bad++;
+
+    var promoted = false, nextRank = null;
+    if(S.turn < TOTAL){
+      var a = rankIdxForTurn(S.turn), b = rankIdxForTurn(S.turn + 1);
+      if(b > a){ promoted = true; nextRank = RANK_NAMES[b]; }
+    }
+    var earlyBody = S.stats.body <= 0;
+    var earlyMind = S.stats.mind <= 0;
+    var early = earlyBody || earlyMind;
+
+    pending = {
+      card:c, choice:ch, surprise:surprise, before:before,
+      promoted:promoted, nextRank:nextRank,
+      early:early, earlyReason: earlyBody ? 'body' : (earlyMind ? 'mind' : null)
+    };
+    renderResult();
+    renderStatsOnly();
+
+    if(surprise === 'big') sfx('big');
+    else if(surprise === 'bad') sfx('bad');
+    else if(promoted) sfx('promo');
+    else sfx('tap');
+  }
+
+  function renderResult(){
+    var p = pending;
+    var c = p.card, ch = p.choice;
+    var surpText = p.surprise ? ' ' + (p.surprise === 'big' ? c.big.text : c.bad.text) : '';
+    var html = '<div class="card result" data-kind="result" data-surprise="' + (p.surprise || 'none') + '">';
+    html += '<div class="card-head">' +
+            '<span class="card-icon">' + icon(c.icon) + '</span>' +
+            '<h2 class="card-title">' + MONTHS[S.turn - 1] + '개월차 결과</h2>';
+    if(p.surprise === 'big') html += '<span class="stamp-tag" id="surpriseTag">대박!</span>';
+    else if(p.surprise === 'bad') html += '<span class="stamp-tag bad" id="surpriseTag">돌발!</span>';
+    else html += '<span class="stamp-tag calm" id="surpriseTag">무난</span>';
+    html += '</div>';
+    html += '<p class="result-line">선택 · ' + esc(ch.label) + '</p>';
+    html += '<p class="result-text" id="resultText">' + esc(ch.res + surpText) + '</p>';
+
+    var chips = '';
+    STAT_DEFS.forEach(function(d){
+      var diff = S.stats[d.key] - p.before[d.key];
+      if(diff !== 0){
+        chips += '<span class="delta' + (diff < 0 ? ' down' : '') + '" data-stat="' + d.key + '">' +
+                 d.name + ' ' + (diff > 0 ? '+' : '') + diff + '</span>';
+      }
+    });
+    if(!chips) chips = '<span class="delta">모든 스탯이 한계치입니다</span>';
+    html += '<div class="deltas" id="deltas" aria-live="polite">' + chips + '</div>';
+
+    if(p.promoted){
+      html += '<div class="promo" id="promo">▲ ' + p.nextRank + ' 진급!<small>황동 계급장에 줄무늬가 하나 늘었습니다.</small></div>';
+    }
+    if(p.early){
+      html += '<p class="early-note" id="earlyNote">몸과 마음이 바닥났습니다. 수첩을 여기서 덮어야 할 것 같습니다…</p>';
+    }
+    var btnLabel = p.early ? '수첩 덮기 →' : (S.turn === TOTAL ? '전역식 보기 →' : '다음 달로 →');
+    html += '<button type="button" class="btn" id="btnNext">' + btnLabel + '</button>';
+    html += '</div>';
+    stageEl.innerHTML = html;
+    var next = $('btnNext');
+    if(next) next.addEventListener('click', onNext);
+  }
+
+  function onNext(){
+    if(!pending) return;
+    var p = pending;
+    if(p.early){ finish(true, p.earlyReason); return; }
+    if(S.turn === TOTAL){ finish(false, null); return; }
+    var wasPromoted = p.promoted;
+    S.turn++;
+    pending = null;
+    saveRun();
+    renderHUD(wasPromoted);
+    renderPlayCard();
+    toTop();
+    if(!wasPromoted) sfx('tap');
+  }
+
+  function finish(early, reason){
+    var score = 0;
+    STAT_DEFS.forEach(function(d){ score += S.stats[d.key]; });
+    var rec = readRecords();
+    if(score > rec.best){
+      rec.best = score;
+      storeSet(KEY_BEST, String(rec.best));
+    }
+    if(!early){
+      rec.clears = rec.clears + 1;
+      storeSet(KEY_CLEARS, String(rec.clears));
+    }
+    storeRemove(KEY_RUN);
+
+    var info;
+    if(early){
+      info = (reason === 'body') ? TITLES.redoBody : TITLES.redoMind;
+    } else if(score >= 340){
+      info = TITLES.legend;
+    } else if(score >= 290){
+      info = TITLES.peace;
+    } else if(score >= 235){
+      info = TITLES.px;
+    } else {
+      info = TITLES.redo;
+    }
+    storeSet(KEY_LAST, JSON.stringify({title:info.t, score:score, turns:S.turn, early:!!early}));
+
+    renderEnding(early, reason, info, score, rec);
+    pending = null;
+    showView('ending');
+    sfx('end');
+    toTop();
+  }
+
+  function renderEnding(early, reason, info, score, rec){
+    $('endSeal').textContent = early ? '중단' : '전역';
+    $('endSeal').className = 'stamp-tag seal';
+    $('endKicker').textContent = early ? ('복무 ' + MONTHS[S.turn - 1] + '개월차 중단') : '제 18개월 과정 수료';
+    $('endTitle').textContent = info.t;
+    $('endDesc').textContent = info.d;
+    $('endScore').textContent = String(score);
+    $('endBadge').innerHTML = rankBadgeSVG('star', '전역 훈장');
+    var rows = '';
+    STAT_DEFS.forEach(function(d){
+      rows += '<li><span>' + d.name + '</span><b>' + S.stats[d.key] + '</b></li>';
+    });
+    $('breakdown').innerHTML = rows;
+    $('endExtra').textContent = '대박 ' + S.big + '번 · 돌발 ' + S.bad + '번';
+    $('endBest').textContent = rec.best + '점';
+    $('endClears').textContent = rec.clears + '회';
+  }
+
+  /* ───────────── 다시 쓰기 확인 ───────────── */
+  function renderConfirm(){
+    stageEl.innerHTML = '<div class="card result confirm" id="confirmBox" role="dialog" aria-modal="true" aria-label="다시 쓰기 확인">' +
+      '<div class="card-head"><h2 class="card-title">정말 처음부터 다시 쓸까요?</h2></div>' +
+      '<p class="result-text">지금까지 쓴 ' + S.turn + '번째 장과 스탯이 모두 사라집니다.</p>' +
+      '<div class="end-actions">' +
+      '<button type="button" class="btn ghost" id="btnKeep">계속 쓰기</button>' +
+      '<button type="button" class="btn" id="btnDoRestart">처음부터 다시 쓰기</button>' +
+      '</div></div>';
+    $('btnKeep').addEventListener('click', function(){
+      if(pending) renderResult(); else renderPlayCard();
+    });
+    $('btnDoRestart').addEventListener('click', startNew);
+  }
+  $('btnRestart').addEventListener('click', function(){
+    if(!S) return;
+    renderConfirm();
+  });
+
+  /* ───────────── 시작 ───────────── */
+  btnStart.addEventListener('click', startNew);
+  btnResume.addEventListener('click', resumeRun);
+  $('btnAgain').addEventListener('click', startNew);
+  $('btnCover').addEventListener('click', function(){
+    renderCover();
+    showView('cover');
+    toTop();
+  });
+
+  // 처음 열 때는 읽기만 한다. 저장된 키(최고 점수·전역 횟수·진행 중인 수첩)를 덮어쓰지 않는다.
+  renderSound();
+  renderCover();
+  showView('cover');
+})();
+</script>
+</body>
+</html>

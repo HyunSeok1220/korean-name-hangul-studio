@@ -1,0 +1,1283 @@
+<!doctype html>
+<html lang="ko" data-wide data-season="spring">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>사계절 작은 농장</title>
+<meta name="theme-color" content="#4b7f46">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="봄·여름·가을·겨울, 나무 울타리 안 4×4 텃밭에 무·상추·딸기·해바라기를 심고 물을 주며 하루씩 넘기는 아늑한 힐링 농장 게임.">
+<style>
+/*
+  [이 페이지의 모습 — own-look]
+  될 수 있는 것 셋:
+   1) 모퉁이에 놓인 씨앗 봉지 더미 — 갈색 크라프트지의 거칠고 바랜 빛.
+   2) 장독대가 있는 시골 흙마당 — 황토의 누런빛과 옹기의 검붉은 윤기.
+   3) 봄바람 부는 시골 마당, 나무 울타리 안 4×4 텃밭 상자 — 따뜻한 잔디 초록(#4b7f46) 위에
+      짙은 흙 고랑(#6f4c32)이 나 있는 나무 상자, 그 안에 귀여운 인라인 SVG 작물(무·상추·딸기·해바라기).
+  고른 것: 3) 봄바람 부는 시골 마당의 나무 울타리 텃밭 상자.
+    상하좌우를 둘러싼 잔디가 화면 가장자리까지 깔리고, 그 가운데 나무 울타리(판자 결)가 텃밭 상자를 감싼다.
+    밭 16칸은 흙 고랑이 있는 진짜 밭처럼 보이고, 물을 주면 흙이 젖어 어두워지며, 다 자란 작물은 금빛으로 반짝인다.
+  바탕색: 잔디 초록 #4b7f46 (계절마다 빛만 살짝 바뀐다 — 여름은 짙게, 가을은 누렇게, 겨울은 서리 내린 듯).
+    흙은 #6f4c32, 흙 고랑은 더 짙은 #553722. 글씨는 크림빛 종이(#fbf1d8) 위 짙은 먹빛(#33230f),
+    나무 팻말·안내판은 짙은 나무색(#45301a) 위 크림 글씨.
+    주 버튼(하루 넘기기)은 호박빛(#ffc45c→#e8802a), 씨앗 봉지는 크라프트 종이(#fdf6e4→#f3e6c8).
+    강조(제철·알림)는 딸기 빛 붉음(#c8322b), 물은 하늘빛(#5fb7e8).
+  놓는 법: 위에서부터 [나무 팻말 제목 + 소리 버튼] → [코인·수확·계절 종이 알약] → [나무 울타리 텃밭 4×4]
+    → [짙은 나무 안내판 한 줄] → [씨앗 봉지 4개를 꽂아 둔 씨앗 주머니] → [도구 3개(씨앗 심기·물 주기·수확하기)]
+    → [호박빛 하루 넘기기 버튼]. 모든 조작은 엄지 하나로 닿는 아래쪽에 모은다.
+  글꼴: 제목·숫자·버튼 라벨은 Jua, 안내·본문은 Pretendard.
+  밤(다크 모드): 마당에 불이 낮게 꺼진 것처럼 잔디와 종이를 한 단계씩 어둡게 내린다.
+*/
+
+:root{
+  --grass:#4b7f46;
+  --grass-hi:#5c9454;
+  --grass-lo:#3d6a3a;
+  --mote:#ffc2d1;
+  --soil:#6f4c32;
+  --soil-hi:#84593a;
+  --soil-lo:#5d3d27;
+  --wet-a:#5f4533;
+  --wet-b:#4e3625;
+  --wet-c:#402c1d;
+  --bed:#432c1c;
+  --wood-rail:#c08a52;
+  --wood-mid:#a56f3d;
+  --wood-lo:#7d5028;
+  --wood-dark:#5a3b22;
+  --paper:#fbf1d8;
+  --paper-lo:#f3e6c8;
+  --ink:#33230f;
+  --ink-soft:#6b5433;
+  --cream:#fff6de;
+  --gold:#ffc94d;
+  --gold-deep:#c98a1a;
+  --red:#c8322b;
+  --font-display:"Jua","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --font-read:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+}
+html[data-season="summer"]{--grass:#43803f;--grass-hi:#549350;--grass-lo:#376d37;--mote:#ffe98a;}
+html[data-season="autumn"]{--grass:#66803c;--grass-hi:#789246;--grass-lo:#557033;--mote:#f2a24c;}
+html[data-season="winter"]{--grass:#55807b;--grass-hi:#67938e;--grass-lo:#47706b;--mote:#ffffff;}
+
+@media (prefers-color-scheme: dark){
+  :root{
+    --grass:#355f38;--grass-hi:#3f6e42;--grass-lo:#2a4c2e;
+    --soil:#5a3e2b;--soil-hi:#6b4a33;--soil-lo:#4a3222;
+    --wet-a:#4f3a2b;--wet-b:#402e21;--wet-c:#332419;
+    --bed:#33210f;
+    --paper:#e9dbb8;--paper-lo:#dfd0aa;
+    --ink:#2a1c0c;--ink-soft:#604c2e;
+    --cream:#f4e8cb;
+  }
+  html[data-season="summer"]{--grass:#2f5c36;--grass-hi:#38693e;--grass-lo:#264a2d;}
+  html[data-season="autumn"]{--grass:#4d5f31;--grass-hi:#5b6f3a;--grass-lo:#3e4e27;}
+  html[data-season="winter"]{--grass:#3f5f60;--grass-hi:#4a6d6e;--grass-lo:#335152;}
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+[hidden]{display:none !important;}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--grass-lo);}
+body{
+  margin:0;
+  min-height:100vh;
+  min-height:100dvh;
+  color:var(--ink);
+  font-family:var(--font-read);
+  font-size:16px;
+  line-height:1.4;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255,255,255,.10) 0 2px, transparent 2.6px) 0 0/46px 46px,
+    radial-gradient(circle at 70% 36%, rgba(0,0,0,.10) 0 2px, transparent 2.6px) 0 0/58px 58px,
+    radial-gradient(circle at 40% 80%, rgba(255,255,255,.07) 0 1.6px, transparent 2.2px) 0 0/38px 38px,
+    linear-gradient(180deg, var(--grass-hi) 0%, var(--grass) 28%, var(--grass) 100%);
+  background-attachment:fixed;
+}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;}
+button:focus-visible{outline:3px solid #ffe27a;outline-offset:2px;}
+
+/* ── 넓은 화면 양옆 풍경 (1180px 이상에서만) ───────────────────── */
+.scenery{display:none;}
+@media (min-width:1180px){
+  .scenery{display:block;position:fixed;inset:0;z-index:0;pointer-events:none;}
+  .sc-tree{position:absolute;left:calc(50% - 590px);bottom:16px;width:270px;height:332px;}
+  .sc-jars{position:absolute;left:calc(50% + 330px);bottom:22px;width:240px;height:240px;}
+}
+
+/* ── 기둥 레이아웃 ─────────────────────────────────────────────── */
+.app{
+  position:relative;z-index:1;
+  width:100%;max-width:430px;margin:0 auto;min-width:0;
+  padding:calc(10px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;gap:8px;
+}
+@media (min-width:760px){
+  .app{padding-top:16px;padding-bottom:calc(18px + env(safe-area-inset-bottom));}
+}
+
+/* ── 머리: 나무 팻말 + 소리 ───────────────────────────────────── */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.brand{
+  margin:0;display:flex;align-items:center;gap:6px;min-width:0;
+  font-family:var(--font-display);font-weight:400;font-size:21px;line-height:1;letter-spacing:.01em;
+  color:#fff7e0;padding:9px 14px 9px 10px;border-radius:14px;
+  background:linear-gradient(180deg,#6a4a2c,#55381f);
+  box-shadow:0 3px 0 rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.18);
+  text-shadow:0 1px 0 rgba(0,0,0,.3);
+}
+.brand-leaf{width:22px;height:22px;flex:0 0 22px;display:block;color:#ffd977;}
+.brand-leaf svg{width:100%;height:100%;display:block;}
+.icon-btn{
+  width:44px;height:44px;flex:0 0 44px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--paper);color:var(--ink);display:grid;place-items:center;
+  box-shadow:0 3px 0 rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.6);
+  transition:transform .1s ease;
+}
+.icon-btn:active{transform:translateY(2px);}
+.icon-btn svg{width:24px;height:24px;display:block;}
+
+/* ── 현황 알약 ─────────────────────────────────────────────────── */
+.statbar{display:flex;align-items:center;gap:6px;min-width:0;}
+.pill{
+  display:flex;align-items:center;gap:4px;height:40px;padding:0 9px 0 8px;border-radius:999px;
+  background:var(--paper);color:var(--ink);white-space:nowrap;
+  box-shadow:0 3px 0 rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.6);
+  font-family:var(--font-display);
+}
+.pill-coin,.pill-harv{flex:0 0 auto;}
+.pill-season{flex:1 1 0;min-width:0;justify-content:center;}
+.pill-ico{width:20px;height:20px;flex:0 0 20px;display:block;}
+.pill-ico svg{width:100%;height:100%;display:block;}
+.pill-num{font-size:19px;line-height:1;}
+.pill-unit{font-family:var(--font-read);font-size:12px;font-weight:700;color:var(--ink-soft);}
+.pill-season-text{font-family:var(--font-display);font-size:15px;overflow:hidden;text-overflow:ellipsis;}
+.pill.bump{animation:bump .45s ease;}
+@keyframes bump{0%{transform:scale(1);}35%{transform:scale(1.14) rotate(-2deg);}100%{transform:scale(1);}}
+
+/* ── 텃밭 마당 ─────────────────────────────────────────────────── */
+.yard{position:relative;z-index:0;}
+.fence{
+  position:relative;padding:12px;border-radius:20px;
+  background:
+    radial-gradient(circle at 11px 11px, #4d3118 0 2.6px, transparent 3.2px),
+    radial-gradient(circle at calc(100% - 11px) 11px, #4d3118 0 2.6px, transparent 3.2px),
+    radial-gradient(circle at 11px calc(100% - 11px), #4d3118 0 2.6px, transparent 3.2px),
+    radial-gradient(circle at calc(100% - 11px) calc(100% - 11px), #4d3118 0 2.6px, transparent 3.2px),
+    repeating-linear-gradient(90deg, #c08a52 0 14px, #a56f3d 14px 16px, #7d5028 16px 18px, #b98249 18px 30px);
+  box-shadow:inset 0 2px 0 rgba(255,235,200,.35), inset 0 -3px 0 rgba(60,35,12,.45),
+             0 4px 0 rgba(22,40,18,.45), 0 12px 20px rgba(16,34,14,.35);
+}
+.bed{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:7px;border-radius:12px;
+  background:var(--bed);
+  box-shadow:inset 0 3px 7px rgba(0,0,0,.5), inset 0 -1px 0 rgba(255,210,160,.12);
+}
+.plot{
+  position:relative;aspect-ratio:1/1;min-width:0;border:0;border-radius:9px;padding:0;cursor:pointer;
+  background:
+    radial-gradient(circle at 20% 24%, rgba(20,10,4,.20) 0 2px, transparent 2.7px),
+    radial-gradient(circle at 66% 18%, rgba(255,225,190,.12) 0 1.6px, transparent 2.2px),
+    radial-gradient(circle at 76% 58%, rgba(20,10,4,.18) 0 2.2px, transparent 2.9px),
+    radial-gradient(circle at 36% 74%, rgba(255,225,190,.10) 0 1.7px, transparent 2.3px),
+    radial-gradient(circle at 84% 88%, rgba(20,10,4,.16) 0 1.8px, transparent 2.5px),
+    radial-gradient(circle at 10% 56%, rgba(255,225,190,.09) 0 1.5px, transparent 2.1px),
+    repeating-linear-gradient(180deg, rgba(24,12,4,.34) 0 2.5px, rgba(24,12,4,.08) 2.5px 6px, rgba(255,225,190,.11) 6px 8px, rgba(0,0,0,0) 8px 14px),
+    linear-gradient(158deg, var(--soil-hi) 0%, var(--soil) 52%, var(--soil-lo) 100%);
+  box-shadow:inset 0 2px 2px rgba(0,0,0,.18), inset 0 -2px 3px rgba(0,0,0,.22);
+  transition:transform .12s ease, box-shadow .2s ease, filter .12s ease;
+}
+.plot[data-watered="1"]{
+  background:
+    radial-gradient(circle at 22% 30%, rgba(150,210,255,.26) 0 7%, transparent 8%),
+    radial-gradient(circle at 72% 64%, rgba(150,210,255,.22) 0 5%, transparent 6%),
+    radial-gradient(circle at 76% 18%, rgba(255,255,255,.14) 0 1.8px, transparent 2.4px),
+    repeating-linear-gradient(180deg, rgba(8,5,2,.40) 0 2.5px, rgba(8,5,2,.10) 2.5px 6px, rgba(150,200,235,.07) 6px 8px, rgba(0,0,0,0) 8px 14px),
+    linear-gradient(158deg, var(--wet-a) 0%, var(--wet-b) 52%, var(--wet-c) 100%);
+}
+.plot[data-ready="1"]{
+  box-shadow:inset 0 2px 0 rgba(255,220,170,.22), inset 0 -2px 3px rgba(0,0,0,.25),
+             0 0 0 2px #ffe07a, 0 0 14px rgba(255,214,90,.55);
+}
+.plot.is-tap{transform:scale(.94);filter:brightness(1.1);}
+.plot .crop{position:absolute;left:5%;right:5%;top:8%;bottom:4%;pointer-events:none;display:flex;align-items:flex-end;justify-content:center;}
+.plot .crop svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 1px rgba(0,0,0,.3));}
+.plot[data-stage="0"] .crop{left:22%;right:22%;top:34%;bottom:6%;}
+.plot[data-stage="1"] .crop{left:14%;right:14%;top:22%;bottom:4%;}
+.plot[data-ready="1"] .crop{animation:readyBob 2.3s ease-in-out infinite;transform-origin:50% 92%;}
+.plot .drop{
+  position:absolute;top:2px;right:2px;width:21px;height:21px;border-radius:50%;
+  display:none;place-items:center;pointer-events:none;background:rgba(24,14,6,.62);
+  border:1px solid rgba(255,236,203,.55);
+}
+.plot[data-crop]:not([data-crop=""]) .drop{display:grid;}
+.plot[data-ready="1"][data-crop]:not([data-crop=""]) .drop{display:none;}
+.plot .drop[data-on="1"]{background:#2e7fb8;border-color:rgba(220,242,255,.85);}
+.plot .drop svg{width:15px;height:15px;display:block;}
+.ready-mark{
+  position:absolute;left:2px;top:2px;width:20px;height:20px;display:none;pointer-events:none;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.45));
+}
+.plot[data-ready="1"] .ready-mark{display:block;animation:sparkle 1.6s ease-in-out infinite;}
+.ready-mark svg{width:100%;height:100%;display:block;}
+
+/* 조작 피드백 */
+.plot.fx-pop .crop{animation:popIn .4s cubic-bezier(.34,1.56,.64,1);}
+.plot.fx-water::after{
+  content:"";position:absolute;inset:0;border-radius:10px;pointer-events:none;
+  background:
+    radial-gradient(circle at 30% 34%, rgba(180,228,255,.95) 0 5%, transparent 6%),
+    radial-gradient(circle at 62% 26%, rgba(180,228,255,.9) 0 4%, transparent 5%),
+    radial-gradient(circle at 48% 56%, rgba(180,228,255,.85) 0 3.5%, transparent 4.5%);
+  animation:splashFade .55s ease-out forwards;
+}
+.plot.fx-water .drop{animation:dropPlop .5s ease;}
+.plot.fx-harvest::after{
+  content:"";position:absolute;inset:9%;border-radius:50%;border:3px solid #ffe07a;pointer-events:none;
+  animation:ringOut .5s ease-out forwards;
+}
+.float-coin{
+  position:absolute;left:50%;top:18%;transform:translateX(-50%);z-index:6;pointer-events:none;
+  font-family:var(--font-display);font-size:19px;line-height:1;color:#ffe27a;white-space:nowrap;
+  text-shadow:0 2px 0 #7a4a12, 0 0 8px rgba(0,0,0,.55);
+  animation:floatUp 1s ease-out forwards;
+}
+
+/* 계절 나뭇잎·눈 (장식) */
+.motes{position:absolute;inset:0;border-radius:20px;overflow:hidden;pointer-events:none;z-index:2;}
+.motes i{position:absolute;top:-14px;display:block;width:9px;height:9px;background:var(--mote);opacity:.85;border-radius:50%;animation:moteFall 10s linear infinite;}
+html[data-season="spring"] .motes i{border-radius:70% 0 70% 0;}
+html[data-season="autumn"] .motes i{border-radius:70% 0 70% 0;width:10px;height:8px;}
+html[data-season="summer"] .motes i{width:6px;height:6px;opacity:.7;box-shadow:0 0 6px 2px rgba(255,233,138,.55);}
+html[data-season="winter"] .motes i{width:7px;height:7px;opacity:.9;}
+.motes i:nth-child(1){left:6%;animation-duration:9s;animation-delay:-1s;}
+.motes i:nth-child(2){left:18%;animation-duration:12s;animation-delay:-5s;width:7px;height:7px;}
+.motes i:nth-child(3){left:31%;animation-duration:10.5s;animation-delay:-8s;}
+.motes i:nth-child(4){left:44%;animation-duration:13s;animation-delay:-3s;width:8px;height:8px;}
+.motes i:nth-child(5){left:57%;animation-duration:9.5s;animation-delay:-6.5s;}
+.motes i:nth-child(6){left:69%;animation-duration:11.5s;animation-delay:-2s;width:7px;height:7px;}
+.motes i:nth-child(7){left:81%;animation-duration:10s;animation-delay:-9s;}
+.motes i:nth-child(8){left:92%;animation-duration:12.5s;animation-delay:-4s;width:6px;height:6px;}
+
+/* ── 안내판 ────────────────────────────────────────────────────── */
+.hint{
+  margin:0;display:flex;align-items:center;gap:6px;min-height:34px;padding:5px 11px 5px 9px;border-radius:11px;
+  background:linear-gradient(180deg,#52381f,#45301a);color:#fff4d9;font-size:13px;font-weight:600;line-height:1.35;
+  box-shadow:0 2px 0 rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.1);
+}
+.hint-ico{width:18px;height:18px;flex:0 0 18px;display:block;color:#ffd977;}
+.hint-ico svg{width:100%;height:100%;display:block;}
+.hint[data-kind="good"] .hint-ico{color:#a8e27a;}
+.hint[data-kind="warn"] .hint-ico{color:#ffb26b;}
+.hint.flash{animation:hintFlash .32s ease;}
+.hint-text{min-width:0;}
+
+/* ── 씨앗 주머니 ───────────────────────────────────────────────── */
+.tray{display:flex;flex-direction:column;gap:5px;min-width:0;}
+.tray-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:0 3px;}
+.tray-title{font-family:var(--font-display);font-size:15px;color:#fffbf0;text-shadow:0 1px 0 rgba(16,34,14,.6);}
+.tray-note{font-size:12px;font-weight:700;color:#fffbf0;text-shadow:0 1px 0 rgba(16,34,14,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.packets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;}
+.packet{
+  --pc:#8fbf7f;
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1px;
+  min-width:0;min-height:100px;padding:9px 2px 6px;border-radius:12px;border:2.5px solid transparent;cursor:pointer;
+  background:linear-gradient(180deg,#fdf6e4 0%,#f3e6c8 100%);color:var(--ink);
+  box-shadow:0 3px 0 rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.7);
+  font-family:var(--font-read);font-size:12px;line-height:1.15;
+  transition:transform .14s ease, border-color .14s ease, box-shadow .14s ease;
+}
+.packet::before{content:"";position:absolute;left:9px;right:9px;top:4px;height:4px;border-radius:2px;background:var(--pc);opacity:.9;}
+.packet:active{transform:translateY(1px) scale(.98);}
+.packet[data-crop="radish"]{--pc:#86b063;}
+.packet[data-crop="lettuce"]{--pc:#5aa64a;}
+.packet[data-crop="strawberry"]{--pc:#e0584f;}
+.packet[data-crop="sunflower"]{--pc:#f0b02e;}
+.tray[data-tool="plant"] .packet[aria-checked="true"]{
+  border-color:#ffb52e;transform:translateY(-3px);
+  box-shadow:0 5px 0 rgba(0,0,0,.25), 0 0 0 2px rgba(255,181,46,.35);
+}
+.packet-svg{width:38px;height:38px;flex:0 0 38px;display:block;margin-top:3px;}
+.packet-svg svg{width:100%;height:100%;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18));}
+.packet-name{font-family:var(--font-display);font-weight:400;font-size:16px;line-height:1.15;}
+.packet-info{font-weight:700;font-size:11.5px;color:var(--ink-soft);white-space:nowrap;}
+.packet-sub{min-height:13px;font-weight:800;font-size:10.5px;line-height:13px;color:#2c6a2c;white-space:nowrap;}
+.packet-ribbon{
+  position:absolute;right:-3px;top:-8px;padding:3px 6px;border-radius:8px 8px 8px 2px;line-height:1;
+  background:var(--red);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.02em;
+  box-shadow:0 2px 0 rgba(0,0,0,.25);white-space:nowrap;
+}
+
+/* ── 도구 3종 ──────────────────────────────────────────────────── */
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+.tool{
+  position:relative;min-height:58px;border:0;border-radius:14px;padding:5px 4px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background:linear-gradient(180deg,#6b4a2d,#563a22);color:#fff3d4;
+  box-shadow:0 3px 0 rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.16);
+  font-family:var(--font-display);font-size:14px;line-height:1.1;letter-spacing:.01em;
+  transition:transform .1s ease, background .15s ease, color .15s ease, box-shadow .15s ease;
+}
+.tool:active{transform:translateY(2px);}
+.tool[aria-pressed="true"]{
+  background:linear-gradient(180deg,#ffd66e,#f7b23c);color:#2a1806;
+  box-shadow:0 1px 0 rgba(0,0,0,.3), inset 0 2px 4px rgba(120,70,0,.28), 0 0 0 2px rgba(255,240,200,.35);
+  transform:translateY(2px);
+}
+.tool-ico{width:24px;height:24px;flex:0 0 24px;display:block;}
+.tool-ico svg{width:100%;height:100%;display:block;}
+.tool-label{font-weight:400;white-space:nowrap;}
+.tool-badge{
+  position:absolute;top:3px;right:5px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;
+  background:var(--red);color:#fff;font-family:var(--font-display);font-size:11.5px;line-height:18px;text-align:center;
+  box-shadow:0 1px 0 rgba(0,0,0,.3);pointer-events:none;
+}
+
+/* ── 하루 넘기기 ───────────────────────────────────────────────── */
+.daybtn{
+  display:flex;align-items:center;gap:10px;width:100%;min-height:60px;border:0;border-radius:16px;
+  padding:6px 12px 6px 10px;cursor:pointer;text-align:left;
+  background:linear-gradient(180deg,#ffc45c 0%,#f39a33 55%,#e8802a 100%);color:#2c1604;
+  box-shadow:0 4px 0 #a5561a, 0 8px 12px rgba(10,30,10,.3), inset 0 1px 0 rgba(255,255,255,.5);
+  font-family:var(--font-display);
+  transition:transform .1s ease, box-shadow .1s ease, filter .2s ease;
+}
+.daybtn:active{transform:translateY(3px);box-shadow:0 1px 0 #a5561a, 0 3px 6px rgba(10,30,10,.3), inset 0 1px 0 rgba(255,255,255,.5);}
+.daybtn:disabled{filter:saturate(.55) brightness(.9);cursor:default;}
+.daybtn-ico{width:30px;height:30px;flex:0 0 30px;display:block;color:#7a3c06;}
+.daybtn-ico svg{width:100%;height:100%;display:block;}
+.daybtn-copy{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1 1 auto;}
+.daybtn-copy b{font-weight:400;font-size:18px;line-height:1.15;letter-spacing:.01em;}
+.daybtn-copy small{font-family:var(--font-read);font-size:12px;font-weight:700;color:#4a2608;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.daybtn-arrow{width:22px;height:22px;flex:0 0 22px;color:#7a3c06;}
+.daybtn-arrow svg{width:100%;height:100%;display:block;}
+
+/* ── 하루 넘기기 막 (veil) ─────────────────────────────────────── */
+.veil{
+  position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:24px;
+  background:radial-gradient(circle at 50% 35%, rgba(28,36,64,.80), rgba(12,18,34,.94));
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .26s ease, visibility 0s linear .26s;
+}
+.veil.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .26s ease;}
+.veil[data-season="spring"]{background:radial-gradient(circle at 50% 35%, rgba(82,44,72,.84), rgba(32,18,38,.95));}
+.veil[data-season="summer"]{background:radial-gradient(circle at 50% 35%, rgba(26,52,74,.84), rgba(10,22,36,.95));}
+.veil[data-season="autumn"]{background:radial-gradient(circle at 50% 35%, rgba(96,56,26,.84), rgba(34,18,8,.95));}
+.veil[data-season="winter"]{background:radial-gradient(circle at 50% 35%, rgba(52,78,110,.86), rgba(14,24,44,.96));}
+.veil-card{
+  display:flex;flex-direction:column;align-items:center;gap:7px;width:100%;max-width:320px;
+  padding:22px 20px 20px;border-radius:22px;text-align:center;
+  background:linear-gradient(180deg,#fdf5e0,#f0e2c0);color:var(--ink);
+  box-shadow:0 10px 0 rgba(0,0,0,.22), 0 20px 40px rgba(0,0,0,.45), inset 0 1px 0 #fff;
+  transform:translateY(10px) scale(.95);transition:transform .32s cubic-bezier(.2,1.5,.5,1);
+}
+.veil.on .veil-card{transform:none;}
+.veil-ico{width:54px;height:54px;display:block;}
+.veil-ico svg{width:100%;height:100%;display:block;}
+.veil-card b{font-family:var(--font-display);font-weight:400;font-size:24px;line-height:1.2;}
+.veil-sub{font-size:14px;font-weight:600;color:var(--ink-soft);line-height:1.4;}
+
+/* ── 움직임 ────────────────────────────────────────────────────── */
+@keyframes readyBob{0%,100%{transform:translateY(0) rotate(-1.5deg);}50%{transform:translateY(-2px) rotate(1.5deg);}}
+@keyframes sparkle{0%,100%{transform:scale(.85) rotate(0deg);opacity:.7;}50%{transform:scale(1.15) rotate(18deg);opacity:1;}}
+@keyframes popIn{0%{transform:scale(.5) translateY(8px);}62%{transform:scale(1.08) translateY(-2px);}100%{transform:scale(1) translateY(0);}}
+@keyframes splashFade{0%{opacity:0;transform:scale(.72);}30%{opacity:1;}100%{opacity:0;transform:scale(1.08) translateY(5px);}}
+@keyframes dropPlop{0%{transform:scale(1);}40%{transform:scale(1.35);}100%{transform:scale(1);}}
+@keyframes ringOut{0%{opacity:.95;transform:scale(.55);}100%{opacity:0;transform:scale(1.25);}}
+@keyframes floatUp{0%{opacity:0;transform:translate(-50%,6px) scale(.8);}18%{opacity:1;transform:translate(-50%,0) scale(1.08);}100%{opacity:0;transform:translate(-50%,-34px) scale(1);}}
+@keyframes hintFlash{0%{transform:translateY(2px);opacity:.6;}100%{transform:none;opacity:1;}}
+@keyframes moteFall{0%{transform:translate(0,-14px) rotate(0deg);}50%{transform:translate(16px,190px) rotate(140deg);}100%{transform:translate(-6px,400px) rotate(280deg);opacity:0;}}
+
+@media (prefers-reduced-motion: reduce){
+  .motes i{display:none;}
+  .plot[data-ready="1"] .crop,.plot[data-ready="1"] .ready-mark,.plot.fx-pop .crop,.plot.fx-water::after,.plot.fx-water .drop,.plot.fx-harvest::after{animation:none !important;}
+  .float-coin{animation-duration:.3s;}
+  .veil,.veil-card{transition:none;}
+  .hint.flash{animation:none;}
+}
+</style>
+</head>
+<body>
+<div class="scenery" aria-hidden="true">
+  <svg class="sc-tree" viewBox="0 0 260 320" focusable="false">
+    <ellipse cx="128" cy="304" rx="96" ry="13" fill="rgba(0,0,0,.16)"/>
+    <path d="M108 304c6-70 2-130 8-184h28c6 56 4 118 10 184Z" fill="#7a5232"/>
+    <path d="M116 196c-22-14-34-32-36-50 18 2 34 16 42 36Z" fill="#7a5232"/>
+    <circle cx="128" cy="86" r="60" fill="#3c7539"/>
+    <circle cx="80" cy="122" r="42" fill="#427e3e"/>
+    <circle cx="178" cy="122" r="44" fill="#376d35"/>
+    <circle cx="128" cy="124" r="48" fill="#4a8844"/>
+    <circle cx="106" cy="74" r="28" fill="#57964f" opacity=".75"/>
+    <circle cx="152" cy="98" r="20" fill="#57964f" opacity=".5"/>
+    <g fill="#ffd0dc"><circle cx="86" cy="134" r="5"/><circle cx="164" cy="112" r="4.4"/><circle cx="148" cy="146" r="4"/><circle cx="108" cy="112" r="3.6"/></g>
+  </svg>
+  <svg class="sc-jars" viewBox="0 0 240 240" focusable="false">
+    <ellipse cx="120" cy="224" rx="104" ry="12" fill="rgba(0,0,0,.16)"/>
+    <path d="M58 218c-28-28-32-92-4-120 12-12 38-12 50 0 28 28 24 92-4 120Z" fill="#6b3d28"/>
+    <path d="M62 210c-18-24-20-76-2-104" stroke="#8a5a3e" stroke-width="7" fill="none" stroke-linecap="round" opacity=".45"/>
+    <ellipse cx="79" cy="94" rx="33" ry="9" fill="#7d4a32"/>
+    <path d="M56 92c2-16 44-16 46 0Z" fill="#8a563c"/>
+    <path d="M138 222c-20-22-22-66-2-86 10-10 30-10 40 0 20 20 18 64-2 86Z" fill="#5e3724"/>
+    <ellipse cx="157" cy="132" rx="26" ry="7" fill="#7d4a32"/>
+    <path d="M139 130c2-13 34-13 36 0Z" fill="#8a563c"/>
+    <g fill="#4a9c3f"><path d="M186 220c2-16 8-28 16-36-2 14-4 24-8 36Z"/><path d="M196 220c8-12 16-18 26-20-6 8-12 14-18 20Z"/></g>
+  </svg>
+</div>
+
+<main class="app" id="app">
+  <header class="top">
+    <h1 class="brand">
+      <span class="brand-leaf" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 21V9" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M12 13c-4 0-6-2-6.5-5 3.6-.4 6 1.4 6.5 5Z" fill="currentColor"/><path d="M12 11c4 0 6-2 6.5-5-3.6-.4-6 1.4-6.5 5Z" fill="currentColor" opacity=".85"/><path d="M12 17.5c-3.4 0-5.2-1.6-5.6-4.2 3.1-.3 5.2 1.2 5.6 4.2Z" fill="currentColor" opacity=".85"/></svg></span>
+      <span class="brand-text">사계절 작은 농장</span>
+    </h1>
+    <button class="icon-btn" id="soundBtn" type="button" aria-pressed="true" aria-label="소리 끄기"></button>
+  </header>
+
+  <div class="statbar" role="group" aria-label="농장 현황">
+    <div class="pill pill-coin" id="coinPill">
+      <span class="pill-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="10" fill="#ffc94d" stroke="#c98a1a" stroke-width="2"/><circle cx="12" cy="12" r="6.4" fill="none" stroke="#e8ae36" stroke-width="1.6"/><path d="M12 15.4v-4M12 12.8c0-1.7-1-2.8-2.8-3M12 12.8c0-1.7 1-2.8 2.8-3" stroke="#a06a14" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg></span>
+      <span class="pill-num" id="coinVal">0</span>
+      <span class="pill-unit">코인</span>
+    </div>
+    <div class="pill pill-harv" id="harvPill">
+      <span class="pill-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8.5 10.5a3.5 3.5 0 0 1 7 0" fill="none" stroke="#7d5028" stroke-width="1.8"/><path d="M4 10.5h16l-1.6 8a2 2 0 0 1-2 1.6H7.6a2 2 0 0 1-2-1.6Z" fill="#d69a52" stroke="#7d5028" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.2 13.6v3.6M12 13.6v3.6M15.8 13.6v3.6" stroke="#7d5028" stroke-width="1.3" stroke-linecap="round" opacity=".65"/></svg></span>
+      <span class="pill-num" id="harvestVal">0</span>
+      <span class="pill-unit">수확</span>
+    </div>
+    <div class="pill pill-season" id="seasonPill" data-season="spring">
+      <span class="pill-ico" id="seasonIco" aria-hidden="true"></span>
+      <span class="pill-season-text" id="seasonText">1년차 봄 1일차</span>
+    </div>
+  </div>
+
+  <section class="yard" aria-label="텃밭 마당">
+    <div class="motes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="fence">
+      <div class="bed" id="field" role="group" aria-label="4×4 텃밭, 밭 16칸"></div>
+    </div>
+  </section>
+
+  <p class="hint" id="hint" role="status" aria-live="polite" data-kind="calm">
+    <span class="hint-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 21v-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M12 14.5c-4 0-6.4-2.2-7-5.4 3.8-.4 6.6 1.5 7 5.4Z" fill="currentColor"/><path d="M12 12.5c4 0 6.4-2.2 7-5.4-3.8-.4-6.6 1.5-7 5.4Z" fill="currentColor" opacity=".8"/></svg></span>
+    <span class="hint-text" id="hintText">씨앗 심기 → 물 주기 → 하루 넘기기 순서예요</span>
+  </p>
+
+  <section class="tray" id="tray" data-tool="plant" aria-label="씨앗 주머니">
+    <div class="tray-head">
+      <span class="tray-title">씨앗 주머니</span>
+      <span class="tray-note" id="trayNote">봄 제철: 상추 수확 +50%</span>
+    </div>
+    <div class="packets" id="seedTray" role="radiogroup" aria-label="심을 씨앗 고르기"></div>
+  </section>
+
+  <div class="tools" role="group" aria-label="농사 도구">
+    <button class="tool" type="button" id="toolPlant" data-tool="plant" aria-pressed="true">
+      <span class="tool-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-8.5"/><path d="M12 15c-4 0-6.5-2.2-7-5.5 3.8-.4 6.6 1.6 7 5.5Z" fill="currentColor" stroke="none"/><path d="M12 12.5c4 0 6.5-2.2 7-5.5-3.8-.4-6.6 1.6-7 5.5Z" fill="currentColor" stroke="none" opacity=".78"/><path d="M5.5 20.5h13"/></svg></span>
+      <span class="tool-label">씨앗 심기</span>
+      <span class="tool-badge" id="badgePlant" hidden></span>
+    </button>
+    <button class="tool" type="button" id="toolWater" data-tool="water" aria-pressed="false">
+      <span class="tool-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11h9.5v7.2a2 2 0 0 1-2 2H5.5a2 2 0 0 1-2-2Z" fill="currentColor" fill-opacity=".2"/><path d="M6 11V9a2.6 2.6 0 0 1 4.8-1.4"/><path d="M13 12.4 19.6 8l1.4 2-5.6 4.6"/><path d="M18.6 15.6v2.2M21 13.4v2.2" stroke-width="2.2"/></svg></span>
+      <span class="tool-label">물 주기</span>
+      <span class="tool-badge" id="badgeWater" hidden></span>
+    </button>
+    <button class="tool" type="button" id="toolHarvest" data-tool="harvest" aria-pressed="false">
+      <span class="tool-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10.5a4 4 0 0 1 8 0"/><path d="M3.5 10.5h17l-1.5 7.6a2 2 0 0 1-2 1.4H7a2 2 0 0 1-2-1.4Z" fill="currentColor" fill-opacity=".2"/><path d="M8.5 14v3M12 14v3M15.5 14v3"/></svg></span>
+      <span class="tool-label">수확하기</span>
+      <span class="tool-badge" id="badgeHarvest" hidden></span>
+    </button>
+  </div>
+
+  <button class="daybtn" type="button" id="dayBtn">
+    <span class="daybtn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.4" fill="currentColor" fill-opacity=".3"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12h2.2M19 12h2.2M5.5 5.5 7.1 7.1M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6"/></svg></span>
+    <span class="daybtn-copy"><b>하루 넘기기</b><small id="dayPreview">심은 작물이 없어요</small></span>
+    <span class="daybtn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg></span>
+  </button>
+</main>
+
+<div class="veil" id="veil" aria-hidden="true">
+  <div class="veil-card">
+    <span class="veil-ico" id="veilIco"></span>
+    <b id="veilTitle"></b>
+    <span class="veil-sub" id="veilSub"></span>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ──────────────────────────── 기본 상수 ──────────────────────────── */
+var DAYS_PER_SEASON = 5;
+var SEASON_LEN = DAYS_PER_SEASON * 4; // 20일 = 1년
+var GRID_N = 16;
+var W = 4;
+var K_COINS = 'farm_coins';
+var K_HARV = 'farm_harvested';
+var K_GRID = 'farm_grid';
+var K_SOUND = 'farm_sound';
+
+var ICON_SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#ffb02e"/><g stroke="#ffb02e" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></g></svg>';
+var ICON_BLOSSOM = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#ff8fa8"><circle cx="12" cy="5.4" r="3.3"/><circle cx="18.2" cy="9.9" r="3.3"/><circle cx="15.8" cy="17" r="3.3"/><circle cx="8.2" cy="17" r="3.3"/><circle cx="5.8" cy="9.9" r="3.3"/></g><circle cx="12" cy="12" r="3.3" fill="#ffd24d"/></svg>';
+var ICON_LEAF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 14 7l4-1.5-1.6 4L21 11l-3.6 3 1.6 3.2-4.6-.8L12 21.5l-2-3.1-4.6.8L7 16 3.4 13l4.6-1.5L6.4 5.5 10 7Z" fill="#e07b2b"/><path d="M12 9v10" stroke="#a14f14" stroke-width="1.4" stroke-linecap="round"/></svg>';
+var ICON_FLAKE = '<svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="#6fb2ea" stroke-width="2" stroke-linecap="round" fill="none"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2 3.8 16.8"/><path d="M9.6 4.2 12 6.6l2.4-2.4M9.6 19.8 12 17.4l2.4 2.4"/></g><circle cx="12" cy="12" r="2.4" fill="#dff1ff"/></svg>';
+
+var SEASON = [
+  { id:'spring', name:'봄',   ico:ICON_BLOSSOM },
+  { id:'summer', name:'여름', ico:ICON_SUN },
+  { id:'autumn', name:'가을', ico:ICON_LEAF },
+  { id:'winter', name:'겨울', ico:ICON_FLAKE }
+];
+
+var CROPS = {
+  radish:     { name:'무',       days:1, coins:12, season:'autumn', daysLabel:'1일' },
+  lettuce:    { name:'상추',     days:2, coins:26, season:'spring', daysLabel:'2일' },
+  strawberry: { name:'딸기',     days:3, coins:48, season:'winter', daysLabel:'3일' },
+  sunflower:  { name:'해바라기', days:2, coins:18, season:'summer', daysLabel:'2일' }
+};
+var ORDER = ['radish','lettuce','strawberry','sunflower'];
+
+var ICON_SOUND_ON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4Z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg>';
+var ICON_SOUND_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4Z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
+
+var SVG_SPARK = '<svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.8l2.3 6.6 6.6 2.3-6.6 2.3L12 19.6l-2.3-6.6L3.1 10.7l6.6-2.3Z" fill="#ffe27a" stroke="#c98a1a" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+
+/* ──────────────────────────── 작물 그림 (인라인 SVG) ──────────────────────────── */
+var SVG_SPROUT =
+'<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">' +
+'<ellipse cx="32" cy="55" rx="13" ry="4" fill="#3b2716" opacity=".45"/>' +
+'<path d="M32 55V39" stroke="#3d8a3a" stroke-width="3.2" stroke-linecap="round" fill="none"/>' +
+'<path d="M32 45C24 45 19 40 18 34c8-1 13 3 14 11Z" fill="#62b34c"/>' +
+'<path d="M32 42c8 0 13-5 14-11-8-1-13 3-14 11Z" fill="#82cc5d"/>' +
+'<ellipse cx="32" cy="55.5" rx="3.8" ry="2.2" fill="#d8b17c"/>' +
+'</svg>';
+
+var SVG_RADISH =
+'<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">' +
+'<ellipse cx="32" cy="56" rx="16" ry="4.5" fill="#3b2716" opacity=".4"/>' +
+'<path d="M32 31C27 21 18 15 11 15c2 9 10 16 21 18Z" fill="#3e8f3f"/>' +
+'<path d="M32 31c5-10 14-16 21-16-2 9-10 16-21 18Z" fill="#3e8f3f"/>' +
+'<path d="M32 30c-3-10-2-19 1-25 5 6 5 17 2 26Z" fill="#5fb54c"/>' +
+'<path d="M22 32c0-5 20-5 20 0 1.5 11-4 20-10 26-6-6-11.5-15-10-26Z" fill="#fdf7e9" stroke="#d8c7a8" stroke-width="1.4"/>' +
+'<path d="M22.4 33.6C26 30.6 38 30.6 41.6 33.6c-.6 3-3.6 4.4-9.6 4.8-6-.4-9-1.8-9.6-4.8Z" fill="#c4e08e"/>' +
+'<path d="M25.4 49.6c.6-3.6 2-5.4 3.2-6.4" stroke="#e6d8bc" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
+'<circle cx="28" cy="44.6" r="1.7" fill="#3a2a1c"/><circle cx="36" cy="44.6" r="1.7" fill="#3a2a1c"/>' +
+'<path d="M30 48.4c1.4 1.4 2.6 1.4 4 0" stroke="#3a2a1c" stroke-width="1.5" fill="none" stroke-linecap="round"/>' +
+'<circle cx="24.4" cy="47.6" r="2.2" fill="#f4a1a1" opacity=".75"/><circle cx="39.6" cy="47.6" r="2.2" fill="#f4a1a1" opacity=".75"/>' +
+'</svg>';
+
+var SVG_RADISH_HALF =
+'<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">' +
+'<ellipse cx="32" cy="56" rx="13" ry="4" fill="#3b2716" opacity=".4"/>' +
+'<path d="M32 36C27 28 20 24 15 24c2 7 8 12 17 14Z" fill="#4a9c3f"/>' +
+'<path d="M32 36c5-8 12-12 17-12-2 7-8 12-17 14Z" fill="#4a9c3f"/>' +
+'<path d="M25 40c0-4 14-4 14 0 1 8-3 14-7 18-4-4-8-10-7-18Z" fill="#fdf7e9" stroke="#d8c7a8" stroke-width="1.3"/>' +
+'<path d="M25.3 41.2C28 39 36 39 38.7 41.2c-.5 2.2-2.7 3.2-6.7 3.5-4-.3-6.2-1.3-6.7-3.5Z" fill="#c4e08e"/>' +
+'</svg>';
+
+var SVG_LETTUCE_1 =
+'<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">' +
+'<ellipse cx="32" cy="56" rx="15" ry="4" fill="#3b2716" opacity=".4"/>' +
+'<circle cx="22" cy="47" r="9" fill="#44963c"/>' +
+'<circle cx="42" cy="47" r="9" fill="#44963c"/>' +
+'<circle cx="32" cy="42" r="10.5" fill="#5fb14d"/>' +
+'<circle cx="27" cy="41" r="6" fill="#82cb64"/>' +
+'<circle cx="37" cy="41" r="6" fill="#82cb64"/>' +
+'<path d="M32 32c-3 6-3 13 0 19" stroke="#3d8a3a" stroke-width="1.4" fill="none" opacity=".45"/>' +
+'</svg>';
+
+var SVG_LETTUCE_2 =
+'<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">' +
+'<ellipse cx="32" cy="57" rx="19" ry="4.5" fill="#3b2716" opacity=".4"/>' +
+'<circle cx="18" cy="45" r="9.5" fill="#3a8a37"/>' +
+'<circle cx="46" cy="45" r="9.5" fill="#3a8a37"/>' +
+'<circle cx="24" cy="35" r="9.5" fill="#44963c"/>' +
+'<circle cx="40" cy="35" r="9.5" fill="#44963c"/>' +
+'<circle cx="32" cy="30" r="10" fill="#4ea143"/>' +
+'<circle cx="24" cy="44" r="8.6" fill="#7bc561"/>' +
+'<circle cx="40" cy="44" r="8.6" fill="#7bc561"/>' +
+'<circle cx="32" cy="40" r="11" fill="#98d879"/>' +
+'<circle cx="28" cy="39.4" r="1.8" fill="#2f4a1c"/><circle cx="36" cy="39.4" r="1.8" fill="#2f4a1c"/>' +
+'<path d="M30 43.2c1.4 1.5 2.6 1.5 4 0" stroke="#2f4a1c" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
+'<circle cx="24.4" cy="42.4" r="2.3" fill="#f6a5a5" opacity=".8"/><circle cx="39.6" cy="42.4" r="2.3" fill="#f6a5a5" opacity=".8"/>' +
+'</svg>';
+
+var SVG_STRAWBERRY_1 =
+'<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">' +
+'<ellipse cx="32" cy="56" rx="17" ry="4.5" fill="#3b2716" opacity=".4"/>' +
+'<path d="M32 56V36" stroke="#3d8a3a" stroke-width="3" stroke-linecap="round"/>' +
+'<ellipse cx="19" cy="46" rx="12" ry="7" transform="rotate(-18 19 46)" fill="#3a8a37"/>' +
+'<ellipse cx="45" cy="46" rx="12" ry="7" transform="rotate(18 45 46)" fill="#3a8a37"/>' +
+'<ellipse cx="32" cy="37" rx="13" ry="9" fill="#4ea143"/>' +
+'<circle cx="24" cy="44" r="4" fill="#fff8e8"/><circle cx="40" cy="42" r="4" fill="#fff8e8"/>' +
+'<circle cx="24" cy="44" r="1.6" fill="#ffd24d"/><circle cx="40" cy="42" r="1.6" fill="#ffd24d"/>' +
+'</svg>';
+
+var SVG_STRAWBERRY_2 =
+'<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">' +
+'<ellipse cx="32" cy="58" rx="19" ry="4.2" fill="#3b2716" opacity=".4"/>' +
+'<path d="M32 58V34" stroke="#3d8a3a" stroke-width="3" stroke-linecap="round"/>' +
+'<ellipse cx="16" cy="46" rx="12" ry="7" transform="rotate(-20 16 46)" fill="#3a8a37"/>' +
+'<ellipse cx="48" cy="46" rx="12" ry="7" transform="rotate(20 48 46)" fill="#3a8a37"/>' +
+'<ellipse cx="32" cy="36" rx="14" ry="9" fill="#4ea143"/>' +
+'<ellipse cx="22" cy="39" rx="9" ry="6" transform="rotate(-24 22 39)" fill="#5fb350"/>' +
+'<path d="M44 40c4-2 9 1 8 6-1 5-5 8-8 8s-7-3-8-8c-1-5 4-8 8-6Z" fill="#e2493f"/>' +
+'<ellipse cx="44" cy="40" rx="3" ry="4.4" fill="#3e8f3f" transform="rotate(-30 44 40)"/>' +
+'<ellipse cx="44" cy="40" rx="3" ry="4.4" fill="#3e8f3f" transform="rotate(30 44 40)"/>' +
+'<path d="M32 42c-8-2-11 3-9 8 2 5 6 9 9 11 3-2 7-6 9-11 2-5-1-10-9-8Z" fill="#e2493f"/>' +
+'<g fill="#3e8f3f"><ellipse cx="32" cy="41.5" rx="3.2" ry="5"/><ellipse cx="27" cy="42.5" rx="3" ry="4.6" transform="rotate(52 27 42.5)"/><ellipse cx="37" cy="42.5" rx="3" ry="4.6" transform="rotate(-52 37 42.5)"/></g>' +
+'<g fill="#ffe08a"><circle cx="27.5" cy="55" r="1"/><circle cx="36.5" cy="55" r="1"/><circle cx="32" cy="57.6" r="1"/><circle cx="47" cy="50" r=".9"/></g>' +
+'<circle cx="28.4" cy="49" r="1.7" fill="#3a1614"/><circle cx="35.6" cy="49" r="1.7" fill="#3a1614"/>' +
+'<path d="M30.2 52.4c1.2 1.2 2.4 1.2 3.6 0" stroke="#3a1614" stroke-width="1.5" fill="none" stroke-linecap="round"/>' +
+'<circle cx="25.6" cy="51.8" r="2" fill="#ffb1a8" opacity=".8"/><circle cx="38.4" cy="51.8" r="2" fill="#ffb1a8" opacity=".8"/>' +
+'</svg>';
+
+var SVG_SUNFLOWER_1 =
+'<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">' +
+'<ellipse cx="32" cy="57" rx="15" ry="4.5" fill="#3b2716" opacity=".4"/>' +
+'<path d="M32 57c-1-11-1-21 0-33" stroke="#3f8f3a" stroke-width="3.6" stroke-linecap="round" fill="none"/>' +
+'<ellipse cx="21" cy="48" rx="10" ry="5.6" transform="rotate(-25 21 48)" fill="#4a9c3f"/>' +
+'<ellipse cx="43" cy="42" rx="10" ry="5.6" transform="rotate(25 43 42)" fill="#4a9c3f"/>' +
+'<ellipse cx="32" cy="21" rx="7.6" ry="10.4" fill="#5aa94c"/>' +
+'<ellipse cx="32" cy="16.6" rx="4.6" ry="5.6" fill="#ffd24d"/>' +
+'<path d="M25.6 23.4c2.4 5 10.4 5 12.8 0" stroke="#3f8f3a" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+'</svg>';
+
+var PETALS_BACK = '', PETALS_FRONT = '';
+(function(){
+  for (var a=0; a<360; a+=30) PETALS_BACK += '<ellipse cx="32" cy="11.6" rx="4.4" ry="8.8" transform="rotate(' + a + ' 32 24)" fill="#ffc22e"/>';
+  for (var b=15; b<360; b+=30) PETALS_FRONT += '<ellipse cx="32" cy="13.2" rx="3.6" ry="7.2" transform="rotate(' + b + ' 32 24)" fill="#ffdc62"/>';
+})();
+
+var SVG_SUNFLOWER_2 =
+'<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">' +
+'<ellipse cx="32" cy="58" rx="15" ry="4.2" fill="#3b2716" opacity=".4"/>' +
+'<path d="M32 58c-1-11-1-19 0-30" stroke="#3f8f3a" stroke-width="4" stroke-linecap="round" fill="none"/>' +
+'<ellipse cx="21" cy="51" rx="11" ry="6" transform="rotate(-22 21 51)" fill="#4a9c3f"/>' +
+'<ellipse cx="43" cy="46" rx="11" ry="6" transform="rotate(22 43 46)" fill="#4a9c3f"/>' +
+PETALS_BACK + PETALS_FRONT +
+'<circle cx="32" cy="24" r="10.6" fill="#7a4a20"/>' +
+'<circle cx="32" cy="24" r="8" fill="#8f5a27"/>' +
+'<circle cx="28.6" cy="23" r="1.8" fill="#2a1a0c"/><circle cx="35.4" cy="23" r="1.8" fill="#2a1a0c"/>' +
+'<path d="M29.6 26.8c1.3 1.4 2.5 1.4 3.8 0" stroke="#2a1a0c" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
+'<circle cx="25.6" cy="25.8" r="1.9" fill="#e88a7a" opacity=".8"/><circle cx="38.4" cy="25.8" r="1.9" fill="#e88a7a" opacity=".8"/>' +
+'</svg>';
+
+function cropSvg(id, stage){
+  if (stage <= 0) return SVG_SPROUT;
+  if (id === 'radish') return stage >= 2 ? SVG_RADISH : SVG_RADISH_HALF;
+  if (id === 'lettuce') return stage >= 2 ? SVG_LETTUCE_2 : SVG_LETTUCE_1;
+  if (id === 'strawberry') return stage >= 2 ? SVG_STRAWBERRY_2 : SVG_STRAWBERRY_1;
+  if (id === 'sunflower') return stage >= 2 ? SVG_SUNFLOWER_2 : SVG_SUNFLOWER_1;
+  return SVG_SPROUT;
+}
+
+function dropSvg(watered){
+  if (watered) {
+    return '<svg viewBox="0 0 24 24" focusable="false"><path d="M12 3.2C8.2 8.8 6 12 6 15a6 6 0 0 0 12 0c0-3-2.2-6.2-6-11.8Z" fill="#eaf7ff"/><path d="M9.2 15.4c.3 1.4 1.2 2.2 2.5 2.5" stroke="#2e7fb8" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>';
+  }
+  return '<svg viewBox="0 0 24 24" focusable="false"><path d="M12 3.4C8.4 8.8 6.4 11.9 6.4 14.8a5.6 5.6 0 0 0 11.2 0c0-2.9-2-6-5.6-11.4Z" fill="#ffe8c2" fill-opacity=".88"/></svg>';
+}
+
+/* ──────────────────────────── 상태 ──────────────────────────── */
+var state = { coins:0, harvested:0, day:1, plots:freshPlots() };
+var tool = 'plant';
+var seed = 'lettuce';
+var soundOn = true;
+var busy = false;
+var hintTimer = null;
+
+function freshPlots(){ var a = []; for (var i=0;i<GRID_N;i++) a.push(null); return a; }
+
+function seasonParts(day){
+  var i = Math.max(0, Math.floor(day) - 1);
+  return {
+    idx: Math.floor(i / DAYS_PER_SEASON) % 4,
+    dayInSeason: (i % DAYS_PER_SEASON) + 1,
+    year: Math.floor(i / SEASON_LEN) + 1
+  };
+}
+function seasonOf(day){ return SEASON[seasonParts(day).idx]; }
+function cropOfSeason(sid){
+  for (var i=0;i<ORDER.length;i++) if (CROPS[ORDER[i]].season === sid) return ORDER[i];
+  return 'lettuce';
+}
+function yieldFor(id, sid){
+  var c = CROPS[id];
+  return c.season === sid ? Math.round(c.coins * 1.5) : c.coins;
+}
+function neighbors(i){
+  var r = Math.floor(i / W), c = i % W, out = [];
+  if (r > 0) out.push(i - W);
+  if (r < W - 1) out.push(i + W);
+  if (c > 0) out.push(i - 1);
+  if (c < W - 1) out.push(i + 1);
+  return out;
+}
+
+/* ──────────────────────────── 저장 ──────────────────────────── */
+function readState(){
+  var coins = 0, harvested = 0, day = 1, plots = freshPlots();
+  try {
+    var c = localStorage.getItem(K_COINS);
+    if (c !== null && c !== '') { var n = Number(c); if (isFinite(n) && n >= 0) coins = Math.floor(n); }
+  } catch (e) {}
+  try {
+    var h = localStorage.getItem(K_HARV);
+    if (h !== null && h !== '') { var m = Number(h); if (isFinite(m) && m >= 0) harvested = Math.floor(m); }
+  } catch (e) {}
+  try {
+    var raw = localStorage.getItem(K_GRID);
+    if (raw) {
+      var o = JSON.parse(raw);
+      if (o && typeof o === 'object') {
+        var d = Number(o.day);
+        if (isFinite(d) && d >= 1) day = Math.min(99999, Math.floor(d));
+        if (Array.isArray(o.plots)) {
+          for (var i=0;i<GRID_N;i++) {
+            var q = o.plots[i];
+            if (!q || typeof q !== 'object') continue;
+            var id = q.c;
+            if (typeof id !== 'string' || !Object.prototype.hasOwnProperty.call(CROPS, id)) continue;
+            var max = CROPS[id].days;
+            var g = Number(q.g);
+            g = isFinite(g) ? Math.floor(g) : 0;
+            if (g < 0) g = 0;
+            if (g > max) g = max;
+            plots[i] = { c:id, g:g, w: !!q.w };
+          }
+        }
+      }
+    }
+  } catch (e) {}
+  return { coins:coins, harvested:harvested, day:day, plots:plots };
+}
+function readSound(){
+  try { return localStorage.getItem(K_SOUND) !== '0'; } catch (e) { return true; }
+}
+function saveAll(){
+  try {
+    localStorage.setItem(K_COINS, String(state.coins));
+    localStorage.setItem(K_HARV, String(state.harvested));
+    localStorage.setItem(K_GRID, JSON.stringify({
+      v: 1,
+      day: state.day,
+      plots: state.plots.map(function(p){ return p ? { c:p.c, g:p.g, w: p.w ? 1 : 0 } : null; })
+    }));
+  } catch (e) {}
+}
+
+/* ──────────────────────────── DOM ──────────────────────────── */
+function $(id){ return document.getElementById(id); }
+var field = $('field');
+var seedTray = $('seedTray');
+var tray = $('tray');
+var trayNote = $('trayNote');
+var coinVal = $('coinVal');
+var harvestVal = $('harvestVal');
+var coinPill = $('coinPill');
+var harvPill = $('harvPill');
+var seasonPill = $('seasonPill');
+var seasonIco = $('seasonIco');
+var seasonText = $('seasonText');
+var hint = $('hint');
+var hintText = $('hintText');
+var toolPlant = $('toolPlant');
+var toolWater = $('toolWater');
+var toolHarvest = $('toolHarvest');
+var badgeWater = $('badgeWater');
+var badgeHarvest = $('badgeHarvest');
+var dayBtn = $('dayBtn');
+var dayPreview = $('dayPreview');
+var soundBtn = $('soundBtn');
+var veil = $('veil');
+var veilIco = $('veilIco');
+var veilTitle = $('veilTitle');
+var veilSub = $('veilSub');
+
+var plotEls = [];
+var packetEls = {};
+
+function buildField(){
+  for (var i=0;i<GRID_N;i++) {
+    (function(idx){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'plot';
+      b.dataset.i = String(idx);
+      b.dataset.crop = '';
+      b.dataset.stage = '0';
+      b.dataset.watered = '0';
+      b.dataset.ready = '0';
+      b.innerHTML = '<span class="crop" aria-hidden="true"></span>' +
+                    '<span class="drop" aria-hidden="true" data-on="0"></span>' +
+                    '<span class="ready-mark" aria-hidden="true">' + SVG_SPARK + '</span>';
+      b.addEventListener('click', function(){ onPlot(idx); });
+      field.appendChild(b);
+      plotEls.push(b);
+    })(i);
+  }
+}
+
+function buildTray(){
+  ORDER.forEach(function(id){
+    var c = CROPS[id];
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'packet';
+    b.dataset.crop = id;
+    b.setAttribute('role', 'radio');
+    b.setAttribute('aria-checked', id === seed ? 'true' : 'false');
+    b.innerHTML = '<span class="packet-ribbon" hidden>제철</span>' +
+                  '<span class="packet-svg" aria-hidden="true">' + cropSvg(id, 2) + '</span>' +
+                  '<span class="packet-name">' + c.name + '</span>' +
+                  '<span class="packet-info"></span>' +
+                  '<span class="packet-sub"></span>';
+    b.addEventListener('click', function(){ selectSeed(id); });
+    seedTray.appendChild(b);
+    packetEls[id] = b;
+  });
+}
+
+/* ──────────────────────────── 소리 ──────────────────────────── */
+var actx = null;
+function audio(){
+  if (!soundOn) return null;
+  try {
+    if (!actx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      actx = new AC();
+    }
+    if (actx.state === 'suspended' && actx.resume) actx.resume();
+    return actx;
+  } catch (e) { return null; }
+}
+function beep(freq, dur, opts){
+  var a = audio();
+  if (!a) return;
+  try {
+    opts = opts || {};
+    var t0 = a.currentTime + (opts.delay || 0);
+    var osc = a.createOscillator();
+    var gain = a.createGain();
+    osc.type = opts.type || 'sine';
+    osc.frequency.setValueAtTime(freq, t0);
+    if (opts.to) osc.frequency.exponentialRampToValueAtTime(opts.to, t0 + dur);
+    var vol = opts.vol || 0.05;
+    gain.gain.setValueAtTime(0.0001, t0);
+    gain.gain.exponentialRampToValueAtTime(vol, t0 + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(gain);
+    gain.connect(a.destination);
+    osc.start(t0);
+    osc.stop(t0 + dur + 0.04);
+  } catch (e) {}
+}
+function sfx(kind){
+  if (!soundOn) return;
+  if (kind === 'tap') beep(620, 0.06, { type:'triangle', vol:0.03 });
+  else if (kind === 'plant') { beep(480, 0.09, { type:'triangle', vol:0.05 }); beep(660, 0.1, { type:'triangle', vol:0.045, delay:0.07 }); }
+  else if (kind === 'water') { beep(880, 0.12, { type:'sine', vol:0.045, to:520 }); beep(760, 0.12, { type:'sine', vol:0.04, to:460, delay:0.1 }); }
+  else if (kind === 'harvest') { beep(784, 0.1, { type:'triangle', vol:0.05 }); beep(1046, 0.12, { type:'triangle', vol:0.05, delay:0.08 }); beep(1318, 0.18, { type:'triangle', vol:0.045, delay:0.17 }); }
+  else if (kind === 'day') { beep(392, 0.25, { type:'sine', vol:0.04 }); beep(523, 0.3, { type:'sine', vol:0.035, delay:0.13 }); }
+  else if (kind === 'season') { beep(523, 0.14, { type:'triangle', vol:0.05 }); beep(659, 0.16, { type:'triangle', vol:0.05, delay:0.12 }); beep(784, 0.26, { type:'triangle', vol:0.05, delay:0.24 }); }
+  else if (kind === 'no') beep(200, 0.12, { type:'square', vol:0.025 });
+}
+function buzz(ms){
+  try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {}
+}
+
+/* ──────────────────────────── 안내 문구 ──────────────────────────── */
+function defaultHint(){
+  if (tool === 'plant') return CROPS[seed].name + ' 씨앗을 심어요 · 빈 밭을 눌러 주세요';
+  if (tool === 'water') return '물을 줄 밭을 눌러 주세요';
+  return '다 자란 밭을 눌러 수확해요';
+}
+function hintFlash(){
+  hint.classList.remove('flash');
+  void hint.offsetWidth;
+  hint.classList.add('flash');
+}
+function setHint(text, kind){
+  hintText.textContent = text;
+  hint.dataset.kind = kind || 'info';
+  clearTimeout(hintTimer);
+  if (text !== defaultHint()) {
+    hintTimer = setTimeout(function(){
+      hintText.textContent = defaultHint();
+      hint.dataset.kind = 'calm';
+    }, 4600);
+  }
+  hintFlash();
+}
+
+/* ──────────────────────────── 그리기 ──────────────────────────── */
+function setBadge(el, n){
+  if (n > 0) { el.hidden = false; el.textContent = String(n); }
+  else { el.hidden = true; el.textContent = ''; }
+}
+
+function render(){
+  var parts = seasonParts(state.day);
+  var s = SEASON[parts.idx];
+  document.documentElement.dataset.season = s.id;
+
+  coinVal.textContent = String(state.coins);
+  harvestVal.textContent = String(state.harvested);
+  seasonText.textContent = parts.year + '년차 ' + s.name + ' ' + parts.dayInSeason + '일차';
+  seasonIco.innerHTML = s.ico;
+  seasonPill.dataset.season = s.id;
+
+  var thirsty = 0, ready = 0, planted = 0, wateredGrowing = 0;
+
+  for (var i=0;i<GRID_N;i++) {
+    var el = plotEls[i], p = state.plots[i];
+    var cropEl = el.querySelector('.crop');
+    var dropEl = el.querySelector('.drop');
+    if (!p) {
+      el.dataset.crop = ''; el.dataset.stage = '0'; el.dataset.watered = '0'; el.dataset.ready = '0';
+      if (cropEl.dataset.k !== '') { cropEl.innerHTML = ''; cropEl.dataset.k = ''; }
+      dropEl.dataset.on = '0'; dropEl.innerHTML = '';
+      el.setAttribute('aria-label', (i + 1) + '번 밭, 빈 밭');
+      continue;
+    }
+    planted++;
+    var c = CROPS[p.c];
+    var readyNow = p.g >= c.days;
+    var stage = p.g <= 0 ? 0 : (readyNow ? 2 : 1);
+    el.dataset.crop = p.c;
+    el.dataset.stage = String(stage);
+    el.dataset.watered = p.w ? '1' : '0';
+    el.dataset.ready = readyNow ? '1' : '0';
+    var key = p.c + ':' + stage;
+    if (cropEl.dataset.k !== key) { cropEl.innerHTML = cropSvg(p.c, stage); cropEl.dataset.k = key; }
+    dropEl.dataset.on = p.w ? '1' : '0';
+    if (dropEl.dataset.svg !== String(!!p.w)) { dropEl.innerHTML = dropSvg(p.w); dropEl.dataset.svg = String(!!p.w); }
+    var label;
+    if (readyNow) {
+      ready++;
+      label = (i + 1) + '번 밭, ' + c.name + ' 다 자람, 수확할 수 있어요';
+    } else {
+      if (p.w) { wateredGrowing++; } else { thirsty++; }
+      label = (i + 1) + '번 밭, ' + c.name + ' ' + p.g + '일 자람 (' + c.days + '일 중), ' + (p.w ? '오늘 물 줌' : '물이 필요해요');
+    }
+    el.setAttribute('aria-label', label);
+  }
+
+  ORDER.forEach(function(id){
+    var btn = packetEls[id], cr = CROPS[id];
+    var inSeason = cr.season === s.id;
+    var y = yieldFor(id, s.id);
+    btn.setAttribute('aria-checked', id === seed ? 'true' : 'false');
+    btn.querySelector('.packet-info').textContent = cr.daysLabel + ' · ' + y + '코인';
+    btn.querySelector('.packet-ribbon').hidden = !inSeason;
+    btn.querySelector('.packet-sub').textContent = id === 'sunflower' ? '옆 밭 +30%' : '';
+    btn.setAttribute('aria-label',
+      cr.name + ' 씨앗, ' + cr.daysLabel + ' 자람, 수확 ' + y + '코인' +
+      (inSeason ? ' (제철 +50%)' : '') +
+      (id === 'sunflower' ? ' · 옆 밭 수확 +30% 보너스' : ''));
+  });
+
+  tray.dataset.tool = tool;
+  [toolPlant, toolWater, toolHarvest].forEach(function(b){
+    b.setAttribute('aria-pressed', b.dataset.tool === tool ? 'true' : 'false');
+  });
+  setBadge(badgeWater, thirsty);
+  setBadge(badgeHarvest, ready);
+  toolWater.setAttribute('aria-label', '물 주기' + (thirsty ? ', 물 줄 작물 ' + thirsty + '칸' : ''));
+  toolHarvest.setAttribute('aria-label', '수확하기' + (ready ? ', 수확할 작물 ' + ready + '칸' : ''));
+
+  dayPreview.textContent = wateredGrowing > 0
+    ? '물 준 ' + wateredGrowing + '칸이 내일 자라요'
+    : (planted > 0 ? '물 준 작물이 없어 그대로예요' : '심은 작물이 없어요');
+
+  trayNote.textContent = s.name + ' 제철: ' + CROPS[cropOfSeason(s.id)].name + ' 수확 +50%';
+
+  soundBtn.innerHTML = soundOn ? ICON_SOUND_ON : ICON_SOUND_OFF;
+  soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+  soundBtn.setAttribute('aria-label', soundOn ? '소리 끄기' : '소리 켜기');
+}
+
+/* ──────────────────────────── 효과 ──────────────────────────── */
+function tap(el){
+  el.classList.remove('is-tap');
+  void el.offsetWidth;
+  el.classList.add('is-tap');
+  setTimeout(function(){ el.classList.remove('is-tap'); }, 150);
+}
+function addFx(i, name){
+  var el = plotEls[i];
+  var cls = 'fx-' + name;
+  el.classList.remove('fx-pop', 'fx-water', 'fx-harvest');
+  void el.offsetWidth;
+  el.classList.add(cls);
+  setTimeout(function(){ el.classList.remove(cls); }, 640);
+}
+function floatCoin(i, amount){
+  var el = document.createElement('span');
+  el.className = 'float-coin';
+  el.setAttribute('aria-hidden', 'true');
+  el.textContent = '+' + amount;
+  plotEls[i].appendChild(el);
+  setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); }, 1050);
+}
+function popPill(pill){
+  pill.classList.remove('bump');
+  void pill.offsetWidth;
+  pill.classList.add('bump');
+  setTimeout(function(){ pill.classList.remove('bump'); }, 460);
+}
+
+/* ──────────────────────────── 동작 ──────────────────────────── */
+function selectSeed(id){
+  if (busy) return;
+  seed = id;
+  tool = 'plant';
+  sfx('tap');
+  render();
+  setHint(CROPS[id].name + ' 봉지를 골랐어요 · 빈 밭을 눌러 심어 보세요', 'info');
+}
+
+function setTool(t){
+  if (busy) return;
+  if (tool === t) return;
+  tool = t;
+  sfx('tap');
+  render();
+  setHint(defaultHint(), 'calm');
+}
+
+function onPlot(i){
+  if (busy) return;
+  var p = state.plots[i];
+  tap(plotEls[i]);
+
+  if (tool === 'plant') {
+    if (p) {
+      sfx('no');
+      setHint('이미 ' + CROPS[p.c].name + '가 자라고 있어요. 다른 빈 밭을 골라 주세요', 'warn');
+      return;
+    }
+    state.plots[i] = { c: seed, g: 0, w: false };
+    render();
+    addFx(i, 'pop');
+    sfx('plant');
+    buzz(8);
+    setHint(CROPS[seed].name + ' 씨앗을 심었어요! 물을 주고 하루를 넘겨 보세요', 'good');
+    saveAll();
+    return;
+  }
+
+  if (tool === 'water') {
+    if (!p) {
+      sfx('no');
+      setHint('빈 밭이에요. 먼저 씨앗을 심어 주세요', 'warn');
+      return;
+    }
+    var wc = CROPS[p.c];
+    if (p.g >= wc.days) {
+      sfx('no');
+      setHint('다 자란 ' + wc.name + '예요! 수확하기 도구로 옮겨 수확해요', 'warn');
+      return;
+    }
+    if (p.w) {
+      sfx('no');
+      setHint('오늘은 이미 물을 줬어요. 하루를 넘기면 쏙 자라요', 'info');
+      return;
+    }
+    p.w = true;
+    render();
+    addFx(i, 'water');
+    sfx('water');
+    buzz(8);
+    setHint(wc.name + '에 물을 줬어요. 하루를 넘기면 자라요', 'good');
+    saveAll();
+    return;
+  }
+
+  // harvest
+  if (!p) {
+    sfx('no');
+    setHint('빈 밭이에요. 수확할 작물이 없어요', 'warn');
+    return;
+  }
+  var c = CROPS[p.c];
+  if (p.g < c.days) {
+    sfx('no');
+    setHint('아직 ' + c.name + '가 자라는 중이에요 (' + p.g + '/' + c.days + '일)', 'warn');
+    return;
+  }
+  var res = harvestYield(i);
+  state.plots[i] = null;
+  state.coins += res.amount;
+  state.harvested += 1;
+  render();
+  addFx(i, 'harvest');
+  floatCoin(i, res.amount);
+  popPill(coinPill);
+  popPill(harvPill);
+  sfx('harvest');
+  buzz(16);
+  setHint(c.name + ' 수확! +' + res.amount + '코인' + (res.parts.length ? ' (' + res.parts.join(' · ') + ')' : ''), 'good');
+  saveAll();
+}
+
+function harvestYield(i){
+  var p = state.plots[i];
+  var c = CROPS[p.c];
+  var sid = seasonOf(state.day).id;
+  var amount = c.coins;
+  var parts = [];
+  if (c.season === sid) { amount = Math.round(amount * 1.5); parts.push('제철 +50%'); }
+  if (p.c !== 'sunflower') {
+    var adj = 0;
+    neighbors(i).forEach(function(j){
+      var q = state.plots[j];
+      if (q && q.c === 'sunflower' && q.g >= CROPS.sunflower.days) adj++;
+    });
+    if (adj > 0) { amount = Math.round(amount * 1.3); parts.push('해바라기 +30%'); }
+  }
+  return { amount: amount, parts: parts };
+}
+
+function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+
+function passDay(){
+  if (busy) return Promise.resolve();
+  busy = true;
+  document.body.dataset.busy = '1';
+  dayBtn.disabled = true;
+  sfx('day');
+
+  var prev = seasonParts(state.day);
+  var prevSeasonId = SEASON[prev.idx].id;
+  var grown = 0, matured = [], anyCrop = false;
+
+  state.plots.forEach(function(p){
+    if (!p) return;
+    anyCrop = true;
+    var c = CROPS[p.c];
+    if (p.w) {
+      if (p.g < c.days) {
+        p.g = Math.min(c.days, p.g + 1);
+        grown++;
+        if (p.g >= c.days) matured.push(c.name);
+      }
+    }
+    p.w = false;
+  });
+  state.day += 1;
+  saveAll();
+
+  var next = seasonParts(state.day);
+  var ns = SEASON[next.idx];
+  var seasonChanged = ns.id !== prevSeasonId;
+  var yearChanged = next.year > prev.year;
+
+  var reduce = false;
+  try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+  var title, sub;
+  if (seasonChanged) {
+    title = (yearChanged ? next.year + '년차 ' : '') + ns.name + '이 왔어요!';
+  } else {
+    title = ns.name + ' ' + next.dayInSeason + '일차';
+  }
+  if (grown > 0) {
+    sub = '물 준 ' + grown + '칸이 쏙 자랐어요';
+    if (matured.length) sub += ' · ' + matured[0] + (matured.length > 1 ? ' 외 ' + (matured.length - 1) + '칸' : '') + ' 수확할 때!';
+  } else if (anyCrop) {
+    sub = '물을 준 밭이 없어 그대로예요';
+  } else {
+    sub = '아직 심은 작물이 없어요';
+  }
+
+  veil.dataset.season = ns.id;
+  veilIco.innerHTML = ns.ico;
+  veilTitle.textContent = title;
+  veilSub.textContent = sub;
+
+  var tOn = reduce ? 80 : 380;
+  var tMid = reduce ? 220 : 760;
+  var tOff = reduce ? 60 : 280;
+
+  veil.classList.add('on');
+  return wait(tOn).then(function(){
+    render();
+    return wait(tMid);
+  }).then(function(){
+    veil.classList.remove('on');
+    return wait(tOff);
+  }).then(function(){
+    busy = false;
+    delete document.body.dataset.busy;
+    dayBtn.disabled = false;
+    if (seasonChanged) {
+      sfx('season');
+      setHint((yearChanged ? next.year + '년차 ' : '') + ns.name + '이 왔어요! ' + ns.name + ' 제철 ' + CROPS[cropOfSeason(ns.id)].name + '는 수확 +50%', 'season');
+    } else if (matured.length) {
+      setHint(matured[0] + (matured.length > 1 ? ' 외 ' + (matured.length - 1) + '칸이' : '가') + ' 다 자랐어요! 수확하기로 바꿔 수확해 보세요', 'good');
+    } else if (grown > 0) {
+      setHint('물 준 ' + grown + '칸이 쏙 자랐어요', 'info');
+    } else if (anyCrop) {
+      setHint('물을 준 밭이 없어 그대로였어요 · 물 주기를 잊지 마세요', 'warn');
+    } else {
+      setHint('조용한 하루였어요 · 씨앗을 심어 보세요', 'calm');
+    }
+  }).catch(function(){
+    busy = false;
+    delete document.body.dataset.busy;
+    dayBtn.disabled = false;
+    veil.classList.remove('on');
+  });
+}
+
+function toggleSound(){
+  soundOn = !soundOn;
+  try { localStorage.setItem(K_SOUND, soundOn ? '1' : '0'); } catch (e) {}
+  render();
+  if (soundOn) sfx('tap');
+  setHint(soundOn ? '소리를 켰어요' : '소리를 껐어요', 'calm');
+}
+
+/* ──────────────────────────── 시작 ──────────────────────────── */
+function init(){
+  state = readState();
+  soundOn = readSound();
+  var sid = seasonOf(state.day).id;
+  seed = cropOfSeason(sid);
+
+  buildTray();
+  buildField();
+
+  toolPlant.addEventListener('click', function(){ setTool('plant'); });
+  toolWater.addEventListener('click', function(){ setTool('water'); });
+  toolHarvest.addEventListener('click', function(){ setTool('harvest'); });
+  dayBtn.addEventListener('click', function(){ passDay(); });
+  soundBtn.addEventListener('click', toggleSound);
+
+  window.addEventListener('storage', function(e){
+    if (busy) return;
+    if (!e || e.key === null || e.key === K_COINS || e.key === K_HARV || e.key === K_GRID) {
+      state = readState();
+      render();
+    }
+  });
+
+  render();
+  hintText.textContent = '씨앗 심기 → 물 주기 → 하루 넘기기 순서예요';
+  hint.dataset.kind = 'calm';
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+
+})();
+</script>
+</body>
+</html>

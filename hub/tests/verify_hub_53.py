@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# NOTE(2027-01-01): 허브가 72종(게임 19종 추가)으로 늘어 이 53종 기준 검증은 과거 기록용입니다.
+#   현재 기준 검증은 games/tests/verify_games_72.py 를 사용하세요.
 """2-Pass Playwright verification for 「오이 도구함」 hub after 2027-01 additions (51 → 53 apps).
 
 Usage:

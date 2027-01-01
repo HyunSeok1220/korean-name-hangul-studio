@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#24150a">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="내 집 탈출 365 — 노란 형광등 아래 반지하 가계부에서 시작하는 1년 생활 시뮬레이션. 하루씩 선택하며 3,000만 원을 모아 전세 탈출에 도전하세요.">
+<title>내 집 탈출 365</title>
+<link rel="icon" href="data:,">
+<style>
+/* ───────────────────────────────────────────────────────────────────────────
+   own-look 메모 — 「내 집 탈출 365」
+   이 페이지가 될 수 있는 것, 재질도 색도 겹치지 않는 셋:
+    1) 노란 형광등 아래 반지하 방 벽에 걸린 가계부·달력판
+       — 따뜻한 다크 우드 벽(#2b1a0e·#3a2414), 노란빛이 도는 크림색 종이(#f7f1dd),
+         민트색 통장 배지(#1f6e5c), 붉은 도장(#d9534f), 노란 형광등(#ffd75e)
+    2) 편의점 야간 계산대 위의 하얀 감열지 영수증 롤과 회색 카운터
+       — 흰 종이, 회색 플라스틱, 푸른 형광
+    3) 이삿짐 센터의 갈색 골판지 상자와 파란 테이프
+       — 골판지 갈색, 테이프 파랑, 검은 매직 글씨
+   고른 것: 1번. 1년 동안 반지하 방에서 3,000만 원을 모아 월세를 끝내는 이야기라
+   '노란 형광등 아래 가계부·달력판'이 이 요청에만 맞는다.
+   바탕(ground)은 따뜻한 다크 우드 벽이다. 그 위에 노란빛 종이를 테이프와 압정으로 고정해
+   위에서부터 ① 민트 에나멜 간판(제목), ② 줄 진 노란 가계부 종이(잔액·날짜 배지·목표 게이지·
+   체력/스트레스 계기·최고 기록), ③ 빨간 압정으로 꽂은 오늘의 선택 노트와 종이 탭 선택지,
+   ④ 월세 영수증과 붉은 도장 엔딩 순으로 벽에 붙인 판처럼 쌓는다.
+   제목·숫자·도장은 Do Hyeon, 읽는 글은 Pretendard. 흰 카드·파스텔 나열은 쓰지 않는다.
+   ─────────────────────────────────────────────────────────────────────────── */
+:root{
+  --wood0:#1d1108;
+  --wood1:#2b1a0e;
+  --wood2:#3a2414;
+  --wood3:#4a3019;
+  --paper:#f7f1dd;
+  --paper-hi:#fffaea;
+  --paper-lo:#ecdfbe;
+  --ink:#2a1d12;
+  --ink-soft:#54412c;
+  --ink-faint:#6b5942;
+  --mint:#1f6e5c;
+  --mint-hi:#2a8672;
+  --mint-ink:#15513f;
+  --mint-deep:#103a30;
+  --red:#d9534f;
+  --red-ink:#a3261f;
+  --lamp:#ffd75e;
+  --display:"Do Hyeon", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  --sans:"Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+}
+*,*::before,*::after{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; }
+html{ background:var(--wood0); }
+[hidden]{ display:none !important; }
+body{
+  min-height:100vh; min-height:100dvh;
+  color:var(--ink);
+  font-family:var(--sans);
+  background:
+    radial-gradient(120% 38% at 50% 0%, rgba(255,215,94,.36) 0%, rgba(255,200,80,.12) 34%, rgba(255,200,80,0) 62%),
+    repeating-linear-gradient(90deg, transparent 0 118px, rgba(0,0,0,.22) 118px 121px, rgba(255,220,160,.05) 121px 124px, transparent 124px 240px),
+    repeating-linear-gradient(180deg, rgba(0,0,0,.10) 0 3px, transparent 3px 11px),
+    linear-gradient(180deg, #3d2716 0%, #2c1a0d 46%, #1f1209 100%);
+  background-attachment:fixed;
+  overflow-x:hidden;
+  -webkit-text-size-adjust:100%;
+  -webkit-tap-highlight-color:transparent;
+}
+button{ font-family:inherit; cursor:pointer; touch-action:manipulation; }
+button:focus-visible{ outline:3px solid var(--lamp); outline-offset:3px; }
+
+.wall{
+  position:relative; z-index:2;
+  width:100%; max-width:468px; margin:0 auto;
+  padding:calc(12px + env(safe-area-inset-top)) 14px calc(22px + env(safe-area-inset-bottom));
+  display:flex; flex-direction:column; gap:15px;
+}
+
+/* ── 노란 형광등 ─────────────────────────────────────────────── */
+.lamp{ position:relative; height:30px; display:flex; justify-content:center; align-items:flex-start; pointer-events:none; }
+.lamp i{
+  display:block; width:200px; height:8px; border-radius:5px; margin-top:2px;
+  background:linear-gradient(180deg,#fff7cf 0%, #ffd75e 55%, #edb436 100%);
+  box-shadow:0 0 16px 5px rgba(255,215,94,.6), 0 0 64px 24px rgba(255,196,70,.22);
+}
+.lamp::after{
+  content:""; position:absolute; top:9px; width:0; height:0;
+  border-left:170px solid transparent; border-right:170px solid transparent;
+  border-top:150px solid rgba(255,215,94,.075);
+  filter:blur(2px);
+}
+
+/* ── 민트 에나멜 간판 ────────────────────────────────────────── */
+.signbar{ display:flex; align-items:center; gap:10px; padding:0 1px; }
+.sign{
+  flex:1 1 auto; min-width:0; position:relative; text-align:center;
+  background:linear-gradient(180deg, #2a8672 0%, #1f6e5c 55%, #185a4a 100%);
+  border:3px solid #123f34; border-radius:14px; padding:9px 16px 10px;
+  box-shadow:0 6px 0 #102f27, 0 12px 22px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.28);
+}
+.sign::before,.sign::after{
+  content:""; position:absolute; top:8px; width:6px; height:6px; border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #f3e8c6, #8f8468);
+  box-shadow:0 1px 1px rgba(0,0,0,.6);
+}
+.sign::before{ left:8px; }
+.sign::after{ right:8px; }
+.sign h1{
+  margin:0; font-family:var(--display); font-weight:400;
+  font-size:clamp(24px, 7.4vw, 31px); line-height:1.15; letter-spacing:1px;
+  color:#fbf3d6; text-shadow:0 2px 0 rgba(0,0,0,.35); white-space:nowrap;
+}
+.sign p{ margin:3px 0 0; font-size:12.5px; font-weight:700; letter-spacing:.4px; color:#d9eee2; }
+.rule-btn{
+  flex:none; width:48px; height:48px; border-radius:50%;
+  border:2px solid #123f34; color:var(--mint-ink);
+  background:radial-gradient(circle at 35% 30%, #fffaea, #eadfbe);
+  font-family:var(--display); font-size:24px; line-height:1;
+  box-shadow:0 4px 0 #102f27, 0 8px 14px rgba(0,0,0,.4);
+  transition:transform .08s, box-shadow .08s;
+}
+.rule-btn:active{ transform:translateY(3px); box-shadow:0 1px 0 #102f27, 0 3px 6px rgba(0,0,0,.3); }
+
+/* ── 벽에 붙은 노란빛 종이 ───────────────────────────────────── */
+.paper{
+  position:relative;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(rgba(90,65,30,.055) 1px, transparent 1.3px),
+    linear-gradient(180deg, #fcf6e4 0%, var(--paper) 55%, #f0e5c7 100%);
+  background-size:5px 5px, auto;
+  border-radius:6px;
+  box-shadow:0 1px 0 rgba(255,255,255,.4) inset, 0 10px 20px rgba(0,0,0,.42), 0 2px 4px rgba(0,0,0,.35);
+}
+
+/* ── 가계부 종이 ─────────────────────────────────────────────── */
+.ledger{ padding:16px 16px 12px; }
+.tape{
+  position:absolute; top:-10px; width:64px; height:20px; z-index:3;
+  background:rgba(240,214,126,.62); box-shadow:0 1px 2px rgba(0,0,0,.28);
+}
+.tape.tl{ left:16px; transform:rotate(-4deg); }
+.tape.tr{ right:16px; transform:rotate(3deg); }
+.ledger-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
+.bal{ min-width:0; flex:1 1 auto; }
+.cap{ display:block; font-size:13px; font-weight:800; color:var(--ink-soft); letter-spacing:.3px; }
+.bal-big{
+  display:block; font-family:var(--display); font-weight:400;
+  font-size:clamp(34px, 9.8vw, 42px); line-height:1.08; letter-spacing:.5px;
+  color:var(--ink); margin-top:1px; white-space:nowrap; transform-origin:0 60%;
+}
+.bal-big.pop{ animation:balPop .42s ease; }
+@keyframes balPop{ 0%{ transform:scale(1); } 38%{ transform:scale(1.06); } 100%{ transform:scale(1); } }
+.bal-exact{ display:block; font-size:12.5px; font-weight:700; color:var(--ink-faint); letter-spacing:.2px; margin-top:1px; }
+.bank-badge{
+  flex:none; width:122px; text-align:center; padding:7px 6px 8px;
+  color:#fbf3d6; border:1.5px solid #123f34; border-radius:10px;
+  background:linear-gradient(180deg, #26806c 0%, #1f6e5c 60%, #185a4a 100%);
+  box-shadow:0 3px 0 #123f34, 0 6px 10px rgba(0,0,0,.25);
+}
+.bb-top{ display:block; font-size:11px; font-weight:800; letter-spacing:.5px; color:#cfe9dc; }
+.bank-badge strong{
+  display:block; font-family:var(--display); font-weight:400; font-size:20px;
+  line-height:1.25; margin-top:2px; white-space:nowrap; color:#fbf3d6;
+}
+.bank-badge .bb-sub{ display:block; font-size:11.5px; font-weight:700; color:#d7ecdf; margin-top:1px; }
+
+.goal{ margin-top:12px; }
+.goal-top{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin-bottom:6px; font-size:13px; font-weight:700; color:var(--ink-soft); }
+.goal-top b{ color:var(--ink); font-weight:800; }
+.gauge{
+  position:relative; height:18px; border-radius:9px; overflow:hidden;
+  background:#e2d5b2; box-shadow:inset 0 2px 3px rgba(70,45,10,.28);
+}
+.gauge i{
+  display:block; height:100%; width:10%; border-radius:9px;
+  background:repeating-linear-gradient(135deg, #278571 0 8px, #1f6e5c 8px 16px);
+  transition:width .55s cubic-bezier(.2,.8,.2,1);
+}
+.gauge .tick{ position:absolute; top:0; bottom:0; width:2px; background:rgba(42,29,18,.32); }
+.gauge .tick.t1{ left:25%; }
+.gauge .tick.t2{ left:50%; background:rgba(42,29,18,.5); }
+.gauge .tick.t3{ left:75%; }
+
+.meters{ margin-top:12px; display:grid; grid-template-columns:1fr 1fr; gap:8px 14px; }
+.meter{ display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:6px; min-width:0; }
+.m-cap{ font-size:13px; font-weight:800; color:var(--ink-soft); white-space:nowrap; }
+.bar{ height:12px; border-radius:6px; overflow:hidden; background:#e2d5b2; box-shadow:inset 0 1px 2px rgba(70,45,10,.28); }
+.bar i{ display:block; height:100%; width:100%; border-radius:6px; background:var(--mint); transition:width .45s ease; }
+.bar.str i{ background:var(--red); width:0%; }
+.meter b{ font-family:var(--display); font-weight:400; font-size:19px; line-height:1; min-width:30px; text-align:right; color:var(--ink); }
+.meter b.low, .meter b.high{ color:var(--red-ink); }
+
+.best-row{
+  margin-top:10px; padding-top:9px; display:flex; align-items:center; gap:7px;
+  border-top:1.5px dashed rgba(70,45,10,.28);
+  font-size:13px; font-weight:800; color:var(--ink-soft);
+}
+.best-dot{ flex:none; width:8px; height:8px; border-radius:50%; background:var(--red); box-shadow:0 0 0 2px rgba(217,83,79,.2); }
+
+/* ── 오늘의 선택 노트 ────────────────────────────────────────── */
+.note{ padding:18px 16px 16px; }
+.note.swap{ animation:noteIn .3s ease both; }
+@keyframes noteIn{ from{ opacity:.35; transform:translateY(6px); } to{ opacity:1; transform:none; } }
+.pin{
+  position:absolute; top:-9px; left:50%; width:20px; height:20px; margin-left:-10px; z-index:2;
+  border-radius:50%;
+  background:radial-gradient(circle at 34% 30%, #ff9a8f, #d9534f 55%, #8e2a26);
+  box-shadow:0 3px 4px rgba(0,0,0,.45), inset 0 -2px 2px rgba(0,0,0,.25);
+}
+.note-tag{
+  display:inline-block; padding:4px 9px; border-radius:6px;
+  font-size:12.5px; font-weight:800; letter-spacing:.3px;
+  color:#fbf3d6; background:var(--mint);
+}
+.note-title{ margin:8px 0 0; font-family:var(--display); font-weight:400; font-size:27px; line-height:1.22; letter-spacing:.2px; color:var(--ink); word-break:keep-all; }
+.note-desc{ margin:8px 0 0; font-size:16.5px; line-height:1.68; font-weight:500; color:#35261a; word-break:keep-all; }
+
+.choices{ margin-top:14px; display:flex; flex-direction:column; gap:11px; }
+.choice{
+  display:flex; align-items:center; gap:10px; width:100%; min-height:58px; padding:12px 14px;
+  text-align:left; color:var(--ink);
+  font-size:16.5px; font-weight:700; line-height:1.42; word-break:keep-all;
+  background:linear-gradient(180deg, #fffdf4 0%, #f4ebd2 100%);
+  border:2px solid #3a2414; border-radius:12px;
+  box-shadow:0 4px 0 #3a2414, 0 8px 12px rgba(0,0,0,.16);
+  transition:transform .08s, box-shadow .08s, background .15s;
+}
+.choice:hover{ background:linear-gradient(180deg, #fffef8 0%, #f8f0da 100%); }
+.choice:active{ transform:translateY(4px); box-shadow:0 0 0 #3a2414, 0 2px 4px rgba(0,0,0,.2); background:#e8f1ec; }
+.choice-no{
+  flex:none; width:30px; height:30px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  border:2px solid var(--mint); background:var(--paper);
+  color:var(--mint-ink); font-family:var(--display); font-size:18px; line-height:1;
+}
+.choice-tx{ flex:1 1 auto; min-width:0; }
+
+.chosen-line{ margin:12px 0 0; display:flex; align-items:flex-start; gap:8px; font-size:14px; font-weight:700; line-height:1.5; color:var(--ink-soft); }
+.chosen-line span{ flex:none; margin-top:1px; padding:3px 7px; border-radius:5px; font-size:11.5px; font-weight:800; color:#fbf3d6; background:#5b4833; }
+.react{ margin:12px 0 0; font-size:18px; font-weight:700; line-height:1.6; color:var(--ink); word-break:keep-all; }
+.react mark{
+  color:inherit; padding:0 1px;
+  background:linear-gradient(transparent 62%, rgba(255,205,70,.68) 62%);
+  -webkit-box-decoration-break:clone; box-decoration-break:clone;
+}
+
+.deltas{ margin-top:14px; display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; }
+.dchip{
+  display:flex; flex-direction:column; align-items:center; gap:2px;
+  padding:8px 4px 7px; border-radius:10px;
+  background:rgba(42,29,18,.07); border:1.5px solid rgba(42,29,18,.14);
+  animation:chipIn .32s cubic-bezier(.2,.9,.3,1.2) both;
+}
+.dchip:nth-child(2){ animation-delay:.07s; }
+.dchip:nth-child(3){ animation-delay:.14s; }
+@keyframes chipIn{ from{ opacity:0; transform:translateY(7px) scale(.95); } to{ opacity:1; transform:none; } }
+.dchip small{ font-size:11.5px; font-weight:800; letter-spacing:.3px; color:var(--ink-soft); }
+.dchip b{ font-family:var(--display); font-weight:400; font-size:20px; line-height:1.15; white-space:nowrap; }
+.dchip.up{ background:rgba(31,110,92,.12); border-color:rgba(31,110,92,.34); }
+.dchip.up b{ color:var(--mint-ink); }
+.dchip.down{ background:rgba(217,83,79,.13); border-color:rgba(217,83,79,.36); }
+.dchip.down b{ color:var(--red-ink); }
+.dchip.zero b{ color:var(--ink-soft); }
+
+.burn-note, .rent-note{ margin:12px 0 0; padding:10px 12px; border-radius:10px; font-size:14.5px; font-weight:700; line-height:1.55; word-break:keep-all; }
+.burn-note{ background:#fbe3df; color:#7f1d18; border:1.5px dashed var(--red); }
+.burn-note b{ font-family:var(--display); font-weight:400; font-size:17px; margin-right:4px; }
+.rent-note{ background:#e3efe9; color:var(--mint-ink); border:1.5px dashed var(--mint); }
+
+.mint-btn{
+  display:flex; align-items:center; justify-content:center; width:100%; min-height:56px;
+  margin-top:14px; padding:12px 14px; border:none; border-radius:14px;
+  color:#fbf3d6; font-family:var(--display); font-weight:400; font-size:21px; letter-spacing:.5px; line-height:1.25;
+  background:linear-gradient(180deg, #2a8672 0%, #1f6e5c 55%, #185a4a 100%);
+  box-shadow:0 5px 0 var(--mint-deep), 0 10px 16px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.25);
+  transition:transform .08s, box-shadow .08s;
+  word-break:keep-all;
+}
+.mint-btn:active{ transform:translateY(4px); box-shadow:0 1px 0 var(--mint-deep), 0 3px 6px rgba(0,0,0,.25); }
+
+.foot{ text-align:center; padding:0 6px; font-size:12px; font-weight:600; line-height:1.6; color:#d8c5a4; text-shadow:0 1px 2px rgba(0,0,0,.5); word-break:keep-all; }
+
+/* ── 겹쳐 뜨는 판: 영수증·규칙·엔딩 ─────────────────────────── */
+.overlay{
+  position:fixed; inset:0; z-index:50; display:flex; align-items:flex-start;
+  padding:max(18px, env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
+  background:rgba(16,9,4,.74); overflow-y:auto;
+  animation:fadeIn .2s ease both;
+}
+@keyframes fadeIn{ from{ opacity:0; } to{ opacity:1; } }
+
+.receipt{
+  position:relative; width:100%; max-width:336px; margin:auto;
+  padding:20px 18px 18px; color:var(--ink); border-radius:4px;
+  background:repeating-linear-gradient(180deg, #fffdf5 0 30px, #f8f1dc 30px 31px);
+  box-shadow:0 18px 36px rgba(0,0,0,.55);
+  animation:slipIn .32s cubic-bezier(.2,.9,.3,1.05) both;
+}
+@keyframes slipIn{ from{ opacity:0; transform:translateY(26px) rotate(-1.5deg); } to{ opacity:1; transform:none; } }
+.receipt-head{ margin:0; text-align:center; font-family:var(--display); font-weight:400; font-size:25px; letter-spacing:1px; color:var(--ink); }
+.receipt-sub{ margin:4px 0 0; text-align:center; font-size:12.5px; font-weight:700; color:var(--ink-faint); letter-spacing:.4px; }
+.receipt-stamp{
+  position:absolute; right:16px; top:58px; padding:2px 9px; border:3px double #c3413d; border-radius:6px;
+  font-family:var(--display); font-size:20px; color:#b3312c; transform:rotate(-9deg); opacity:.88;
+  background:rgba(255,253,245,.5);
+}
+.receipt-line{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:7px 2px; font-size:15.5px; font-weight:700; color:var(--ink-soft); }
+.receipt-line b{ font-family:var(--display); font-weight:400; font-size:20px; color:var(--ink); }
+.receipt-line.big{ padding:4px 2px; }
+.receipt-line.big b{ font-size:30px; color:var(--red-ink); }
+.receipt-line b.neg{ color:var(--red-ink); }
+.receipt .dash{ border-top:2px dashed #8a775c; margin:8px 0; }
+.receipt-msg{ margin:10px 0 0; font-size:14.5px; font-weight:700; line-height:1.5; text-align:center; color:var(--ink-soft); word-break:keep-all; }
+.receipt-msg.fail{ color:var(--red-ink); }
+
+.sheet{ width:100%; max-width:360px; margin:auto; padding:22px 18px 18px; }
+.sheet h2{ margin:0; font-family:var(--display); font-weight:400; font-size:27px; color:var(--ink); }
+.sheet ul{ margin:12px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:9px; }
+.sheet li{ position:relative; padding-left:18px; font-size:15px; font-weight:600; line-height:1.58; color:#35261a; word-break:keep-all; }
+.sheet li::before{ content:""; position:absolute; left:2px; top:9px; width:7px; height:7px; border-radius:50%; background:var(--red); }
+.sheet li b{ color:var(--mint-ink); font-weight:800; }
+
+.ending{ width:100%; max-width:360px; margin:auto; padding:24px 20px 20px; text-align:center; }
+.end-kicker{ margin:0; font-size:13px; font-weight:800; letter-spacing:.4px; color:var(--ink-soft); }
+.stamp{
+  display:inline-block; margin:16px 0 4px; padding:10px 16px; border:5px double #c3413d; border-radius:12px;
+  font-family:var(--display); font-weight:400; font-size:clamp(32px, 9vw, 40px); line-height:1.15; letter-spacing:2px;
+  color:#b3312c; transform:rotate(-7deg); opacity:.92; text-shadow:0 1px 0 rgba(255,255,255,.6);
+  box-shadow:inset 0 0 0 2px rgba(195,65,61,.22); white-space:nowrap;
+}
+.stamp.land{ animation:stampLand .55s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes stampLand{
+  0%{ opacity:0; transform:rotate(-15deg) scale(2.1); }
+  60%{ opacity:.96; transform:rotate(-6deg) scale(.94); }
+  100%{ opacity:.92; transform:rotate(-7deg) scale(1); }
+}
+.end-line{ margin:12px 0 0; font-size:16px; font-weight:600; line-height:1.62; color:#35261a; word-break:keep-all; }
+.end-stats{ margin:16px 0 0; border-top:2px dashed rgba(70,45,10,.3); border-bottom:2px dashed rgba(70,45,10,.3); }
+.end-stats div{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; padding:7px 2px; }
+.end-stats dt{ font-size:14px; font-weight:800; color:var(--ink-soft); white-space:nowrap; }
+.end-stats dd{ margin:0; font-family:var(--display); font-size:20px; color:var(--ink); text-align:right; }
+.end-best{ margin:12px 0 0; font-size:14.5px; font-weight:800; color:var(--mint-ink); word-break:keep-all; }
+.end-best.record{ color:var(--red-ink); }
+
+@media (min-width: 700px){
+  .wall{ max-width:500px; padding-top:22px; gap:17px; }
+  .note-title{ font-size:30px; }
+  .lamp i{ width:260px; }
+  .lamp::after{ border-left:210px solid transparent; border-right:210px solid transparent; border-top:190px solid rgba(255,215,94,.075); }
+}
+@media (max-height: 640px) and (max-width: 699px){
+  .lamp{ height:16px; }
+  .wall{ gap:11px; }
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{ animation-duration:.01ms !important; animation-delay:0s !important; transition-duration:.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<main class="wall" id="app" data-stage="choose">
+  <div class="lamp" aria-hidden="true"><i></i></div>
+
+  <header class="signbar">
+    <div class="sign">
+      <h1>내 집 탈출 365</h1>
+      <p>반지하 가계부 · 1년 탈출 작전</p>
+    </div>
+    <button class="rule-btn" id="ruleBtn" type="button" aria-label="게임 규칙 보기">?</button>
+  </header>
+
+  <section class="ledger paper" aria-label="탈출 가계부">
+    <span class="tape tl" aria-hidden="true"></span><span class="tape tr" aria-hidden="true"></span>
+    <div class="ledger-head">
+      <div class="bal">
+        <span class="cap">탈출 자금</span>
+        <strong class="bal-big" id="balBig">300만 원</strong>
+        <span class="bal-exact" id="balExact">3,000,000원</span>
+      </div>
+      <div class="bank-badge">
+        <span class="bb-top">통장 · 날짜</span>
+        <strong id="dayTile">1월 1일차</strong>
+        <span class="bb-sub" id="daySub">365일 중 1일째</span>
+      </div>
+    </div>
+
+    <div class="goal">
+      <div class="goal-top"><span>목표 <b>3,000만 원</b></span><span id="goalLeft">앞으로 2,700만 원</span></div>
+      <div class="gauge" id="gauge" role="progressbar" aria-label="목표 달성률" aria-valuemin="0" aria-valuemax="3000" aria-valuenow="300">
+        <i id="gaugeFill"></i>
+        <span class="tick t1"></span><span class="tick t2"></span><span class="tick t3"></span>
+      </div>
+    </div>
+
+    <div class="meters">
+      <div class="meter">
+        <span class="m-cap">체력</span>
+        <div class="bar"><i id="staFill"></i></div>
+        <b id="staVal">100</b>
+      </div>
+      <div class="meter">
+        <span class="m-cap">스트레스</span>
+        <div class="bar str"><i id="strFill"></i></div>
+        <b id="strVal">0</b>
+      </div>
+    </div>
+
+    <div class="best-row"><span class="best-dot" aria-hidden="true"></span><span id="bestText">최고 기록 · 아직 없음</span></div>
+  </section>
+
+  <section class="note paper" id="note" aria-live="polite">
+    <span class="pin" aria-hidden="true"></span>
+    <div id="noteBody"></div>
+  </section>
+
+  <footer class="foot">잔액이 3,000만 원에 닿으면 전세 탈출 성공 · 매달 말일 월세 자동이체 · 체력 0이나 파산이면 끝</footer>
+</main>
+
+<!-- 규칙 쪽지 -->
+<div class="overlay" id="rulesOverlay" hidden>
+  <div class="sheet paper" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+    <h2 id="rulesTitle">가계부 쓰는 법</h2>
+    <ul>
+      <li>목표는 1년(365일) 안에 <b>3,000만 원</b>을 모아 전세방으로 떠나는 것. 시작 잔액은 <b>300만 원</b>입니다.</li>
+      <li>하루에 한 번, 오늘의 선택지를 고릅니다. 고르는 즉시 <b>잔액·체력·스트레스</b>가 변합니다.</li>
+      <li><b>매달 말일</b> 월세 <b>45만 원</b>이 자동이체됩니다. 6월 1일차에는 인상 통보가 올 수 있습니다.</li>
+      <li>체력이 <b>0</b>이 되면 체력 방전, 잔액이 <b>0 밑</b>으로 떨어지면 파산입니다.</li>
+      <li>스트레스가 <b>100</b>에 닿으면 번아웃: 체력 −25, 스트레스는 55로 내려갑니다.</li>
+      <li>자격증 공부를 시작하면 <b>14일 뒤 시험일</b>이 찾아오고, 합격하면 보너스가 들어옵니다.</li>
+      <li>잔액이 3,000만 원에 닿는 순간 <b>전세 탈출 성공!</b> 가장 짧은 일수가 최고 기록으로 남습니다.</li>
+      <li>진행 상황은 이 기기에 자동 저장되고, 최고 기록은 새 판을 시작해도 그대로입니다.</li>
+    </ul>
+    <button class="mint-btn" id="rulesClose" type="button">알겠어요</button>
+  </div>
+</div>
+
+<!-- 월세 영수증 -->
+<div class="overlay" id="rentOverlay" hidden>
+  <div class="receipt" role="dialog" aria-modal="true" aria-labelledby="rentTitle">
+    <span class="receipt-stamp" aria-hidden="true">출금</span>
+    <h2 class="receipt-head" id="rentTitle">월세 자동이체 영수증</h2>
+    <p class="receipt-sub">반지하 방 · 매달 말일 자동이체</p>
+    <div class="dash"></div>
+    <div class="receipt-line"><span>납부 월</span><b id="rentMonth">1월분</b></div>
+    <div class="receipt-line big"><span>월세</span><b id="rentAmt">-45만 원</b></div>
+    <div class="dash"></div>
+    <div class="receipt-line"><span>이체 전 잔액</span><b id="rentBefore">0만 원</b></div>
+    <div class="receipt-line"><span>이체 후 잔액</span><b id="rentAfter">0만 원</b></div>
+    <p class="receipt-msg" id="rentMsg">월세가 빠져나갔다.</p>
+    <button class="mint-btn" id="rentOk" type="button">확인</button>
+  </div>
+</div>
+
+<!-- 엔딩 -->
+<div class="overlay" id="endOverlay" hidden>
+  <div class="ending paper" role="dialog" aria-modal="true" aria-labelledby="endStamp">
+    <p class="end-kicker" id="endKicker">가계부 마지막 장</p>
+    <h2 class="stamp" id="endStamp">전세 탈출 성공!</h2>
+    <p class="end-line" id="endLine">반지하 창문을 닫고, 드디어 자기 집 대문을 열었다.</p>
+    <dl class="end-stats" id="endStats"></dl>
+    <p class="end-best" id="endBest">최고 기록 · 아직 없음</p>
+    <button class="mint-btn" id="restartBtn" type="button">다시 시작</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ── 상수 ─────────────────────────────────────────────────── */
+  var GOAL = 3000;            // 만 원
+  var START_BAL = 300;        // 만 원
+  var START_STA = 100;
+  var START_RENT = 45;        // 만 원
+  var RENT_RAISE_DAY = 152;   // 6월 1일차
+  var EXAM_DELAY = 14;
+  var MONTH_DAYS = [31,28,31,30,31,30,31,31,30,31,30,31];
+  var STATE_KEY = 'rent_state';
+  var BEST_KEY = 'rent_best_days';
+  var MAX_DAY = 365;
+
+  var nf = new Intl.NumberFormat('ko-KR');
+  function fmtWon(m){ return nf.format(m) + '만 원'; }
+  function clamp(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
+
+  /* ── 사건 26종 + 특별 2종 (모두 이 게임만의 오리지널 문구) ── */
+  var EVENTS = {
+    overtime: {
+      title: '야근 수당',
+      desc: '팀장이 다가온다. “오늘 밤 마감 건, 누가 좀 남아 줄 수 있나?” 시계는 벌써 6시 40분.',
+      choices: [
+        { text: '끝까지 남아서 수당 받는다', b: 39, h: -7, x: 9, react: '밤 11시, 수당 39만 원이 통장에 찍혔다. 어깨가 뻑뻑하다.' },
+        { text: '두 시간만 돕고 빠진다', b: 18, h: -3, x: 2, react: '두 시간 품삯 18만 원. 팀장 표정은 반반이다.' },
+        { text: '오늘은 칼퇴, 몸이 먼저다', b: 0, h: 7, x: -10, react: '정시에 일어서니 저녁 공기가 달콤하다. 내일이 조금 걱정될 뿐.' }
+      ]
+    },
+    convenience: {
+      title: '편의점 주말 알바',
+      desc: '단골 편의점 사장님이 “주말 이틀만 나와 줄 사람이 없다”며 사정을 한다. 시급은 제법 준다고 한다.',
+      choices: [
+        { text: '토·일 이틀 다 나간다', b: 34, h: -10, x: 7, react: '폐기 도시락이 허기진 배를 채웠다. 이틀치 34만 원.' },
+        { text: '토요일 하루만', b: 17, h: -5, x: 3, react: '하루 17만 원. 계산대 앞에서 발이 조금 붓는다.' },
+        { text: '거절하고 집에서 쉰다', b: 0, h: 10, x: -8, react: '“미안해요, 사장님.” 전화를 끊고 이불 속으로. 충전 완료.' }
+      ]
+    },
+    used: {
+      title: '중고 거래',
+      desc: '창고 구석, 안 쓰는 공기청정기와 자전거가 눈에 들어온다. 중고 거래 앱에 올려 볼까.',
+      choices: [
+        { text: '둘 다 사진 찍어 올린다', b: 25, h: -4, x: 4, react: '값을 깎자는 연락이 줄줄이. 그래도 25만 원, 방이 넓어졌다.' },
+        { text: '자전거만 판다', b: 14, h: -1, x: 1, react: '자전거가 새 주인을 만났다. 14만 원.' },
+        { text: '굳이 번거롭게 안 한다', b: 0, h: 4, x: -4, react: '그냥 창고에 둔다. 나중에 팔지 뭐.' }
+      ]
+    },
+    cert: {
+      title: '자격증 공부',
+      desc: '도서관 게시판에 ‘전산회계 2급’ 야간반 안내가 붙어 있다. 수강료는 12만 원, 시험은 2주 뒤란다.',
+      choices: [
+        { text: '등록하고 매일 두 시간씩 공부한다', b: -12, h: -6, x: 6, react: '첫날부터 외울 게 산더미다. 그래도 가슴 한쪽이 두근거린다. 2주 뒤 시험이 기다린다.' },
+        { text: '무료 인강으로 독학한다', b: 0, h: -4, x: 4, react: '밤마다 무료 강의 한 편씩. 눈은 침침하지만 공짜다. 2주 뒤 시험이 기다린다.' },
+        { text: '지금은 돈 버는 게 먼저', b: 0, h: 2, x: -4, react: '안내문을 접어 지갑에 넣었다. 내년에나 보자.' }
+      ]
+    },
+    condolence: {
+      title: '친구 경조사',
+      desc: '같은 날, 친한 친구 결혼식과 대학 동기 장례식 문자가 동시에 왔다. 축의금은 보통 10만 원.',
+      choices: [
+        { text: '두 곳 다 간다', b: -20, h: -6, x: 4, react: '하루에 축의금·조의금 20만 원. 사람으로 살아가는 값이다.' },
+        { text: '결혼식만 가서 10만 원', b: -10, h: -3, x: 1, react: '마음은 무겁지만 축하는 진심이다.' },
+        { text: '전화로 마음을 전하고 사정을 말한다', b: 0, h: 2, x: 4, react: '솔직히 말하니 친구가 오히려 웃었다. 미안한 마음만 남는다.' }
+      ]
+    },
+    boiler: {
+      title: '보일러 고장',
+      desc: '찬물 세수 도중 보일러가 꺼졌다. 오류 표시가 깜빡인다. 수리 기사 견적은 15만 원.',
+      choices: [
+        { text: '바로 기사님 부른다', b: -15, h: 2, x: -4, react: '온수가 돌아오자 방에 다시 봄이 왔다.' },
+        { text: '드라이버 들고 직접 고쳐 본다', b: -3, h: -6, x: 7, react: '한 시간 만에 온수 성공! 3만 원으로 해결했지만 온몸이 녹초.' },
+        { text: '찜질방에서 하룻밤 미룬다', b: -2, h: 4, x: 2, react: '찜질방에서 따뜻하게 한숨 자고 왔다. 내일은 진짜 고쳐야 산다.' }
+      ]
+    },
+    dawn_delivery: {
+      title: '새벽 배달',
+      desc: '배달 앱에 “새벽 시간대 단가 상승” 알림이 떴다. 자전거는 현관에 세워 두었다.',
+      choices: [
+        { text: '새벽 2시까지 네 건 뛴다', b: 34, h: -11, x: 7, react: '찬 바람을 맞으며 네 건. 34만 원, 무릎은 삐걱거린다.' },
+        { text: '저녁 두 시간만 가볍게', b: 15, h: -5, x: 3, react: '두 시간에 15만 원. 오늘은 이것만.' },
+        { text: '알림을 지우고 쉰다', b: 0, h: 7, x: -4, react: '알림을 지웠다. 체력이 먼저다.' }
+      ]
+    },
+    event_staff: {
+      title: '행사 스태프',
+      desc: '동네 체육관에서 주말 행사 안내 스태프를 구한다. 이틀 내내 서 있어야 하지만 일당은 두둑하다.',
+      choices: [
+        { text: '토·일 이틀 다 나간다', b: 42, h: -13, x: 9, react: '이틀 내내 서 있었다. 42만 원이 통장에 찍혔다.' },
+        { text: '일요일 하루만', b: 21, h: -6, x: 4, react: '하루 21만 원. 행사장 나비넥타이는 덤이다.' },
+        { text: '주말은 내 것이다', b: 0, h: 9, x: -8, react: '이불 속에서 영화 한 편. 이틀이 좋다.' }
+      ]
+    },
+    furniture: {
+      title: '가구 조립 알바',
+      desc: '동네 알바 공고에 “가구 조립 보조, 하루 31만 원”이 올라왔다.',
+      choices: [
+        { text: '하루 종일 육각렌치를 돌린다', b: 31, h: -9, x: 5, react: '서랍장 세 개 완성. 31만 원, 손가락에 굳은살이 남았다.' },
+        { text: '반나절만 돕는다', b: 14, h: -4, x: 2, react: '반나절 14만 원. 점심은 사장님이 쏘셨다.' },
+        { text: '공구 다루는 건 자신 없다', b: 0, h: 4, x: -3, react: '공고를 넘겼다. 손목은 편하다.' }
+      ]
+    },
+    moving: {
+      title: '이삿짐 돕기',
+      desc: '친구가 내일 이사라며 “짐 좀 도와주면 20만 원 줄게”라고 한다.',
+      choices: [
+        { text: '하루 종일 돕는다', b: 20, h: -10, x: 3, react: '계단을 열 번 오르내렸다. 20만 원과 근육통을 얻었다.' },
+        { text: '차만 빌려주고 빠진다', b: 6, h: -1, x: 0, react: '차 키를 건네고 돌아왔다. 6만 원은 고맙다.' },
+        { text: '정중히 거절한다', b: 0, h: 5, x: 3, react: '몸은 편하지만 어깨가 조금 무겁다.' }
+      ]
+    },
+    cleanup: {
+      title: '폐업 정리 알바',
+      desc: '철물점이 문을 닫는다며 하루짜리 정리 알바를 구한다. 무거운 짐이 많단다. 일당 36만 원.',
+      choices: [
+        { text: '하루를 다 쓴다', b: 36, h: -14, x: 6, react: '고철과 진열대를 다 옮겼다. 36만 원, 허리는 비명을 지른다.' },
+        { text: '반나절만 돕는다', b: 18, h: -7, x: 3, react: '반나절 만에 18만 원. 사장님이 수박 한 조각을 잘라 주셨다.' },
+        { text: '힘든 일은 사양한다', b: 0, h: 6, x: -4, react: '다음 사람을 기다리게 했다. 내 몸은 편하다.' }
+      ]
+    },
+    photo: {
+      title: '사진 보정 부업',
+      desc: '동호회 후배가 “결혼식 사진 200장만 보정해 달라”며 25만 원을 제안했다.',
+      choices: [
+        { text: '주말 밤새 다 보정한다', b: 25, h: -7, x: 6, react: '새벽 3시까지 색을 맞췄다. 25만 원, 눈이 뻑뻑하다.' },
+        { text: '절반만 해 준다', b: 13, h: -4, x: 3, react: '100장을 골라 보정했다. 후배는 충분하다고 했다.' },
+        { text: '거절한다', b: 0, h: 3, x: -2, react: '요즘은 몸이 먼저다. 미안하다고 말했다.' }
+      ]
+    },
+    flea: {
+      title: '벼룩시장 장사',
+      desc: '이번 주말 동네 시장에 벼룩시장이 선다. 안 쓰는 물건과 수제 청 가판대, 자리비 3만 원.',
+      choices: [
+        { text: '가판대 잡고 하루 장사', b: 28, h: -7, x: 4, react: '자리비 3만 원을 빼고 28만 원. 손님과 수다도 떨었다.' },
+        { text: '온라인 장터에만 올린다', b: 13, h: -2, x: 1, react: '사진 정리만 하고 올렸다. 13만 원.' },
+        { text: '주말은 푹 쉰다', b: 0, h: 12, x: -10, react: '아무것도 안 했다. 그게 최고였다.' }
+      ]
+    },
+    holiday: {
+      title: '명절 용돈',
+      desc: '명절이 다가온다. 부모님 용돈과 차례 음식 준비를 생각하니 지갑이 먼저 무겁다.',
+      choices: [
+        { text: '용돈 20만 원에 선물까지', b: -20, h: -3, x: 0, react: '부모님 웃음을 보니 아깝지 않다. 다만 통장이 조용하다.' },
+        { text: '직접 만든 반찬과 10만 원', b: -10, h: -6, x: -1, react: '새벽부터 전을 부쳤다. 정성이 더 고맙다고 하셨다.' },
+        { text: '사정을 말씀드리고 다음에', b: 0, h: 2, x: 6, react: '“괜찮다, 너나 잘 먹어라.” 목소리에 가슴이 찡했다.' }
+      ]
+    },
+    reunion: {
+      title: '동창 모임',
+      desc: '오랜만에 동창 모임 단톡이 울렸다. 회비 5만 원, 2차까지 갈 사람도 있다.',
+      choices: [
+        { text: '2차까지 즐긴다', b: -8, h: -4, x: -10, react: '오랜만에 배꼽 잡고 웃었다. 스트레스가 싹 씻겼다.' },
+        { text: '1차만 가서 얼굴 본다', b: -5, h: -1, x: -6, react: '반갑게 인사하고 일어섰다. 5만 원의 저녁.' },
+        { text: '이번엔 빠진다', b: 0, h: 2, x: 3, react: '방에 올라온 사진을 보며 혼자 김치찌개를 데웠다.' }
+      ]
+    },
+    cold: {
+      title: '감기 기운',
+      desc: '목이 칼칼하고 오한이 온다. 몸이 보내는 신호 같다.',
+      choices: [
+        { text: '바로 동네 의원에 간다', b: -3, h: 14, x: -3, react: '감기약을 먹고 푹 잤다. 금세 나았다.' },
+        { text: '약국에서 약만 먹고 버틴다', b: -1, h: 4, x: 1, react: '약 한 봉지로 버텼다. 아직 몸이 찌뿌둥하다.' },
+        { text: '참고 출근한다', b: 0, h: -10, x: 5, react: '오한을 이기고 출근. 내일이 걱정이다.' }
+      ]
+    },
+    gym: {
+      title: '주민센터 헬스장',
+      desc: '동네 주민센터 헬스장이 3개월 9만 원이란다. 오랜만에 운동 생각이 났다.',
+      choices: [
+        { text: '등록하고 매일 30분 뛴다', b: -9, h: 14, x: -9, react: '땀을 흘리니 잠이 잘 온다. 체력과 마음이 같이 올라간다.' },
+        { text: '공원에서 무료로 걷는다', b: 0, h: 8, x: -6, react: '공원 한 바퀴, 이어폰으로 옛 노래. 산책도 운동이다.' },
+        { text: '운동은 다음 생에', b: 0, h: -1, x: 1, react: '소파가 나를 부른다. 내일부터… 정말?' }
+      ]
+    },
+    night_logistics: {
+      title: '물류센터 야간 단기',
+      desc: '알바 공고에 “물류센터 야간 단기, 하루 39만 원”이 떴다. 밤샘은 각오해야 한다.',
+      choices: [
+        { text: '하룻밤 풀근무', b: 39, h: -13, x: 7, react: '컨베이어 옆에서 밤을 새웠다. 39만 원, 새벽 공기가 차다.' },
+        { text: '반나절 단기로', b: 20, h: -6, x: 4, react: '여섯 시간만 일했다. 20만 원, 몸은 아직 멀쩡.' },
+        { text: '패스한다', b: 0, h: 6, x: -4, react: '밤샘은 무리다. 건강이 먼저다.' }
+      ]
+    },
+    phone_plan: {
+      title: '휴대폰 요금제',
+      desc: '약정이 끝난 휴대폰. 매달 나가는 요금 고지서가 유난히 아까워 보인다.',
+      choices: [
+        { text: '알뜰 요금제로 갈아탄다', b: 13, h: -3, x: 4, react: '요금이 반토막 나고 위약금 환급까지 13만 원이 들어왔다.' },
+        { text: '그대로 쓴다', b: 0, h: 1, x: -1, react: '익숙한 게 좋다. 요금도 그대로다.' }
+      ]
+    },
+    subscriptions: {
+      title: '구독 서비스 정리',
+      desc: '명세서를 보니 안 보는 동영상 구독료가 매달 2만 원씩 빠져나가고 있다.',
+      choices: [
+        { text: '전부 해지한다', b: 8, h: -1, x: -2, react: '결제 내역이 정리되니 속이 시원하다. 8만 원이 아꼈다.' },
+        { text: '하나만 남긴다', b: 4, h: 0, x: -1, react: '하나만 남기니 마음이 홀가분하다.' },
+        { text: '그냥 둔다', b: -2, h: 0, x: 1, react: '언젠가 볼지도 모른다는 생각에 또 결제됐다.' }
+      ]
+    },
+    mother_birthday: {
+      title: '어머니 생신',
+      desc: '어머니 생신이 내일이다. 케이크라도 사 들고 가 볼까.',
+      choices: [
+        { text: '케이크와 용돈 10만 원', b: -10, h: -2, x: -4, react: '어머니 웃음은 열 배였다. 다녀오니 마음이 따뜻하다.' },
+        { text: '손편지와 꽃 한 송이', b: -2, h: -1, x: -5, react: '꽃 한 송이에 어머니가 눈시울을 붉히셨다.' },
+        { text: '전화로만 안부를 드린다', b: 0, h: 2, x: 4, react: '통화를 끊고 한참 멍하니 앉아 있었다.' }
+      ]
+    },
+    parcel: {
+      title: '택배 상하차',
+      desc: '동네 택배 터미널에서 단기 상하차를 구한다. 하루 32만 원, 무거운 상자 주의.',
+      choices: [
+        { text: '하루 종일 상하차', b: 32, h: -12, x: 5, react: '트럭 서너 대 분량을 옮겼다. 32만 원, 팔이 후들거린다.' },
+        { text: '6시간만 한다', b: 17, h: -6, x: 3, react: '오전만 일하고 나왔다. 17만 원.' },
+        { text: '허리가 먼저다', b: 0, h: 4, x: -2, react: '무거운 짐은 사양했다. 허리는 고맙다고 한다.' }
+      ]
+    },
+    lecture: {
+      title: '무료 특강',
+      desc: '도서관에서 “퇴근 후 부업 시작하기” 무료 특강 안내를 받았다. 오늘 저녁 일곱 시.',
+      choices: [
+        { text: '끝까지 듣고 질문한다', b: 0, h: -3, x: -3, react: '절약 비법과 부업 사이트 세 곳. 머리가 맑아졌다.' },
+        { text: '자료만 받아 온다', b: 0, h: -1, x: 0, react: '유인물 한 장 받았다. 결국 안 볼 것을 알지만.' },
+        { text: '퇴근하고 바로 쉰다', b: 0, h: 7, x: -4, react: '찜찜했지만 쉬는 게 이겼다.' }
+      ]
+    },
+    junk: {
+      title: '반지하 창고 정리',
+      desc: '반지하 창고 구석에서 폐지와 고철, 잔고장 난 선풍기가 나왔다.',
+      choices: [
+        { text: '전부 정리해 고물상에 판다', b: 8, h: -5, x: -6, react: '폐지 묶음과 고철을 팔아 8만 원. 방이 넓어지니 스트레스도 사라진다.' },
+        { text: '고철만 판다', b: 4, h: -2, x: -2, react: '고철 더미만 처리했다. 4만 원.' },
+        { text: '문 닫고 나온다', b: 0, h: 1, x: 1, react: '다음 주에 하자. 벌써 세 번째 말이다.' }
+      ]
+    },
+    hidden_insurance: {
+      title: '숨은 보험금',
+      desc: '뉴스에서 “숨은 보험금 찾아가세요”란 말이 나왔다. 혹시 나도?',
+      choices: [
+        { text: '하나하나 조회해 청구한다', b: 36, h: -3, x: 3, react: '찾고 보니 오래된 병원비 환급금 36만 원. 포기하지 않길 잘했다.' },
+        { text: '나중에 해 본다', b: 0, h: 1, x: 1, react: '바쁘단 핑계로 미뤘다. 통장은 그대로다.' }
+      ]
+    },
+    farm: {
+      title: '주말 농장 일손',
+      desc: '근교 농장에서 주말 일손을 구한다. 이틀이면 53만 원, 고추 수확이란다.',
+      choices: [
+        { text: '토·일 이틀 내내', b: 53, h: -14, x: 7, react: '허리 굽힌 이틀. 53만 원과 땅 냄새가 남았다.' },
+        { text: '토요일 하루', b: 27, h: -7, x: 4, react: '고추 한 상자 분량을 땄다. 27만 원, 손끝이 얼얼하다.' },
+        { text: '흙 묻는 건 싫다', b: 0, h: 6, x: -4, react: '흙은 안 묻었지만 통장도 그대로다.' }
+      ]
+    },
+    /* ── 특별 사건 ── */
+    rent_raise: {
+      title: '월세 인상 통보',
+      desc: '집주인에게서 문자가 왔다. “물가도 오르니 다음 달부터 월세 5만 원 올리죠.” 통장 잔고가 스르르 얇아지는 기분이다.',
+      choices: [
+        { text: '정중하게 사정을 말하고 동결을 부탁한다', b: 0, h: -3, x: 9, react: '긴 사연을 적어 보냈다. “그럼 1년 더 봐 드리죠.” 인상이 무산됐다.' },
+        { text: '인상률 상한을 들어 따진다', b: 0, h: -4, x: 12, react: '계약서 조항을 근거로 정중히 맞섰다. 집주인이 물러섰다. 사이는 서늘해졌다.' },
+        { text: '그냥 받아들인다', b: 0, h: 0, x: -3, rent: 5, react: '월세가 50만 원이 되었다. 마음은 편하지만 지갑은 얇아진다.' }
+      ]
+    },
+    exam: {
+      title: '자격증 시험일',
+      desc: '밤마다 붙잡았던 책이 오늘을 위해 있었다. 시험장 입구, 손에 땀이 찬다.',
+      choices: [
+        { text: '시험에 모든 것을 걸고 푼다', b: 62, h: -7, x: 8, react: '발표일, 합격이다! 자격 축하금과 첫 수당 62만 원이 들어왔다.' },
+        { text: '무리하지 않고 평소대로 푼다', b: 44, h: -4, x: 4, react: '무난히 합격. 44만 원 보너스가 통장에 찍혔다.' },
+        { text: '긴장돼 시험을 포기한다', b: 0, h: 2, x: 11, react: '책만 덮었다. 다음 기회를 노린다.' }
+      ]
+    }
+  };
+
+  var POOL = [
+    'overtime','convenience','used','cert','condolence','boiler','dawn_delivery',
+    'event_staff','furniture','moving','cleanup','photo','flea','holiday','reunion',
+    'cold','gym','night_logistics','phone_plan','subscriptions','mother_birthday',
+    'parcel','lecture','junk','hidden_insurance','farm'
+  ];
+
+  /* ── 날짜 계산 ─────────────────────────────────────────────── */
+  function dateOf(day){
+    var d = day;
+    for(var m = 0; m < 12; m++){
+      if(d <= MONTH_DAYS[m]) return { m: m + 1, d: d, label: (m + 1) + '월 ' + d + '일차' };
+      d -= MONTH_DAYS[m];
+    }
+    return { m: 12, d: 31, label: '12월 31일차' };
+  }
+  function isMonthEnd(day){
+    var dt = dateOf(day);
+    return dt.d === MONTH_DAYS[dt.m - 1];
+  }
+
+  /* ── 저장 ──────────────────────────────────────────────────── */
+  function loadState(){
+    try{
+      var raw = localStorage.getItem(STATE_KEY);
+      if(!raw) return null;
+      var s = JSON.parse(raw);
+      return validState(s) ? s : null;
+    }catch(e){ return null; }
+  }
+  function validState(s){
+    if(!s || typeof s !== 'object') return false;
+    if(s.v !== 1) return false;
+    if(['choose','result','rent','over'].indexOf(s.stage) < 0) return false;
+    if(!Number.isInteger(s.day) || s.day < 1 || s.day > MAX_DAY) return false;
+    if(typeof s.bal !== 'number' || typeof s.sta !== 'number' || typeof s.x !== 'number') return false;
+    if(typeof s.rent !== 'number' || typeof s.rng !== 'number' || !Array.isArray(s.deck)) return false;
+    if(typeof s.paid !== 'number') return false;
+    if(s.stage !== 'over' && !EVENTS[s.ev]) return false;
+    if(s.stage === 'result' && !(EVENTS[s.ev] && EVENTS[s.ev].choices[s.chosen])) return false;
+    if(s.stage === 'rent' && !(s.rentDue && typeof s.rentDue.amount === 'number')) return false;
+    if(s.stage === 'over' && !(s.over && typeof s.over.type === 'string')) return false;
+    return true;
+  }
+  function saveState(){
+    try{ localStorage.setItem(STATE_KEY, JSON.stringify(state)); }catch(e){}
+  }
+  function readBest(){
+    try{
+      var v = parseInt(localStorage.getItem(BEST_KEY), 10);
+      return (Number.isFinite(v) && v > 0) ? v : null;
+    }catch(e){ return null; }
+  }
+  function writeBest(n){
+    try{ localStorage.setItem(BEST_KEY, String(n)); }catch(e){}
+  }
+
+  /* ── 상태 만들기 · 뽑기 ────────────────────────────────────── */
+  var state = null;
+  function makeState(){
+    var s = {
+      v: 1,
+      rng: (((Date.now() & 0xffffffff) ^ Math.floor(Math.random() * 0xffffffff)) >>> 0),
+      deck: [], day: 1, bal: START_BAL, sta: START_STA, x: 0, rent: START_RENT, paid: 0,
+      examDay: null, certDone: false, ev: null, chosen: null, res: null,
+      stage: 'choose', rentDue: null, over: null
+    };
+    function rnd(){
+      s.rng = (s.rng + 0x6D2B79F5) >>> 0;
+      var t = s.rng;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+    var deck = POOL.slice();
+    for(var i = deck.length - 1; i > 0; i--){
+      var j = Math.floor(rnd() * (i + 1));
+      var tmp = deck[i]; deck[i] = deck[j]; deck[j] = tmp;
+    }
+    s.ev = deck.shift();
+    s.deck = deck;
+    return s;
+  }
+  function rand(){
+    state.rng = (state.rng + 0x6D2B79F5) >>> 0;
+    var t = state.rng;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  function drawId(){
+    if(state.examDay != null && state.day > state.examDay) state.examDay = null;
+    if(state.examDay != null && state.examDay === state.day) return 'exam';
+    if(state.day === RENT_RAISE_DAY) return 'rent_raise';
+    if(!state.deck.length){
+      var last = state.ev;
+      var nd = POOL.slice();
+      for(var i = nd.length - 1; i > 0; i--){
+        var j = Math.floor(rand() * (i + 1));
+        var tmp = nd[i]; nd[i] = nd[j]; nd[j] = tmp;
+      }
+      if(nd.length > 1 && nd[0] === last){ var t0 = nd[0]; nd[0] = nd[1]; nd[1] = t0; }
+      state.deck = nd;
+    }
+    return state.deck.shift();
+  }
+
+  /* ── 돔 참조 · 표시 상태 ───────────────────────────────────── */
+  var $ = function(id){ return document.getElementById(id); };
+  var shown = { bal: null };
+  var balRaf = 0;
+  var lastNoteKey = '';
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  function setBalText(v){
+    $('balBig').textContent = fmtWon(v);
+    $('balExact').textContent = nf.format(v * 10000) + '원';
+  }
+  function animateBal(from, to){
+    cancelAnimationFrame(balRaf);
+    var t0 = performance.now(), dur = 520;
+    function step(now){
+      var p = Math.min(1, (now - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      setBalText(Math.round(from + (to - from) * e));
+      if(p < 1) balRaf = requestAnimationFrame(step);
+    }
+    balRaf = requestAnimationFrame(step);
+  }
+
+  function updateLedger(animate){
+    var app = $('app');
+    app.dataset.day = String(state.day);
+    app.dataset.bal = String(state.bal);
+    app.dataset.sta = String(state.sta);
+    app.dataset.x = String(state.x);
+    app.dataset.stage = state.stage;
+    app.dataset.ev = state.ev || '';
+    app.dataset.rent = String(state.rent);
+
+    var dt = dateOf(state.day);
+    $('dayTile').textContent = dt.label;
+    $('daySub').textContent = '365일 중 ' + state.day + '일째';
+
+    var changed = shown.bal !== null && shown.bal !== state.bal;
+    if(shown.bal === null || !animate || reduceMotion || !changed){
+      cancelAnimationFrame(balRaf);
+      setBalText(state.bal);
+    }else{
+      animateBal(shown.bal, state.bal);
+    }
+    shown.bal = state.bal;
+    if(animate && changed && !reduceMotion){
+      var bb = $('balBig');
+      bb.classList.remove('pop'); void bb.offsetWidth; bb.classList.add('pop');
+    }
+
+    var pct = Math.max(0, Math.min(100, (state.bal / GOAL) * 100));
+    $('gaugeFill').style.width = pct.toFixed(1) + '%';
+    $('gauge').setAttribute('aria-valuenow', String(Math.max(0, state.bal)));
+    var remain = GOAL - state.bal;
+    $('goalLeft').textContent = remain > 0 ? '앞으로 ' + fmtWon(remain) : '목표 달성!';
+
+    $('staFill').style.width = Math.max(0, Math.min(100, state.sta)) + '%';
+    $('strFill').style.width = Math.max(0, Math.min(100, state.x)) + '%';
+    $('staVal').textContent = String(state.sta);
+    $('strVal').textContent = String(state.x);
+    $('staVal').classList.toggle('low', state.sta <= 25);
+    $('strVal').classList.toggle('high', state.x >= 75);
+
+    var best = readBest();
+    $('bestText').textContent = best == null ? '최고 기록 · 아직 없음' : '최고 기록 · 최단 탈출 ' + best + '일';
+  }
+
+  /* ── 선택 결과 칩 ──────────────────────────────────────────── */
+  function chipHtml(label, val, isWon, goodWhenPlus){
+    var cls = 'zero', txt;
+    if(val > 0){ cls = goodWhenPlus ? 'up' : 'down'; txt = '+' + (isWon ? val + '만 원' : String(val)); }
+    else if(val < 0){ cls = goodWhenPlus ? 'down' : 'up'; txt = '-' + (isWon ? Math.abs(val) + '만 원' : String(Math.abs(val))); }
+    else { txt = isWon ? '0만 원' : '±0'; }
+    return '<span class="dchip ' + cls + '"><small>' + label + '</small><b>' + txt + '</b></span>';
+  }
+
+  /* ── 노트(선택지/결과) 그리기 ──────────────────────────────── */
+  function renderNote(){
+    var body = $('noteBody');
+    var note = $('note');
+    var ev = EVENTS[state.ev];
+    var dt = dateOf(state.day);
+    var key = state.stage + ':' + state.day + ':' + (state.ev || '') + ':' + (state.chosen == null ? '-' : state.chosen);
+
+    if(state.stage === 'choose' && ev){
+      var html = '' +
+        '<p class="note-tag">오늘의 선택 · ' + dt.label + '</p>' +
+        '<h2 class="note-title">' + ev.title + '</h2>' +
+        '<p class="note-desc">' + ev.desc + '</p>' +
+        '<div class="choices" role="group" aria-label="선택지">';
+      for(var i = 0; i < ev.choices.length; i++){
+        var c = ev.choices[i];
+        html += '<button type="button" class="choice" data-i="' + i + '" data-b="' + c.b + '" data-h="' + c.h + '" data-x="' + c.x + '"' + (c.rent ? ' data-rent="' + c.rent + '"' : '') + '>' +
+          '<span class="choice-no" aria-hidden="true">' + (i + 1) + '</span>' +
+          '<span class="choice-tx">' + c.text + '</span></button>';
+      }
+      html += '</div>';
+      body.innerHTML = html;
+      var btns = body.querySelectorAll('.choice');
+      for(var k = 0; k < btns.length; k++){
+        btns[k].addEventListener('click', function(){ choose(Number(this.getAttribute('data-i'))); });
+      }
+    }else if(ev && state.res && Number.isInteger(state.chosen) && ev.choices[state.chosen]){
+      var ch = ev.choices[state.chosen];
+      var r = state.res;
+      var monthEnd = state.stage === 'result' && isMonthEnd(state.day);
+      var nextLabel = monthEnd ? (state.day === MAX_DAY ? '월세 내고 마지막 날 →' : '월세 내고 다음 날 →') : '다음 날 →';
+      var rhtml = '' +
+        '<p class="note-tag">오늘의 선택 · ' + dt.label + '</p>' +
+        '<h2 class="note-title">' + ev.title + '</h2>' +
+        '<p class="chosen-line"><span>내 선택</span>' + ch.text + '</p>' +
+        '<p class="react"><mark>' + ch.react + '</mark></p>' +
+        '<div class="deltas" aria-label="선택 결과 변화">' +
+          chipHtml('잔액', ch.b, true, true) +
+          chipHtml('체력', ch.h, false, true) +
+          chipHtml('스트레스', ch.x, false, false) +
+        '</div>' +
+        (r.burn ? '<p class="burn-note"><b>번아웃!</b> 스트레스가 100을 넘어 체력 25가 깎이고, 스트레스는 55로 내려갔다.</p>' : '') +
+        (r.rentUp ? '<p class="rent-note">이달부터 월세가 ' + fmtWon(state.rent) + '(으)로 오른다.</p>' : '') +
+        (state.stage === 'result' ? '<button type="button" class="mint-btn next-btn" id="nextBtn">' + nextLabel + '</button>' : '');
+      body.innerHTML = rhtml;
+      var nb = $('nextBtn');
+      if(nb) nb.addEventListener('click', advance);
+    }else{
+      body.innerHTML = '';
+    }
+
+    if(lastNoteKey !== key){
+      lastNoteKey = key;
+      if(!reduceMotion){
+        note.classList.remove('swap'); void note.offsetWidth; note.classList.add('swap');
+      }
+    }
+  }
+
+  /* ── 영수증 · 엔딩 ─────────────────────────────────────────── */
+  function renderRent(){
+    var ov = $('rentOverlay');
+    if(state.stage !== 'rent' || !state.rentDue){ ov.hidden = true; return; }
+    var d = state.rentDue;
+    $('rentMonth').textContent = d.month + '월분';
+    $('rentAmt').textContent = '-' + fmtWon(d.amount);
+    $('rentBefore').textContent = fmtWon(d.before);
+    $('rentAfter').textContent = fmtWon(d.after);
+    $('rentAfter').classList.toggle('neg', d.after < 0);
+    var msg = $('rentMsg');
+    msg.textContent = d.after < 0 ? '잔액이 모자란다. 통장이 빚으로 붉게 물들었다.' : '월세 ' + fmtWon(d.amount) + '이 자동이체됐다.';
+    msg.classList.toggle('fail', d.after < 0);
+    var wasHidden = ov.hidden;
+    ov.hidden = false;
+    if(wasHidden) setTimeout(function(){ try{ $('rentOk').focus({ preventScroll: true }); }catch(e){} }, 0);
+  }
+
+  var ENDINGS = {
+    win: { kicker: '가계부 마지막 장', stamp: '전세 탈출 성공!', line: '반지하 창문을 닫고, 드디어 자기 집 대문을 열었다.' },
+    collapse: { kicker: '가계부 마지막 장', stamp: '체력 방전', line: '몸이 먼저 무너졌다. 돈보다 잠이 필요했던 것 같다.' },
+    bankrupt: { kicker: '가계부 마지막 장', stamp: '파산', line: '잔액이 바닥을 뚫었다. 월세와 생활비를 끝내 감당하지 못했다.' },
+    deadline: { kicker: '365일 만기', stamp: '기한 만료', line: '365일이 다 지났다. 전세 열쇠는 아직 저 멀리 있다.' }
+  };
+
+  function renderEnding(){
+    var ov = $('endOverlay');
+    if(state.stage !== 'over' || !state.over){ ov.hidden = true; return; }
+    var o = state.over;
+    var e = ENDINGS[o.type] || ENDINGS.deadline;
+    var dt = dateOf(o.day);
+    $('endKicker').textContent = e.kicker + ' · ' + dt.label;
+    var stamp = $('endStamp');
+    stamp.textContent = e.stamp;
+    $('endLine').textContent = e.line;
+    var rows = '';
+    if(o.type === 'win'){
+      rows += '<div><dt>도달 일차</dt><dd>' + o.day + '일째</dd></div>';
+      rows += '<div><dt>모은 돈</dt><dd>' + fmtWon(o.bal) + '</dd></div>';
+    }else{
+      rows += '<div><dt>버틴 날</dt><dd>' + o.day + '일째</dd></div>';
+      rows += '<div><dt>모은 돈</dt><dd>' + fmtWon(o.bal) + '</dd></div>';
+      var lack = GOAL - o.bal;
+      rows += '<div><dt>' + (lack > 0 ? '목표까지' : '목표 초과') + '</dt><dd>' +
+        (lack > 0 ? fmtWon(lack) + ' 부족' : fmtWon(-lack) + ' 초과') + '</dd></div>';
+    }
+    rows += '<div><dt>낸 월세</dt><dd>총 ' + fmtWon(o.paid) + '</dd></div>';
+    rows += '<div><dt>남은 체력</dt><dd>' + o.sta + '</dd></div>';
+    $('endStats').innerHTML = rows;
+    var eb = $('endBest');
+    if(o.best != null) eb.textContent = '최고 기록 · 최단 탈출 ' + o.best + '일' + (o.newRecord ? ' · 신기록!' : '');
+    else eb.textContent = '최고 기록 · 아직 없음';
+    eb.classList.toggle('record', !!o.newRecord);
+    var wasHidden = ov.hidden;
+    ov.hidden = false;
+    if(wasHidden){
+      stamp.classList.remove('land'); void stamp.offsetWidth; stamp.classList.add('land');
+      setTimeout(function(){ try{ $('restartBtn').focus({ preventScroll: true }); }catch(err){} }, 0);
+    }
+  }
+
+  function render(animate){
+    updateLedger(animate);
+    renderNote();
+    renderRent();
+    renderEnding();
+  }
+
+  function focusFirstChoice(){
+    var b = document.querySelector('.choice');
+    if(b && state.stage === 'choose'){ try{ b.focus({ preventScroll: true }); }catch(e){} }
+  }
+
+  /* ── 게임 진행 ─────────────────────────────────────────────── */
+  function ending(type){
+    state.stage = 'over';
+    state.rentDue = null;
+    var o = {
+      type: type, day: state.day, bal: state.bal, sta: state.sta,
+      x: state.x, paid: state.paid, best: readBest(), newRecord: false
+    };
+    if(type === 'win'){
+      var prev = readBest();
+      if(prev == null || state.day < prev){
+        writeBest(state.day);
+        o.best = state.day;
+        o.newRecord = true;
+      }else{
+        o.best = prev;
+      }
+    }
+    state.over = o;
+  }
+
+  function choose(i){
+    if(state.stage !== 'choose') return;
+    var ev = EVENTS[state.ev];
+    if(!ev) return;
+    var ch = ev.choices[i];
+    if(!ch) return;
+
+    var bal = state.bal + ch.b;
+    var sta = state.sta + ch.h;
+    var x = state.x + ch.x;
+    var burn = x >= 100;
+    var finalSta = burn ? sta - 25 : sta;
+    if(finalSta > 100) finalSta = 100;
+    var finalX = burn ? 55 : clamp(x, 0, 100);
+
+    state.bal = bal;
+    state.sta = Math.max(0, finalSta);
+    state.x = finalX;
+    if(ch.rent) state.rent = state.rent + ch.rent;
+    if(state.ev === 'exam'){ state.examDay = null; state.certDone = true; }
+    if(state.ev === 'cert' && (i === 0 || i === 1) && !state.certDone && state.examDay == null){
+      var d = state.day + EXAM_DELAY;
+      if(d === RENT_RAISE_DAY) d += 1;
+      if(d <= MAX_DAY) state.examDay = d;
+    }
+    state.chosen = i;
+    state.res = { burn: burn, rentUp: ch.rent || 0 };
+    state.stage = 'result';
+
+    if(bal < 0){
+      ending('bankrupt');
+    }else if(finalSta <= 0){
+      state.sta = 0;
+      ending('collapse');
+    }else if(bal >= GOAL){
+      ending('win');
+    }
+    saveState();
+    render(true);
+    if(state.stage === 'result'){
+      var nb = $('nextBtn');
+      if(nb){ try{ nb.focus({ preventScroll: true }); }catch(e){} }
+    }
+  }
+
+  function advance(){
+    if(state.stage !== 'result') return;
+    if(isMonthEnd(state.day)){
+      var before = state.bal;
+      var amount = state.rent;
+      state.bal = before - amount;
+      state.paid = state.paid + amount;
+      state.rentDue = { month: dateOf(state.day).m, amount: amount, before: before, after: state.bal };
+      state.stage = 'rent';
+      saveState();
+      render(true);
+      return;
+    }
+    goNextDay();
+  }
+
+  function confirmRent(){
+    if(state.stage !== 'rent') return;
+    state.rentDue = null;
+    if(state.bal < 0){
+      ending('bankrupt');
+      saveState();
+      render(true);
+      return;
+    }
+    goNextDay();
+  }
+
+  function goNextDay(){
+    var next = state.day + 1;
+    if(next > MAX_DAY){
+      ending('deadline');
+      saveState();
+      render(true);
+      return;
+    }
+    state.chosen = null;
+    state.res = null;
+    state.rentDue = null;
+    state.day = next;
+    state.stage = 'choose';
+    state.ev = drawId();
+    saveState();
+    render(true);
+    focusFirstChoice();
+  }
+
+  function restart(){
+    state = makeState();
+    saveState();
+    shown.bal = null;
+    lastNoteKey = '';
+    cancelAnimationFrame(balRaf);
+    render(false);
+    focusFirstChoice();
+  }
+
+  /* ── 규칙 쪽지 ─────────────────────────────────────────────── */
+  function openRules(){
+    $('rulesOverlay').hidden = false;
+    try{ $('rulesClose').focus({ preventScroll: true }); }catch(e){}
+  }
+  function closeRules(){
+    $('rulesOverlay').hidden = true;
+    try{ $('ruleBtn').focus({ preventScroll: true }); }catch(e){}
+  }
+
+  /* ── 시작 ──────────────────────────────────────────────────── */
+  function init(){
+    var saved = loadState();
+    state = saved || makeState();   // 저장값이 없으면 새 상태를 만들되, 로드만으로 저장하지 않는다
+    $('rentOk').addEventListener('click', confirmRent);
+    $('restartBtn').addEventListener('click', restart);
+    $('ruleBtn').addEventListener('click', openRules);
+    $('rulesClose').addEventListener('click', closeRules);
+    $('rulesOverlay').addEventListener('click', function(e){ if(e.target === $('rulesOverlay')) closeRules(); });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && !$('rulesOverlay').hidden) closeRules();
+    });
+    render(false);
+  }
+  init();
+})();
+</script>
+</body>
+</html>
