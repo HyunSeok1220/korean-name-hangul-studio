@@ -1,10 +1,47 @@
 # 오이 도구함 — 무료 웹앱 통합 허브 (GitHub Pages)
 # 모든 페이지 공개 · 광고·추적 없음
+# AI 검색봇·국내 검색봇에는 열어 주고, 개인용 앱 2곳만 어떤 봇에도 열지 않는다.
+# (robots.txt 규칙상 이름이 붙은 봇은 * 그룹을 대신 적용하므로, 봇마다 개인용 앱 Disallow를 함께 둔다.)
+
 User-agent: *
 Allow: /
-
-# 현석님 개인용 앱 — 허브·sitemap 미수록, 검색엔진 색인 제외
 Disallow: /korean-name-hangul-studio/rev10-exam/
 Disallow: /korean-name-hangul-studio/revelation-coach/
 
+# --- AI 검색봇: ChatGPT 검색 (OpenAI) ---
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /korean-name-hangul-studio/rev10-exam/
+Disallow: /korean-name-hangul-studio/revelation-coach/
+
+# --- AI 검색봇: Perplexity ---
+User-agent: PerplexityBot
+Allow: /
+Disallow: /korean-name-hangul-studio/rev10-exam/
+Disallow: /korean-name-hangul-studio/revelation-coach/
+
+# --- AI 검색봇: Claude 검색 (Anthropic) ---
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /korean-name-hangul-studio/rev10-exam/
+Disallow: /korean-name-hangul-studio/revelation-coach/
+
+# --- 국내 검색봇: 네이버 Yeti ---
+User-agent: Yeti
+Allow: /
+Disallow: /korean-name-hangul-studio/rev10-exam/
+Disallow: /korean-name-hangul-studio/revelation-coach/
+
+# --- 국내 검색봇: 다음 Daum / Daumoa ---
+User-agent: Daum
+Allow: /
+Disallow: /korean-name-hangul-studio/rev10-exam/
+Disallow: /korean-name-hangul-studio/revelation-coach/
+
+User-agent: Daumoa
+Allow: /
+Disallow: /korean-name-hangul-studio/rev10-exam/
+Disallow: /korean-name-hangul-studio/revelation-coach/
+
+# AI 요약용 사이트 인덱스: https://hyunseok1220.github.io/korean-name-hangul-studio/llms.txt
 Sitemap: https://hyunseok1220.github.io/korean-name-hangul-studio/sitemap.xml
