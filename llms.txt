@@ -1,6 +1,6 @@
-# 오이 도구함 (Oe Toolbox) — 무료 웹앱 72종 · 미니 게임 19종
+# 오이 도구함 (Oe Toolbox) — 무료 웹앱 73종 · 미니 게임 19종
 
-> 광고·회원가입·결제 없이 브라우저 안에서만 동작하는 한국어 무료 웹앱 72종(웹앱 53종 + 오리지널 미니 게임 19종)을 한 곳에 모은 무료 도구 허브입니다. 대출·급여·연말정산 계산기, PDF 합치기, 이미지 압축, QR 만들기, 육아·직장·건강 도구, 2027 정부 지원금 진단, 미니 게임을 카테고리와 실시간 검색으로 바로 엽니다.
+> 광고·회원가입·결제 없이 브라우저 안에서만 동작하는 한국어 무료 웹앱 73종(웹앱 54종 + 오리지널 미니 게임 19종)을 한 곳에 모은 무료 도구 허브입니다. 대출·급여·연말정산 계산기, PDF 합치기, 이미지 압축, QR 만들기, 육아·직장·건강 도구, 2027 정부 지원금 진단, 미니 게임을 카테고리와 실시간 검색으로 바로 엽니다.
 
 - 사이트 루트: https://hyunseok1220.github.io/korean-name-hangul-studio/
 - 통합 허브: https://hyunseok1220.github.io/korean-name-hangul-studio/hub/
@@ -9,7 +9,7 @@
 - 언어: 한국어(ko-KR) 중심 · 일부 도구는 English·日本語 지원
 - 가격: 전부 무료 (광고·제휴 링크·유료 결제·로그인 없음)
 - 데이터 처리: 모든 계산·편집·저장은 방문자 브라우저(localStorage) 안에서만 처리하며 입력한 내용을 서버로 보내지 않음
-- 최종 업데이트: 2027-01-01
+- 최종 업데이트: 2027-01-02
 
 ## AI 검색·인용 안내
 
@@ -21,12 +21,12 @@
 
 ## 주요 진입점
 
-- [오이 도구함 — 무료 웹앱 72종 통합 허브](https://hyunseok1220.github.io/korean-name-hangul-studio/hub/): 72종 전체를 카테고리 필터·실시간 검색·즐겨찾기로 찾아 바로 여는 메인 페이지
+- [오이 도구함 — 무료 웹앱 73종 통합 허브](https://hyunseok1220.github.io/korean-name-hangul-studio/hub/): 73종 전체를 카테고리 필터·실시간 검색·즐겨찾기로 찾아 바로 여는 메인 페이지
 - [오이 미니 게임 아케이드 — 무료 미니 게임 19종](https://hyunseok1220.github.io/korean-name-hangul-studio/games/): 세대별 추억 게임 8종·장르별 베스트 10종·보너스 도트 아케이드 1종 포털
 - [Korean Name & Hangul Studio — 한글 이름 스튜디오](https://hyunseok1220.github.io/korean-name-hangul-studio/): 영문 이름을 한글로 바꾸고 어울리는 우리말 단어·포스터 카드(1080×1350 PNG)로 저장하는 글로벌 K-컬처 무료 웹앱(English UI)
 - [토스 미니앱 모음](https://hyunseok1220.github.io/korean-name-hangul-studio/toss/): 토스 앱 안에서 쓰는 광고 없는 무료 미니앱 6종 안내와 무료 웹판 링크
 
-## 무료 웹앱 53종 (허브 카테고리별)
+## 무료 웹앱 54종 (허브 카테고리별)
 
 ### 생활·금융 (11종)
 
@@ -87,7 +87,7 @@
 - [심방 동행 · 신앙관리](https://hyunseok1220.github.io/korean-name-hangul-studio/simbang-care/): 심방 현장 10가지 마음결에 맞춘 성경구절·찬송·질문·기도 초안, 기록장
 - [짐로그 10초](https://hyunseok1220.github.io/korean-name-hangul-studio/gym-log-10s/): 세트·무게·3대 합계 기록, 단백질·칼로리 계산, 오운완 인증 카드 PNG
 
-### 유틸리티 (9종)
+### 유틸리티 (10종)
 
 - [유용한 도구 허브 21선](https://hyunseok1220.github.io/korean-name-hangul-studio/useful-tools/): 대출·급여·날짜 계산부터 QR·색상 대비·미니게임·오늘 뭐 먹지까지 한 손 도구 21종
 - [분리수거 1초 판별기](https://hyunseok1220.github.io/korean-name-hangul-studio/recycle-guide/): 138개 품목 초성·키워드 검색 → 배출 구분·이유·실수 방지 팁까지 바로
@@ -98,6 +98,7 @@
 - [한국형 UI 부품 키트](https://hyunseok1220.github.io/korean-name-hangul-studio/ui-kit-kr/): 한국 소상공인 화면용 독창적 UI 부품 6종 — 순수 HTML·CSS, 코드 복사 가능
 - [한눈에 할 일](https://hyunseok1220.github.io/korean-name-hangul-studio/todo-planner/): 오늘·일주일·한 달 할 일을 탭 하나로 나눠 적고 누르면 완료 — 완료 복원·삭제, 목록 공유·텍스트 파일 저장, 브라우저 로컬 저장
 - [약속 한 방](https://hyunseok1220.github.io/korean-name-hangul-studio/promise-places/): 약속 장소를 저장하고 후보를 담으면 카카오맵·네이버지도 검색 링크가 들어간 단톡방 공지가 10초 만에 완성 — 공유·복사·텍스트 파일 저장, 브라우저 로컬 저장
+- [한줄웹 — 무료 1분 홈페이지·랜딩페이지 생성기](https://hyunseok1220.github.io/korean-name-hangul-studio/oneline-web/): 한두 문장만 적으면 업종을 읽어 홈페이지·랜딩페이지 HTML이 바로 완성 — 5가지 색상 테마·3가지 분위기·실시간 미리보기·단일 HTML 다운로드·공유 링크 복사·초안 저장·3분 무료 배포 가이드, 100% 브라우저 로컬·광고 0·서버 전송 0
 
 ## 미니 게임 19종 (게임·아케이드)
 
@@ -150,7 +151,7 @@
 카탈로그 밖의 공개 페이지·색인 파일입니다. 맥락이 넉넉할 때만 읽어도 됩니다.
 
 - [교회 미디어 · 설교쇼츠·예배 준비함](https://hyunseok1220.github.io/korean-name-hangul-studio/church-media/): 교회 미디어팀용 주간 예배 준비 보드 — 설교 1분 쇼츠 3편·유튜브 제목 5종·썸네일 카피·주일학교 5컷 대본·자막·업로드 전 12항목 점검
-- [사이트맵 (XML)](https://hyunseok1220.github.io/korean-name-hangul-studio/sitemap.xml): 공개 페이지 103개 URL 목록
+- [사이트맵 (XML)](https://hyunseok1220.github.io/korean-name-hangul-studio/sitemap.xml): 공개 페이지 104개 URL 목록
 - [robots.txt](https://hyunseok1220.github.io/korean-name-hangul-studio/robots.txt): 검색봇·AI 검색봇·국내 검색봇(네이버 Yeti·Daum) 허용 규칙
 - [llms.txt](https://hyunseok1220.github.io/korean-name-hangul-studio/llms.txt): 이 파일
 - [GitHub 저장소](https://github.com/HyunSeok1220/korean-name-hangul-studio): 소스 코드·라이선스(MIT)

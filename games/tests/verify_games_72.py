@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# NOTE(2027-01-02): 허브가 73종(한줄웹 추가)으로 늘어 이 72종 기준 검증은 과거 기록용입니다.
+#   현재 기준 검증은 oneline-web/tests/verify_playwright.py 를 사용하세요.
 """2-Pass Playwright verification — 게임 19종 GitHub Pages 배포 (허브 53 → 72종 · games/ 포털 · sitemap 103 URL).
 
 Usage:
