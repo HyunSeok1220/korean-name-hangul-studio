@@ -339,6 +339,7 @@ body[data-panel="cards"] .handbar,body[data-panel="rev"] .handbar,body[data-pane
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4.5 4.5L19 7"/></svg>서버 전송 0건</li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4.5 4.5L19 7"/></svg>광고·로그인·결제 0</li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4.5 4.5L19 7"/></svg>이 기기에서만 계산·저장</li>
+      <li id="resume-chip" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4.5 4.5L19 7"/></svg>지난번 입력 이어서 불러옴</li>
     </ul>
     <div class="hero-bento" aria-hidden="true">
       <div class="hb"><b>2026</b><span>귀속 기준<br>(2027.1.15 간소화 개통)</span></div>
@@ -1230,7 +1231,9 @@ function bindActions(){
     MONEY_FIELDS.forEach(function(k){ state[k] = 0; });
     ['spouse','dependents','children','teens','seniors','disabled','cardSpend','youth'].forEach(function(k){ state[k] = 0; });
     state.prepaidGiven = false;
-    syncInputsFromState(); render(); toast('입력을 초기화했습니다.');
+    syncInputsFromState(); render();
+    var rc = $('#resume-chip'); if (rc) rc.hidden = true;
+    toast('입력을 초기화했습니다.');
   });
   $('#fillExample').addEventListener('click', function(){
     var ex = {gross:4800, prepaid:0, credit:800, check:400, traditional:40, transit:30, culture:20,
@@ -1255,6 +1258,7 @@ function bindActions(){
     ['spouse','dependents','children','teens','seniors','disabled','cardSpend','youth'].forEach(function(k){ state[k] = 0; });
     state.prepaidGiven = false;
     syncInputsFromState(); render();
+    var rc = $('#resume-chip'); if (rc) rc.hidden = true;
     try{ localStorage.removeItem(STORE_KEY); }catch(e){}
     toast('저장된 입력을 모두 지웠습니다.');
   });
@@ -1287,6 +1291,11 @@ function init(){
   bindActions();
   syncInputsFromState();
   render();
+  var resumed = MONEY_FIELDS.some(function(k){ return state[k] > 0; }) || ['spouse','dependents','children','seniors','disabled'].some(function(k){ return state[k] > 0; });
+  if (resumed) {
+    var rc = $('#resume-chip'); if (rc) rc.hidden = false;
+    setTimeout(function(){ toast('지난번 입력을 이어서 불러왔어요.'); }, 350);
+  }
   initTabsFromHash();
   if (window.matchMedia) {
     var mq = window.matchMedia('(prefers-color-scheme: dark)');

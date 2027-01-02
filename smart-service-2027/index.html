@@ -356,6 +356,7 @@ body[data-panel="calc"] .handbar,body[data-panel="draft"] .handbar,body[data-pan
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4.5 4.5L19 7"/></svg>서버 전송 0건</li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4.5 4.5L19 7"/></svg>광고·로그인·결제 0</li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4.5 4.5L19 7"/></svg>이 기기에서만 계산·저장</li>
+      <li id="resume-chip" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4.5 4.5L19 7"/></svg>지난번 입력 이어서 불러옴</li>
     </ul>
     <div class="hero-bento" aria-hidden="true">
       <div class="hb"><b>100억</b><span>총 사업 예산<br>100개사 · 기업당 최대 1억</span></div>
@@ -1117,7 +1118,9 @@ function bindActions(){
   $('#diagReset').addEventListener('click', function(){
     Object.keys(state.ans).forEach(function(k){ state.ans[k] = null; });
     state.track = 'new'; state.type = 'new';
-    renderDiag(); renderCalc(); renderDraft(); toast('진단을 초기화했습니다.');
+    renderDiag(); renderCalc(); renderDraft();
+    var rc = $('#resume-chip'); if (rc) rc.hidden = true;
+    toast('진단을 초기화했습니다.');
   });
   $('#diagExample').addEventListener('click', function(){
     state.ans = {service:1, data:1, goal:1, growth:1, nonmetro:1, ready:1, scope:1, sched:1, tax:0};
@@ -1194,6 +1197,7 @@ function bindActions(){
     state.track = 'new'; state.type = 'new'; state.region = 'metro'; state.total = DEFAULT_TOTAL['new'];
     ['company','industry','data','idea','effect'].forEach(function(k){ state[k] = ''; });
     renderDiag(); renderCalc(); renderDraft();
+    var rc = $('#resume-chip'); if (rc) rc.hidden = true;
     try{ localStorage.removeItem(STORE_KEY); }catch(e){}
     toast('저장된 입력을 모두 지웠습니다.');
   });
@@ -1221,6 +1225,13 @@ function init(){
   renderCalc();
   renderDraft();
   renderTimeline();
+  var resumed = Object.keys(state.ans).some(function(k){ return state.ans[k] === 0 || state.ans[k] === 1; })
+    || ['company','industry','data','idea','effect'].some(function(k){ return (state[k] || '').trim().length > 0; })
+    || state.track !== 'new' || state.type !== 'new' || state.region !== 'metro' || state.total !== 100000000;
+  if (resumed) {
+    var rc = $('#resume-chip'); if (rc) rc.hidden = false;
+    setTimeout(function(){ toast('지난번 입력을 이어서 불러왔어요.'); }, 350);
+  }
   initTabsFromHash();
   if (window.matchMedia) {
     var mq = window.matchMedia('(prefers-color-scheme: dark)');
