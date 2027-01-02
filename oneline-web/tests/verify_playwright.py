@@ -651,7 +651,7 @@ def live_round(browser, which):
     if which == 1:
         mobile_round(origin + "/korean-name-hangul-studio", browser, "라이브-모바일", 390, 844, "cafe", "모닝빈")
     else:
-        desktop_round(origin + "/korean-name-hangul-studio", browser, "라이브-데스크톱", False, live=True)
+        desktop_round(origin + "/korean-name-hangul-studio", browser, "라이브-데스크톱")
         # 라이브 허브 카드·개수 확인
         ctx = browser.new_context(viewport={"width": 1440, "height": 900})
         p = ctx.new_page()
